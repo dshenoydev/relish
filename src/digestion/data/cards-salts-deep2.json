@@ -63,7 +63,7 @@
     "nk2-na-hydration-shell"
    ],
    "status": "open",
-   "open_reason": "Quoted sentence from PMC13850542 (Europe PMC full text) is not verbatim in the fetched record; the quotation is now a paraphrase. Re-read the source sentence before this card is published.",
+   "open_reason": "Verbatim (PMC13850542): the Na+ solvent shell and its rapid fluctuation, measured in a gelatin hydrogel, not bulk solution. Not verbatim: 'hide its charge' (charge screening) and the dipole explanation; 'crowd around each freed sodium ion' is a hydrogel result, not bulk solution.",
    "evidence": "simulation plus NMR measurement in a gel and in solution (PART read)",
    "unknown": [
     "Why the dipole points the way it does: open until a physics or chemistry passage is read."
@@ -78,7 +78,13 @@
     "expected_if_wrong": "Conductivity rises in hexane as well.",
     "cost": "Benchtop: an afternoon with a conductivity meter."
    },
-   "verify": "Eykyn passage read PART (hydration-shell and free-ion paragraphs). Dipole sentence not in any passage read."
+   "verify": "Eykyn passage read PART (hydration-shell and free-ion paragraphs). Dipole sentence not in any passage read.",
+   "quotes": [
+    {
+     "source": "nk2-pmc13850542",
+     "quote": "The fast correlation time of free 23 Na + was τ c f = 0.51 ps and is consistent with reported values in free isotropic solution at 298 K with the value reflecting the rapid fluctuations of water molecules in the 23 Na + solvent shell"
+    }
+   ]
   },
   {
    "id": "nk2-lattice-vs-hydration",
@@ -133,7 +139,13 @@
     "cost": "Benchtop calorimeter, a day."
    },
    "verify": "Hydration number read from PMC13425336 (PART; quoted values). Lattice energy searched in the passages read: not found.",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC13425336): the Na+ and Mg2+ hydration free energies, quoted from the literature by that paper. Not in the records: the dissolving rule (hydration must outweigh lattice energy, with an entropy term) and any NaCl lattice energy.",
+   "quotes": [
+    {
+     "source": "nk2-pmc13425336",
+     "quote": "Additionally, Mg 2+ has a much lower hydration free energy (−1830 kJ·mol –1 ) compared to Na + (−365 kJ·mol –1 ), indicating that it is more difficult for the magnesium ion to separate detach from the water molecules in its hydration layers and bind to the charged sites on the membrane."
+    }
+   ]
   },
   {
    "id": "nk2-na-hydration-shell",
@@ -182,7 +194,13 @@
     "cost": "Simulation on a laptop-size box; scattering needs a beamline."
    },
    "verify": "PMC13425336 read PART (first hydration layer paragraph).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC13425336): coordination number 5 within 0.305 nm, for Na+ in a sulfonated polymer membrane at the highest water content. The line states it for 'a sodium ion' in a molecular simulation generally; no bulk-water sentence was found.",
+   "quotes": [
+    {
+     "source": "nk2-pmc13425336",
+     "quote": "For Na + , the coordination number increases from 4.3 at λ = 11 to 5 at λ = 21, calculated within a radius of 0.305 nm corresponding to the first hydration layer."
+    }
+   ]
   },
   {
    "id": "nk2-pump-subunits",
@@ -245,7 +263,17 @@
     "cost": "Cell culture and tracer; weeks."
    },
    "verify": "UniProt P05023 and P05026 read FULL (earlier pass). PMC9458724 read PART (the 1:1:1 sentence).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC9458724): three subunits in a 1:1:1 ratio, alpha as the catalytic unit, and beta-1 among them (the paper names FXYD6 as the third, not yet on this card). Not verbatim: beta-1 'helps it fold and sit in the membrane'.",
+   "quotes": [
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "Structurally, the Na + /K + -ATPase is composed of three subunits assembled in a 1:1:1 stoichiometry:"
+    },
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "(α3, β1 and FXYD6)"
+    }
+   ]
   },
   {
    "id": "nk2-pump-cycle",
@@ -291,7 +319,7 @@
     "nk2-pump-atp-step",
     "nk2-pump-structures"
    ],
-   "status": "open",
+   "status": "established",
    "evidence": "human isoform alpha3 structures (cryo-EM); alpha1 cycle by analogy in the review",
    "unknown": [
     "Whether alpha1 in kidney has the same state sequence at the same speed: open."
@@ -307,7 +335,32 @@
     "cost": "Mutagenesis and radioactive assay; weeks."
    },
    "verify": "PMC9458724 read PART (intro cycle paragraph, alpha3). PMC13494715 read PART (cycle figure legend).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "quotes": [
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "Here we report five cryo-electron microscopy (cryo-EM) structures of the human alpha3 Na + /K + -ATPase in its cytoplasmic side-open (E1), ATP-bound cytoplasmic side-open (E1•ATP), ADP-AlF 4 − trapped Na + -occluded (E1•P-ADP), BeF 3 − trapped exoplasmic side-open (E2P) and MgF 4 2− trapped K + -occluded (E2•P i ) states."
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "Three sodium ions (green circles) bind to NKA in E1.ATP conformation (E1.ATP.3Na + )."
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "Upon hydrolysis of one ATP molecule (red circle), the enzyme is phosphorylated (orange circle) on a conserved aspartate residue, and three sodium ions are occluded (E1.P.[3Na + ])."
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "The sodium ions are released into the extracellular space, and two potassium ions (yellow circles) bind to E2.P (E2.P.2K + )."
+    },
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "The binding of K + triggers dephosphorylation and drives the conformational change of the Na + /K + -ATPase to an K + -occluded state (E2•Pi)."
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "Finally, one ATP binds to the enzyme, another conformational change occurs (E1.ATP.2K + ), and the two potassium ions are released into the cytosol (E1.ATP)."
+    }
+   ]
   },
   {
    "id": "nk2-pump-stoichiometry",
@@ -367,7 +420,13 @@
     "cost": "Patch-clamp rig; days to weeks."
    },
    "verify": "UniProt P05023 read FULL (stoichiometry sentence). The electrogenic word was searched in PMC4560575 (PART) and not found.",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC9458724): 3 Na+ out, 2 K+ in, one ATP per cycle. The net +1 charge is arithmetic, not a sentence. Not verbatim: the consequence that the pump itself makes the inside more negative (electrogenic effect), which the card lists as open.",
+   "quotes": [
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "By utilizing energy from the hydrolysis of a single ATP, the Na + /K + -ATPase pumps three Na + ions out and two K + ions into the cell in each transport cycle."
+    }
+   ]
   },
   {
    "id": "nk2-pump-structures",
@@ -429,7 +488,13 @@
     "cost": "Open-data check, an hour."
    },
    "verify": "RCSB data API records for 4HQJ, 3KDP, 2ZXE read (title, method, resolution). Coordinates not read.",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (RCSB 2ZXE): 'Crystal structure of the sodium - potassium pump at 2.4 A resolution'. Not supported: 'each is frozen in a different state of the cycle' (3KDP's state not read; the 4HQJ state wording not verified).",
+   "quotes": [
+    {
+     "source": "nk2-rcsb-pump",
+     "quote": "Crystal structure of the sodium - potassium pump at 2.4 A resolution"
+    }
+   ]
   },
   {
    "id": "nk2-pump-atp-step",
@@ -479,7 +544,13 @@
     "cost": "Weeks."
    },
    "verify": "PMC9458724 read PART (autophosphorylation sentence).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC9458724): autophosphorylation of the conserved aspartate after Mg-ATP and 3 Na+ binding. Not verbatim: 'a phosphate-carrying shape is an energy store in the protein'.",
+   "quotes": [
+    {
+     "source": "nk2-pmc9458724",
+     "quote": "Upon Mg-ATP and 3 Na + binding, the Na + /K + -ATPase undergoes autophosphorylation at the conserved aspartate residue in the P domain of the α subunit, thereby switching to an Na + -occluded E1•P-ADP state where the ion-binding sites are not accessible to the cytoplasm."
+    }
+   ]
   },
   {
    "id": "nk2-resting-potential",
@@ -531,7 +602,13 @@
     "cost": "Patch clamp; days."
    },
    "verify": "PMC13079193 read PART. Neuron claim open.",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (PMC13079193, heart): IK1 stabilises rest near the potassium equilibrium potential. Not verbatim: 'potassium flows out faster than sodium flows in' (the cause of the negative inside). The neuron case is not sourced.",
+   "quotes": [
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "At rest (Phase 4), the membrane potential is primarily maintained by the I K1 , which permits outward K + flux and stabilizes the resting membrane potential close to the potassium equilibrium potential."
+    }
+   ]
   },
   {
    "id": "nk2-action-potential-sequence",
@@ -595,7 +672,25 @@
     "cost": "Patch clamp; days."
    },
    "verify": "UniProt SCN1A and KCNB1 read FULL. PMC13079193 read PART (phases).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim: sodium upstroke (UniProt SCN1A, PMC13079193 Phase 0) and potassium repolarisation (PMC13079193 Phase 3; UniProt KCNB1). Not verbatim: the plateau ('calcium and potassium currents balance'). Neuron timings are open.",
+   "quotes": [
+    {
+     "source": "nk2-uni-p35498",
+     "quote": "directly mediates the depolarizing phase of action potentials in excitable membranes"
+    },
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "During rapid depolarization (Phase 0), voltage-gated sodium channels (I Na ) open, resulting in a rapid influx of Na + ."
+    },
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "During final repolarization (Phase 3), enhanced activation of I Kr and I Ks , together with reactivation of I K1 , promotes K + efflux and restores the membrane potential toward resting levels."
+    },
+    {
+     "source": "nk2-uni-q14721",
+     "quote": "Contributes to the regulation of the action potential (AP) repolarization, duration and frequency of repetitive AP firing in neurons, muscle cells and endocrine cells"
+    }
+   ]
   },
   {
    "id": "nk2-voltage-gated-sodium",
@@ -712,7 +807,13 @@
     "cost": "Patch clamp; days."
    },
    "verify": "UniProt Q14721 read FULL (function). PMC13079193 read PART (subtypes).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (UniProt Q14721): 'delayed-rectifier ... rapid activation and slow inactivation'. Not verbatim: 'opens a little after the voltage rises' and the 'Delayed means a short lag' gloss. Neuron subtype open.",
+   "quotes": [
+    {
+     "source": "nk2-uni-q14721",
+     "quote": "Homotetrameric channels mediate a delayed-rectifier voltage-dependent outward potassium current that display rapid activation and slow inactivation in response to membrane depolarization"
+    }
+   ]
   },
   {
    "id": "nk2-kir-romk",
@@ -751,7 +852,7 @@
     "nk2-kidney-collecting-duct",
     "k-kidney"
    ],
-   "status": "open",
+   "status": "established",
    "evidence": "human protein record and kidney review (PART)",
    "unknown": [
     "ROMK share of kidney potassium handling versus other channels: open."
@@ -767,7 +868,32 @@
     "cost": "Animal or tissue work; weeks."
    },
    "verify": "UniProt P48048 read FULL. Kidney role from PMC13079193 Table 3 (PART).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "quotes": [
+    {
+     "source": "nk2-uni-p48048",
+     "quote": "The inward rectification is mainly due to the blockage of outward current by internal magnesium."
+    },
+    {
+     "source": "nk2-uni-p48048",
+     "quote": "In the kidney, probably plays a major role in potassium homeostasis"
+    },
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "Enhanced Na + reabsorption through ENaC generates a lumen-negative transepithelial potential difference, which provides the electrochemical driving force for potassium secretion through apical potassium channels, particularly the renal outer medullary potassium channel (ROMK)"
+    },
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "ROMK forms the main apical membrane conductance in the TAL, facilitating the K + efflux transport by Na + -K + -2Cl - cotransporter 2 (NKCC2)"
+    },
+    {
+     "source": "nk2-uni-p48048",
+     "quote": "This channel is activated by internal ATP and can be blocked by external barium."
+    },
+    {
+     "source": "nk2-ods-k",
+     "quote": "The kidneys control potassium excretion in response to changes in dietary intakes, and potassium excretion increases rapidly in healthy people after potassium consumption, unless body stores are depleted"
+    }
+   ]
   },
   {
    "id": "nk2-kidney-proximal",
@@ -812,7 +938,7 @@
     "k-pump",
     "na-rpt"
    ],
-   "status": "open",
+   "status": "established",
    "evidence": "human review (PART); transporter record FULL",
    "unknown": [
     "Proximal potassium carriers and their share: open."
@@ -828,7 +954,28 @@
     "cost": "Animal or tissue study; weeks."
    },
    "verify": "PMC13494715 read PART (apical and basolateral lists). UniProt P48764 FULL (earlier pass).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "quotes": [
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "The renal proximal tubule (RPT) reabsorbs most of the filtered Na + from the ultrafiltrate."
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "RPT apical sodium transporters include the sodium hydrogen exchanger type 3 (NHE3, SLC9A3 )"
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "Other basolateral transporters of the RPT include the sodium citrate cotransporter 3 (NaDC-3), the electrogenic sodium bicarbonate cotransporter 1A (NBCe1A)"
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "RPT NKA is exclusively located in the basolateral membrane, where it generates the peritubular sodium gradient that provides the driving force for passive apical entry through various sodium transport systems"
+    },
+    {
+     "source": "nk2-pmc13494715",
+     "quote": "with the RPT responsible for the reabsorption of about 65% of the filtered load"
+    }
+   ]
   },
   {
    "id": "nk2-kidney-loop",
@@ -881,7 +1028,17 @@
     "cost": "Tissue study; weeks."
    },
    "verify": "UniProt Q13621 read FULL. PMC13079193 read PART (name and recycling).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (UniProt Q13621): NaCl reabsorption in the thick ascending limb and the urinary-concentration role. Not verbatim as a sourced sentence: the 1 Na, 1 K, 2 Cl ratio (the record gives only the name Na+-K+-2Cl- cotransporter 2, NKCC2).",
+   "quotes": [
+    {
+     "source": "nk2-uni-q13621",
+     "quote": "mediates the transepithelial NaCl reabsorption in the thick ascending limb"
+    },
+    {
+     "source": "nk2-uni-q13621",
+     "quote": "plays an essential role in the urinary concentration and volume regulation"
+    }
+   ]
   },
   {
    "id": "nk2-kidney-dct",
@@ -941,7 +1098,17 @@
     "cost": "Animal diet study; weeks."
    },
    "verify": "UniProt P55017 read FULL. PMC13079193 read PART (PP1A sentence).",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note."
+   "open_reason": "Verbatim (UniProt P55017; PMC13079193): NCC's sodium and chloride reabsorption, and the high-potassium inhibition of NCC by WNK/SPAK/OSR1 (sodium directed to the ASDN). Not verbatim: 'so that more sodium is lost in urine'. The size of the effect is open.",
+   "quotes": [
+    {
+     "source": "nk2-uni-p55017",
+     "quote": "key mediator of sodium and chloride reabsorption in kidney distal convoluted tubules"
+    },
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "In high-potassium conditions, the WNK/SPAK/OSR1 signaling pathway inhibits NCC’s NaCl reabsorption in the DCT, directing Na + to the ASDN."
+    }
+   ]
   },
   {
    "id": "nk2-kidney-collecting-duct",
@@ -990,7 +1157,7 @@
     "k-kidney"
    ],
    "status": "open",
-   "open_reason": "A source quote behind this card could not be matched to the fetched records; kept as a labelled note.",
+   "open_reason": "Verbatim (PMC13079193): aldosterone can activate ENaC after a high-potassium diet, driving ROMK-mediated potassium secretion. Not verbatim: that aldosterone raises ROMK itself. BK share open.",
    "evidence": "human kidney review (PART); ODS fact sheet (PART)",
    "unknown": [
     "BK channel contribution to potassium secretion: open."
@@ -1005,7 +1172,13 @@
     "expected_if_wrong": "No change.",
     "cost": "Animal or human clinical study (human study needs approval); weeks."
    },
-   "verify": "PMC13079193 read PART (Table 3, ENaC/ROMK passage). PMC13511492 read PART (aldosterone passage). ODS potassium read PART (kidney control sentence)."
+   "verify": "PMC13079193 read PART (Table 3, ENaC/ROMK passage). PMC13511492 read PART (aldosterone passage). ODS potassium read PART (kidney control sentence).",
+   "quotes": [
+    {
+     "source": "nk2-pmc13079193",
+     "quote": "Following a high-potassium diet, aldosterone can activate ENaC, providing the driving force for ROMK-mediated potassium secretion."
+    }
+   ]
   }
  ],
  "sources": {
@@ -1104,7 +1277,11 @@
    "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
    "type": "agency",
    "read": "PART",
-   "quote": "\"The kidneys control potassium excretion in response to changes in dietary intakes\"; \"About 90% of ingested potassium is absorbed\""
+   "quote": "The kidneys control potassium excretion in response to changes in dietary intakes",
+   "quotes": [
+    "The kidneys control potassium excretion in response to changes in dietary intakes",
+    "About 90% of ingested potassium is absorbed"
+   ]
   },
   "deep-uni-p05023": {
    "label": "UniProt P05023, ATP1A1 (already in cards-salts-deep)",

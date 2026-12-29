@@ -16,6 +16,8 @@
   .bp-duo .bp-plate { width: min(100%, 68vh, 560px); }
   .bp-duo .rp { display: block; }
 }
+/* beside the 3D plate, a side's label sits on its stone (the inline flat-plate position would otherwise win) */
+.bp-plate.is-3d-ready .bp-side { left: var(--sx, 50%) !important; top: var(--sy, 50%) !important; }
 .bp-explore .bp-3d-btn small { display: block; font-size: 12px; color: var(--rl-muted); }
 /* a part with enough on it: a tick and a light tint, so it never reads as a picked choice */
 .bp-explore .bp-3d-btn.is-full { border-color: var(--rl-accent); background: color-mix(in srgb, var(--rl-accent) 14%, var(--rl-paper)); }

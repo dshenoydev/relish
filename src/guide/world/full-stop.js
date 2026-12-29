@@ -1,0 +1,115 @@
+// Behaviour "full-stop": hop onto a full stop and sit on it, legs dangling over the line below, kicking idly.
+import { FRAME } from "./actor.js";
+import { torso, pointOn, limb } from "./limbs.js";
+import { place } from "./map.js";
+import { free } from "./room.js";
+
+const NO = "[data-gd-key], a, summary, label, button";
+const mix = (a, b, t) => a + (b - a) * t;
+const io = (t) => t * t * (3 - 2 * t);
+
+export default {
+  name: "full-stop",
+  weight: 1,
+
+  /** opts: { in: css selector }. Dots that end a paragraph come first (nothing to their right), big type next. */
+  features(map, ctx, opts = {}) {
+    const v = map.view, out = [], rg = document.createRange();
+    for (const c of map.chars(/\./)) {
+      const r = c.rect;
+      if (r.top < v.top + 70 || r.bottom > v.bottom - 60 || r.left < v.left + 30 || r.right > v.right - 18) continue;
+      const next = c.node.nodeValue[c.i + 1];
+      if ((next && !/\s/.test(next)) || c.el.closest(NO) || (opts.in && !c.el.closest(opts.in))) continue;   // not 3.5, not "e.g."
+      const block = c.el.closest("p, li, h1, h2, h3, h4, figcaption, blockquote") || c.el;
+      rg.selectNodeContents(block);
+      const rects = rg.getClientRects(), end = rects[rects.length - 1];
+      const last = end && Math.abs(end.right + scrollX - r.right) < 2 && Math.abs(end.top + scrollY - r.top) < 8;
+      out.push({ c, map, el: block, score: (last ? 100 : 0) + r.height + Math.random() * 40 });
+    }
+    return out.sort((a, b) => b.score - a.score);
+  },
+
+  plan(f, ctx) {
+    const p = place(f.c);
+    if (!p) return null;
+    const tall = Math.max(38, Math.min(60, p.size * 2.1));
+    const cx = (p.ink.left + p.ink.right) / 2;
+    // blank paper above and to the right of the dot: it may sit and stay. Otherwise a quick sit and away
+    const roomy = free(f.map, { left: cx - 4, right: cx + tall * 0.9, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.35 });
+    return {
+      ch: ".", size: p.size, glyph: f.c, cx, seat: p.ink.top + 1, under: p.ink.bottom, tall, roomy,
+      area: { left: cx - tall * 0.5, right: cx + tall * 0.5, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.2 },
+    };
+  },
+
+  bounds(p, ctx) {
+    const xs = [p.cx, ctx.from?.x ?? p.cx], ys = [p.seat, ctx.from?.y ?? p.seat - 100];
+    return { left: Math.min(...xs) - ctx.cell, right: Math.max(...xs) + ctx.cell, top: Math.min(...ys) - ctx.cell, bottom: Math.max(...ys) + ctx.cell / 2 };
+  },
+
+  async run(p, { actor, tween, contact }) {
+    const { full } = actor;
+    const t = torso(actor.sheet, 0), shut = torso(actor.sheet, 1), open = torso(actor.sheet, 2);
+    const small = { w: full.w * (p.tall / full.h), h: p.tall };
+    const size = Math.max(2.6, p.tall * 0.08);
+    // how far the bottom of the torso is below the centre of the sprite's box, as drawn at this size
+    const probe = { x: 0, y: 0, ...small };
+    const low = pointOn(actor, probe, t, 0.5, 0.97).y;
+    const rest = { x: p.cx + small.w * (p.roomy ? 0.38 : 0.08), y: p.seat - low };
+    const off = rest.x - p.cx - small.w * 0.08;        // the legs go with the body
+    const d = p.roomy ? 1 : 0;
+    const home = p.from || { x: p.cx + 140, y: p.seat - 120 };
+    let now = { x: home.x, y: home.y, w: full.w, h: full.h };
+
+    // sitting: thighs come forward over the dot, shins hang; `a`, `b` are each leg's swing
+    const sit = (s, a, b, art = t, hands = 1) => {
+      now = s;
+      const leg = (g, fx, swing, dx) => {
+        const hip = pointOn(actor, s, art, fx, 0.9);
+        const knee = { x: p.cx + off + dx, y: p.seat - size * 0.4 };       // thighs out sideways along the seat: that reads as sitting
+        const toe = { x: knee.x + Math.sin(swing) * small.h * 0.36, y: knee.y + Math.cos(swing) * small.h * 0.36 };
+        limb(g, art, hip, knee, size);
+        limb(g, art, knee, toe, size, 0, true);
+      };
+      actor.draw({ ...s, art: art.art }, null, {
+        over: (g) => {
+          leg(g, 0.3, a, -small.w * 0.34);
+          leg(g, 0.7, b, small.w * 0.42);
+          if (!hands) return;
+          for (const [fx, side] of [[0.08, -1], [0.92, 1]]) {
+            const sh = pointOn(actor, s, art, fx, 0.6);
+            limb(g, art, sh, { x: sh.x + side * small.w * 0.16, y: p.seat - 1 }, size, side * -4);   // hands resting beside the seat
+          }
+        },
+      });
+    };
+
+    // 1. hop up and drop onto it
+    await tween(d ? 620 : 440, (k) => {
+      const u = io(k), s = Math.sin(Math.PI * k);
+      now = { x: mix(home.x, rest.x, u), y: mix(home.y, rest.y, u) - s * 48, w: mix(full.w, small.w, u) * (1 - 0.08 * s), h: mix(full.h, small.h, u) * (1 + 0.12 * s), rot: 0.16 * s * Math.sign(rest.x - home.x), frame: FRAME.hop };
+      actor.draw(now);
+    });
+    contact("land", p.cx, p.seat, 0.45);
+    // the bottom stays on the dot while the body squashes and settles
+    const seated = (sq, rot, dy = 0) => ({ x: rest.x, y: p.seat - low * (1 - sq) + dy, w: small.w * (1 + sq * 0.7), h: small.h * (1 - sq), rot });
+    await tween(d ? 380 : 140, (k) => sit(seated(0.16 * Math.sin(k * Math.PI * 2.2) * (1 - k), 0), 0.9 * (1 - k), -0.5 * (1 - k)));
+    // 2. sit: kick idly, breathe, look about, blink
+    const linger = d ? 2600 : 260;
+    await tween(linger, (k) => {
+      const w = k * linger / 1000, ease = Math.min(1, k * 4);
+      const blink = d && ((k > 0.3 && k < 0.34) || (k > 0.62 && k < 0.66));
+      const look = k > 0.45 && k < 0.8 ? Math.sin((k - 0.45) / 0.35 * Math.PI) : 0;
+      sit(seated(0.018 * Math.sin(w * 4), 0.11 * look), Math.sin(w * 6.5) * 0.55 * ease, Math.sin(w * 6.5 + 2.4) * 0.55 * ease, blink ? shut : look > 0.5 ? open : t);
+    });
+    // 3. a big swing back, then push off
+    await tween(d ? 300 : 80, (k) => sit(seated(0.14 * io(k), -0.12 * io(k)), -0.9 * io(k), -0.9 * io(k), open));
+    contact("pop", p.cx, p.seat, 0.3);
+    const from = { x: now.x, y: now.y };
+    await tween(d ? 620 : 380, (k) => {
+      const u = io(k), s = Math.sin(Math.PI * k);
+      now = { x: mix(from.x, home.x, u), y: mix(from.y, home.y, u) - s * 62, w: mix(small.w, full.w, u) * (1 - 0.08 * s), h: mix(small.h, full.h, u) * (1 + 0.12 * s), rot: 0.2 * s * Math.sign(home.x - from.x), frame: k < 0.6 ? FRAME.cheer : FRAME.hop };
+      actor.draw(now);
+    });
+  },
+};

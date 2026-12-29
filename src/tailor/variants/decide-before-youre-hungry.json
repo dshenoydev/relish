@@ -1,0 +1,18 @@
+{
+  "slug": "decide-before-youre-hungry",
+  "note": "Situation variants for arc.plan lines. arc.plan.2 (fill the cart after a meal) and the arc.plan.1 default carry no variant for home, shared, cook-for-one-or-two, parent or does-not-cook settings: the action is the same. Only the dining hall changes what the reader can do (a fixed menu, which may not take advance orders), so the two lines that name food choices get a conditional dining_hall variant. Each default equals the article's own arc.plan text.",
+  "blocks": {
+    "arc.plan.0": {
+      "default": "Order or pack lunch by 10 am on your next three workdays.",
+      "variants": {
+        "dining_hall": "Order or pack lunch by 10 am on your next three workdays, if your hall serves it."
+      }
+    },
+    "arc.plan.1": {
+      "default": "After a short night, pick dinner at breakfast.",
+      "variants": {
+        "dining_hall": "After a short night, pick dinner at breakfast, if your hall serves it."
+      }
+    }
+  }
+}

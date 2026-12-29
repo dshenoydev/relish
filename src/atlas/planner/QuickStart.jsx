@@ -155,7 +155,7 @@ function FlyBar({ items, onPick }) {
             title={`${it.label}: ${Math.round(it.ratio * 100)}% of your target. Tap to read about it.`}>
             <span className="qs-tube" ref={(el) => { tubes.current[it.k] = el; }}>
               {Array.from({ length: landed[it.k] || 0 }, (_, i) => (
-                <span key={i} className={`qs-tok qs-p-${TONE[it.k] || "vit"}`} style={{ "--i": i, opacity: 0.3 + 0.7 * Math.min(1, Math.max(0, it.ratio * SLOTS - i)) }}>{it.sym}</span>
+                <span key={i} className={`qs-tok qs-p-${TONE[it.k] || "vit"}${it.ratio * SLOTS - i < 0.995 ? " is-part" : ""}`} style={{ "--i": i }}>{it.sym}</span>
               ))}
               <span className="qs-target" />
             </span>

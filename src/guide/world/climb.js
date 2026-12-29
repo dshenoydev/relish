@@ -1,0 +1,177 @@
+// Behaviour "climb": up the upright of a tall letter, or up the edge of a card. Grip, scrabble (and one slip), reach the
+// top, enjoy it, hop home. Hands and feet stay on the edge while the body moves, which is what reads as climbing.
+import { FRAME } from "./actor.js";
+import { torso, pointOn, limb } from "./limbs.js";
+import { place } from "./map.js";
+import { free } from "./room.js";
+
+const STEMS = /[lhbkdHIBDEFKLMNPRT1]/;
+const NO = "[data-gd-key], a, summary, label, button";
+const mix = (a, b, t) => a + (b - a) * t;
+const io = (t) => t * t * (3 - 2 * t);
+
+// a card the eye can see the edge of
+function edged(el) {
+  if (/^(IMG|FIGURE|DETAILS)$/.test(el.tagName)) return true;
+  if (/^H[1-6]$/.test(el.tagName)) return false;
+  const cs = getComputedStyle(el);
+  return parseFloat(cs.borderLeftWidth) > 0 || cs.boxShadow !== "none" || (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && parseFloat(cs.borderTopLeftRadius) > 0);
+}
+
+export default {
+  name: "climb",
+  weight: 1,
+
+  /** opts: { what: "letter" | "card", in: css selector } */
+  features(map, ctx, opts = {}) {
+    const v = map.view, out = [];
+    if (opts.what !== "card") {
+      for (const c of map.chars(STEMS)) {
+        const r = c.rect;
+        if (r.height < 30 || r.top < v.top + 40 || r.bottom > v.bottom - 70 || r.left < v.left + 14 || r.right > v.right - 24) continue;
+        if (c.el.closest(NO) || (opts.in && !c.el.closest(opts.in))) continue;
+        const first = c.i === 0 || /\s/.test(c.node.nodeValue[c.i - 1]);      // room beside the first letter of a word
+        out.push({ kind: "letter", map, c, el: c.el, score: r.height + (first ? 30 : 0) + (r.left < v.left + 40 ? 25 : 0) + Math.random() * 25 });
+      }
+    }
+    if (opts.what !== "letter") {
+      for (const b of map.blocks) {
+        const low = Math.min(b.bottom, v.bottom - 30);
+        if (b.width < 140 || low - b.top < 70 || b.top < v.top + 70 || b.left < v.left + 8) continue;
+        if (b.el.closest("a, summary, [data-gd-key]") || (opts.in && !b.el.closest(opts.in)) || !edged(b.el)) continue;
+        out.push({ kind: "card", map, b, el: b.el, score: 60 + Math.random() * 60 });
+      }
+    }
+    return out.sort((a, b) => b.score - a.score);
+  },
+
+  plan(f, ctx) {
+    const ratio = 0.78;       // sprite width / height, near enough for placing
+    if (f.kind === "letter") {
+      const p = place(f.c);          // traced here, so only the few letters actually tried are rasterised
+      if (!p) return null;
+      const h = p.ink.bottom - p.ink.top;
+      if (h < 20) return null;
+      const tall = Math.max(34, Math.min(56, h * 1.15));
+      const edge = p.ink.left + Math.max(1, p.size * 0.04), wide = tall * ratio;
+      // it hangs here for seconds: only beside blank paper, and at most a third of it off the screen
+      if (edge - wide * 0.9 < f.map.view.left - wide * 0.3 || !free(f.map, { left: edge - wide * 0.9, right: edge - 2, top: p.ink.top - tall * 0.1, bottom: p.ink.bottom })) return null;
+      const perch = p.ink.left + Math.min(p.ink.right - p.ink.left, tall * 0.6) / 2;
+      return {
+        what: "letter",
+        stand: free(f.map, { left: perch - wide / 2, right: perch + wide / 2, top: p.ink.top - tall - 7, bottom: p.ink.top - 2 }), ch: p.ch, size: p.size, glyph: f.c, edge, foot: p.ink.bottom, top: p.ink.top,
+        tall, wide, perch,
+        area: { left: p.ink.left - tall, right: p.ink.right + 8, top: p.ink.top - tall, bottom: p.ink.bottom },
+      };
+    }
+    const { b } = f, v = { bottom: scrollY + innerHeight };
+    const tall = 52, edge = b.left + 1;
+    const uncovered = (y) => { const hit = document.elementFromPoint(edge + 3 - scrollX, y - scrollY); return !!hit && (hit === b.el || b.el.contains(hit)); };
+    // start no lower than the card can be seen: a sheet or a floating bar may lie over its foot
+    let foot = Math.min(b.bottom, v.bottom - 30, b.top + 190);
+    while (foot - b.top >= 70 && !uncovered(foot + 8)) foot -= 14;
+    if (foot - b.top < 70 || !uncovered(b.top + 6)) return null;
+    const wide = tall * ratio;
+    if (!free(f.map, { left: edge - wide * 0.9, right: edge + 3, top: b.top - tall * 0.1, bottom: foot })) return null;
+    return {
+      stand: free(f.map, { left: edge + 24 - wide / 2, right: edge + 24 + wide / 2, top: b.top - tall - 7, bottom: b.top - 2 }),
+      what: "card", edge, foot, top: b.top, tall, wide, perch: edge + 24,
+      watch: () => { const r = b.el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; },
+      area: { left: edge - tall * 0.7, right: edge + 40, top: b.top - tall, bottom: foot },
+    };
+  },
+
+  bounds(p, ctx) {
+    const xs = [p.edge - p.tall, p.perch + p.tall, ctx.from?.x ?? p.edge], ys = [p.top - p.tall * 2, p.foot, ctx.from?.y ?? p.top];
+    return { left: Math.min(...xs) - ctx.cell / 2, right: Math.max(...xs) + ctx.cell / 2, top: Math.min(...ys) - ctx.cell, bottom: Math.max(...ys) + ctx.cell / 2 };
+  },
+
+  async run(p, { actor, tween, contact }) {
+    const { full } = actor;
+    const t = torso(actor.sheet, 0), shut = torso(actor.sheet, 1), glad = torso(actor.sheet, 4), open = torso(actor.sheet, 2);
+    const small = { w: full.w * (p.tall / full.h), h: p.tall };
+    const size = Math.max(3, p.tall * 0.085);
+    // body centre when hanging beside the edge with its feet at y
+    const hangX = p.edge - small.w * 0.4, centre = (feet) => feet - small.h * 0.5;
+    const home = p.from || { x: p.edge - 120, y: p.top - 80 };
+    let now = { x: home.x, y: home.y, w: full.w, h: full.h, rot: 0 };
+
+    // hands and feet: fixed points on the edge (document y), the body moves between them
+    const climbing = (s, hands, feet, art = t, extra) => {
+      now = s;
+      actor.draw({ ...s, art: art.art }, null, {
+        under: (g) => {
+          limb(g, art, pointOn(actor, s, art, 0.72, 0.9), { x: p.edge - 1, y: feet[1] }, size, 3, true);
+          limb(g, art, pointOn(actor, s, art, 0.88, 0.58), { x: p.edge + 2, y: hands[1] }, size, -4);
+        },
+        over: (g) => {
+          limb(g, art, pointOn(actor, s, art, 0.45, 0.92), { x: p.edge - 1, y: feet[0] }, size, 3, true);
+          limb(g, art, pointOn(actor, s, art, 0.6, 0.6), { x: p.edge + 2, y: hands[0] }, size, -5);
+          extra?.(g);
+        },
+      });
+    };
+    const fly = (a, b, ms, s0, s1, lift, frame) => tween(ms, (k) => {
+      const u = io(k), s = Math.sin(Math.PI * k);
+      now = { x: mix(a.x, b.x, u), y: mix(a.y, b.y, u) - s * lift, w: mix(s0.w, s1.w, u) * (1 - 0.08 * s), h: mix(s0.h, s1.h, u) * (1 + 0.12 * s), rot: 0.15 * s * Math.sign(b.x - a.x), frame };
+      actor.draw(now);
+    });
+
+    // 1. jump at the edge and catch it
+    let feet = p.foot, y = centre(feet);
+    await fly(home, { x: hangX, y }, 560, full, small, 40, FRAME.hop);
+    contact("grab", p.edge, y, 0.5);
+    let hands = [y - small.h * 0.24, y - small.h * 0.06], toes = [feet - 2, feet - small.h * 0.14];
+    await tween(330, (k) => climbing({ x: hangX, y: y + Math.sin(k * Math.PI) * 4, ...small, rot: 0.1 * Math.sin(k * 9) * (1 - k) }, hands, toes));
+
+    // 2. up, one hand then the other; half way the grip slips
+    const goal = p.top - small.h * 0.1;            // feet level when the chin is over the top
+    const rise = feet - goal, step = Math.max(9, small.h * 0.24);
+    const steps = Math.max(2, Math.min(8, Math.round(rise / step)));
+    const each = rise / steps, slipAt = Math.ceil(steps / 2);
+    for (let i = 0; i < steps; i++) {
+      const y0 = centre(feet), y1 = centre(feet - each), side = i % 2;
+      const h0 = [...hands], t0 = [...toes];
+      const h1 = [...hands], t1 = [...toes];
+      h1[side] = Math.max(p.top + 1, y1 - small.h * 0.3); t1[1 - side] = feet - each - 2;
+      await tween(230, (k) => {
+        const reach = io(Math.min(1, k * 1.8)), haul = io(Math.max(0, k * 1.8 - 0.8));
+        climbing({ x: hangX - Math.sin(k * Math.PI) * 2, y: mix(y0, y1, haul), w: small.w * (1 - 0.06 * Math.sin(k * Math.PI)), h: small.h * (1 + 0.08 * Math.sin(k * Math.PI)), rot: (side ? 1 : -1) * 0.09 * Math.sin(k * Math.PI) },
+          h0.map((v, n) => mix(v, h1[n], reach)), t0.map((v, n) => mix(v, t1[n], haul)), t);
+      });
+      hands = h1; toes = t1; feet -= each;
+      contact("grab", p.edge, h1[side], 0.2);
+      if (i + 1 === slipAt) {
+        const at = centre(feet), drop = Math.min(each * 1.4, 14);
+        // slip: the body drops, the hands drag down the edge
+        await tween(170, (k) => climbing({ x: hangX - 3 * k, y: at + drop * k * k, ...small, rot: -0.22 * k }, hands.map((v) => v + drop * k * k), toes.map((v, n) => v + drop * k - n * 3), shut));
+        // scrabble: the feet run on the wall
+        await tween(620, (k) => {
+          const run = Math.sin(k * 38);
+          climbing({ x: hangX - 3 + run, y: at + drop, ...small, rot: -0.22 + 0.06 * run }, hands.map((v) => v + drop), [feet + drop - 4 + run * 6, feet + drop - 8 - run * 6], open);
+        });
+        await tween(260, (k) => { const u = io(k); climbing({ x: hangX - 3 * (1 - u), y: at + drop * (1 - u), ...small, rot: -0.22 * (1 - u) }, hands.map((v) => v + drop * (1 - u)), toes.map((v) => v + drop * (1 - u)), t); });
+      }
+    }
+    // 3. heave over the top and stand on it
+    const lip = { x: hangX, y: centre(feet) }, up = { x: p.perch, y: p.top - small.h / 2 };
+    // words above the top: a glad look with its chin over the edge, and away, rather than standing on them
+    if (!p.stand) {
+      await tween(300, (k) => climbing({ x: hangX, y: lip.y - Math.sin(Math.PI * k) * 3, ...small, rot: 0.08 * Math.sin(k * 9) }, hands, toes, glad));
+      await fly(lip, home, 480, small, full, 24, FRAME.hop);
+      return;
+    }
+    await tween(420, (k) => {
+      const u = io(k), s = { x: mix(lip.x, up.x, io(Math.max(0, k * 1.5 - 0.5))), y: mix(lip.y, up.y, u) - Math.sin(Math.PI * k) * 6, ...small, rot: 0.3 * Math.sin(Math.PI * k) };
+      if (k < 0.55) climbing(s, [p.top + 1, p.top + 3], [s.y + small.h * 0.45, s.y + small.h * 0.3], t);
+      else { now = s; actor.draw({ ...s, frame: FRAME.hop }); }
+    });
+    contact("land", up.x, p.top, 0.5);
+    await tween(850, (k) => {
+      const s = Math.abs(Math.sin(k * Math.PI * 2)), h = small.h * (1 - 0.1 * (1 - s));
+      now = { x: up.x, y: p.top - h / 2 - 7 * s, w: small.w, h, rot: 0.1 * Math.sin(k * 12), frame: k < 0.75 ? FRAME.cheer : FRAME.idle };
+      actor.draw(now);
+    });
+    await fly({ x: now.x, y: now.y }, home, 620, small, full, 60, FRAME.hop);
+  },
+};

@@ -215,6 +215,36 @@ html[data-contrast="high"] [data-gd-dim], html[data-contrast="high"] [data-gd-di
 @media print { .gd-layer, .gd-bar, .gd-offer, .gd-chip { display: none !important; } }
 .gd-offer .gd-sprite-art, .gd-chip .gd-sprite-art, .gd-off .gd-sprite-art { flex: none; }
 
+/* the 3D guide (src/guide/three/) */
+.gd-model { position: relative; display: block; }
+.gd-model.is-drawn > .gd-sprite-art { visibility: hidden; }
+.gd-model.is-drawn, .gd-sprite.is-moving .gd-model .gd-sprite-art { animation: none; }
+.gd-sprite[data-gd-motion].is-cheer .gd-model.is-drawn { animation: gd-cheer .6s cubic-bezier(.3, 1.3, .5, 1) 1; }   /* a right answer: the drawn art above is hidden under the model */
+.gd-live { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.gd-canvas { position: absolute; display: block; pointer-events: none; }
+.gd-greeter, .gd-stage { position: absolute; z-index: 1390; width: 0; height: 0; pointer-events: none; }
+.gd-stage { left: 0; top: 0; }
+.gd-greeter:has(.gd-canvas) { pointer-events: none; }
+body:has(.gd-stage) .gd-sprite, body:has(.gd-stage) .gd-greeter { visibility: hidden; }
+.gd-greeter-poke, .gd-take { position: absolute; z-index: 1391; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 40%; }
+.gd-take { width: 68px; height: 68px; }
+.gd-greeter-poke:focus-visible, .gd-take:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.gd-hello { position: absolute; z-index: 1392; box-sizing: border-box; padding: .7rem .8rem; border-radius: 18px; background: var(--rl-paper); color: var(--rl-ink);
+  border: 2px solid var(--rl-accent); box-shadow: 0 10px 30px #0003; font: 500 .95rem/1.45 var(--rl-sans, system-ui), sans-serif; transform-origin: var(--tail) 0; animation: gd-open .32s cubic-bezier(.3,1.5,.5,1) both; }
+.gd-hello[data-tail="left"] { transform-origin: 0 30px; }
+.gd-hello::before { content: ""; position: absolute; width: 14px; height: 14px; background: var(--rl-paper); border-left: 2px solid var(--rl-accent); border-top: 2px solid var(--rl-accent); }
+.gd-hello[data-tail="up"]::before { top: -9px; left: calc(var(--tail) - 7px); transform: rotate(45deg); }
+.gd-hello[data-tail="left"]::before { left: -9px; top: 22px; transform: rotate(-45deg); }
+.gd-hello p { margin: 0 0 .5rem; }
+.gd-hello button { min-height: 44px; border-radius: 12px; font: inherit; cursor: pointer; }
+.gd-hello .gd-next { min-width: 0; font-size: .95rem !important; }
+@keyframes gd-open { from { transform: scale(.4); opacity: 0; } }
+/* a letter the guide is holding: the printed one is only not painted; the text itself is untouched */
+.gd-greeter.gd-flat { pointer-events: none; will-change: transform; transform-origin: 50% 52%; }
+.gd-flat .gd-sprite-art { display: block; transform-origin: 50% 90%; }
+::highlight(gd-gone) { color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
+@media print { .gd-greeter, .gd-stage, .gd-hello, .gd-greeter-poke, .gd-take { display: none !important; } }
+
 /* voice chooser (src/guide/VoiceChooser.jsx) */
 .gd-vc { position: fixed; left: .5rem; right: .5rem; bottom: calc(8.2rem + env(safe-area-inset-bottom, 0px)); z-index: 1450; box-sizing: border-box; max-width: 30rem; margin: 0 auto;
   display: grid; gap: .7rem; padding: .9rem; border-radius: 16px; background: var(--rl-paper); color: var(--rl-ink); border: 2px solid var(--rl-accent); box-shadow: 0 12px 34px #0004;

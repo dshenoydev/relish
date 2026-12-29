@@ -77,7 +77,7 @@ export function defaultAmount(f) {
   if (piece && !/^(grape|berry|raisin|almond|peanut|kernel|pod|floweret|slice, thin)$/.test(piece[0])) return { q: 1, unit: "p:" + piece[0] };
   if (f.ml) {
     if (/soup|minestrone/.test(f.k)) return { q: 1, unit: "cup" };
-    if (f.g === "fat" || f.g === "extra" && !/cola|tea|coffee|ice-cream/.test(f.k)) return { q: 1, unit: "tbsp" };
+    if (f.g === "fat" || f.g === "extra" && !/cola|tea|coffee|ice-cream|^water$/.test(f.k)) return { q: 1, unit: "tbsp" };
     if (f.g === "nut") return { q: 2, unit: "tbsp" };
     if (/milk|juice|cola|tea|coffee|kefir/.test(f.k)) return { q: 1, unit: "cup" };
     if (f.g === "veg") return { q: 0.5, unit: "cup" };
@@ -776,6 +776,34 @@ export function zoneFill(items, scale = 1) {
     enough[z] = (ml[z] || 0) >= 60 * scale && total > 0 && share >= 0.8 * ZONE_TARGET[z];
   }
   return { ml, total, enough, levels, roomy: total >= 300 * scale };
+}
+// What stands beside the plate. The Healthy Eating Plate puts healthy oils, dairy and water, tea or coffee there and
+// gives no amount for one plate (dairy's "1–2 servings a day" is a day's figure, not a plate's). So a side counts as
+// enough at one ordinary serving (the food's usual amount, never more than a cup, or a spoon of oil) of a food that
+// fits: a liquid oil, not butter or a solid fat; water, tea or coffee, not juice or a sweet drink; milk, yogurt or
+// kefir, not a sweetened one. Anything else of that group still weighs its stone down. Extras have no stone.
+export const SIDE_STONES = ["dairy", "oil", "drink"];
+const SWEET = /(^|[^n])sweetened|with sugar|chocolate|mocha|flavou?red|whipped|frozen|condensed/i;
+const FITS = {
+  oil: (f) => f.hep === "oil" && !/coconut|palm|cocoa|shea|babassu|hydrogenat/i.test(f.name),
+  drink: (f) => f.hep === "drink" && !SWEET.test(f.name),
+  dairy: (f) => f.hep === "dairy" && /milk|yog(h)?urt|kefir|curd|dahi|lassi/i.test(f.name) && !SWEET.test(f.name) && !/topping|substitute|imitation cheese|cream|dessert|dry|powder|instant|vanilla|fruit/i.test(f.name),
+};
+function servingGrams(f, zone) {
+  const d = defaultAmount(f), usual = gramsOf(f, d.q, d.unit);
+  return f.ml ? Math.min(usual, f.ml * DATA.ml[zone === "oil" ? "tbsp" : "cup"]) : usual;
+}
+/** Per side: levels (how much is there, 0 to 1 servings), fit (servings of a fitting food), enough (fit reaches one). */
+export function sideFill(items) {
+  const all = {}, fit = {};
+  for (const x of hepPlate(items).side) {
+    const z = ZONE_OF[x.hep];
+    if (!SIDE_STONES.includes(z) || (z === "drink" && x.it.of)) continue;   // the water cooked into a dish is not a drink
+    const n = gramsOf(x.f, x.it.q, x.it.unit) / (servingGrams(x.f, z) || 1);
+    all[z] = (all[z] || 0) + n;
+    if (FITS[z](x.f)) fit[z] = (fit[z] || 0) + n;
+  }
+  return { fit, levels: Object.fromEntries(SIDE_STONES.map((z) => [z, Math.min(1, all[z] || 0)])), enough: Object.fromEntries(SIDE_STONES.map((z) => [z, (fit[z] || 0) >= 0.95])), has: all };
 }
 const polar = (deg, r) => { const t = (deg * Math.PI) / 180; return { x: 0.5 + r * Math.sin(t), y: 0.5 - r * Math.cos(t) }; };
 /** Where a new food goes: inside its section of the plate (or beside it), as far from the foods already there as it can. */

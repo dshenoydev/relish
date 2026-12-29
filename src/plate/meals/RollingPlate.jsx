@@ -107,7 +107,8 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const onScreen = useOnScreen(root);
   const [dir, setDir] = useState(() => { try { const q = /[?&]dir=([abc])/.exec(location.search)?.[1]; return q || localStorage.getItem("relish-plate-dir") || "c"; } catch { return "c"; } });
   const showSwitch = typeof location !== "undefined" && (/[?&]dirs=1/.test(location.search) || /\.pages\.dev$|localhost|127\.0\.0\.1/.test(location.hostname));
-  const prefs = useMemo(loadPrefs, []);
+  const [mode, setMode] = useState("meal");        // meal | browse
+  const prefs = useMemo(loadPrefs, [mode]);        // read again on each switch: allergies may have just been saved
   const [mine, setMine] = useState(() => plate.items.length > 0);   // the studio shows your own plate once you change it
   const list = useMemo(() => {
     const h = new Date().getHours(), slot = h < 11 ? "b" : h < 16 ? "l" : "d";
@@ -118,7 +119,6 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const [mi, setMi] = useState(0);
   const dish = list[mi % Math.max(1, list.length)];
   const has = plate.items.length > 0;
-  const [mode, setMode] = useState("meal");        // meal | browse
   const yours = mine && has && mode === "meal";
   const items = useMemo(() => (yours ? plate.items.filter((it) => food(it.k)).map((it) => ({ id: it.id, k: it.k, q: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y })) : dish ? itemsOf(dish) : []), [dish, yours, plate.items]);
   const before = useRef(plate.items);
@@ -187,7 +187,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   }, [theta]);   // eslint-disable-line react-hooks/exhaustive-deps
   const bank = useMemo(() => {
     const out = {};
-    for (const [k] of zones) out[k] = FOODS.filter((f) => zoneOf(f) === k && !(prefs.out.foods || []).includes(f.k) && !(f.dish)).filter((f) => photoFor(f.k)).slice(0, 14);
+    for (const [k] of zones) out[k] = FOODS.filter((f) => zoneOf(f) === k && !barred({ ing: [[f.k]] }, prefs.out) && !(f.dish)).filter((f) => photoFor(f.k)).slice(0, 14);
     return out;
   }, [prefs]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setFi(0); }, [focus]);

@@ -8,7 +8,7 @@
 // Calm level 3 has its own stepper, so the guide stands aside. Quiet lists (eating disorders, crisis help, grief): no
 // celebration, no sparkle, no jokes, no points; helplines are never softened.
 import { useTurn, onTurn, holderNow } from "../ui/turns.js";
-import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { loadSteps, stepsKey } from "./steps.js";
@@ -23,9 +23,13 @@ import PERSONALITY from "./personality.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
+import { startWorld } from "./world/index.js";
 import { setNarrating } from "../ui/audioBus.js";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
+import { has3D, canLive, whenIdle } from "./three/support.js";
+const FlatGreeting = lazy(() => import("./three/FlatGreeting.jsx"));   // the same hello without three.js
+const Greeting = lazy(() => import("./three/Greeting.jsx"));
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
 // How the reader wants to read an article (Amit, 29 Dec 2026): chosen at the title stop, remembered on the device,
@@ -166,6 +170,10 @@ function GuideInner() {
   const cell = phone ? 150 : 172;
   const m = META_OF(look.body);
 
+  // the page as a world (src/guide/world): the sprite plays among the letters
+  const world = useRef({});
+  useEffect(() => startWorld(() => ({ ...world.current, sprite: sprite.current, moving: !!move.current })), []);
+
   // the page's steps; resume where the reader left this page
   useEffect(() => {
     let live = true;
@@ -224,6 +232,7 @@ function GuideInner() {
   const stops = list?.stops || [];
   const stop = stops[Math.min(at, stops.length - 1)];
   const quiet = !!list?.quiet;
+  world.current = { active, quiet, look, cell, m };
 
   // the read underline is for this visit only: cleared when the guide closes
   useEffect(() => { if (!active) document.querySelectorAll(".gd-read").forEach((n) => n.classList.remove("gd-read")); }, [active]);
@@ -523,8 +532,22 @@ function GuideInner() {
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);   // the first-visit questions have the screen to themselves
   // the offer waits for its turn, so it never sits on the first-visit questions or beside another card (src/ui/turns.js)
   const wantOffer = mode == null && !!list && ready && calm < 3 && !busy;
-  const offer = useTurn("guide", wantOffer || active) && wantOffer;   // and it keeps the turn while the walk is on
+  // on a first-time reader's article the hello keeps its place in line while the steps load, so a later card
+  // cannot slip in ahead of it on a slow phone (given up after 5 s if the page turns out to have no steps)
+  const [early, setEarly] = useState(true);
+  useEffect(() => { setEarly(true); const id = setTimeout(() => setEarly(false), 5000); return () => clearTimeout(id); }, [pathname]);
+  const reserve = early && mode == null && calm < 3 && !busy && pathname.startsWith("/articles/");
+  const offer = useTurn("guide", wantOffer || active || reserve) && wantOffer;   // and it keeps the turn while the walk is on
   const showChip = !asking && !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
+  // the flying hello: on articles, where motion is welcome (the model where the device can run it, the drawn poses
+  // where it cannot); everywhere else, the card
+  const [idle, setIdle] = useState(false);
+  useEffect(() => whenIdle(() => setIdle(true)), []);
+  const hello = idle && !quiet && !isStill() && pathname.startsWith("/articles/");
+  // chosen once per page and look: if the model turns out too slow mid-hello, the entrance must not start again
+  const helloPick = useRef(null), helloKey = `${pathname}|${look.body}|${look.costume}`;
+  if (hello && helloPick.current?.key !== helloKey) helloPick.current = { key: helloKey, C: has3D(look.body, look.costume) && canLive() ? Greeting : FlatGreeting };
+  const Hello = helloPick.current?.C || FlatGreeting;
   const n = stops.length;
   const label = useMemo(() => {
     if (!view) return "";
@@ -566,7 +589,7 @@ function GuideInner() {
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
           <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "")} style={{ width: cell, height: cell }}>
-            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
+            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} live />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
@@ -624,7 +647,10 @@ function GuideInner() {
             : <button type="button" className="gd-next" onClick={() => go(at + 1)}>{at === n - 1 ? "Finish" : "Next"}</button>}
         </nav>
       )}
-      {offer && (
+      {offer && hello && (
+        <Suspense fallback={null}><Hello key={pathname} body={look.body} costume={look.costume} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
+      )}
+            {offer && !hello && idle && (
         <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss data-gd-entrance={PERSONALITY[look.body]?.entrance || "fly"}>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>

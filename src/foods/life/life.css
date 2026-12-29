@@ -25,8 +25,8 @@
 .lf input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--lf-hue, var(--rl-accent)); }
 
 .lf-nav { position: sticky; top: 56px; z-index: 40; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; background: var(--rl-paper); border-bottom: var(--rl-top-border); }
-.lf-nav button { flex: 1 0 auto; min-height: 40px; padding: 0 12px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-key-radius); background: var(--rl-card); font-weight: 700; font-size: 14px; }
-.lf-nav button[aria-current] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.lf-nav button { flex: 1 0 auto; min-height: 40px; padding: 0 12px; border: var(--rl-bw) solid transparent; border-radius: var(--rl-key-radius); background: var(--rl-tab-fill, #556c60); color: #fff; font-weight: 700; font-size: 14px; }
+.lf-nav button[aria-current] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); box-shadow: inset 0 -3px 0 var(--rl-warm); }
 @media (min-width: 761px) { .lf-nav { top: 60px; justify-content: center; } .lf-nav button { flex: 0 0 auto; padding: 0 20px; } }
 
 .lf-section { padding-top: 40px; scroll-margin-top: 110px; }

@@ -8,7 +8,18 @@ const HEAD = "h1,h2,h3,h4,summary,dt,.ar2-kicker,.rl-head-row";
 export const KEEP = ".rl-help,.go-talk-care,.help-card,.sf-card,[data-gd-safe]";   // helplines: on every screen
 export const CARE = ".ar2-care,.my-care";   // "when to see someone": never faded or held back
 
-export const mainOf = () => document.querySelector("main") || document.querySelector("#root .rl-page");
+// never hidden by a page turn: the site's own chrome, and anything laid over the page (sheets, cards, floating buttons)
+export const chrome = (el) => el.matches(".rl-top,.rl-foot,.ar2-skip,script,style,template,[role=dialog]") || getComputedStyle(el).position === "fixed";
+const content = (el) => !el.matches(SKIP) && !chrome(el) && el.getBoundingClientRect().height >= 40;
+/** What gets paged: <main>, or the wrapper around it when the page keeps its title or opening sections outside <main>. */
+export function mainOf() {
+  const main = document.querySelector("main");
+  if (!main) return document.querySelector("#root .rl-page");
+  let root = main;
+  for (let x = main; x.parentElement && x.parentElement !== document.body && x.parentElement.id !== "root"; x = x.parentElement)
+    if ([...x.parentElement.children].some((k) => k !== x && content(k))) root = x.parentElement;
+  return root;
+}
 
 function kidsOf(el) {
   const out = [];
@@ -47,8 +58,10 @@ function walk(el, limit, out, card = 0) {
 export function unitsOf(main) {
   if (!main) return [];
   const vh = window.innerHeight, flat = [];
-  const article = main.classList.contains("ar2-main");
-  kidsOf(main).forEach((k) => walk(k, vh * 0.55, flat, article ? 0 : vh * 0.7));
+  const article = !!document.querySelector("main.ar2-main");
+  // <main> and whatever wraps it are always opened up, never taken as one piece
+  const open = (el) => kidsOf(el).forEach((k) => (k.matches("main") || k.querySelector("main") ? open(k) : walk(k, vh * 0.55, flat, article ? 0 : vh * 0.7)));
+  open(main);
   const units = [];
   let cur = null, h = 0;
   for (const el of flat) {
@@ -69,18 +82,22 @@ export function unitsOf(main) {
     }
   }
   // articles keep one idea a screen; on the long reference pages short neighbours of one part share a screen
-  const whole = tidy(units);
+  const whole = tidy(units, article);
   return article ? whole : gather(whole, vh);
 }
 
 // a lone button, avatar or pair of arrows is not a screen: it rides with what it follows
 const scrap = (u) => u.els.reduce((s, e) => s + height(e), 0) < 100 && u.els.map((e) => e.textContent.trim()).join("").length < 40
   && !u.els.some((e) => !e.matches("nav") && (e.matches(HEAD) || e.querySelector("h1,h2,h3,summary")));
-function tidy(units) {
+// a search box, tabs or a row of filters stays with the first of what it changes, or using it seems to do nothing
+const picks = (u) => u.els.reduce((s, e) => s + height(e), 0) < window.innerHeight * 0.45 && u.els.some((e) =>
+  e.matches("input[type=search],[role=tablist],[role=search]") || e.querySelector("input[type=search],input[type=text],[role=tablist],[role=search]")
+  || (e.querySelectorAll("button").length >= 3 && !e.querySelector("p") && e.textContent.length < 200));
+function tidy(units, article) {
   const out = [];
   for (const u of units) {
     const last = out[out.length - 1];
-    if (last && scrap(u)) last.els.push(...u.els); else out.push(u);
+    if (last && (scrap(u) || (!article && picks(last)))) last.els.push(...u.els); else out.push({ ...u, els: [...u.els] });
   }
   return out;
 }

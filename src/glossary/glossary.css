@@ -161,8 +161,8 @@ gl-t.gl-dot { text-decoration: none; position: relative; display: inline-block; 
   vertical-align: super; font-size: 0.72em; line-height: 1; border-radius: 50%; border: 1px solid currentColor; text-align: center; opacity: 0.7; background: none; }
 gl-t.gl-dot::before { content: "?"; }
 gl-t.gl-dot::after { content: ""; position: absolute; inset: -7px; }
-gl-t.gl-dot.gl-repeat { border-style: dotted; opacity: 0.5; }
-[data-gl-lines="none"] gl-t.gl-dot, [data-gl-lines="first"] gl-t.gl-dot.gl-repeat { opacity: 0.35; border-style: dotted; }
+gl-t.gl-dot.gl-repeat { border-style: dotted; }
+[data-gl-lines="none"] gl-t.gl-dot, [data-gl-lines="first"] gl-t.gl-dot.gl-repeat { border-style: dotted; }
 tspan.gl-dot { text-decoration: none; }
 
 /* ---- inside a card: folds, layers, chips, media ---- */
@@ -194,3 +194,4 @@ gl-t.gl-chiplink { display: inline-block; margin: 2px 4px 2px 0; padding: 4px 10
 .gl-lines button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--gl-line); border-radius: 999px; background: none; color: var(--gl-ink); font: 500 13px/1.2 var(--rl-sans, system-ui, sans-serif); cursor: pointer; }
 .gl-lines button[aria-pressed="true"] { border-color: var(--gl-accent); color: var(--gl-accent); font-weight: 700; }
 .gl-lines p { font-size: 12px; color: var(--gl-muted); }
+.gl-pop.is-dark .src-link { color: var(--gl-ink); }

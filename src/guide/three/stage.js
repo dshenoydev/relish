@@ -1,0 +1,207 @@
+// One renderer, one canvas, one character, moved to whoever is showing the guide. Positions are in CSS pixels inside
+// the canvas: the guide's "cell" (the square Guide.jsx places it by) can sit anywhere in it, because the camera's view
+// offset moves the picture without changing its perspective. Draws fast while something happens, slowly while the guide
+// only breathes, and not at all when it is off screen or the tab is hidden.
+import { Quaternion, Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer } from "three";
+import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "./rig.js";
+import { animator, touchWeight, TOUCH_END } from "./acts.js";
+import { cellCamera, VIEW } from "./frame.js";
+import { tooSlow } from "./support.js";
+import { span } from "./inside.js";
+import { outlineFor } from "./toon.js";
+
+let shared = null;
+const EDGE = 2;             // css px the body keeps from either side of the screen
+const WEAR_WAIT = 2500;     // ms the guide waits to arrive dressed; a slower costume goes on when it lands
+
+export async function getStage(body, costume = "none") {
+  if (!shared) shared = create();
+  await shared.use(body, costume);
+  return shared;
+}
+
+function create() {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  const canvas = renderer.domElement;
+  canvas.className = "gd-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  const scene = new Scene(); addLights(scene);
+  const camera = cellCamera();
+  const anim = animator();
+  const chars = {};
+  let wanted = null;                        // the last body and costume asked for: a slow load must not overtake it
+  let ch = null, body = null, raf = 0, last = 0, owner = null, visible = true, onFrame = null, idleSince = performance.now();
+  let rect = { w: 1, h: 1 }, cell = { x: 0, y: 0, size: 1 }, slow = 0, frames = 0;
+  const look = { x: 0, y: 0, tx: 0, ty: 0, until: 0 };
+  const turn = { y: 0, x: 0, z: 0 };
+  let shift = 0;                            // px the body is slid sideways to keep it on screen
+  let slid = 0, clipped = false;            // how much of that is the canvas itself moved; canvas cut at the page's edge
+  let drawnAt = 0;                          // where the canvas was (unslid) when last drawn
+  let free = false;                         // true while it is meant to be off screen (flying in)
+  let goal = null;                          // a spot the hand is going to: {S, x, y} canvas pixels, t0
+  // (the margin: the notice arrives a frame late, so drawing starts again while the guide is still just off screen)
+  const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: "240px" });
+  io?.observe(canvas);
+
+  const view = () => camera.setViewOffset(cell.size, cell.size, -cell.x - (shift - slid), -cell.y, rect.w, rect.h);
+
+  function draw(now) {
+    raf = 0;
+    if (!owner || !ch || !visible || document.hidden || !canvas.isConnected) return;
+    const busy = anim.busy.length || onFrame || now < look.until;
+    const dozing = anim.busy.includes("doze");
+    const gap = busy && !dozing ? 0 : dozing ? 90 : 33;
+    raf = requestAnimationFrame(draw);
+    // (but at once if it is being carried sideways: how far to slide in from the edge depends on where it is)
+    if (now - last < gap && Math.abs(canvas.getBoundingClientRect().left - slid - drawnAt) < 0.5) return;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    // a phone that cannot keep up while busy gets the pre-drawn poses from then on
+    if (!gap && last && frames < 90) { frames++; if (now - last > 55) slow++; if (frames === 90 && slow > 60) tooSlow(); }
+    last = now;
+    onFrame?.(dt, now);
+    const pose = anim.step(dt);
+    look.x += (look.tx - look.x) * Math.min(1, dt * 9); look.y += (look.ty - look.y) * Math.min(1, dt * 9);
+    if (now < look.until) { pose.face.lookX += look.x; pose.face.lookY += look.y; }
+    applyPose(ch, pose);
+    ch.group.rotation.set(turn.x, turn.y + (now < look.until ? look.x * 0.28 : 0), turn.z);
+    view();
+    if (goal) reach(now);
+    keepIn(dt);
+    drawnAt = canvas.getBoundingClientRect().left - slid;
+    renderer.render(scene, camera);
+  }
+  // These wide bodies' arms are wider than the cell they are placed by, so near a side of the screen the body slides
+  // inward by as much as the pose needs: at once when it grows, gently back when it shrinks. The canvas itself moves
+  // when that cannot widen the page (nothing gets cut off by the canvas's own sides). Where it was trimmed to the page's
+  // width, or a letter game is placing things on the page through this canvas, only the picture inside it slides.
+  function keepIn(dt) {
+    let need = 0;
+    const s = !free && span(ch, camera);
+    if (s) {
+      const c = canvas.getBoundingClientRect(), k = c.width / rect.w || 1, vw = document.documentElement.clientWidth;
+      const at = (x) => c.left + (((x + 1) / 2) * rect.w - shift) * k;      // where it would be, not slid at all
+      const a = at(s[0]), b = at(s[1]);
+      if (a < EDGE) need = (EDGE - a) / k;
+      else if (b > vw - EDGE) need = (vw - EDGE - b) / k;
+      // further out than this is a body that is leaving on purpose
+      if (Math.abs(need) > cell.size * 0.45) need = 0;
+    }
+    let next = free || need * shift < 0 || Math.abs(need) >= Math.abs(shift) ? need : shift + (need - shift) * Math.min(1, dt * 1.5);
+    if (Math.abs(next) < 0.05) next = 0;
+    const move = !onFrame && (next > 0 || !clipped) ? next : 0;
+    if (next === shift && move === slid) return;
+    shift = next; slid = move;
+    canvas.style.translate = slid ? `${slid}px 0` : "";
+    view();
+  }
+  // The arm aimed at the goal and stretched to get there: these arms are short and the words are under its feet. The
+  // forearm and hand slide out along the arm, which the soft skin follows.
+  function reach(now) {
+    const t = (now - goal.t0) / 1000;
+    if (t >= TOUCH_END) { goal = null; return; }
+    const w = touchWeight(t), a = ch.bones["arm_" + goal.S], f = ch.bones["fore_" + goal.S], h = ch.bones["hand_" + goal.S];
+    if (!a || !f || !h) return;
+    f.quaternion.slerp(still, w); h.quaternion.slerp(still, w);
+    camera.updateMatrixWorld();
+    const to = api.toWorld(goal.x, goal.y, 0.75, new Vector3());
+    let stretch = 1;
+    for (let pass = 0; pass < 3; pass++) {
+      ch.group.updateMatrixWorld(true);
+      const s = a.getWorldPosition(new Vector3()), hp = h.getWorldPosition(new Vector3()), fp = f.getWorldPosition(new Vector3());
+      const palm = hp.clone().addScaledVector(hp.clone().sub(fp), 0.4);
+      const have = palm.sub(s), want = to.clone().sub(s);
+      stretch = Math.max(0.9, Math.min(2.6, stretch * (want.length() / have.length())));
+      const turnTo = new Quaternion().setFromUnitVectors(have.normalize(), want.normalize());
+      if (w < 0.999) turnTo.slerp(still, 1 - w);
+      const parent = a.parent.getWorldQuaternion(new Quaternion());
+      a.quaternion.premultiply(parent.clone().invert().multiply(turnTo).multiply(parent));
+      const k = 1 + (stretch - 1) * w;
+      f.position.copy(ch.rest["fore_" + goal.S].p).multiplyScalar(k);
+      h.position.copy(ch.rest["hand_" + goal.S].p).multiplyScalar(k);
+      h.scale.copy(ch.rest["hand_" + goal.S].s).multiplyScalar(1 + 0.45 * w);   // a bigger hand, to be seen on a phone
+    }
+  }
+  const still = new Quaternion();
+  function kick() { if (!raf && owner) raf = requestAnimationFrame((t) => { last = t - 16; draw(t); }); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  const ray = new Raycaster(), ndc = new Vector2(), plane = new Plane(), at = new Vector3(), tmp = new Vector3();
+
+  const api = {
+    canvas, scene, camera, anim, turn,
+    get character() { return ch; },
+    get cell() { return cell; },
+    get rect() { return rect; },
+    async use(name, costume = "none") {
+      wanted = { name, costume };
+      if (name === body) { setCostume(ch, costume); kick(); }
+      const coming = loadWear(name, costume);        // asked for alongside the body, not after it
+      const gltf = await loadGltf(name);
+      if (wanted.name !== name) return;   // another body was picked while this one was on its way
+      const next = chars[name] || (chars[name] = makeCharacter(gltf));
+      const on = coming.then((wear) => { dress(next, costume, wear); kick(); });
+      await Promise.race([on, new Promise((r) => setTimeout(r, WEAR_WAIT))]);
+      if (wanted.name !== name) return;
+      if (ch !== next) { if (ch) scene.remove(ch.group); ch = next; body = name; scene.add(ch.group); }
+      setCostume(ch, wanted.costume); kick();
+    },
+    /** Move the canvas into `host` and take it over. Returns release(). */
+    attach(host, who) {
+      owner = who; onFrame = null; goal = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
+      if (ch) ch.group.visible = true;
+      host.appendChild(canvas); visible = true; kick();
+      return () => { if (owner !== who) return; owner = null; onFrame = null; anim.clear(); cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
+    },
+    owns: (who) => owner === who,
+    /** true: let the body be off the sides of the screen (the entrance) */
+    free(on) { free = on; },
+    /** send the S hand to a canvas pixel; letGo() when the guide is off somewhere else */
+    reachFor(S, x, y) { goal = { S, x, y, t0: performance.now() }; idleSince = performance.now(); kick(); },
+    letGo() { goal = null; },
+    /** canvas box (CSS px, relative to its host) and where the cell sits inside it */
+    layout(box, c) {
+      // never past the right edge of the page: a canvas must not make the page scroll sideways
+      const left = (canvas.parentElement?.getBoundingClientRect().left ?? 0) + box.x;
+      const wide = Math.min(box.w, Math.floor(document.documentElement.clientWidth - left));
+      const changed = Math.round(wide) !== rect.w || Math.round(box.h) !== rect.h;
+      rect = { w: Math.max(1, Math.round(wide)), h: Math.max(1, Math.round(box.h)) };
+      clipped = wide < box.w;
+      cell = { ...cell, ...c };
+      outlineFor(cell.size);
+      if (changed) {
+        const big = rect.w * rect.h > 180000;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, big ? 1.5 : 2));
+        renderer.setSize(rect.w, rect.h, false);
+      }
+      Object.assign(canvas.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${rect.w}px`, height: `${rect.h}px` });
+      view(); kick();
+    },
+    moveCell(x, y) { cell.x = x; cell.y = y; },
+    frame(fn) { onFrame = fn; kick(); },
+    /** look towards a direction (each -1..1), for a while */
+    lookAt(x, y, ms = 1800) { look.tx = Math.max(-1, Math.min(1, x)); look.ty = Math.max(-1, Math.min(1, y)); look.until = performance.now() + ms; idleSince = performance.now(); kick(); },
+    play(name, opts) { idleSince = performance.now(); kick(); return anim.play(name, opts); },
+    stop(name) { anim.stop(name); kick(); },
+    idleFor: () => performance.now() - idleSince,
+    wake() { idleSince = performance.now(); anim.stop("doze"); kick(); },
+    /** canvas pixel -> world point on the plane z = depth */
+    toWorld(px, py, depth, out = new Vector3()) {
+      view(); camera.updateMatrixWorld();
+      ray.setFromCamera(ndc.set((px / rect.w) * 2 - 1, -(py / rect.h) * 2 + 1), camera);
+      plane.set(at.set(0, 0, 1), -depth);
+      ray.ray.intersectPlane(plane, out);
+      return out;
+    },
+    /** world units per CSS pixel at depth z */
+    unit(depth) { return api.toWorld(rect.w / 2 + 100, rect.h / 2, depth, new Vector3()).distanceTo(api.toWorld(rect.w / 2, rect.h / 2, depth, tmp)) / 100; },
+    /** where a bone is on the canvas, in pixels */
+    boneAt(name) {
+      view(); camera.updateMatrixWorld(); ch.group.updateMatrixWorld(true);
+      const w = ch.bones[name].getWorldPosition(new Vector3());
+      const p = w.clone().project(camera);
+      return { x: ((p.x + 1) / 2) * rect.w, y: ((1 - p.y) / 2) * rect.h, world: w };
+    },
+    render: kick,
+  };
+  void VIEW;
+  return api;
+}

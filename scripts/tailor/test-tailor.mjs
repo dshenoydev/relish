@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SITUATIONS, SITUATION_IDS, Q1_ANSWERS } from "../../src/tailor/situations.js";
+import { SITUATIONS, SITUATION_IDS, Q1_ANSWERS, SURVEY_SETTING } from "../../src/tailor/situations.js";
 import { pickVariant } from "../../src/tailor/pick.js";
 import { readProfile, writeProfile, clearProfile, cleanProfile, PROFILE_KEY, COOK_IDS, EQUIPMENT_IDS } from "../../src/tailor/profile.js";
 
@@ -105,7 +105,9 @@ test("first slice data: every block's default equals the article's own text, and
     // skim.0 is the article's own skim line; arc.plan.N is the article's own plan line.
     const own = path.startsWith("skim.") ? article.skim[Number(path.split(".")[1])] : pathValue(path);
     assert.equal(block.default, own, `default for ${path} must equal the article's text`);
-    assert.equal(Object.keys(block.variants).length, 2, `${path}: exactly two situation variants`);
+    const ks = Object.keys(block.variants);
+    assert.ok(ks.length >= 1, `${path}: at least one variant`);
+    for (const k of ks) assert.ok(SURVEY_SETTING.includes(k), `${path}: variant ${k} is not a survey situation`);
     for (const [sid, text] of Object.entries(block.variants)) {
       assert.ok(SITUATION_IDS.includes(sid), `variant for unknown situation ${sid} at ${path}`);
       assert.ok(text.length > 20, `variant ${sid} at ${path} too short`);
@@ -146,4 +148,11 @@ test("profile: 'none of these' stands alone even in hand-edited storage", () => 
 test("profile: a non-string cooks value is not sure", () => {
   assert.equal(cleanProfile({ cooks: 3 }).cooks, null);
   assert.equal(cleanProfile({ cooks: ["rarely"] }).cooks, null);
+});
+
+test("every survey situation is a real situation and has a label", () => {
+  for (const id of SURVEY_SETTING) {
+    assert.ok(SITUATIONS[id], `survey offers unknown situation ${id}`);
+    assert.ok(SITUATIONS[id].answer && SITUATIONS[id].answer.length > 3, `no answer text for ${id}`);
+  }
 });

@@ -1,0 +1,19 @@
+{
+  "slug": "back-to-school-lunches",
+  "note": "Situation variants for arc.plan lines. arc.plan.2 (doctor referral) carries no variant by rule. arc.plan.0 varies where the lunch is chosen from a hall menu or made without cooking; arc.plan.1 varies where a school hall supplies the meal instead of a packed lunchbox. Each default equals the article's own arc.plan text.",
+  "blocks": {
+    "arc.plan.0": {
+      "default": "Sunday: let your child pick one bridge lunch, like rajma in a wrap.",
+      "variants": {
+        "dining_hall": "Sunday: let your child pick one bridge lunch, like rajma in a wrap, if your hall serves it.",
+        "does_not_cook": "Sunday: let your child pick one bridge lunch, like rajma in a wrap, however it reaches the lunchbox."
+      }
+    },
+    "arc.plan.1": {
+      "default": "Each school night: put some fruit beside the lunchbox, with no rule about finishing it.",
+      "variants": {
+        "dining_hall": "Each school night: if your hall serves fruit, put some beside the lunchbox, with no rule about finishing it."
+      }
+    }
+  }
+}

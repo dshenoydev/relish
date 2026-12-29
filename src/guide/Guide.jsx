@@ -393,20 +393,15 @@ function GuideInner() {
         onstart: () => setSpeaking(true),
         onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
         onword: (i, len) => {
-          if (!isStill()) { setPose("speak"); clearTimeout(t); t = setTimeout(() => setPose("idle"), 160); }
+          // the sprite is not the narrator: its mouth does not follow the words (Amit, 29 Dec)
           const r = same ? subRange(whole, i, len) : null;
           if (r) CSS.highlights.set("gd-word", new window.Highlight(r));
         },
       });
     };
-    const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
-    const voiced = voice && voiceSupported();   // with sound on, the mouth follows the voice instead of a timer
-    later(() => {
-      if (still || voiced) { setPose("idle"); return; }
-      let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
-      timers.current.push(id);
-      later(() => { clearInterval(id); setPose("idle"); }, talkMs);
-    }, still ? 0 : 700);
+    const voiced = voice && voiceSupported();   // read-aloud is on only when the reader switched it on (default off)
+    // the sprite does not talk for the narrator: no mouth timer, no mouth sync; it stays idle (listening) while the narrator reads
+    later(() => setPose("idle"), still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
     return () => { alive = false; clearTimeout(touchTimer); clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearAura(view.key); view.key.classList?.add("gd-read"); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };

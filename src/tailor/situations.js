@@ -28,15 +28,34 @@ export const SITUATIONS = {
     label: "a home kitchen you cook in every day",
     answer: "A home kitchen you cook in every day",
   },
+  cooking_for_one_or_two: {
+    id: "cooking_for_one_or_two",
+    label: "cooking for one or two",
+    answer: "Cooking for one or two",
+  },
+  parent_family: {
+    id: "parent_family",
+    label: "feeding a family",
+    answer: "Feeding a family",
+  },
+  does_not_cook: {
+    id: "does_not_cook",
+    label: "someone who does not cook",
+    answer: "I don't really cook",
+  },
 };
 
 // The first survey question (Q1) maps its answers to a situation id, or null.
-// Only the two situations that have variants on the site are offered on the survey for now.
-export const SURVEY_SETTING = ["dining_hall", "home_kitchen"];
+// Offered on the survey: every situation that has variants on the site (the test checks this).
+export const SURVEY_SETTING = ["dining_hall", "shared_kitchen", "cooking_for_one_or_two", "parent_family", "home_kitchen", "does_not_cook"];
 
 export const Q1_ANSWERS = {
   dining_hall: "dining_hall",
+  shared_kitchen: "shared_kitchen",
+  cooking_for_one_or_two: "cooking_for_one_or_two",
+  parent_family: "parent_family",
   home_kitchen: "home_kitchen",
+  does_not_cook: "does_not_cook",
   mix: null,
   prefer_not: null,
 };

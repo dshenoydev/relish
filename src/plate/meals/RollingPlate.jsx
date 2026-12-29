@@ -119,7 +119,8 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const [landed, setLanded] = useState(still ? 99 : 0);
   const [pic, setPic] = useState(still);
   const [mode, setMode] = useState("meal");        // meal | browse
-  const [playing, setPlaying] = useState(!still);
+  const [playing, setPlaying] = useState(!still);   // move on to the next meal by itself
+  const [paused, setPaused] = useState(false);        // only the Pause button holds the drops themselves
   const [reason, setReason] = useState("");
   const n = items.length;
   const finalT = useMemo(() => totals(items), [items]);
@@ -132,14 +133,14 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   useEffect(() => { setLanded(still ? n : 0); setPic(still); }, [mi, still, n]);
   // the timeline
   useEffect(() => {
-    if (!playing || still || mode !== "meal" || !onScreen || !n) return undefined;
+    if (paused || still || mode !== "meal" || !onScreen || !n) return undefined;
     const per = Math.max(380, Math.min(620, 4300 / n));
     let t;
     if (landed < n) t = setTimeout(() => setLanded((x) => x + 1), landed === 0 ? 700 : per);
     else if (!pic) t = setTimeout(() => setPic(true), 380);
-    else t = setTimeout(() => setMi((x) => x + 1), 2600);
+    else if (playing) t = setTimeout(() => setMi((x) => x + 1), 2600);
     return () => clearTimeout(t);
-  }, [playing, still, mode, onScreen, landed, pic, n]);
+  }, [playing, paused, still, mode, onScreen, landed, pic, n]);
 
   // anything the reader does stops the show
   const stop = useCallback(() => setPlaying(false), []);
@@ -150,7 +151,8 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
     return () => document.removeEventListener("focusin", typing);
   }, [has]);
 
-  const step = (d) => { setPlaying(false); setMode("meal"); setMi((x) => (x + d + list.length) % list.length); };
+  // a chosen meal still drops its food onto the plate; it just does not roll on by itself afterwards
+  const step = (d) => { setPlaying(false); setPaused(false); setMode("meal"); setMi((x) => (x + d + list.length) % list.length); };
   const useThis = () => {
     const placed = []; const base = plate.items.slice();
     for (const it of items) { const f = food(it.k); const sp = spotFor([...base, ...placed], f); placed.push({ ...it, id: uid(), ...sp }); }
@@ -254,7 +256,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
 
       <div className="rp-ctl" role="group" aria-label="Meals">
         <button type="button" onClick={() => step(-1)} aria-label="Previous meal">‹ Back</button>
-        <button type="button" onClick={() => { if (mode === "browse") { setMode("meal"); setPlaying(!still); } else setPlaying((v) => !v); }} aria-pressed={playing} disabled={still && mode === "meal"}>{playing ? "Pause" : mode === "browse" ? "Back to meals" : "Play"}</button>
+        <button type="button" onClick={() => { if (mode === "browse") { setMode("meal"); setPaused(false); setPlaying(!still); } else { setPaused(playing); setPlaying(!playing); } }} aria-pressed={playing} disabled={still && mode === "meal"}>{playing ? "Pause" : mode === "browse" ? "Back to meals" : "Play"}</button>
         <button type="button" onClick={() => step(1)} aria-label="Next meal">Next ›</button>
         <button type="button" className="rp-use" onClick={useThis}>{has ? "Add these to my plate" : "Use this one"}</button>
         {mode === "meal" && <button type="button" onClick={beginBrowse}>Browse foods</button>}

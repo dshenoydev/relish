@@ -14,7 +14,7 @@ export default function MotionViewer({ url, onCard }) {
     fetch(url).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(async (d) => {
         // coordinates live in a binary file beside the JSON (see analysis/motion_calmodulin.py write_coords)
-        const buf = typeof d.coords === "object" ? await fetch(new URL(d.coords.file, url)).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " for the coordinates"); return r.arrayBuffer(); }) : null;
+        const buf = typeof d.coords === "object" ? await fetch(url.slice(0, url.lastIndexOf("/") + 1) + d.coords.file).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " for the coordinates"); return r.arrayBuffer(); }) : null;
         if (!dead) setData(decodeFrames(d, buf));
       }).catch((e) => { if (!dead) setErr(e.message); });
     return () => { dead = true; };

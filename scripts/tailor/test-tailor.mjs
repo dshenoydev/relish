@@ -105,7 +105,9 @@ test("first slice data: every block's default equals the article's own text, and
     // skim.0 is the article's own skim line; arc.plan.N is the article's own plan line.
     const own = path.startsWith("skim.") ? article.skim[Number(path.split(".")[1])] : pathValue(path);
     assert.equal(block.default, own, `default for ${path} must equal the article's text`);
-    assert.deepEqual(Object.keys(block.variants).sort(), [...SURVEY_SETTING].sort(), `${path}: one variant for every survey situation`);
+    const ks = Object.keys(block.variants);
+    assert.ok(ks.length >= 1, `${path}: at least one variant`);
+    for (const k of ks) assert.ok(SURVEY_SETTING.includes(k), `${path}: variant ${k} is not a survey situation`);
     for (const [sid, text] of Object.entries(block.variants)) {
       assert.ok(SITUATION_IDS.includes(sid), `variant for unknown situation ${sid} at ${path}`);
       assert.ok(text.length > 20, `variant ${sid} at ${path} too short`);

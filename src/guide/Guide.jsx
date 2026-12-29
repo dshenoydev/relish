@@ -23,6 +23,7 @@ import PERSONALITY from "./personality.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
+import { startWorld } from "./world/index.js";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
 import { has3D, canLive, whenIdle } from "./three/support.js";
@@ -167,6 +168,10 @@ function GuideInner() {
   const cell = phone ? 150 : 172;
   const m = META_OF(look.body);
 
+  // the page as a world (src/guide/world): the sprite plays among the letters
+  const world = useRef({});
+  useEffect(() => startWorld(() => ({ ...world.current, sprite: sprite.current, moving: !!move.current })), []);
+
   // the page's steps; resume where the reader left this page
   useEffect(() => {
     let live = true;
@@ -225,6 +230,7 @@ function GuideInner() {
   const stops = list?.stops || [];
   const stop = stops[Math.min(at, stops.length - 1)];
   const quiet = !!list?.quiet;
+  world.current = { active, quiet, look, cell, m };
 
   // the read underline is for this visit only: cleared when the guide closes
   useEffect(() => { if (!active) document.querySelectorAll(".gd-read").forEach((n) => n.classList.remove("gd-read")); }, [active]);

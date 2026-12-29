@@ -27,21 +27,26 @@ const inline = (el) => getComputedStyle(el).display.startsWith("inline") && !el.
 // something to see: an empty line or a 1 px marker is not a screen of its own
 const seen = (el) => height(el) >= 4 && (!!el.textContent.trim() || el.matches("img,svg,canvas,video,iframe,input,select,hr") || !!el.querySelector("img,svg,canvas,video,iframe,input,select"));
 
-function walk(el, limit, out) {
+// outside articles the piece is the card or the section: taken whole when it fits on a screen
+const CARD = "section,article,li,aside,[class*=card]";
+
+function walk(el, limit, out, card = 0) {
+  if (card && el.matches(CARD) && height(el) <= card) { if (seen(el)) out.push(el); return; }
   if (el.matches(WHOLE) || looseText(el)) { if (seen(el)) out.push(el); return; }
   const kids = kidsOf(el);
   if (!kids.length || kids.some((k) => inline(k) && !k.matches("a,button"))) { if (seen(el)) out.push(el); return; }
   // a list of cards is taken card by card, however short it is
   const rich = el.matches(".rl-more") || kids.some((k) => k.matches("h2,h3,details,section,article"));
   if (height(el) <= limit && !rich) { if (seen(el)) out.push(el); return; }
-  kids.forEach((k) => walk(k, limit, out));
+  kids.forEach((k) => walk(k, limit, out, card));
 }
 
 /** [{ els, head, check }] in page order; check marks the first unit of a new part (a checkpoint). */
 export function unitsOf(main) {
   if (!main) return [];
   const vh = window.innerHeight, flat = [];
-  kidsOf(main).forEach((k) => walk(k, vh * 0.55, flat));
+  const article = main.classList.contains("ar2-main");
+  kidsOf(main).forEach((k) => walk(k, vh * 0.55, flat, article ? 0 : vh * 0.7));
   const units = [];
   let cur = null, h = 0;
   for (const el of flat) {
@@ -61,17 +66,16 @@ export function unitsOf(main) {
       if (!cur.head) cur.head = (t.innerText || "").split("\n")[0].trim().slice(0, 48);
     }
   }
-  return units.length > MOST ? gather(units, vh) : units;
+  // articles keep one idea a screen; on the long reference pages short neighbours of one part share a screen
+  return article ? units : gather(units, vh);
 }
 
-// a wall of hundreds of small cards (Mysteries): a screenful at a time instead of one card each
-const MOST = 300;
 function gather(units, vh) {
   const out = [];
   let h = 0;
   for (const u of units) {
     const uh = u.els.reduce((s, e) => s + height(e), 0), last = out[out.length - 1];
-    if (last && h + uh < vh * 0.6) { last.els.push(...u.els); h += uh; last.check ||= u.check; last.head ||= u.head; }
+    if (last && !u.check && h + uh < vh * 0.6) { last.els.push(...u.els); h += uh; last.check ||= u.check; last.head ||= u.head; }
     else { out.push({ ...u, els: [...u.els] }); h = uh; }
   }
   return out;

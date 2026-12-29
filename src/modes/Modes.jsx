@@ -171,7 +171,8 @@ export default function Modes() {
     requestAnimationFrame(() => {
       const el = list[next]?.els[0]; if (!el) return;
       ownScroll.current = Date.now() + 900;
-      if (dir === "side") window.scrollTo(0, 0);
+      // a phone on its side has no room to spare: the top bar scrolls away and the page starts at the top edge
+      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (mainOf()?.getBoundingClientRect().top ?? 0) + scrollY : 0);
       else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.22, behavior: still() ? "auto" : "smooth" });
       if (!focus) return;   // pressed on the bar: stay there, the count is read out
       // lend a tab stop only to what has none, and take it back on the way out

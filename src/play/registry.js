@@ -129,6 +129,16 @@ export const GAMES = [
     articles: ["kitchen-lab", "first-time-cook", "farmers-market-season"], minutes: 10,
     load: lazy(() => import("./games/FromScratch")),
   },
+  // round 4 (2026-12-29): a quiz on the experimentally recorded modification sites. Facts: src/nutrients/games/ptm/data.json
+  // (UniProt, CC BY 4.0). No article in src/articles/content covers protein modifications, so articles is empty.
+  {
+    id: "ptm-sites", tab: "quick", photo: "Dahi (curd)", title: "Spot the Mark", genre: "Spot the site", mascot: "char-dal", color: "#6f7f3c",
+    blurb: "Each round shows 25 building blocks (amino acids) from a human protein, with one boxed. Which chemical tag sits on it?",
+    how: "Pick a tag, or Not sure. Then the UniProt record opens: the enzyme that adds it, the evidence, and how many studies looked at that exact site.",
+    challenge: "Get 8 of 10 right in one run. Not sure counts as a miss.",
+    articles: [], minutes: 3,
+    load: lazy(() => import("./games/PtmGame")),
+  },
 ];
 
 /** genre tabs on the hub (one tab row = one entity) */

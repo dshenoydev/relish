@@ -1,9 +1,9 @@
-// The basket story on the home page (Amit, 25 Dec: "show the whole thing reorganizing"). Five scenes:
-// 1 a usual week, 2 the same foods on a receipt, 3 the money moves to a second basket, 4 what it saves and what erases it,
-// 5 the national picture with sources and why it happens. Every number comes from src/basket/numbers.json, which is copied
-// from relish-basket basket.json. Photos are placeholders until each has a reuse licence and a credit. No calorie, weight
-// or body figure. No food is called bad. Reduced motion shows the five scenes as still blocks, not a moving carousel.
-import { useEffect, useState } from "react";
+// The basket story on the home page (Amit, 29 Dec): one story. Each item of the usual week drops into a cart that sinks
+// heavier and heavier while its bill ticks up; the healthier cart beside it fills on the same beats, stays higher and ends
+// cheaper. Both carts sink by the same number of pixels per dollar, so depth is the bill and nothing else. Every number
+// comes from src/basket/numbers.json, built from relish-basket basket.json; nothing is typed here. Caveats live behind the
+// (i). No calorie, weight or body figure. No food is called bad. Reduced motion shows the finished carts.
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../story/motion.js";
 import N from "./numbers.json";
 import { Glossed, GlossaryScope } from "../glossary/glossify.jsx";
@@ -11,90 +11,132 @@ import "./basket.css";
 
 // Prose goes through the glossary so every term of art opens its own card in place.
 const G = ({ t, k }) => <Glossed text={t} k={k} />;
-
 const money = (x) => `$${Math.round(x)}`;
-const range = (a, b) => `${money(a)} to ${money(b)}`;
 
-// Each tile is a licensed photo of the food itself (no packaging, no logos); credits are in public/basket/credits.json.
-const FOODS = [
-  { name: "Cheese puffs", src: "/basket/cheese-puffs.jpg", alt: "A pile of orange cheese puffs" },
-  { name: "Soda crackers", src: "/basket/soda-crackers.jpg", alt: "Round soda crackers" },
-  { name: "Tea biscuits with chai", src: "/basket/tea-biscuits-chai.jpg", alt: "Tea biscuits on a plate beside a cup of chai" },
-  { name: "Masala chai", src: "/basket/masala-chai.jpg", alt: "A cup of masala chai" },
-  { name: "Veg instant noodles", src: "/basket/noodle-bowl.jpg", alt: "A bowl of vegetable instant noodles with two wooden forks" },
-  { name: "Frozen dinner", src: "/basket/frozen-dinner.jpg", alt: "A frozen dinner tray: a meat dish, corn and potato" },
-  { name: "Fruit smoothie", src: "/basket/fruit-smoothie.jpg", alt: "A glass of fruit smoothie" },
-  { name: "Osmania biscuits", src: "/basket/osmania-biscuits.jpg", alt: "Osmania biscuits stacked on a plate" },
-];
+const BEATS = N.carts.usual.length;
+const BEAT_MS = 650;
+const SINK_PX = 68; // how far the dearer cart sinks in the end
+const DEAREST = N.week_cost_usd.usual.mid;
+// Where each beat lands in the basket (left, top in px of a 160 x 150 cart): bottom row first, then heaped above the rim.
+const SLOTS = [[24, 66], [50, 68], [78, 66], [102, 67], [34, 45], [64, 43], [94, 45], [44, 23], [78, 22], [61, 3]];
 
-const SCENES = [
-  { id: "usual", kicker: "1 · A usual week", title: "A usual week, in one basket" },
-  { id: "receipt", kicker: "2 · The same foods", title: "The same week, on a receipt" },
-  { id: "move", kicker: "3 · The money moves", title: "Coin by coin, into a second basket" },
-  { id: "result", kicker: "4 · What changes", title: "What is saved, and what could erase it" },
-  { id: "national", kicker: "5 · You are not alone", title: "Most people eat a week like this" },
-];
-
-function Scene1() {
+function CartBack() {
   return (
-    <div className="bs-grid">
-      {FOODS.map((f, i) => (
-        <figure key={f.name} className="bs-tile" style={{ "--bs-i": i }}>
-          <img className="bs-photo" src={f.src} alt={f.alt} loading="lazy" decoding="async" />
-          <figcaption>{f.name}</figcaption>
-        </figure>
-      ))}
-      <p className="bs-note"><G t="Photos: Wikimedia Commons, credited on this page." k="basket-s1" /></p>
-    </div>
+    <svg className="bs-wire bs-back" viewBox="0 0 160 150" aria-hidden="true">
+      <path d="M22 50 H150 L134 100 H36 Z" className="bs-inner" />
+      <path d="M38 50 L48 100 M60 50 L66 100 M84 50 V100 M108 50 L102 100 M130 50 L120 100" />
+    </svg>
   );
 }
 
-function Scene2() {
+function CartFront() {
   return (
-    <div className="bs-receipt">
-      <ul>
-        {N.receipt.lines.map((r, i) => (
-          <li key={r.label} style={{ "--bs-i": i }}><span>{r.label}</span><span className="bs-price">${r.price_usd.toFixed(2)}</span></li>
-        ))}
-        <li className="bs-more"><span>{N.receipt.other_items_count} more items</span><span className="bs-price">in the total</span></li>
-      </ul>
-      <p className="bs-total"><span>Usual week, middle amounts</span><b>about {money(N.week_cost_usd.usual.mid)}</b></p>
-      <p className="bs-small">Range {range(N.week_cost_usd.usual.low, N.week_cost_usd.usual.high)}. Prices are as recorded on 26 December 2026 at one US store; the total is the sum of every item at its amount.</p>
-    </div>
+    <svg className="bs-wire bs-front" viewBox="0 0 160 150" aria-hidden="true">
+      <path d="M2 40 L14 46 L32 112 H134" className="bs-rail" />
+      <path d="M16 58 H148 L134 108 H30 Z" className="bs-face" />
+      <path d="M20 74 H144 M25 91 H139 M40 58 L48 108 M64 58 L68 108 M90 58 V108 M116 58 L112 108" />
+      <path d="M14 58 H150" className="bs-rail" />
+      <path d="M36 112 L40 126 M128 112 L126 126" className="bs-rail" />
+      <circle cx="42" cy="134" r="9" className="bs-wheel" /><circle cx="124" cy="134" r="9" className="bs-wheel" />
+      <circle cx="42" cy="134" r="2.5" className="bs-hub" /><circle cx="124" cy="134" r="2.5" className="bs-hub" />
+    </svg>
   );
 }
 
-function Scene3() {
+function Cart({ kind, title, rows, step, less }) {
+  const spent = rows.slice(0, step).reduce((a, r) => a + r.usd, 0);
+  const sink = (spent / DEAREST) * SINK_PX;
   return (
-    <div className="bs-move">
-      <div className="bs-basket bs-from"><b>Usual</b><span>{money(N.week_cost_usd.usual.mid)}</span></div>
-      <div className="bs-coins" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ "--bs-i": i }} />)}</div>
-      <div className="bs-basket bs-to"><b>New</b><span>about {money(N.week_cost_usd.new.mid)}</span></div>
-      <p className="bs-small"><G t="Same kind of week, built from fewer chips and more beans, lentils, eggs and frozen vegetables. The chai and the biscuits stay, in smaller amounts." k="basket-s3" /></p>
-    </div>
-  );
-}
-
-function Scene4() {
-  return (
-    <div className="bs-result">
-      <p className="bs-big"><b>about {money(N.saving_week_mid_usd)}</b> a week, or about <b>{money(N.saving_month_mid_usd)}</b> a month, saved on groceries at middle amounts.</p>
-      <p className="bs-small">Most weeks land between {range(N.saving_week_range_usd[0], N.saving_week_range_usd[1])} a week ({range(N.saving_month_range_usd[0], N.saving_month_range_usd[1])} a month). Some do not save at all.</p>
-      <p><b>What could erase it:</b></p>
-      <ul className="bs-erase">{N.erases_it.map((x) => <li key={x}><G t={x} k={"basket-erase-" + x.slice(0, 24)} /></li>)}</ul>
-      <div className="bs-nut">
-        <div><span>Protein, grams a week</span><b>{N.protein_g_week.usual} → {N.protein_g_week.new}</b><small>middle amounts; the range is wide</small></div>
-        <div><span>Fibre, grams a week</span><b>{N.fibre_g_week.usual} → {N.fibre_g_week.new}</b><small>middle amounts; the range is wide</small></div>
+    <div className={`bs-side bs-${kind}`}>
+      <p className="bs-name">{title}</p>
+      <p className="bs-tag" aria-hidden="true">{money(spent)}<small>a week</small></p>
+      {less && step >= BEATS && <p className="bs-less">{less}</p>}
+      <div className="bs-bay" style={{ "--bs-sink": `${sink}px`, "--bs-tilt": `${(sink / SINK_PX) * -4}deg` }} aria-hidden="true">
+        <div className="bs-cart">
+          <div key={step} className={step ? "bs-thud" : ""}>
+            <CartBack />
+            <CartFront />
+          </div>
+          {rows.slice(0, step).map((r, i) => (
+            <span key={r.label} className="bs-item" style={{ left: SLOTS[i][0], top: SLOTS[i][1] }}>
+              {r.pics.slice(0, 3).map((src, j) => <img key={src} src={src} alt="" className={`bs-p${j}`} />)}
+            </span>
+          ))}
+        </div>
+        <div className="bs-spring" />
+        <div className="bs-floor" />
       </div>
+      <p className="bs-now" aria-hidden="true" data-no-gloss>{step ? rows[step - 1].label : "\u00a0"}</p>
+      <p className="bs-sr">{title}: {rows.map((r) => r.label).join(", ")}. About {money(rows.reduce((a, r) => a + r.usd, 0))} a week.</p>
     </div>
   );
 }
 
-function Scene5() {
+function Carts() {
+  const calm = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const t = setInterval(() => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const y = r.top + r.height * 0.6;
+      if (y > 0 && y < window.innerHeight && el.contains(document.elementFromPoint(r.left + r.width * 0.25, y))) { setSeen(true); clearInterval(t); }
+    }, 300);
+    return () => clearInterval(t);
+  }, []);
+  useEffect(() => {
+    if (calm || !seen || step >= BEATS) return undefined;
+    const t = setTimeout(() => setStep((x) => x + 1), BEAT_MS);
+    return () => clearTimeout(t);
+  }, [calm, seen, step]);
+  const at = calm ? BEATS : step;
+  return (
+    <div className="bs-carts" ref={ref}>
+      <Cart kind="usual" title="Usual week" rows={N.carts.usual} step={at} />
+      <Cart kind="new" title="Healthier week" rows={N.carts.new} step={at} less={`${money(N.saving_week_mid_usd)} less`} />
+      {!calm && step >= BEATS && <button type="button" className="bs-replay" onClick={() => setStep(0)} aria-label="Play the carts again">↻</button>}
+    </div>
+  );
+}
+
+function Fine() {
+  const r = N.saving_week_range_usd;
+  return (
+    <div className="bs-fine" id="bs-fine">
+      <p>Our estimate, not a measured average: one adult, the middle of the amounts we assumed, US store prices on 26 December 2026. ${N.saving_week_mid_usd.toFixed(2)} a week, times 52.</p>
+      <p>Most mixes of amounts save {money(r[0])} to {money(r[1])} a week. A very lean usual week against a very full healthier one costs more instead.</p>
+      <p><b>What could erase it</b></p>
+      <ul>
+        {N.erases_it.map((x) => <li key={x}><G t={x} k={"basket-erase-" + x.slice(0, 24)} /></li>)}
+        <li>In the first week, buying whole packs, the healthier basket can cost more.</li>
+        <li>Time, equipment and delivery fees are not counted.</li>
+      </ul>
+      <p>The carts sink with the bill, not with kilograms.</p>
+      <div className="bs-nut">
+        <div><span>Protein, grams a week</span><b>{N.protein_g_week.usual} → {N.protein_g_week.new}</b></div>
+        <div><span>Fibre, grams a week</span><b>{N.fibre_g_week.usual} → {N.fibre_g_week.new}</b></div>
+      </div>
+      <p><b>Part of the usual receipt</b></p>
+      <ul className="bs-receipt" data-no-gloss>
+        {N.receipt.lines.map((l) => <li key={l.label}><a href={l.link} target="_blank" rel="noopener noreferrer">{l.label}</a><span>${l.price_usd.toFixed(2)}</span></li>)}
+      </ul>
+      <p><b>Photos</b>, Wikimedia Commons</p>
+      <ul>
+        {N.photo_credits.map((c) => <li key={c.page}><a href={c.page} target="_blank" rel="noopener noreferrer">{c.artist}</a>, {c.licence}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function National() {
   const n = N.national;
   const why = N.why;
   return (
-    <div className="bs-national">
+    <details className="bs-national">
+      <summary>Most people eat a week like this</summary>
       <ul className="bs-figs">
         <li><b>{n.ultra_processed.headline}</b> came from ultra-processed foods. <a href={n.ultra_processed.link} target="_blank" rel="noopener noreferrer">{n.ultra_processed.source}</a></li>
         <li><b>{n.sleep_under_7h.headline}</b> slept under 7 hours. <span className="bs-src">{n.sleep_under_7h.source}</span></li>
@@ -110,52 +152,30 @@ function Scene5() {
         <dt>Sleep</dt><dd><G t={why.sleep} k="basket-why-sleep" /></dd>
         <dt>Work hours</dt><dd><G t={why.work_hours} k="basket-why-work" /></dd>
       </dl>
-    </div>
+    </details>
   );
-}
-
-const BODY = [Scene1, Scene2, Scene3, Scene4, Scene5];
-const MS = 7000;
-
-export default function BasketStory() {
-  return <GlossaryScope resetKey="basket"><Story /></GlossaryScope>;
 }
 
 function Story() {
-  const calm = useReducedMotion();
-  const [at, setAt] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (calm || paused) return undefined;
-    const t = setTimeout(() => setAt((x) => (x + 1) % SCENES.length), MS);
-    return () => clearTimeout(t);
-  }, [at, calm, paused]);
-  if (calm) {
-    return (
-      <section className="rl-wrap bs-still" aria-label="The basket story">
-        {SCENES.map((s, i) => { const B = BODY[i]; return (
-          <article key={s.id} className="bs-block">
-            <h2>{s.title}</h2>
-            <B />
-          </article>
-        ); })}
-      </section>
-    );
-  }
-  const S = SCENES[at];
-  const B = BODY[at];
+  const [open, setOpen] = useState(false);
+  const flip = () => setOpen((x) => !x);
   return (
-    <section className="rl-wrap bs-story" aria-label="The basket story" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <h2 aria-live="polite">{S.title}</h2>
-      <div className="bs-stage" key={at}><B /></div>
-      <div className="bs-bar">
-        <div className="bs-dots" role="tablist" aria-label="Scenes">
-          {SCENES.map((s, i) => (
-            <button key={s.id} type="button" role="tab" aria-selected={i === at} aria-label={s.kicker} className={i === at ? "is-on" : ""} onClick={() => setAt(i)} />
-          ))}
-        </div>
-        <button type="button" className="bs-next" onClick={() => setAt((x) => (x + 1) % SCENES.length)}>Next</button>
-      </div>
+    <section className="rl-wrap bs-story" aria-label="The basket story">
+      <h2>The usual week in one basket</h2>
+      <Carts />
+      <p className="bs-save">
+        You save about <button type="button" className="bs-num" onClick={flip} aria-expanded={open} aria-controls="bs-fine">{money(N.saving_week_mid_usd)} a week</button> eating healthier, on average.
+      </p>
+      <p className="bs-year">
+        About <b>{money(N.saving_year_mid_usd)} a year</b>, for one person.
+        <button type="button" className="bs-i" onClick={flip} aria-expanded={open} aria-controls="bs-fine" aria-label="How we got this, and what could erase it">i</button>
+      </p>
+      {open && <Fine />}
+      <National />
     </section>
   );
+}
+
+export default function BasketStory() {
+  return <GlossaryScope resetKey="basket"><Story /></GlossaryScope>;
 }

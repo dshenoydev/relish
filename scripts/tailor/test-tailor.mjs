@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { SITUATIONS, SITUATION_IDS, Q1_ANSWERS } from "../../src/tailor/situations.js";
 import { pickVariant } from "../../src/tailor/pick.js";
-import { readProfile, writeProfile, clearProfile, cleanProfile, PROFILE_KEY } from "../../src/tailor/profile.js";
+import { readProfile, writeProfile, clearProfile, cleanProfile, PROFILE_KEY, COOK_IDS, EQUIPMENT_IDS } from "../../src/tailor/profile.js";
 
 const memStore = () => {
   const m = new Map();
@@ -13,9 +13,9 @@ const memStore = () => {
 };
 
 test("profile: unknown or missing situation is 'not sure' (null)", () => {
-  assert.deepEqual(cleanProfile(null), { situation: null });
-  assert.deepEqual(cleanProfile({ situation: "ethnicity_x" }), { situation: null });
-  assert.deepEqual(cleanProfile({ situation: "dining_hall" }), { situation: "dining_hall" });
+  assert.deepEqual(cleanProfile(null), { situation: null, cooks: null, equipment: null });
+  assert.deepEqual(cleanProfile({ situation: "ethnicity_x" }), { situation: null, cooks: null, equipment: null });
+  assert.deepEqual(cleanProfile({ situation: "dining_hall" }), { situation: "dining_hall", cooks: null, equipment: null });
 });
 
 test("profile: round-trip on device store, and a corrupt value does not throw", () => {
@@ -114,4 +114,36 @@ test("first slice data: every block's default equals the article's own text, and
       assert.ok(!shaming.test(text), `shaming or weight wording in ${sid} at ${path}`);
     }
   }
+});
+
+
+test("profile: cooking frequency accepts only known ids", () => {
+  assert.equal(cleanProfile({ cooks: "rarely" }).cooks, "rarely");
+  assert.equal(cleanProfile({ cooks: "always" }).cooks, null);
+  assert.equal(cleanProfile({}).cooks, null);
+  for (const id of COOK_IDS) assert.equal(cleanProfile({ cooks: id }).cooks, id);
+});
+
+test("profile: equipment keeps only known ids, de-duplicated; an empty list is not sure", () => {
+  assert.deepEqual(cleanProfile({ equipment: ["stove", "stove", "bogus", "microwave"] }).equipment, ["stove", "microwave"]);
+  assert.equal(cleanProfile({ equipment: ["bogus"] }).equipment, null);
+  assert.equal(cleanProfile({ equipment: [] }).equipment, null);
+  assert.equal(cleanProfile({ equipment: "stove" }).equipment, null);
+  for (const id of EQUIPMENT_IDS) assert.deepEqual(cleanProfile({ equipment: [id] }).equipment, [id]);
+});
+
+test("profile: a stored profile with all three answers round-trips", () => {
+  const s = memStore();
+  writeProfile(s, { situation: "home_kitchen", cooks: "most_days", equipment: ["stove", "kettle_only"] });
+  assert.deepEqual(readProfile(s), { situation: "home_kitchen", cooks: "most_days", equipment: ["stove", "kettle_only"] });
+});
+
+test("profile: 'none of these' stands alone even in hand-edited storage", () => {
+  assert.deepEqual(cleanProfile({ equipment: ["none", "stove"] }).equipment, ["none"]);
+  assert.deepEqual(cleanProfile({ equipment: ["stove", "none"] }).equipment, ["none"]);
+});
+
+test("profile: a non-string cooks value is not sure", () => {
+  assert.equal(cleanProfile({ cooks: 3 }).cooks, null);
+  assert.equal(cleanProfile({ cooks: ["rarely"] }).cooks, null);
 });

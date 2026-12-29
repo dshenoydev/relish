@@ -32,6 +32,27 @@ function people(a = []) {
   return `${a.slice(0, 5).map(name).join(", ")} and ${a.length - 5} others`;
 }
 
+// The tapped percentage (src/sources/Pct.jsx): what it counts, in whom, when, and whether we found it in the source.
+function Figure({ f }) {
+  const ok = f.status === "verified";
+  const row = (label, v) => v && <div><dt>{label}</dt><dd>{v}</dd></div>;
+  return (
+    <section className="src-fig" aria-label="The number you tapped">
+      <p className="src-fig-n">{f.fig}{!ok && <span className="src-unv">Unverified</span>}</p>
+      {f.means && <p className="src-fig-means">{f.means}</p>}
+      {!ok && <p className="src-pending">We could not find this figure in the source below, so treat it as unconfirmed.</p>}
+      <dl className="src-facts">
+        {row("Who", f.population)}
+        {row("When", f.year)}
+        {row("Measured by", f.measured)}
+        {f.sum ? row("The sum", f.sum) : ok && row("The source says", f.quote && <q>{f.quote}</q>)}
+        {f.also && row("Daily amount from", <a href={f.also.url} target="_blank" rel="noopener noreferrer">{f.also.title}</a>)}
+        {row("Note", f.note)}
+      </dl>
+    </section>
+  );
+}
+
 /** "Women and men; adults, older adults", from the index tags only. */
 function whoLine(w) {
   if (!w) return "";
@@ -44,7 +65,7 @@ function whoLine(w) {
 
 const READ_ALIAS = { "full text": "FULL", full: "FULL", abstract: "ABSTRACT", "abstract only": "ABSTRACT" };
 
-export default function SourcePanel({ src, rest, quotes = [] }) {
+export default function SourcePanel({ src, rest, quotes = [], figure }) {
   const [state, setState] = useState({ r: undefined, failed: false });
   const box = useRef(null);
   const seen = useMemo(() => new Map(), [src.url]);
@@ -102,6 +123,7 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
           </p>
         ))}
 
+        {figure && <Figure f={figure} />}
         <h2 id="src-title" className="src-title">{title}</h2>
         {r === undefined && <p className="src-wait" aria-busy="true">Fetching the record…</p>}
         {byline && <p className="src-by">{byline}</p>}

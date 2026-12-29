@@ -5,6 +5,8 @@ import { W, w } from "../ui/world.jsx";
 import { Obj3D, useClock, useReducedMotion } from "./kit.jsx";
 import DATA from "./data.json";
 import NF from "./nutrient-foods.json";
+import Pct from "../sources/Pct.jsx";
+import PCT from "../sources/percentages.json";
 
 const cls = (...x) => x.filter(Boolean).join(" ");
 const Cap = ({ children, k }) => <p className="al-cap" key={k} aria-live="off">{children}</p>;
@@ -58,7 +60,7 @@ export function BowlScene({ on, loop, run, size = "thumb" }) {
 
 // ---- Balls drawn to scale: the vitamins or minerals, then the ones people run short of, then foods that help ----
 export function BallScene({ on, loop, run, set, size = "intro" }) {
-  const { items, closers, captions } = set;
+  const { items, closers, captions, shortHead } = set;
   const i = useClock([500, 3200, 4200, 5200], { on, loop, run });
   const food = Object.fromEntries(closers.map((c) => [c.nutrient, c]));
   return (
@@ -68,33 +70,41 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
         {items.map((v, n) => (
           <li key={v.id} className={cls("al-ball-cell", i > 0 && "is-in", v.short && i === 2 && "is-short", v.short && i === 3 && "is-fed")}
             style={{ "--al-dia": v.d / 100, "--al-d": `${n * 130}ms`, "--al-hue": (n * 47) % 360 }}>
-            {v.short && <span className="al-ball-note">{i === 3 && food[v.id] ? `${food[v.id].pct}%` : `${v.short}%`}</span>}
+            {v.short && <span className="al-ball-note"><Pct rec={PCT[i === 3 && food[v.id] ? food[v.id].rec : `i-${v.id}`]} /></span>}
             <span className="al-ball-slot"><span className="al-ball"><span className="al-face" aria-hidden="true" /></span></span>
             <span className="al-ball-l"><b>{v.sym}</b><small>{v.text}</small></span>
           </li>
         ))}
       </ul>
+      <div className={cls("al-short", i >= 2 && "is-in")}>
+        <p>{w(shortHead)}</p>
+        <ul>{items.filter((v) => v.short).map((v) => <li key={v.id}><b>{v.name}</b> <Pct rec={PCT[`i-${v.id}`]} /></li>)}</ul>
+      </div>
       <ul className={cls("al-feed", i === 3 && "is-in")}>
-        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 220}ms` }}><b>{c.sym}</b> {c.food}: {c.pct}% of a day</li>)}
+        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 220}ms` }}><b>{c.sym}</b> {c.food}: <Pct rec={PCT[c.rec]} /> of a day</li>)}
       </ul>
     </div>
   );
 }
 const symOf = (list) => Object.fromEntries(list.map((v) => [v.id, v.sym]));
-const withSym = (list, cl) => { const s = symOf(list); return cl.map((c) => ({ ...c, sym: s[c.nutrient] })); };
+// each closer's record in src/sources/percentages.json
+const REC = { "vitamin-c": "i-guava", "vitamin-a": "i-carrot", "vitamin-e": "i-almonds", "vitamin-d": "i-salmon", magnesium: "i-pumpkin", calcium: "i-yogurt" };
+const withSym = (list, cl) => { const s = symOf(list); return cl.map((c) => ({ ...c, sym: s[c.nutrient], rec: REC[c.nutrient] })); };
 export const VITAMINS = {
   items: DATA.vitamins, closers: withSym(DATA.vitamins, DATA.closers),
+  shortHead: { real: "US adults whose food gives too little", cozy: "US adults not getting enough from food" },
   captions: [
     { real: "A day's worth of all 13 vitamins. The volume of each ball is to scale.", cozy: "Meet all 13 vitamins! Each ball is as big as the amount you need in a day." },
-    { real: "Four run short. This many US adults fall below the average need from food alone.", cozy: "These four are hiding: this many US adults don't get enough from food." },
+    { real: "Four run short: food gives many adults less than the average requirement.", cozy: "These four are hiding: lots of adults don't get enough from food." },
     { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple snack each." },
   ],
 };
 export const MINERALS = {
   items: DATA.minerals, closers: withSym(DATA.minerals, DATA.mineralClosers),
+  shortHead: { real: "People in the US getting too little", cozy: "People in the US not getting enough" },
   captions: [
     { real: "A day's worth of the minerals. The volume of each ball is to scale.", cozy: "The minerals! Each ball is as big as the amount you need in a day." },
-    { real: "Two run short. This many people in the US fall below the average need.", cozy: "These two are hiding: this many people in the US don't get enough." },
+    { real: "Two run short: many people get less than the average requirement.", cozy: "These two are hiding: lots of people don't get enough." },
     { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple food each." },
   ],
 };

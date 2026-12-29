@@ -46,6 +46,18 @@ export function Tiles({ ids, title }) {
 /** cards of a section that no picture above already offers, so none is unreachable */
 export const rest = (data, used) => arr(data?.cards).map((c) => c.id).filter((id) => !used.includes(id));
 
+/** A ledger note whose record IDs are plain links: write {ID} in the note and list {id, href} in `links`.
+ *  Notes without `links` render exactly as before. */
+function Note({ text, links }) {
+  const map = new Map(arr(links).map((k) => [k.id, k.href]));
+  if (!map.size) return <Rich text={text} />;
+  return String(text ?? "").split(/\{([^{}]+)\}/).map((p, i) => {
+    if (i % 2 === 0) return <Rich key={i} text={p} />;
+    const href = map.get(p);
+    return href ? <a key={i} href={href} target="_blank" rel="noreferrer">{p}</a> : <Rich key={i} text={`{${p}}`} />;
+  });
+}
+
 export function Gaps({ data }) {
   const unknown = arr(data?.unknown), ledger = arr(data?.ledger);
   if (!unknown.length && !ledger.length) return null;
@@ -53,7 +65,7 @@ export function Gaps({ data }) {
     <div className="lf-gaps">
       {unknown.length > 0 && (
         <Fold level={3} icon={<Icon name="info" size={18} />} title="What we do not know">
-          <ul className="lf-list">{unknown.map((u, i) => <li key={i}><Rich text={typeof u === "string" ? u : u.text} /></li>)}</ul>
+          <ul className="lf-list">{unknown.map((u, i) => <li key={i}>{typeof u === "string" ? <Rich text={u} /> : <Note text={u.text} links={u.links} />}</li>)}</ul>
         </Fold>
       )}
       {ledger.length > 0 && (
@@ -63,7 +75,7 @@ export function Gaps({ data }) {
               <li key={i}>
                 <b>{l.kind}</b>
                 <span className={`lf-st lf-st-${String(l.status).split(/[ ,]/)[0]}`}>{l.status}</span>
-                {l.note && <small><Rich text={l.note} /></small>}
+                {l.note && <small><Note text={l.note} links={l.links} /></small>}
               </li>
             ))}
           </ul>

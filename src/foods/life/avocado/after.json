@@ -1,0 +1,609 @@
+{
+  "id": "after",
+  "title": "From tree to shelf: avocados",
+  "line": "Picked when the dry matter reaches a set level, washed and sorted in a packhouse, ripened with ethylene in a warm room, held cold near 5 °C, then trucked.",
+  "cards": [
+    {
+      "id": "f-avo-maturity",
+      "title": "Picking: the dry-matter test",
+      "line": "An avocado must be picked at a set maturity, because it will not ripen well on the tree. The test is the dry matter: the share of the fruit that is not water.",
+      "more": [
+        "Avocados are picked before they are ripe. The Hass study says avocados are capable of ripening after harvest, so growers adjust harvest timing to meet prices. Picking too early gives poor eating quality.",
+        "The test is dry matter (DM), the percentage of the fruit left after the water is driven off. Researchers cut a plug from each side of the fruit, dry it in a food dehydrator at 65 °C for 48 hours, and weigh what remains.",
+        "California sets a minimum for each variety. For Hass the figure in the study is 20.8% DM. Late in the season the fruit can rot more: anthracnose (a fungal rot) can be worse when DM is above 29%."
+      ],
+      "facts": [
+        {
+          "k": "California minimum DM for Hass",
+          "v": "20.8%",
+          "src": [
+            "f-a-pone"
+          ]
+        },
+        {
+          "k": "Anthracnose more severe when DM is above",
+          "v": "29%",
+          "src": [
+            "f-a-pone"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-pone"
+      ],
+      "links": [
+        "f-avo-packhouse",
+        "f-avo-cold"
+      ],
+      "test": {
+        "hypothesis": "Fruit picked at or above the 20.8% DM minimum ripens to acceptable eating firmness; fruit picked below it does not.",
+        "procedure": "Pick Hass fruit across the season from the same trees. Core two plugs per fruit, dry them at 65 °C for 48 hours, and record DM. Hold each fruit at 20 °C with 90% humidity until it reaches eating firmness (4.4 to 6.7 newtons on a penetrometer, a probe that measures firmness).",
+        "controls": {
+          "untreated": {
+            "what": "Fruit from the same trees picked at the end of the season, at a DM well above the minimum.",
+            "why": "It is the high-maturity reference: it shows how a fully mature fruit ripens under the same conditions."
+          },
+          "negative": {
+            "what": "Fruit picked early, below the minimum, with no ripening step.",
+            "why": "It shows what an immature fruit does when nothing else changes; it should not soften to eating firmness."
+          },
+          "positive": {
+            "what": "Fruit with a known good maturity and standard storage, measured in the same run.",
+            "why": "It proves the ripening room and firmness probe work. If it fails, a bad result says nothing about maturity."
+          }
+        },
+        "readout": "DM per fruit (percent), and days from ripening start to eating firmness.",
+        "ifRight": "Fruit at or above 20.8% DM reach eating firmness within the normal time; fruit below it stay firm or rot first.",
+        "ifWrong": "DM and days to ripen do not track each other, so the minimum does not predict eating quality in this variety.",
+        "cost": "Lab work, a dehydrator and a penetrometer, about two to three weeks for one season. Not a home test."
+      }
+    },
+    {
+      "id": "f-avo-packhouse",
+      "title": "The packhouse: wash, sort, pack",
+      "line": "The packhouse washes, sorts and cools the fruit, then packs it in cardboard boxes. Sorting rules were not read.",
+      "more": [
+        "The packhouse phase involves avocado washing, processing, sorting, on-site refrigeration, and packaging with cardboard boxes. The life-cycle study counts all of these as one unit of the chain.",
+        "Sorting and grade rules, which decide what passes, were not read in this pass.",
+        "The study calls cardboard packaging a significant contributor, so it counts it on its own line."
+      ],
+      "facts": [
+        {
+          "k": "Packhouse steps in the life-cycle study",
+          "v": "washing, processing, sorting, on-site refrigeration, packaging with cardboard boxes",
+          "src": [
+            "f-a-lca"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-lca"
+      ],
+      "links": [
+        "f-avo-maturity",
+        "f-avo-ripen",
+        "f-avo-cold"
+      ]
+    },
+    {
+      "id": "f-avo-ripen",
+      "title": "The ripening room: ethylene and warmth",
+      "line": "Fruit shipped green is ripened in a sealed room with ethylene, a plant gas that switches on softening. The study models 16 to 18 °C for about 28 hours.",
+      "more": [
+        "Fresh climacteric fruit, such as avocado, is commonly imported green and ripened artificially with ethylene in dedicated chambers. Climacteric means the fruit makes a burst of ethylene and its own respiration (breathing) rises when it ripens.",
+        "The study assumes catalytic generation, a method that makes the gas with a heated catalyst. Ripening softens the fruit, which is why the room is kept warm and humid during the roughly 28 hours modelled.",
+        "The study's chamber is 56 cubic metres, holds 160,000 avocados, and runs at 16 to 18 °C and 85% humidity for about 28 hours. Commercial room details are often proprietary, so this is a model, not a measured plant."
+      ],
+      "facts": [
+        {
+          "k": "Modelled ripening chamber",
+          "v": "56 m3, 160,000 avocados, 16 to 18 °C, 85% humidity, about 28 hours",
+          "src": [
+            "f-a-lca"
+          ]
+        },
+        {
+          "k": "Ethylene method assumed",
+          "v": "catalytic generation",
+          "src": [
+            "f-a-lca"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-lca"
+      ],
+      "links": [
+        "f-avo-packhouse",
+        "f-avo-cold",
+        "f-avo-shelf"
+      ]
+    },
+    {
+      "id": "f-avo-cold",
+      "title": "Cold storage: 5 °C in a controlled atmosphere",
+      "line": "Held near 5 °C, avocados make very little ethylene and soften slowly; a controlled atmosphere (CA) of low oxygen and high carbon dioxide adds more time.",
+      "more": [
+        "Low-temperature storage in combination with a controlled atmosphere (CA) is the main technology used to extend the storage of avocado. A CA room lowers oxygen and raises carbon dioxide in the air around the fruit, which slows the breathing that uses up its stores.",
+        "In the Hass study the long-term test was 5 °C for 50 days, under air, under CA, or a mix. The authors say quality must be kept over 40 to 50 days of storage.",
+        "Cold also slows ethylene. Across a cold storage period the fruit made very little, between 0.1 and 0.32 microlitres of ethylene per kilogram per hour in the 2026 study, so the softening waits for the ripening room."
+      ],
+      "facts": [
+        {
+          "k": "Long-term storage test (Hass)",
+          "v": "5 °C for 50 days, in air, in CA, or a mix",
+          "src": [
+            "f-a-plants24"
+          ]
+        },
+        {
+          "k": "Storage needed to keep quality",
+          "v": "40 to 50 days",
+          "src": [
+            "f-a-plants24"
+          ]
+        },
+        {
+          "k": "Ethylene during cold storage",
+          "v": "0.1 to 0.32 microlitres per kilogram per hour",
+          "src": [
+            "f-a-plants26"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-plants24",
+        "f-a-plants26"
+      ],
+      "links": [
+        "f-avo-maturity",
+        "f-avo-ripen",
+        "f-avo-truck"
+      ],
+      "test": {
+        "hypothesis": "Storing Hass at 5 °C in a controlled atmosphere delays softening more than the same fruit in air at 5 °C.",
+        "procedure": "Store fruit from one lot in two rooms at 5 °C and 90% humidity, one in air and one in a controlled atmosphere (4 kPa oxygen, 6 kPa carbon dioxide, the study's settings). Remove fruit at set days, hold at 20 °C to ripen, and measure firmness each day.",
+        "controls": {
+          "untreated": {
+            "what": "Fruit kept at 5 °C in air with no controlled atmosphere.",
+            "why": "It is the usual cold store; the CA room is compared against it."
+          },
+          "negative": {
+            "what": "Fruit held at 20 °C in air from the start.",
+            "why": "It shows the fastest softening; the gap between it and the cold rooms shows what cold does."
+          },
+          "positive": {
+            "what": "Fruit with a known softening rate measured in the same run.",
+            "why": "It checks that the firmness probe and room readings are working."
+          }
+        },
+        "readout": "Days to eating firmness at 20 °C after each storage period, and ethylene per kilogram per hour.",
+        "ifRight": "CA fruit reaches eating firmness later than the air-stored fruit after 40 to 50 days.",
+        "ifWrong": "No difference between air and CA: the oxygen and carbon dioxide settings are not the limit at this temperature.",
+        "cost": "Two controlled rooms or bags and about two months. Not a home test."
+      }
+    },
+    {
+      "id": "f-avo-truck",
+      "title": "The truck leg",
+      "line": "The only avocado truck leg we read is 1,810 km from Tzaneen to Cape Town, carrying 24 tonnes in 20 hours on a refrigerated truck.",
+      "more": [
+        "The life-cycle study's truck leg runs from Tzaneen in Limpopo Province, South Africa, to the Port of Cape Town, 1,810 km. That is the farm-to-port leg, not a store delivery.",
+        "The truck hauls 24 tonnes of avocados. The fruit is kept cold by a reefer container (a refrigerated box) that draws power from the truck's auxiliary supply at an assumed 90% efficiency.",
+        "The journey takes 20 hours, with 2% extra for loading and unloading delays. The US supermarket leg, from a US distribution centre to a store, was not read for avocados."
+      ],
+      "facts": [
+        {
+          "k": "Truck leg distance",
+          "v": "1,810 km (Tzaneen to Port of Cape Town)",
+          "src": [
+            "f-a-lca"
+          ]
+        },
+        {
+          "k": "Load carried",
+          "v": "24 tonnes of avocados",
+          "src": [
+            "f-a-lca"
+          ]
+        },
+        {
+          "k": "Journey time",
+          "v": "20 hours",
+          "src": [
+            "f-a-lca"
+          ]
+        },
+        {
+          "k": "Truck fuel rate in the study",
+          "v": "0.014 litres per tonne-km",
+          "src": [
+            "f-a-lca"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-lca"
+      ],
+      "links": [
+        "f-avo-fuel",
+        "f-avo-cold",
+        "f-avo-shelf"
+      ]
+    },
+    {
+      "id": "f-avo-fuel",
+      "title": "How much diesel for the truck?",
+      "line": "On the avocado leg, about 660 litres of diesel: about 608 to drive and about 53 to cool, roughly 27 litres per tonne. A sketch with stated assumptions.",
+      "more": [
+        "A tonne-km is one tonne carried one kilometre. The study's rate, 0.014 litres per tonne-km with 24 tonnes, gives 0.336 litres per km, which is 7.0 miles per US gallon once converted.",
+        "Driving diesel = distance in miles divided by miles per gallon, then times 3.785 litres per gallon: about 608 litres. Cooling diesel = hours on the road times the refrigeration unit's burn: 20 hours at 2.65 litres per hour, about 53 litres.",
+        "The US trucking average from ATRI (6.9 miles per gallon for 70,000 to 80,000 lb trucks) gives about 617 litres driving. The cooling figure is borrowed from the orange build, which cites NYSERDA 2005; that page was not re-read this pass, so treat the cooling figure as unverified."
+      ],
+      "facts": [
+        {
+          "k": "Default diesel, avocado leg (computed)",
+          "v": "about 661 litres in total, about 27.5 litres per tonne",
+          "src": [
+            "f-a-lca",
+            "f-a-atri"
+          ]
+        },
+        {
+          "k": "US truck fuel economy, 70,000 to 80,000 lb class",
+          "v": "6.9 miles per gallon",
+          "src": [
+            "f-a-atri"
+          ]
+        },
+        {
+          "k": "US average truck speed, 2023",
+          "v": "40.20 miles per hour",
+          "src": [
+            "f-a-atri"
+          ]
+        }
+      ],
+      "src": [
+        "f-a-lca",
+        "f-a-atri",
+        "f-a-nyserda"
+      ],
+      "links": [
+        "f-avo-truck",
+        "f-avo-shelf"
+      ]
+    },
+    {
+      "id": "f-avo-shelf",
+      "title": "On the shelf",
+      "line": "From the distribution centre to the store, the shelf stage was not read for avocados.",
+      "more": [
+        "After the truck, avocados go to a distribution centre and then to a store. How long they wait, and whether the display is cooled, was not read for avocados in this pass.",
+        "The study says that throughout the shelf-life period the rate of softening increases, so the shopper meets the fruit as it softens."
+      ],
+      "facts": [],
+      "src": [
+        "f-a-plants24"
+      ],
+      "links": [
+        "f-avo-truck",
+        "f-avo-ripen"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "pick",
+      "title": "Pick at the right dry matter",
+      "line": "Picked when the fruit reaches its minimum dry matter; for Hass, 20.8%.",
+      "card": "f-avo-maturity",
+      "days": "not timed in our sources"
+    },
+    {
+      "id": "pack",
+      "title": "Packhouse: wash, sort, pack",
+      "line": "Washed, sorted and boxed in cardboard.",
+      "card": "f-avo-packhouse",
+      "days": "not timed in our sources"
+    },
+    {
+      "id": "ripen",
+      "title": "Ripening room",
+      "line": "Ethylene in a warm room, 16 to 18 °C, about 28 hours in the model.",
+      "card": "f-avo-ripen",
+      "days": "about 28 hours (modelled)"
+    },
+    {
+      "id": "cold",
+      "title": "Cold storage at 5 °C",
+      "line": "Held near 5 °C, in air or controlled atmosphere.",
+      "card": "f-avo-cold",
+      "days": "40 to 50 days in the Hass test"
+    },
+    {
+      "id": "truck",
+      "title": "Refrigerated truck",
+      "line": "24 tonnes in a reefer, 1,810 km to port.",
+      "card": "f-avo-truck",
+      "days": "20 hours of driving"
+    },
+    {
+      "id": "shop",
+      "title": "Shop shelf",
+      "line": "Distribution centre, then store.",
+      "card": "f-avo-shelf",
+      "days": "not stated in our sources"
+    }
+  ],
+  "truck": {
+    "inputs": [
+      {
+        "id": "distance_km",
+        "label": "One-way distance: 1,810 km = 1,125 miles, Tzaneen (farm region) to Port of Cape Town (avocado-specific, South Africa; not a US store leg)",
+        "value": 1810,
+        "unit": "km",
+        "min": 160,
+        "max": 5000,
+        "src": [
+          "f-a-lca"
+        ]
+      },
+      {
+        "id": "load_t",
+        "label": "Load: 24 tonnes of avocados (avocado-specific)",
+        "value": 24,
+        "unit": "tonnes",
+        "min": 1,
+        "max": 30,
+        "src": [
+          "f-a-lca"
+        ]
+      },
+      {
+        "id": "mpg",
+        "label": "Truck fuel economy: 7.0 miles per US gallon, derived from the study's 0.014 litres per tonne-km at 24 tonnes (avocado-specific, South African fleet); the US ATRI class average is 6.9 (BORROWED, general trucking)",
+        "value": 7.0,
+        "unit": "miles per US gallon",
+        "min": 5,
+        "max": 8,
+        "src": [
+          "f-a-lca",
+          "f-a-atri"
+        ]
+      },
+      {
+        "id": "reefer_lph",
+        "label": "Refrigeration unit fuel: 2.65 litres per hour, which is 0.7 US gallons per hour (UNVERIFIED and BORROWED: carried from the orange build, which cites NYSERDA 2005; no avocado rate was read, and the NYSERDA page was not re-read in this pass)",
+        "value": 2.65,
+        "unit": "litres per hour",
+        "min": 2.65,
+        "max": 3.41,
+        "src": [
+          "f-a-nyserda"
+        ]
+      },
+      {
+        "id": "speed_kmh",
+        "label": "Average speed on the avocado leg: 90.5 km/h (1,810 km in 20 hours, avocado-specific); the US ATRI average is 64.7 km/h (BORROWED, general trucking)",
+        "value": 90.5,
+        "unit": "km per hour",
+        "min": 40,
+        "max": 100,
+        "src": [
+          "f-a-lca",
+          "f-a-atri"
+        ]
+      }
+    ],
+    "formula": "Driving litres = distance_km / 1.609344 / mpg x 3.785411784. Cooling litres = distance_km / speed_kmh x reefer_lph. Total litres = driving + cooling. Per tonne of load = total / load_t. Load changes only this division: the total does not change with load_t (see the assumptions). Default: 608 + 53 = about 661 litres; 661 / 24 = about 27.5 litres per tonne.",
+    "assumptions": [
+      {
+        "a": "The distance is the farm-to-port leg, 1,810 km, the only avocado truck distance read. It is not a supermarket delivery.",
+        "alternative": "A US distribution-centre-to-store leg, which was not read for avocados.",
+        "effect": "Diesel scales with distance: a shorter leg gives less diesel; the per-tonne figure only holds for this leg."
+      },
+      {
+        "a": "The fuel economy of 7.0 mpg is the study's own rate converted to US units, for a South African truck at 24 tonnes.",
+        "alternative": "The US ATRI average of 6.9 mpg for 70,000 to 80,000 lb trucks.",
+        "effect": "Driving diesel becomes about 617 litres instead of 608, about 9 litres more."
+      },
+      {
+        "a": "The reefer burn is 2.65 litres per hour, borrowed from the orange build, which cites NYSERDA 2005 (not re-read); an avocado at 5 °C is a warmer hold, so this may be high.",
+        "alternative": "A lower rate for a warmer hold; no sourced figure was read for it.",
+        "effect": "Cooling diesel is about 53 litres on the default leg; the range of 2.65 to 3.41 litres per hour moves it to about 53 to 68 litres."
+      },
+      {
+        "a": "The speed of 90.5 km/h is the study's 20-hour journey, which includes loading and unloading delays.",
+        "alternative": "The US ATRI average speed of 64.7 km/h.",
+        "effect": "At 64.7 km/h the journey takes about 28 hours, and cooling diesel rises to about 74 litres."
+      },
+      {
+        "a": "The empty return trip is not counted.",
+        "alternative": "The truck drives back empty at the same rate per mile.",
+        "effect": "Adds roughly the same driving diesel again, about 608 litres."
+      },
+      {
+        "a": "The result is litres of diesel only. No carbon dioxide figure is given here, because the emission factor was not re-read this pass.",
+        "alternative": "A carbon figure from a verified emission factor.",
+        "effect": "The page shows litres only until a factor is read."
+      },
+      {
+        "a": "Fuel is treated as fixed at the 24-tonne load. Changing load_t changes only the per-tonne divisor, not the total, because the 0.014 litres per tonne-km rate was measured for a truck carrying 24 tonnes.",
+        "alternative": "Fuel that scales with load (0.014 litres per tonne-km times the load). Not built: the page's formula does not use load_t for fuel.",
+        "effect": "On this formula a 12-tonne load gives the same 661 litres total and twice the per-tonne figure. Under the scaling alternative the driving fuel would be about 304 litres instead of 608 for 12 tonnes."
+      }
+    ]
+  },
+  "terms": {
+    "dry matter": "What is left of the fruit when the water is driven off. The share of dry matter rises as the fruit matures on the tree.",
+    "DM": "Dry matter, the percentage of the fruit left after the water is driven off.",
+    "ethylene": "A small plant gas that switches on ripening and softening in climacteric fruit such as avocado.",
+    "climacteric": "A fruit type that makes a burst of ethylene and its own breathing rises when it ripens after harvest.",
+    "controlled atmosphere": "A sealed room with less oxygen and more carbon dioxide than air, which slows the breathing of stored fruit.",
+    "CA": "Controlled atmosphere: a sealed room with less oxygen and more carbon dioxide than air.",
+    "reefer": "A refrigerated trailer or container that keeps its load cold.",
+    "packhouse": "The building where fruit is washed, sorted, cooled and boxed before it is sold.",
+    "anthracnose": "A fungal rot of avocado that can be worse when the fruit is harvested late and has more dry matter.",
+    "tonne-km": "One tonne of load carried one kilometre; a way to compare fuel across loads.",
+    "penetrometer": "A probe that pushes into the fruit to measure how firm it is.",
+    "BORROWED": "Taken from a study of a different food or of general trucking, not from avocado. The page marks it on each input.",
+    "UNVERIFIED": "Carried from another page or record but not re-read in this pass. Treat as a hint, not a checked value.",
+    "ATRI": "American Transportation Research Institute, a US trucking research body that publishes operating costs and fuel economy.",
+    "NYSERDA": "New York State Energy Research and Development Authority, a New York State public agency.",
+    "CO2": "Carbon dioxide, the gas that diesel burning releases.",
+    "kPa": "Kilopascal, a unit of pressure; the study's gas settings are given in it.",
+    "Hass": "The avocado variety (cultivar) that the studies cited here use. A market-share claim for it was not sourced, so it is not made here.",
+    "Tzaneen": "A farming region in Limpopo Province, South Africa, where the study's avocados are grown.",
+    "US": "United States.",
+    "UK": "United Kingdom.",
+    "AMS": "Agricultural Marketing Service: the USDA unit that writes US grade and quality standards for fresh produce, avocados included."
+  },
+  "sources": {
+    "f-a-pone": {
+      "label": "Influence of fruit maturity and variety on seasonal postharvest fungal diseases and vascular streaking in California Avocados, PLoS One 2026, doi 10.1371/journal.pone.0351752 (PMC13298749)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13298749/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "California minimum maturity standards are based on DM thresholds established to ensure acceptable fruit quality, such as 20.8% for ‘Hass’"
+    },
+    "f-a-lca": {
+      "label": "Blaauw, Broekman, Maina, Steyn and Haddad 2024, Life Cycle Assessment of an Avocado: Grown in South Africa, Enjoyed in Europe, Environmental Management, doi 10.1007/s00267-024-02009-w (PMC11438827)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11438827/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The 1,810 km journey from Tzaneen to the Port of Cape Town takes 20 hours, with a 2% inefficiency considered for loading and unloading delays. Based on a 300,000 km fuel consumption road test (Reincke Logistiek 2022 ) by the logistics company hauling this produce, the typical truck hauling 24 tonnes of avocados requires 0.014 L/tonne-km."
+    },
+    "f-a-plants24": {
+      "label": "Effects of Delaying the Storage of Hass Avocados under a Controlled Atmosphere on Skin Color, Bioactive Compounds and Quality, Plants 2024, doi 10.3390/plants13111455 (PMC11174840)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11174840/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "Long-term storage conditions (5 °C for 50 days) corresponded to (i) regular air storage (RA), (ii) CA (4 kPa O 2 and 6 kPa CO 2 ) and (iii) 10 days in RA + 40 days in a CA"
+    },
+    "f-a-plants26": {
+      "label": "Effect of Water Regimen on Fruit Growth, Metabolomic Profile, and Postharvest Quality of Hass Avocados, Plants 2026, doi 10.3390/plants15121807 (PMC13306940)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13306940/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Ethylene production rates were very low in all fruits during cold storage ( Figure 6 A), ranging between 0.1 and 0.32 μL C 2 H 4 kg −1 h −1 ."
+    },
+    "f-a-atri": {
+      "label": "American Transportation Research Institute 2024, An Analysis of the Operational Costs of Trucking: 2024 Update, Table 18 (industry average truck-tractor MPG by weight class) and speed section",
+      "href": "https://truckingresearch.org/wp-content/uploads/2024/06/ATRI-Operational-Cost-of-Trucking-06-2024.pdf",
+      "type": "dataset",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The 2023 average speed was 40.20 miles per hour (MPH)"
+    },
+    "f-a-nyserda": {
+      "label": "NYSERDA 2005, Electric-powered trailer refrigeration unit: market study. Host returned an error this pass (twice); NOT RE-READ. The 0.7 to 0.9 gallon figure is carried from the orange build, unverified.",
+      "href": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Research/Transportation/electric-powered-trailer-refrigeration.pdf",
+      "type": "agency",
+      "year": 2005,
+      "read": "NOT READ",
+      "quote": ""
+    }
+  },
+  "unknown": [
+    "Ethylene concentration (ppm) used in commercial avocado ripening rooms: searched Europe PMC open-access for avocado ethylene ppm ripening; no open paper gave it.",
+    "Chilling-injury temperature threshold for Hass: searched Europe PMC open-access; the storage papers used 5 °C but did not state a damage threshold.",
+    "Packhouse sorting and grading rules for avocado (size, defects, the US grade standard): not read this pass.",
+    "Harvest method on the orchard (clipping, bins, time from pick to packhouse): not read.",
+    "A US distribution-centre-to-store truck leg for avocados (distance, load, store display temperature): not read.",
+    "Reefer diesel rate for an avocado load at 5 °C: no avocado rate read; the value used is borrowed and unverified (NYSERDA host failed).",
+    "Carbon dioxide per litre of diesel (EPA factor): not re-read this pass, so no carbon figure is given.",
+    "Store shelf life and display temperature of avocados: not read.",
+    "What makes up the rise in dry matter as avocados mature (oil or other compounds): not read in the sources opened here.",
+    "Pesticide and insect issues at the packhouse: not in scope of this page; not searched here."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC full text read in part (grep of methods and results): {PMC13298749} (2026 DM and postharvest rots, California), {PMC13306940} (2026 Hass water regimen, ethylene in cold storage), {PMC11174840} (2024 Hass controlled atmosphere, 5 °C), {PMC11438827} (2024 life-cycle study, truck, packhouse, ripening chamber).",
+      "links": [
+        {
+          "id": "PMC13298749",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13298749/"
+        },
+        {
+          "id": "PMC13306940",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13306940/"
+        },
+        {
+          "id": "PMC11174840",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11174840/"
+        },
+        {
+          "id": "PMC11438827",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11438827/"
+        }
+      ]
+    },
+    {
+      "kind": "papers",
+      "status": "searched",
+      "note": "Search queries that found those papers: 'avocado dry matter harvest maturity', 'avocado ethylene ripening room', 'avocado cold storage chilling injury temperature', 'avocado supply chain transport carbon footprint', 'avocado life cycle assessment refrigerated transport', 'avocado ethylene ppm ripening', 'avocado chilling injury storage temperature' (all open access)."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": "No US or EU avocado grade or ripening rule opened this pass; AMS avocado standard not checked."
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": "University avocado postharvest extension guides not searched this pass."
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "ATRI 2024 PDF read: Table 18 (6.9 mpg, 70,000 to 80,000 lb) and 2023 speed 40.20 mph. NYSERDA: found, not opened (host error twice)."
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

@@ -20,7 +20,7 @@ import RollingPlate from "../meals/RollingPlate.jsx";
 import ShowMe from "../meals/ShowMe.jsx";
 import { loadPrefs } from "../meals/store.js";
 import { barred, unchecked } from "../meals/rules.js";
-import { food as foodOf } from "./lib.js";
+import { food as foodOf, onRegister, registryVersion } from "./lib.js";
 import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 
@@ -77,11 +77,14 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
   const saveRef = useRef(null);
   const [editMsg, setEditMsg] = useState("");
+  // world foods and recipe dishes load after the plate does: check again when they arrive
+  const [foodsAt, setFoodsAt] = useState(registryVersion);
+  useEffect(() => { setFoodsAt(registryVersion()); return onRegister(setFoodsAt); }, []);
   // a food the reader said to leave out (Show me answers) is flagged, never silently kept on the plate
-  const leftOut = useMemo(() => { const o = loadPrefs().out; return plate.items.filter((it) => barred({ ing: [[it.k, 1]] }, o)).map((it) => foodOf(it.k)?.name || it.k); }, [plate.items]);
+  const leftOut = useMemo(() => { const o = loadPrefs().out; return plate.items.filter((it) => barred({ ing: [[it.k, 1]] }, o)).map((it) => foodOf(it.k)?.name || it.k); }, [plate.items, foodsAt]);
 
   // foods outside the checked list cannot be cleared: say so whenever the reader leaves an allergen out
-  const notChecked = useMemo(() => (loadPrefs().out?.allergens?.length ? plate.items.filter((it) => unchecked(it.k)).map((it) => foodOf(it.k)?.name || it.k) : []), [plate.items]);
+  const notChecked = useMemo(() => (loadPrefs().out?.allergens?.length ? plate.items.filter((it) => unchecked(it.k)).map((it) => foodOf(it.k)?.name || it.k) : []), [plate.items, foodsAt]);
 
   // a shared plate in the URL hash (#s=…) opens as a new, unsaved plate
   useEffect(() => {

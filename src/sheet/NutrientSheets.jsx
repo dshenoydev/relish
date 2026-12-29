@@ -23,7 +23,6 @@ export default function NutrientSheets() {
   useEffect(() => { setStack(read()); }, [key, pathname]);
   useEffect(() => {
     const pop = () => {
-      closeWords();
       const next = read();
       setStack((was) => {
         if (next.length < was.length) { const el = opener.current[next.length]; setTimeout(() => el?.isConnected && el.focus({ preventScroll: true }), 0); }
@@ -43,7 +42,8 @@ export default function NutrientSheets() {
       if (cur[cur.length - 1] === id || (!cur.length && window.location.pathname === `/nutrients/${id}`)) return;
       opener.current[cur.length] = a;
       scrolls.delete(`${cur.length}:${id}`);
-      window.history.pushState({ ...window.history.state, rlNut: [...cur, id] }, "");
+      closeWords(); // a link inside a word card: the card closes, the nutrient opens
+      window.history.pushState({ ...window.history.state, rlWord: undefined, rlNut: [...cur, id] }, "");
       setStack([...cur, id]);
     };
     window.addEventListener("popstate", pop);

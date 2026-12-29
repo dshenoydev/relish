@@ -8,8 +8,8 @@ import PixelIcon from "../ui/PixelIcon.jsx";
 import { Link } from "react-router-dom";
 import "./home.css";
 
-const ENTRIES = [["/articles", "Read", "Three-minute articles."], ["/nutrients", "Nutrients", "What each one does for you."],
-  ["/plate", "Plate", ""], ["/diya", "Work with Diya", "Coaching with Diya Shenoy."]];
+const ENTRIES = [["/articles", "Read", ""], ["/nutrients", "Nutrients", ""],
+  ["/plate", "Plate", ""], ["/diya", "Work with Diya", ""]];
 
 const PLACES = [["/articles", "book", "Library"], ["/atlas", "map", "Atlas"], ["/for", "people", "Your corner"], ["/play", "joystick", "Arcade"],
 ["/glossary", "bubble", "Words"], ["/deep/niacin", "sprout", "Niacin, all the way down"], ["/certified", "people", "Get certified"],

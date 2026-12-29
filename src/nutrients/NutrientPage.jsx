@@ -143,8 +143,7 @@ function Layers({ n }) {
           <p className="np-src-line"><W real="Sources" cozy="Where these numbers come from" /> <Sup ids={n.need.refs} refs={refs} /></p>
           {figs.length >= 2 && (
             <Bars label={`How much ${n.name}, to scale`}
-              rows={figs.map((r) => ({ label: r.label, text: r.fig.text, value: r.fig.value }))}
-              note={<Info about="these bars"><W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy={`First number in each row, to scale (${figs[0].fig.unit}).`} /></Info>} />
+              rows={figs.map((r) => ({ label: r.label, text: r.fig.text, value: r.fig.value }))} />
           )}
         </section>
       )}

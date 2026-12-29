@@ -16,13 +16,13 @@ import "./home.css";
 // [path, title pair, one-line pair]
 const ENTRIES = [
   ["/articles", { real: "Read", cozy: "Read something short" },
-    { real: "Three-minute articles on food, training and sleep.", cozy: "Three-minute reads on food, training and sleep." }],
+    null],
   ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
     null],
   ["/plate", { real: "Plate", cozy: "Play with a plate" },
-    { real: "See which nutrients your plate covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
+    null],
   ["/diya", { real: "Work with Diya", cozy: "Work with Diya" },
-    { real: "Coaching with Diya Shenoy.", cozy: "Starts with a free consultation." }],
+    null],
 ];
 
 const HOW = [

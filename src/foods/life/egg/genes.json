@@ -1,0 +1,405 @@
+{
+  "id": "genes",
+  "title": "Where the laying hen comes from",
+  "line": "A wild forest bird, a few wild relatives that left small pieces of DNA behind, and thousands of years of keeping and breeding, ending in named commercial strains.",
+  "cards": [
+    {
+      "id": "ge-ancestor",
+      "title": "The wild ancestor: red junglefowl",
+      "line": "Most of today's hen descends from the red junglefowl, a wild forest bird of southern China and Southeast Asia.",
+      "more": [
+        "The red junglefowl, Gallus gallus, is a wild bird that still lives in forests. Dong and colleagues (2026) review the genetic evidence and say the principal ancestry of domestic chickens comes from populations related to Gallus gallus spadiceus in southwestern China and mainland Southeast Asia.",
+        "Genome studies agree. A genome is the full set of DNA in an organism. Lawal and colleagues (2020) compared wild junglefowl with village chickens and concluded that the red junglefowl is the main ancestral species, with other wild birds adding smaller pieces."
+      ],
+      "facts": [],
+      "src": ["ge-dong2026", "ge-lawal2020"],
+      "links": ["ge-other", "ge-timing"]
+    },
+    {
+      "id": "ge-other",
+      "title": "Other junglefowl in the mix",
+      "line": "Grey junglefowl and a few other wild birds added small pieces of DNA after the first chickens were kept. One of those pieces gives yellow skin.",
+      "more": [
+        "Introgression is the movement of DNA from one species into another through repeated crosses, so the wild DNA stays in the domestic line. Eriksson and colleagues (2008) found that the yellow-skin allele, one spelling of a gene, most likely came from grey junglefowl, Gallus sonneratii, not from red junglefowl.",
+        "The gene is BCDO2 (beta-carotene dioxygenase 2). Its enzyme breaks down carotenoids, yellow pigments from food, in the skin.",
+        "Eriksson and colleagues report that a regulatory mutation, a change in the switch that controls the gene, inhibits BCDO2 in the skin of yellow-skinned birds. Lawal and colleagues found gene flow in both directions between grey junglefowl and domestic chickens, and much less with the Ceylon junglefowl."
+      ],
+      "facts": [],
+      "src": ["ge-eriksson2008", "ge-lawal2020", "ge-dong2026"],
+      "links": ["ge-ancestor", "ge-timing"],
+      "test": {
+        "hypothesis": "The yellow-skin BCDO2 region of domestic chickens matches grey junglefowl more closely than it matches red junglefowl.",
+        "procedure": "Sequence the BCDO2 region (the stretch of DNA around the gene) from yellow-skinned and white-skinned chickens, and from red and grey junglefowl. Line each sequence up against both wild species and count the matching letters.",
+        "controls": {
+          "untreated": {
+            "what": "Red junglefowl samples, the presumed main ancestor, used as the baseline match",
+            "why": "Shows how close a chicken looks to its main ancestor, so any grey junglefowl match can be read against it."
+          },
+          "negative": {
+            "what": "A stretch of DNA far from BCDO2 that has no known link to skin colour",
+            "why": "It should follow the red junglefowl pattern in every bird. If it matched grey junglefowl too, the method is picking up general relatedness, not the allele."
+          },
+          "positive": {
+            "what": "A grey junglefowl sample that carries the segment",
+            "why": "It should match grey junglefowl by construction; if it does not, the sequencing or the alignment has failed."
+          }
+        },
+        "readout": "Number of matching DNA letters (base pairs) against each wild species, in each region, for each bird.",
+        "ifRight": "Yellow-skinned birds match grey junglefowl across the BCDO2 region, while the control region matches red junglefowl.",
+        "ifWrong": "Yellow-skinned birds match red junglefowl, so the allele came from another source or from a shared ancestor.",
+        "cost": "A sequencing laboratory job of a few dozen samples; not a home test."
+      }
+    },
+    {
+      "id": "ge-timing",
+      "title": "When people first kept chickens: two dates and a dispute",
+      "line": "A 2014 study dates the first domestic chickens to about 10,000 years ago in northern China. A 2026 review finds the clearest proof only from about 3,500 years ago, in Thailand.",
+      "more": [
+        "Domestication is the change in a population over generations under human keeping and breeding.",
+        "Xiang and colleagues (2014) recovered ancient mitochondrial DNA (mtDNA, a small circle of DNA in the cell's energy units, passed down the mother's line) from bones at Nanzhuangtou in northern China. They wrote that the region 'possibly' dates to 10,000 years B.P. (before present, counted back from about 1950).",
+        "Dong and colleagues (2026) place the clearest early husbandry at Ban Non Wat in Thailand, at about 1650 to 1250 BCE. They say the older Yunnan records 'await specimen review and direct dating'.",
+        "Their genetic reading favours one origin, followed by spread. At Ban Non Wat, bones of the chicken genus Gallus make up over 95% of bird bones, and a very high proportion of them are juvenile; the review calls this the clearest early evidence of chicken husbandry."
+      ],
+      "facts": [],
+      "src": ["ge-xiang2014", "ge-dong2026"],
+      "links": ["ge-ancestor", "ge-other"],
+      "test": {
+        "hypothesis": "The Nanzhuangtou chicken bones are domestic birds about 10,000 years old.",
+        "procedure": "Radiocarbon-date each bone directly, not the soil around it. Extract DNA to check the species and mtDNA lineage, and compare each bone's shape with wild red junglefowl bones.",
+        "controls": {
+          "untreated": {
+            "what": "A modern red junglefowl bone run through the same method",
+            "why": "Shows what a wild bird's DNA and dating look like in this pipeline, as the baseline."
+          },
+          "negative": {
+            "what": "A bone of a non-chicken bird from the same layer",
+            "why": "It should not give a chicken signal. If it does, contamination from chicken remains is likely."
+          },
+          "positive": {
+            "what": "A bone of known age, sent to the same dating laboratory",
+            "why": "Checks that the dating method returns the right age."
+          }
+        },
+        "readout": "Calibrated radiocarbon age range with its error for each bone, plus a species and lineage call for each.",
+        "ifRight": "Each dated bone falls near 10,000 years ago and carries domestic-type DNA.",
+        "ifWrong": "The dates cluster near 3,500 years ago, or the bones are wild red junglefowl. That would support the review's reading.",
+        "cost": "Laboratory work with accelerator radiocarbon dating and ancient DNA; weeks to months. The cost was not found in the sources read."
+      }
+    },
+    {
+      "id": "ge-breeds",
+      "title": "Two kinds of layer: brown and white",
+      "line": "Commercial laying hens are bred as named strains that lay either brown eggs or white eggs.",
+      "more": [
+        "Shell colour comes from pigments added in the shell gland, the part of the oviduct (the egg tube) that builds the shell. Wang and colleagues (2013) say brown and white are the two major eggshell colours in chickens, and that protoporphyrin-IX, biliverdin and a biliverdin-zinc complex are the main shell pigments.",
+        "A 2026 Michigan State trial housed 2,304 hens from two brown strains (Bovan Brown and Hy-Line Brown) and two white strains (Dekalb White and Hy-Line W-36) in one cage-free aviary (a house with several levels). The brown strains were heavier. All four reached at least 91% hen-day production."
+      ],
+      "facts": [
+        {"k": "Commercial strains in the 2026 aviary trial", "v": "2 brown, 2 white; 2,304 hens", "src": ["ge-strains2026"]}
+      ],
+      "src": ["ge-strains2026", "ge-wang2013"],
+      "links": ["ge-lay", "ge-blue"]
+    },
+    {
+      "id": "ge-lay",
+      "title": "Lay rate: how many days a hen lays",
+      "line": "The main target is hen-day production, the share of living hens that lay on a given day.",
+      "more": [
+        "Hen-day production is total eggs divided by the number of living hens for the week, as the trial defined it. So 93% means that on an average day, 93 of every 100 living hens laid an egg.",
+        "Over the trial, the white strain C averaged 93%, 6 points above brown strain A, 8 above brown strain B and 10 above white strain D.",
+        "Breeders now aim at long-life layers. Kochetova and colleagues (2026) reviewed 27 studies of egg production, using genome-wide association studies (a scan of the whole genome for DNA marks that vary with a trait).",
+        "They report moderate to high heritability, the share of the variation between birds that is due to genes, and say egg number is polygenic, meaning many genes each add a little."
+      ],
+      "facts": [
+        {"k": "Hen-day production, white strain C, average over the trial", "v": "93%", "src": ["ge-strains2026"]},
+        {"k": "Long-life layer goal", "v": "up to 500 eggs over 100 weeks of a hen's life", "src": ["ge-systematic2026"]}
+      ],
+      "src": ["ge-strains2026", "ge-systematic2026"],
+      "links": ["ge-feed", "ge-breeds"]
+    },
+    {
+      "id": "ge-feed",
+      "title": "Feed: how much feed makes one egg",
+      "line": "Feed efficiency is scored as the feed-to-egg ratio, and breeders must weigh it against body size.",
+      "more": [
+        "The feed conversion ratio (FCR) is feed weight divided by product weight over a set period; in laying hens it is called the feed-to-egg ratio. Gao and colleagues (2025) report FCR heritability of 0.12 to 0.49, which is moderate: part of the difference between birds is inherited, and the rest is environment and management.",
+        "Selecting for low feed-to-egg ratio can make birds larger, and a larger body burns more feed just to stay alive. Gao and colleagues say maintaining body size accounts for about 60% of feed-related costs.",
+        "That figure is from the review; its underlying studies were not opened. The 2026 trial formulated its diets to a minimum intake of 93 g of feed per bird per day."
+      ],
+      "facts": [
+        {"k": "FCR heritability (range across estimates)", "v": "0.12 to 0.49", "src": ["ge-feed2025"]}
+      ],
+      "src": ["ge-feed2025", "ge-strains2026"],
+      "links": ["ge-lay", "ge-breeds"]
+    },
+    {
+      "id": "ge-blue",
+      "title": "Blue shells: one insertion beside the SLCO1B3 gene",
+      "line": "A piece of virus-derived DNA sits in front of a transporter gene and switches it on in the shell gland. That is the blue-shell trait.",
+      "more": [
+        "EAV-HP is an endogenous retrovirus: a retrovirus (a virus that copies its RNA into DNA) whose DNA became a fixed part of the chicken's own genome long ago. The name is the authors'.",
+        "Wang and colleagues (2013) found the EAV-HP insertion in the 5' flanking region of SLCO1B3, the DNA just before the gene's start where switches sit.",
+        "SLCO1B3 is a transporter gene, making a protein that moves molecules across a cell's outer membrane. The insertion made it active in the uterus, which is the shell gland.",
+        "The insertion followed the blue trait through breeding 'following complete Mendelian segregation', the even passing-on of gene versions that Mendel described in peas. In the 2026 study, three genotypes, O/O, O/o and o/o, were sorted by the insertion, which marks the oocyan gene."
+      ],
+      "facts": [
+        {"k": "Oocyan genotypes sorted by the EAV-HP insertion", "v": "O/O, O/o, o/o", "src": ["ge-blue2026"]},
+        {"k": "Insertion site in Araucana versus Chinese blue-shell breeds", "v": "different sites", "src": ["ge-wang2013"]}
+      ],
+      "src": ["ge-wang2013", "ge-blue2026"],
+      "links": ["ge-breeds"],
+      "test": {
+        "hypothesis": "Hens with at least one copy of the EAV-HP insertion (genotype O/O or O/o) lay blue or blue-green eggs, and o/o hens lay brown or white.",
+        "procedure": "Genotype each hen by PCR (polymerase chain reaction, which copies a chosen stretch of DNA so it can be read) across the insertion. Record each egg's shell colour with a colour meter on a standard scale for several weeks.",
+        "controls": {
+          "untreated": {
+            "what": "Brown-egg hens with no blue ancestry",
+            "why": "Gives the baseline shell colour for the housing and feed used in the test."
+          },
+          "negative": {
+            "what": "o/o hens, which lack the insertion",
+            "why": "They should not lay blue shells. If they do, a second gene is at work and the insertion is not the whole story."
+          },
+          "positive": {
+            "what": "A known O/O hen from a blue-shell breed such as Dongxiang",
+            "why": "Such a hen should lay blue shells; if it does not, the colour measurement or the genotype call is wrong."
+          }
+        },
+        "readout": "Genotype against the colour score of each egg, with the spread between hens.",
+        "ifRight": "Every O carrier lays blue-green shells, and no o/o hen does.",
+        "ifWrong": "Some o/o hens lay blue shells, pointing to a second gene; or carriers lay brown, pointing to a different insertion.",
+        "cost": "A DNA laboratory for genotyping, and a flock of a few dozen hens housed through a laying season. Not a home test."
+      }
+    }
+  ],
+  "terms": {
+    "red junglefowl": "A wild forest bird, Gallus gallus, of southern China and Southeast Asia; the main wild ancestor of the domestic chicken.",
+    "grey junglefowl": "A close wild relative of the red junglefowl, Gallus sonneratii; the source of the yellow-skin allele.",
+    "introgression": "The movement of DNA from one species into another through repeated crosses, so the wild DNA stays in the domestic line.",
+    "domestication": "The change in a population over generations under human keeping and breeding, so the animals depend on people.",
+    "allele": "One spelling of a gene. A bird carries two, one from each parent.",
+    "BCDO2": "The beta-carotene dioxygenase 2 gene. Its enzyme breaks down yellow carotenoid pigments in the skin.",
+    "carotenoids": "Yellow and orange pigments from food, such as beta-carotene, that the body can store or break down.",
+    "genome": "The full set of DNA in an organism.",
+    "mtDNA": "Mitochondrial DNA: a small circle of DNA in the cell's energy units, passed down the mother's line.",
+    "B.P.": "Before present: years counted back from about 1950.",
+    "protoporphyrin-IX": "A pigment that gives brown colour to eggshells.",
+    "biliverdin": "A blue-green pigment that makes blue or green eggshells.",
+    "shell gland": "The part of the oviduct (the egg tube) that builds the shell and adds its pigments.",
+    "hen-day production": "Eggs laid divided by living hens for a period; a flock where every hen lays daily scores 100%.",
+    "heritability": "The share of the difference between animals in a trait that comes from genes, between 0 and 1, in that population and setting.",
+    "polygenic": "Controlled by many genes, each with a small effect.",
+    "genome-wide association studies":"A scan of the whole genome for DNA marks that vary with a trait, to find the regions linked to it.",
+    "long-life layers": "A breeding goal: hens that keep laying for longer, up to 500 eggs over 100 weeks.",
+    "feed-to-egg ratio": "Feed eaten divided by eggs produced over a period; lower is more efficient.",
+    "FCR": "Feed conversion ratio: feed weight divided by product weight over a period. In layers it is the feed-to-egg ratio.",
+    "aviary": "A large cage-free house with several levels for hens to perch and move about.",
+    "strain": "A named commercial line of birds bred to a set target.",
+    "EAV-HP": "An endogenous retrovirus insertion: the DNA of a retrovirus that became part of the chicken's own genome long ago. The name is the authors'.",
+    "endogenous retrovirus": "A retrovirus whose DNA became a fixed part of its host's genome.",
+    "SLCO1B3": "A gene for a transporter protein that moves molecules across a cell's outer membrane.",
+    "transporter": "A protein that carries a molecule across a membrane.",
+    "oocyan": "The O gene named for the blue-shell trait. It is marked by the EAV-HP insertion beside SLCO1B3.",
+    "genotype": "The pair of gene spellings a bird carries, such as O/O.",
+    "Mendelian segregation": "The pattern in which gene versions pass to offspring in fixed ratios, as Gregor Mendel described in peas.",
+    "Araucana": "An old breed from Chile that lays blue eggs; the first chicken breed described to do so."
+  },
+  "sources": {
+    "ge-xiang2014": {
+      "label": "Xiang et al. 2014, Early Holocene chicken domestication in northern China, Proceedings of the National Academy of Sciences",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4267363/",
+      "type": "paper",
+      "year": 2014,
+      "read": "ABSTRACT",
+      "quote": "Our analyses also suggest that northern China represents one region of the earliest chicken domestication, possibly dating as early as 10,000 y B.P."
+    },
+    "ge-eriksson2008": {
+      "label": "Eriksson et al. 2008, Identification of the yellow skin gene reveals a hybrid origin of the domestic chicken, PLoS Genetics",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2265484/",
+      "type": "paper",
+      "year": 2008,
+      "read": "PART",
+      "quote": "yellow skin does not originate from the red junglefowl (Gallus gallus), the presumed sole wild ancestor of the domestic chicken, but most likely from the closely related grey junglefowl (Gallus sonneratii)"
+    },
+    "ge-lawal2020": {
+      "label": "Lawal et al. 2020, The wild species genome ancestry of domestic chickens, BMC Biology",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7014787/",
+      "type": "paper",
+      "year": 2020,
+      "read": "PART",
+      "quote": "while the Red junglefowl is the main ancestral species, introgressive hybridisation episodes have impacted the genome and contributed to the diversity of the domestic chicken"
+    },
+    "ge-dong2026": {
+      "label": "Dong et al. 2026, The Origin, Dispersal, and Post-Domestication Evolution of Domestic Chickens, Animals (Basel) (review)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13799151/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Current genetic evidence generally favors a single domestication origin followed by dispersal."
+    },
+    "ge-wang2013": {
+      "label": "Wang et al. 2013, An EAV-HP Insertion in 5' Flanking Region of SLCO1B3 Causes Blue Eggshell in the Chicken, PLoS Genetics",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3554524/",
+      "type": "paper",
+      "year": 2013,
+      "read": "PART",
+      "quote": "The EAV-HP insertion was found closely associated with blue eggshell phenotype following complete Mendelian segregation."
+    },
+    "ge-blue2026": {
+      "label": "Poultry Science 2026, Genetics and breeding of a black-bone and blue eggshell chicken line, part 4 (PMC12828508)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12828508/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Three O genotypes (O/O, O/o and o/o) could be determined through the identification of the EAV-HP insertion in the SLCO1B3 gene"
+    },
+    "ge-systematic2026": {
+      "label": "Kochetova et al. 2026, Genetic Architecture of Egg Production Traits in Chickens: A Systematic Review, International Journal of Molecular Sciences",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13299478/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "the transition to the \u201clong-life layers\u201d model, which aims to achieve up to 500 eggs over 100 weeks of a hen\u2019s life."
+    },
+    "ge-feed2025": {
+      "label": "Gao et al. 2025, Molecular Mechanisms and Regulatory Factors Governing Feed Utilization Efficiency in Laying Hens, International Journal of Molecular Sciences (review)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12250216/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "the FCR is a quantitative trait controlled by multiple quantitative trait loci, exhibiting moderate heritability, with estimates ranging from 0.12 to 0.49"
+    },
+    "ge-strains2026": {
+      "label": "Poultry Science 2026, Performance, skeletal traits and welfare indicators of four laying hen strains in aviary housing (PMC12906184), Michigan State University",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12906184/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "All 4 strains achieved at least 91 % hen day egg production, with white strain C having 8 percentage point higher production rates throughout the majority of lay."
+    }
+  },
+  "timeline": [
+    {
+      "id": "wild",
+      "kind": "wild",
+      "name": "Red junglefowl, the wild ancestor",
+      "when": "long before people kept chickens",
+      "genes": [],
+      "onSale": "no",
+      "card": "ge-ancestor"
+    },
+    {
+      "id": "first-keeping",
+      "kind": "domestication",
+      "name": "First domestic chickens (date disputed)",
+      "when": "about 10,000 years ago in northern China (Xiang 2014), or about 3,500 years ago in Thailand (Dong 2026, clearest evidence)",
+      "genes": [],
+      "onSale": "no",
+      "card": "ge-timing"
+    },
+    {
+      "id": "yellow-skin",
+      "kind": "domestication",
+      "name": "Yellow-skin allele from grey junglefowl",
+      "when": "after the first chickens spread; date not stated in the sources read",
+      "genes": [
+        {"symbol": "BCDO2", "what": "Gene whose enzyme breaks down yellow pigment in the skin; the yellow-skin version lowers its activity there", "method": "Natural introgression from grey junglefowl, found by Eriksson 2008"}
+      ],
+      "onSale": "no",
+      "card": "ge-other"
+    },
+    {
+      "id": "layers",
+      "kind": "breeding",
+      "name": "Modern brown and white layer strains",
+      "when": "since the mid-twentieth century, per Dong 2026",
+      "genes": [],
+      "onSale": "limited / not checked: the 2026 Michigan State trial used these strains; the source does not say they are on sale",
+      "card": "ge-breeds"
+    },
+    {
+      "id": "blue-shell",
+      "kind": "breeding",
+      "name": "Blue-shell lines (oocyan O allele)",
+      "when": "an EAV-HP insertion present in Araucana and Chinese blue-shell breeds, at different sites (Wang 2013); date not stated",
+      "genes": [
+        {"symbol": "SLCO1B3", "what": "Transporter gene switched on in the shell gland by the nearby insertion", "method": "EAV-HP insertion in the 5' flank (Wang 2013)"}
+      ],
+      "onSale": "limited: blue-shell breeds such as Dongxiang and Lushi, and Araucana; sale status not checked",
+      "card": "ge-blue"
+    }
+  ],
+  "varieties": [
+    {
+      "name": "Bovan Brown",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "Brown-egg strain in the 2026 Michigan State aviary trial. Engineering status was not checked here; genetic engineering is not written yet, left for Amit.",
+      "src": ["ge-strains2026"]
+    },
+    {
+      "name": "Hy-Line Brown",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "Brown-egg strain in the 2026 Michigan State aviary trial. Engineering status was not checked here.",
+      "src": ["ge-strains2026"]
+    },
+    {
+      "name": "Dekalb White",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "White-egg strain, called strain C in the trial; the highest hen-day production of the four. Engineering status was not checked here.",
+      "src": ["ge-strains2026"]
+    },
+    {
+      "name": "Hy-Line W-36",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "White-egg strain in the 2026 trial. Engineering status was not checked here.",
+      "src": ["ge-strains2026"]
+    },
+    {
+      "name": "Araucana",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "Old Chilean breed that lays blue eggs. Its blue insertion is at a different site from the Chinese breeds. Engineering status was not checked here.",
+      "src": ["ge-wang2013"]
+    },
+    {
+      "name": "Dongxiang blue-shell chicken",
+      "engineered": null,
+      "parents": "not stated in source",
+      "note": "Chinese blue-shell breed with dominant inheritance like Araucana; its blue shells are not fixed, and some hens still lay brown. Engineering status was not checked here.",
+      "src": ["ge-wang2013"]
+    }
+  ],
+  "unknown": [
+    "Genetic engineering of laying hens (any gene added or edited for egg traits): not written yet, left for Amit. The absence here is not evidence that none exist.",
+    "The genetics of brown shell colour in commercial layers: not sourced here, so the brown-egg gene is not named.",
+    "The 1993 White Leghorn selection result (a line reaching 50% production 28 days earlier than a 1950 control) was seen only as stated in Dong et al. 2026. Its primary paper, Jones, Anderson and Davis, Poultry Science, was not opened, so it is not used as a fact.",
+    "The 2015 PNAS letter by Peng and colleagues, 'Caveats about interpretation of ancient chicken mtDNAs from northern China', disputes the early date. Only its title and front matter were retrieved; its argument was not read, so the dispute is named and not judged.",
+    "Xiang et al. 2014 was read only as its abstract. The full text was not retrieved from PMC (Europe PMC returned a server error; NCBI returned front matter only).",
+    "Historical egg-per-hen totals (eggs per hen per year across decades) were not found in the sources read. The USDA NASS Chickens and Eggs series was not searched.",
+    "Current feed use per kilogram of eggs in commercial flocks: the feed-to-egg ratio is defined, but no current value was read.",
+    "The 60% body-size maintenance cost in Gao et al. 2025: the review's own references were not opened.",
+    "The 2026 EAV-HP and BCO2 follow-up papers (PMC13491742, a 2026 regulatory 24-bp insertion at BCO2) were found but returned no text; not used.",
+    "Frequency of the blue insertion in Chinese breeds and in commercial lines was not checked.",
+    "Whether a shopper can tell a brown-egg hen's egg from a white-egg hen's egg by any means other than shell colour: not covered."
+  ],
+  "ledger": [
+    {"kind": "papers", "status": "read", "note": "Europe PMC search for chicken domestication and red junglefowl; NCBI efetch for PMC4267363, PMC2265484, PMC7014787, PMC3554524, PMC12828508, PMC13299478, PMC12250216, PMC12906184; Europe PMC full text for PMC13799151. All read in part (abstract plus passages), except as noted on each source."},
+    {"kind": "papers", "status": "found, not opened", "note": "PMC4413316 (Peng et al. 2015 PNAS letter, front matter only); PMC13354571 (ancient DNA of Baltic chickens, 2026); PMC13690059 (integrative genomics of chicken traits, 2026); PMC13335608 (Tibetan chicken ancestry, 2026); PMC10445952 (Indian red junglefowl, 2023); PMC3747184 (Mapuche fowl EAV-HP, 2013); PMC12683159 (genetic variation review, 2025, searched by text only)"},
+    {"kind": "papers", "status": "searched, empty", "note": "Query on blue or green eggshell oocyan with Europe PMC returned the Wang 2013 and Wragg 2013 papers and a 2026 line paper; queries for a Hy-Line, Lohmann or Bovan performance study returned none that were layer-specific"},
+    {"kind": "preprints", "status": "not searched", "note": ""},
+    {"kind": "datasets", "status": "not searched", "note": "USDA NASS Chickens and Eggs series and FAO poultry statistics not checked; NCBI genome records for chicken assemblies not checked"},
+    {"kind": "regulator", "status": "not searched", "note": ""},
+    {"kind": "extension", "status": "not searched", "note": "Land-grant poultry extension pages not searched"},
+    {"kind": "company pages", "status": "not searched", "note": "Breeder technical guides for the named strains (Hy-Line, Bovan, Dekalb, Lohmann) not opened; any lay-rate or feed target from them would need the guide itself"},
+    {"kind": "patents", "status": "not searched", "note": ""},
+    {"kind": "theses", "status": "not searched", "note": ""},
+    {"kind": "other languages", "status": "not searched", "note": "Chinese blue-shell breed reports (Dongxiang, Lushi) not searched"},
+    {"kind": "trade press", "status": "not searched", "note": ""},
+    {"kind": "talks and video", "status": "not searched", "note": ""},
+    {"kind": "forums", "status": "not searched", "note": ""}
+  ]
+}

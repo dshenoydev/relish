@@ -97,7 +97,7 @@ function resolve(a) {
 }
 
 // a closed part's teaser: its first sentence, and only a short one (a long one repeated the text below it in the heading)
-const teaser = (t, title = "") => { const s = (String(t).match(/^.*?[.!?]['"’”]?(?=\s|$)/) || [t])[0]; return s.split(/\s+/).length + String(title).split(/\s+/).length <= 11 ? s : ""; };
+const teaser = (t, title = "") => { const s = (String(t).match(/^.*?[.!?]['"’”]?(?=\s|$)/) || [t])[0]; return s.split(/\s+/).length + String(title).split(/\s+/).length <= 10 ? s : ""; };
 
 /** One world's trimmed words per section: { title, preview, texts } where texts is null when it equals the original. */
 function worldWords(a, ov, voice) {

@@ -8,7 +8,6 @@ import { W } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
 import { lazy, Suspense } from "react";
 import SourceButton from "../sources/SourceButton.jsx";
-import { useFigs } from "./Figs.jsx";
 
 const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
 
@@ -25,8 +24,7 @@ export function Src({ src, rest }) {
 /** `steps`: the original steps (text + resolved fact.src). `real`/`cozy`: the trimmed text per step for each world
  *  (null = that world shows the original). `gloss(variant, text, key)` underlines glossary words per variant. */
 export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "", pics, slug }) {
-  const figs = useFigs();
-  const para = (text, j, variant) => figs(text, (s, key) => gloss(variant, s, key), `${variant}:${k}.${j}`);
+  const para = (text, j, variant) => gloss(variant, text, `${variant}:${k}.${j}`);
   // a step with a picture strip: the pictures lead, the sentence sits under them as one block
   const wrap = (j, p) => (pics?.[`${k}.${j}`]
     ? <div className="ar2-step" key={j}><Suspense fallback={null}><PicStrip strip={pics[`${k}.${j}`]} slug={slug} k={`${k}.${j}`} /></Suspense>{p}</div> : p);

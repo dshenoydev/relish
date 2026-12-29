@@ -176,6 +176,14 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 @keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
 @keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }
 .gd-offer.is-hello { animation: gd-fly .9s .15s cubic-bezier(.2, .9, .3, 1.15) both; }
+/* each skin arrives its own way (personality.json "entrance"): drift glides in, drop falls and settles, roll turns in as it lands */
+.gd-offer.is-hello[data-gd-entrance="drift"] { animation: gd-drift .8s .15s ease-out both; }
+.gd-offer.is-hello[data-gd-entrance="drop"] { animation: gd-dropin .7s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+.gd-offer.is-hello[data-gd-entrance="roll"] { animation: gd-rollin .9s .15s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes gd-drift { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes gd-dropin { from { opacity: 0; transform: translateY(-40px); } 70% { opacity: 1; transform: translateY(4px); } to { transform: none; } }
+@keyframes gd-rollin { from { opacity: 0; transform: translateX(-60px) rotate(-120deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-offer.is-hello[data-gd-entrance] { animation: none !important; } }
 .gd-offer.is-hello .gd-sprite { transform-origin: 50% 100%; animation: gd-hop .7s 1.2s 2 both; }
 @media (prefers-reduced-motion: reduce) { .gd-offer.is-hello, .gd-offer.is-hello .gd-sprite { animation: none !important; } }
 .gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }

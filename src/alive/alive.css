@@ -86,7 +86,8 @@
 .al-ball-note { position: absolute; bottom: 100%; margin-bottom: 4px; padding: 2px 7px; border-radius: 999px; font: 700 12.5px/1.2 var(--rl-sans); background: var(--rl-low); color: #fff; opacity: 0; transition: opacity var(--al-t) var(--al-ease); z-index: 1; }
 .is-short .al-ball-note, .is-fed .al-ball-note { opacity: 1; }
 .is-fed .al-ball-note { background: var(--rl-good); }
-.is-step2 .al-ball-cell:not(.is-short), .is-step3 .al-ball-cell:not(.is-fed) { opacity: .38; transition-delay: 0s; }
+/* the balls not in this step fade; their names and amounts stay readable */
+.is-step2 .al-ball-cell:not(.is-short) > :not(.al-ball-l), .is-step3 .al-ball-cell:not(.is-fed) > :not(.al-ball-l) { opacity: .38; transition-delay: 0s; }
 /* one move per caption, then still: a short one sinks a little, a fed one hops once */
 .al-ball { transition: transform var(--al-t) var(--al-ease); }
 .al-ball-cell { transition-property: transform, opacity; }

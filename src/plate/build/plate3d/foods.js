@@ -151,13 +151,35 @@ function heapBits(kit, look, sz, rand, max) {
   });
 }
 
+// the points that stick out furthest, in 48 directions: enough to know how far a piece reaches however it is turned
+const DIRS = Array.from({ length: 48 }, (_, i) => { const y = 1 - (2 * i + 1) / 48, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });
+function furthest(xyz) {
+  const best = DIRS.map(() => -Infinity), at = DIRS.map(() => 0);
+  for (let i = 0; i < xyz.length; i += 3) for (let d = 0; d < DIRS.length; d++) { const s = xyz[i] * DIRS[d][0] + xyz[i + 1] * DIRS[d][1] + xyz[i + 2] * DIRS[d][2]; if (s > best[d]) { best[d] = s; at[d] = i; } }
+  return [...new Set(at)].flatMap((i) => [xyz[i], xyz[i + 1], xyz[i + 2]]);
+}
+const tips = new WeakMap();   // per geometry, shared by every piece drawn with it
+function hullOf(obj) {
+  const all = [], v = new Vector3(), m = new Matrix4(), one = new Matrix4();
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    let t = tips.get(o.geometry);
+    if (!t) tips.set(o.geometry, t = furthest(o.geometry.attributes.position.array));
+    for (let j = 0; j < (o.isInstancedMesh ? o.count : 1); j++) {
+      m.copy(o.matrixWorld); if (o.isInstancedMesh) { o.getMatrixAt(j, one); m.multiply(one); }
+      for (let i = 0; i < t.length; i += 3) { v.set(t[i], t[i + 1], t[i + 2]).applyMatrix4(m); all.push(v.x, v.y, v.z); }
+    }
+  });
+  return Float32Array.from(furthest(all));
+}
+
 /** { bits, r, h }: the pieces of one food, at most `max` of them. Each piece is centred on its own middle. */
 export function buildBits(kit, look, grams, seed, china, max = 14) {
   const out = rawBits(kit, look, grams, seed, china, max), box = new Box3(), size = new Vector3();
   // ext: how far the drawn piece reaches sideways from its middle (what has to stay inside its section)
   out.bits = out.bits.slice(0, max);
   // (a piece that can tumble may come to rest on any side, so its longest side counts)
-  for (const b of out.bits) { b.obj.updateMatrixWorld(true); box.setFromObject(b.obj); box.getSize(size); b.ext = b.upright ? Math.hypot(size.x, size.z) / 2 * .96 : Math.max(size.x, size.y, size.z) / 2 * 1.08; }
+  for (const b of out.bits) { b.obj.updateMatrixWorld(true); box.setFromObject(b.obj); box.getSize(size); b.ext = b.upright ? Math.hypot(size.x, size.z) / 2 * .96 : Math.max(size.x, size.y, size.z) / 2 * 1.08; b.hull = hullOf(b.obj); }
   return out;
 }
 function rawBits(kit, look, grams, seed, china, max) {

@@ -1,0 +1,13 @@
+{
+  "slug": "deal-or-dinner",
+  "note": "Situation variants for arc.plan lines. arc.plan.0 (count last month's orders) and arc.plan.2 (pause a membership) carry no food-setting difference, so no variant. arc.plan.1 varies for dining_hall and shared_kitchen only: the 'in the house' dinner means something different in a hall or a shared kitchen. Other situations keep the default. Each default equals the article's own arc.plan text.",
+  "blocks": {
+    "arc.plan.1": {
+      "default": "Keep one 15-minute dinner in the house this week, like eggs and toast or dal-rice.",
+      "variants": {
+        "dining_hall": "Keep one 15-minute dinner in the house this week, like eggs and toast or dal-rice, if your hall serves it.",
+        "shared_kitchen": "Keep one 15-minute dinner in the kitchen you share this week, like eggs and toast or dal-rice."
+      }
+    }
+  }
+}

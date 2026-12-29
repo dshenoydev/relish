@@ -1,0 +1,84 @@
+/* Work with Diya: the three example scenes. Our own look (warm paper, no app's green bubbles or chrome).
+   Tokens only (--rl-*), phone first, nothing wider than 100%; motion is transform and opacity only. */
+.cd-wrap { display: grid; gap: 28px; margin: 28px 0; }
+.cd-scene { display: grid; gap: 10px; min-width: 0; }
+.cd-h { margin: 0; font: 700 1.1rem/1.25 var(--rl-sans, system-ui, sans-serif); color: var(--rl-ink, #1f3d2e); }
+.cd-label { margin: 0; font-size: .85rem; color: var(--rl-muted, #5b6b62); }
+.cd-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: .7rem;
+  border: 1px solid var(--rl-line, #c9d3cb); color: var(--rl-muted, #5b6b62); }
+
+.cd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cd-chip, .cd-btn { font: 600 .85rem/1.2 var(--rl-sans, system-ui, sans-serif); min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--rl-line, #b9c6bc); background: var(--rl-card, #fffdf7); color: var(--rl-ink, #1f3d2e); cursor: pointer; }
+.cd-chip[aria-pressed="true"], .cd-btn[aria-pressed="true"] { background: var(--rl-accent, #2f6b4f); color: #fff; border-color: transparent; }
+.cd-btn-quiet { border-style: dashed; }
+.cd-chip:focus-visible, .cd-btn:focus-visible, summary:focus-visible { outline: 3px solid var(--rl-focus, #c77d2a); outline-offset: 2px; }
+.cd-controls { display: flex; gap: 8px; }
+
+/* chat thread: a plain card with a header, our bubbles (client on paper, Diya in sage) */
+.cd-thread { border: 1px solid var(--rl-line, #d9d3c4); border-radius: var(--rl-radius, 14px); background: var(--rl-paper, #f6f1e4); overflow: hidden; }
+.cd-thread-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--rl-card, #fffdf7); border-bottom: 1px solid var(--rl-line, #d9d3c4); }
+.cd-thread-head b, .cd-thread-head small { display: block; }
+.cd-thread-head small { font-size: .75rem; color: var(--rl-muted, #5b6b62); }
+.cd-avatar { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--rl-accent-soft, #dfe9d9); color: var(--rl-ink, #1f3d2e); font-weight: 700; }
+.cd-msgs { list-style: none; margin: 0; padding: 12px; display: grid; gap: 8px; min-height: 180px; }
+.cd-msg { max-width: 84%; padding: 8px 10px 6px; border-radius: 12px; background: var(--rl-card, #fffdf7); border: 1px solid var(--rl-line, #d9d3c4);
+  animation: cd-in .3s ease-out both; }
+.cd-msg.is-diya { justify-self: end; background: var(--rl-accent-soft, #dfe9d9); border-color: transparent; }
+.cd-msg p { margin: 0; font-size: .95rem; line-height: 1.4; }
+.cd-meta { display: flex; justify-content: flex-end; gap: 4px; font-size: .7rem; color: var(--rl-muted, #5b6b62); }
+.cd-ticks { color: var(--rl-muted, #5b6b62); letter-spacing: -.1em; }
+.cd-ticks.is-read { color: var(--rl-accent, #2f6b4f); }
+.cd-fwd-label { display: block; font-size: .7rem; font-style: italic; color: var(--rl-muted, #5b6b62); margin-bottom: 2px; }
+.cd-photo { margin: 0 0 6px; }
+.cd-photo img { display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.cd-photo figcaption { font-size: .75rem; color: var(--rl-muted, #5b6b62); margin-top: 2px; }
+.cd-typing { padding: 10px 12px; }
+.cd-dots { display: inline-flex; gap: 4px; }
+.cd-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--rl-muted, #5b6b62); animation: cd-dot 1s infinite ease-in-out; }
+.cd-dots i:nth-child(2) { animation-delay: .15s; } .cd-dots i:nth-child(3) { animation-delay: .3s; }
+
+/* illustrated call: two tiles, a plate that slides into the client's tile, call bar */
+.cd-call { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 44px; aspect-ratio: 16 / 11; min-height: 200px;
+  border-radius: var(--rl-radius, 14px); background: #1f2b26; overflow: hidden; }
+.cd-tile { position: relative; border-radius: 10px; display: grid; place-items: center; background: #2d3d36; overflow: hidden; }
+.cd-silhouette { width: 46%; max-width: 110px; fill: #9fb5a8; }
+.cd-monogram { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--rl-accent-soft, #dfe9d9); color: var(--rl-ink, #1f3d2e); font: 700 1.4rem var(--rl-sans, system-ui, sans-serif); }
+.cd-name { position: absolute; left: 8px; bottom: 6px; font-size: .75rem; color: #f4f7f2; }
+.cd-tile-diya.is-speaking { box-shadow: inset 0 0 0 3px #8fd0a4; }
+.cd-tile-diya.is-speaking .cd-monogram { animation: cd-pulse 1s ease-in-out infinite; }
+.cd-plate { position: absolute; left: 50%; top: 42%; width: 56%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0;
+  transition: transform .6s ease-out, opacity .6s; }
+.cd-call.has-plate .cd-plate { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.cd-call-bar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 10px; }
+.cd-ctl { width: 22px; height: 22px; border-radius: 50%; background: #3e5249; }
+.cd-ctl.is-end { background: #c8553d; }
+.cd-caption { margin: 0; font: 600 .95rem/1.35 var(--rl-sans, system-ui, sans-serif); color: var(--rl-ink, #1f3d2e); min-height: 2.7em; }
+
+/* community channel: a plain list of posts, reactions stack under each message */
+.cd-channel { border: 1px solid var(--rl-line, #d9d3c4); border-radius: var(--rl-radius, 14px); background: var(--rl-card, #fffdf7); overflow: hidden; }
+.cd-channel-head { padding: 9px 12px; font-weight: 700; font-size: .9rem; border-bottom: 1px solid var(--rl-line, #d9d3c4); color: var(--rl-ink, #1f3d2e); }
+.cd-posts { list-style: none; margin: 0; padding: 10px 12px; display: grid; gap: 10px; min-height: 220px; }
+.cd-post { display: flex; gap: 10px; animation: cd-in .3s ease-out both; }
+.cd-post .cd-avatar { width: 28px; height: 28px; font-size: .8rem; }
+.cd-post b { font-size: .9rem; } .cd-post small { color: var(--rl-muted, #5b6b62); font-size: .72rem; }
+.cd-post p { margin: 2px 0 4px; font-size: .92rem; line-height: 1.4; }
+.cd-post.is-main { background: var(--rl-accent-soft, #dfe9d9); border-radius: 10px; padding: 8px; margin: -8px; }
+.cd-post.is-diya .cd-avatar { background: var(--rl-accent, #2f6b4f); color: #fff; }
+.cd-stack { display: inline-flex; gap: 2px; flex-wrap: wrap; }
+.cd-emoji { font-size: 1rem; line-height: 1; padding: 2px 4px; border-radius: 999px; background: var(--rl-paper, #f6f1e4); border: 1px solid var(--rl-line, #d9d3c4); }
+
+.cd-text { font-size: .9rem; color: var(--rl-ink, #1f3d2e); }
+.cd-text summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.cd-text ul, .cd-text ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.cd-kind { margin: 6px 0 0; color: var(--rl-muted, #5b6b62); }
+
+@keyframes cd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cd-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@keyframes cd-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+/* reduced motion: no timers run (the stepper shows the finished scene), and no movement at all */
+@media (prefers-reduced-motion: reduce) {
+  .cd-msg, .cd-post, .cd-dots i, .cd-tile-diya.is-speaking .cd-monogram { animation: none !important; }
+  .cd-plate { transition: none; }
+}

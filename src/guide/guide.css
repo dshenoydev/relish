@@ -31,6 +31,16 @@
 /* 3D candidates for the word (29 Dec): the letters are raised by stacked shadows; the dark steps are the gold mixed with ink */
 :root[data-aura-look="depth"]::highlight(gd-aura) { text-shadow: 0 1px 0 color-mix(in srgb, var(--gd-aura) 82%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 70%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 58%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 46%, var(--rl-ink)), 0 7px 10px var(--gd-aura-ink), 0 0 .5em var(--gd-aura); }
 :root[data-aura-look="emboss"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 55%, var(--rl-ink)), 0 2px 1px var(--gd-aura-ink), 0 0 .6em var(--gd-aura); }
+/* card: the highlighted passage is a raised card (a real cast shadow and a lit top edge), like the stack cards; the letters keep
+   their ink colour on it, so the words stay plain and readable */
+.gd-aura.is-card .gd-au-glow, .gd-aura.is-card .gd-au-shadow, .gd-aura.is-card .gd-au-sweep { display: none; }
+.gd-au-card { position: absolute; border-radius: 12px; background: color-mix(in srgb, var(--rl-paper) 94%, var(--gd-aura) 6%);
+  border: 1px solid color-mix(in srgb, var(--gd-aura) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(0, 0, 0, .10), 0 5px 10px -4px rgba(0, 0, 0, .26), 0 16px 24px -8px rgba(0, 0, 0, .30);
+  animation: gd-card-rise .42s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes gd-card-rise { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+:root[data-aura-look="card"]::highlight(gd-aura) { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .gd-au-card { animation: none; } }
 /* the slab look shows only its stepped letters: the soft glow and shadow layers would hide the steps */
 .gd-aura.is-slab .gd-au-glow, .gd-aura.is-slab .gd-au-shadow, .gd-aura.is-slab .gd-au-sweep { display: none; }
 :root[data-aura-look="slab"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 86%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 74%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 62%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 50%, var(--rl-ink)), 0 5px 0 color-mix(in srgb, var(--gd-aura) 40%, var(--rl-ink)), 0 8px 3px var(--gd-aura-ink); }

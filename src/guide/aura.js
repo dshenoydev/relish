@@ -9,7 +9,7 @@
 
 import { lineBoxes, clearMark } from "./mark.js";
 
-export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d", "slab"];   // slab: bolder, crisp 3D (30 Dec)   // depth, emboss, glow3d: 3D candidates (29 Dec)
+export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d", "slab", "card"];   // card: a raised card with a cast shadow (30 Dec)   // slab: bolder, crisp 3D (30 Dec)   // depth, emboss, glow3d: 3D candidates (29 Dec)
 export const DEFAULT_LOOK = "depth";   // picked 29 Dec from the 1280 px comparison (depth has real stacked steps; the others are flat glows at this size)
 const KEY = "relish.guide.aura";
 const CLASS = "gd-aura";
@@ -72,7 +72,8 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
       add("gd-au-shadow");
       add("gd-au-sweep", `animation-delay:${i * 140}ms`);
       add("gd-au-glow", "opacity:.5;");
-    } else add("gd-au-glow");   // halo and ink: one warm glow per line
+    } else if (look === "card") add("gd-au-card");   // the passage lifted off the page, as the stack cards are
+    else add("gd-au-glow");   // halo and ink: one warm glow per line
   });
 
   // ink: the motes drift off the first line, from near the touch point

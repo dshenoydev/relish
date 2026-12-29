@@ -126,6 +126,7 @@
     }
   ],
   "terms": {
+    "EMBL-EBI": "The European Bioinformatics Institute, the data arm of the European Molecular Biology Laboratory in Hinxton, UK. It runs Europe PMC, the open archive we searched, so its server errors stopped our fetches.",
     "periderm": "The protective outer jacket of a tuber or stem, made of cork-like layers that form under the first skin as the organ grows.",
     "epidermis": "The first outer layer of cells on a plant organ.",
     "hypodermis": "The layer of cells just under the epidermis.",
@@ -215,19 +216,19 @@
     "Heel anatomy (cells and vascular link at the stolon scar): not described in any source read.",
     "Stem end: the 2025 trial uses the term without restating its definition in the passage read. We take it to mean the end joined to the stolon, which is the usual meaning; not confirmed from the paper itself.",
     "USDA values (all six nutrients, skin and flesh): copied from the file potato.json (FDC 170034, 170033). The live USDA records were NOT READ in this unit and must be opened and checked before publication.",
-    "Fetches that returned an EMBL-EBI server error (500) and were not used: PMC11772324 (2025, starch granule morphogenesis in potato tubers) and PMC13283846 (2026, tuber skin texture genetics). Both are on the open-access list and should be retried later.",
-    "Searched and read, but no anatomy used: PMC11548462 (2024 wound healing, suberin biosynthesis) and PMC12197256 (2025 wound healing and sprout emergence)."
+    {"text": "Fetches that returned an EMBL-EBI server error (500) and were not used: {PMC11772324} (2025, starch granule morphogenesis in potato tubers) and {PMC13283846} (2026, tuber skin texture genetics). Both are on the open-access list and should be retried later.", "links": [{"id": "PMC11772324", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11772324/"}, {"id": "PMC13283846", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13283846/"}]},
+    {"text": "Searched and read, but no anatomy used: {PMC11548462} (2024 wound healing, suberin biosynthesis) and {PMC12197256} (2025 wound healing and sprout emergence).", "links": [{"id": "PMC11548462", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11548462/"}, {"id": "PMC12197256", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12197256/"}]}
   ],
   "ledger": [
     {
       "kind": "papers",
       "status": "read",
-      "note": "Europe PMC open-access searches on potato tuber periderm, cortex, vascular ring, eyes, stolon end and starch granules; passages from PMC12431376, PMC9415511, PMC13697010 and PMC10109208 read by keyword search (read depth PART). Links: https://pmc.ncbi.nlm.nih.gov/articles/PMC12431376/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC9415511/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC13697010/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10109208/"
+      "note": "Europe PMC open-access searches on potato tuber periderm, cortex, vascular ring, eyes, stolon end and starch granules; passages from {PMC12431376}, {PMC9415511}, {PMC13697010} and {PMC10109208} read by keyword search (read depth PART).", "links": [{"id": "PMC12431376", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12431376/"}, {"id": "PMC9415511", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9415511/"}, {"id": "PMC13697010", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13697010/"}, {"id": "PMC10109208", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10109208/"}]
     },
     {
       "kind": "papers",
       "status": "found, not opened",
-      "note": "PMC11772324 and PMC13283846: full-text fetch returned an EMBL-EBI server error (500). Not used."
+      "note": "{PMC11772324} and {PMC13283846}: full-text fetch returned an EMBL-EBI server error (500). Not used.", "links": [{"id": "PMC11772324", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11772324/"}, {"id": "PMC13283846", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13283846/"}]
     },
     { "kind": "preprints", "status": "not searched", "note": "" },
     { "kind": "theses", "status": "not searched", "note": "" },

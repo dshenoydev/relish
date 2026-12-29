@@ -1,0 +1,33 @@
+/* One action, one card: the sentence, its pictures and its buttons sit inside the same numbered item. */
+.arc-plan.is-go > ol > li { border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper); overflow: hidden; box-shadow: 0 2px 0 var(--rl-line); }
+.arc-plan.is-go > ol > li > .arc-step { border: 0; border-radius: 0; background: transparent; }
+.arc-plan.is-go > ol > li > .arc-step:hover { background: var(--rl-accent-soft); }
+.arc-plan.is-go > ol > li > .pic { margin: 0 14px 8px 52px; }
+.act-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 14px 12px 52px; }
+.act-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: var(--rl-bw) solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1.2 var(--rl-sans); cursor: pointer; }
+.act-btn:hover { border-color: var(--rl-accent); color: var(--rl-accent); }
+.act-btn:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.act-note { font: 600 13.5px/1.4 var(--rl-sans); color: var(--rl-accent); }
+@media (max-width: 480px) { .arc-plan.is-go > ol > li > .pic { margin-left: 14px; } .act-bar { padding-left: 14px; } }
+.act-btn.is-main { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.act-btn.is-main:hover { color: var(--rl-accent-ink); filter: brightness(1.08); }
+.act-btn[aria-pressed="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.act-btn:disabled { opacity: .5; cursor: default; }
+.act-panel { display: grid; gap: 10px; margin: 0; padding: 12px 14px 14px; border-top: 1px solid var(--rl-line); background: var(--rl-card); }
+.act-panel.act-note { display: block; }
+.act-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.act-day { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 14px/1.3 var(--rl-sans); }
+.act-day select { min-height: 40px; padding: 0 8px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); font: 400 16px/1.2 var(--rl-sans); }
+.arc-plan .act-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.arc-plan .act-items li { display: grid; gap: 2px; padding: 8px 10px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper); box-shadow: none; font: 400 13.5px/1.45 var(--rl-sans); counter-increment: none; }
+.act-items b { display: block; font-size: 15.5px; }
+.act-items b::first-letter { text-transform: uppercase; }
+.act-panel .act-note { margin: 0; font-size: 13.5px; }
+.act-items span { color: var(--rl-muted); }
+.act-items em { font-style: normal; font-weight: 700; }
+.act-avoid { display: flex; gap: 6px; align-items: center; margin: 0; font: 400 15px/1.4 var(--rl-sans); }
+.act-warn { margin: 0; padding: 10px 12px; border: 2px solid var(--rl-low); border-radius: var(--rl-radius-sm); font: 400 14.5px/1.45 var(--rl-sans); }
+.act-alt { margin: 0; font: 400 14.5px/1.45 var(--rl-sans); }
+/* a recipe's own method inside an action is lettered: the action block has one set of numbers */
+.arc-plan .act-cook .go-method { list-style: lower-alpha; padding-left: 1.4em; display: grid; gap: 6px; }
+.arc-plan .act-cook li::marker { color: var(--rl-muted); }

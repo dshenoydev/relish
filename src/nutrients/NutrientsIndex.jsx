@@ -20,7 +20,7 @@ export function NutrientCard({ n }) {
     <Link to={`/nutrients/${n.id}`} className="rl-card np-card">
       <span className="np-glyph" aria-hidden="true">{glyph(n)}</span>
       <span className="np-card-text">
-        <h3>{n.name}</h3>
+        <h3 data-no-gloss>{n.name}</h3>
         <p>{w(n.line)}</p>
         {!out && <span className="np-sched">Scheduled · {fmtDate(n.release)}</span>}
       </span>

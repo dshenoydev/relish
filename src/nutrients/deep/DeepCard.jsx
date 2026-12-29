@@ -135,7 +135,7 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} refs={r.refs} /> <i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} />{page && page.id !== card.id && canSee(page.id) && <><br /><Link to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></>}</li>; })}</ul>
+            <ul className="dc-list">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} refs={r.refs} /> <i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} />{page && page.id !== card.id && canSee(page.id) && <><br /><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></>}</li>; })}</ul>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (

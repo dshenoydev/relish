@@ -8,6 +8,7 @@ import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import SafetyNet from './ui/SafetyNet';
 import { SourceHost } from './sources/SourceButton.jsx';
+import NutrientSheets from './sheet/NutrientSheets.jsx';
 import Calm from './calm/Calm.jsx';
 import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
@@ -77,6 +78,7 @@ export default function App() {
     <SafetyNet at={pathname}>
     {/* every known word on every page opens its card, at every mention (src/glossary/engine.js) */}
     <Suspense fallback={null}><TermHost /></Suspense>
+    <NutrientSheets />
     <SourceHost />
     <Motion />
     <Calm />

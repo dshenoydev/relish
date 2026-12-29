@@ -248,8 +248,11 @@ function Sources({ refs }) {
   );
 }
 
-export default function NutrientPage() {
-  const { id } = useParams();
+// sheetId: the same page inside a pop-up (src/sheet/NutrientSheets.jsx): no top bar, footer, intro or title change
+export default function NutrientPage({ sheetId }) {
+  const { id: routeId } = useParams();
+  const id = sheetId || routeId;
+  const bar = sheetId ? null : <TopBar here="/nutrients" />, foot = sheetId ? null : <SiteFooter />;
   const meta = META.get(id);
   const [n, setN] = useState(null), [ref, setRef] = useState(false);
   const [pcts, setPcts] = useState({});
@@ -260,14 +263,14 @@ export default function NutrientPage() {
     if (meta) Promise.all([loadNutrient(id), PCTS[`./pct/${id}.json`]?.() || {}]).then(([d, p]) => { if (on) { setPcts(p); setN(d); } });
     return () => { on = false; };
   }, [id]);
-  useEffect(() => { document.title = `${meta ? meta.name : "Nutrient"} · Relish`; }, [meta]);
+  useEffect(() => { if (!sheetId) document.title = `${meta ? meta.name : "Nutrient"} · Relish`; }, [meta, sheetId]);
 
   if (!meta) {
     return (
       <div className="rl-page np-page">
-        <TopBar here="/nutrients" />
+        {bar}
         <PageHead keepLede icon="leaf" kicker="Nutrients" title="We don't have that one" lede={<>Try the <Link to="/nutrients">list of nutrients</Link>.</>} />
-        <SiteFooter />
+        {foot}
       </div>
     );
   }
@@ -276,18 +279,18 @@ export default function NutrientPage() {
   if (!out && !PREVIEW) {
     return (
       <div className="rl-page np-page">
-        <TopBar here="/nutrients" />
+        {bar}
         <PageHead keepLede icon="leaf" kicker={meta.classLabel} title={meta.name}
           lede={{ real: `This article comes out on ${fmtDate(meta.release)}.`, cozy: `This one's still in the oven: it comes out on ${fmtDate(meta.release)}.` }} />
         <main className="rl-narrow"><p><Link className="rl-btn is-ghost" to="/nutrients"><W real="All nutrients" cozy="See the ones that are out" /></Link></p></main>
-        <SiteFooter />
+        {foot}
       </div>
     );
   }
 
   return (
     <div className="rl-page np-page">
-      <TopBar here="/nutrients" />
+      {bar}
       <PageHead keepLede icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
         title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
         {!out && <p className="np-sched">Scheduled · {fmtDate(meta.release)}</p>}
@@ -297,7 +300,7 @@ export default function NutrientPage() {
         {n ? (
           <GlossaryScope resetKey={id}>
           <PctRecords.Provider value={pcts}>
-            <TabIntro key={n.id} n={n} />
+            {!sheetId && <TabIntro key={n.id} n={n} />}
             <Layers n={n} />
             <Deep3 id={id} />
             <div className="np-folds">
@@ -314,7 +317,7 @@ export default function NutrientPage() {
           </GlossaryScope>
         ) : <div className="np-skeleton" />}
       </main>
-      <SiteFooter />
+      {foot}
     </div>
   );
 }

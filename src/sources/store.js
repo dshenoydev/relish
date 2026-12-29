@@ -28,8 +28,8 @@ let current = null; // { src: {url, title, authors?, year?, venue?, read?}, rest
 const subs = new Set();
 export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export const getOpen = () => current;
-export function openSource(src, rest, opener, quotes) {
-  current = { src, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener,
+export function openSource(src, rest, opener, quotes, figure) {
+  current = { src, figure, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener,
     quotes: (quotes || []).map((q) => (typeof q === "string" ? { quote: q } : q)).filter((q) => q?.quote) };
   subs.forEach((f) => f());
 }

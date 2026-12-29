@@ -12,8 +12,10 @@ const FDA = { title: "Bad Bug Book, 2nd edition: Phytohaemagglutinin (U.S. Food 
 export default function CookPanel({ id, url }) {
   const data = useGoData();
   const [n, setN] = useState(4);
+  const [picked, setPicked] = useState(null);
   if (!data) return <p className="act-panel act-note">Opening the recipe…</p>;
-  const r = data.recipes.find((x) => x.id === id);
+  const all = [].concat(id).map((k) => data.recipes.find((x) => x.id === k)).filter(Boolean);
+  const r = all.find((x) => x.id === picked) || all[0];
   if (!r) return <p className="act-panel act-note" role="status">The recipe could not load. Check the connection and try again.</p>;
   // counts written inside an ingredient's name, "eggs (2)" or "(20 g in the dough)", scale with the grams
   const scaleName = (a) => a.replace(/\([^)]*\)/g, (p) => p.replace(/\d+(\.\d+)?/g, (d) => Math.round(d * n * 10) / 10));
@@ -22,6 +24,11 @@ export default function CookPanel({ id, url }) {
   const rajma = r.ing.some(([a]) => RAW_BEAN.test(a) && !/canned|tinned/i.test(a));
   return (
     <div className="act-panel act-cook">
+      {all.length > 1 && (
+        <div className="act-row" role="group" aria-label="Which dish?">
+          {all.map((x) => <button key={x.id} type="button" className="act-btn" aria-pressed={x.id === r.id} onClick={() => setPicked(x.id)}>{x.name}</button>)}
+        </div>
+      )}
       <div className="act-row" role="group" aria-label="How many servings?">
         <span className="act-day">Servings</span>
         {POTS.map((p) => <button key={p} type="button" className="act-btn" aria-pressed={p === n} onClick={() => setN(p)}>{p}</button>)}

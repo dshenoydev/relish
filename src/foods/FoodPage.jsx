@@ -5,13 +5,14 @@
 //   part panel      what the selected part is, and its richest nutrients per 100 g (or "not measured separately")
 //   folds           The parts · Where the nutrients are (a bar chart per nutrient, both worlds) · Sources
 // Every number comes from src/foods/data/<id>.json, which scripts/foods/check-anatomy.mjs traces to USDA FDC rows.
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, useWords } from "../ui/world.jsx";
 import { FOODS, getFood, fmt, dataRows, highlights, placePills } from "./lib.js";
+import { Life, hasLife } from "./life/index.js";
 import "./foods.css";
 
 const STATUS = {
@@ -201,6 +202,7 @@ function FoodView({ id }) {
           </div>
         </div>
       </div>
+      {hasLife(food.id) && <Suspense fallback={null}><Life id={food.id} /></Suspense>}
       <nav className="rl-wrap fd-more" data-group="more-foods" aria-label="More foods">
         <span className="fd-more-k"><W real="More food anatomy:" cozy="Cut open another:" /></span>
         {others.map((f) => <Link key={f.id} to={`/foods/${f.id}`}>{w(f.name)}</Link>)}

@@ -38,11 +38,13 @@ function Term({ t, plain }) {
   return (<><button type="button" className="cf-term" aria-expanded={open} onClick={() => setOpen(!open)}>{t}</button>{open && <span className="cf-plain" role="note"> {plain} </span>}</>);
 }
 
+const TOPICS = [["protein", "Protein, dal and leucine"], ["vitd", "Vitamin D and sunlight"], ["desk", "Desk work, sunlight and cooking time"], ["b12", "Vitamin B12 without meat"], ["iron", "Iron and what blocks it"], ["micros", "Calcium, zinc, omega-3 and the rest"], ["fillers", "Foods and cuisines that fill the gaps"], ["cooking", "What cooking does"], ["cost", "Cost and where to shop"], ["region", "Not one diet: regions and communities"], ["guide", "What official guidelines say"], ["audit", "Checking popular claims"]];
+const ALWAYS_TOPICS = ["protein", "audit", "region", "cost", "cooking", "guide", "desk"];
 const VERDICT = { supported: "The sources support this", mixed: "The sources are mixed", "not supported": "Not supported by the sources we read" };
 function GapCard({ c }) {
   return (
     <details className={"cf-card v-" + String(c.verdict).replace(" ", "-")}>
-      <summary><span className="cf-vd">{VERDICT[c.verdict] || c.verdict}</span> <b>{c.title}</b></summary>
+      <summary><span className="cf-vd">{VERDICT[c.verdict] || c.verdict}</span> <b>{c.title}</b>{c.lead && <span className="cf-vd"> lead only</span>}</summary>
       <p className="cf-tend">{c.tendency}</p>
       <p className="cf-pop"><b>Who was measured:</b> {c.population}{c.number ? <> · <b>{c.number}</b></> : null}</p>
       {c.food_link && <p className="cf-food"><b>In food terms:</b> {c.food_link}</p>}
@@ -59,7 +61,9 @@ function Why({ month, prefs }) {
   const cov = useMemo(() => coverage(month), [month]);
   const groups = useMemo(() => prepGroups(month), [month]);
   const thin = COVER_KEYS.filter((k) => cov[k].level === "thin");
-  const cards = (GAPS.cards || []).filter((c) => (c.nutrients || []).some((n) => thin.includes(n)) || c.always);
+  const shown = (GAPS.cards || []).filter((c) => c.always || ALWAYS_TOPICS.includes(c.topic) || (c.nutrients || []).some((n) => thin.includes(n)));
+  const topicGroups = TOPICS.map(([id, label]) => [id, label, shown.filter((c) => c.topic === id)]).filter((g) => g[2].length);
+  const cards = shown;
   return (
     <div className="cf-why">
       <details open><summary><b>Cooked together</b>: {prepLine(month)}</summary>
@@ -78,7 +82,8 @@ function Why({ month, prefs }) {
       </details>
       <details><summary><b>What diets like this tend to run short of</b>, and the evidence ({cards.length})</summary>
         <p className="sm-small">These are tendencies in named groups of people in published studies, not statements about every South Asian person, and not advice for you. Where the sources do not support a popular claim, the card says so. For tests or supplements, talk to a clinician.</p>
-        {cards.length ? cards.map((c) => <GapCard key={c.id} c={c} />) : <p className="sm-small">No sourced cards for this month's thin spots yet.</p>}
+        {topicGroups.map(([id, label, cs]) => (<details key={id} className="cf-group"><summary>{label} <span className="cf-ct">{cs.length}</span></summary>{cs.map((c) => <GapCard key={c.id} c={c} />)}</details>))}
+        {!topicGroups.length && <p className="sm-small">No sourced cards for this month's thin spots yet.</p>}
       </details>
     </div>
   );

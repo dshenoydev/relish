@@ -29,7 +29,7 @@ export function span(ch, camera) {
   let lo = Infinity, hi = -Infinity;
   ch.group.updateMatrixWorld(true);
   ch.model.traverseVisible((o) => {
-    if (!o.isSkinnedMesh) return;
+    if (!o.isSkinnedMesh || o.userData.outline) return;
     for (const { bone, box } of boxes(o)) {
       for (let c = 0; c < 8; c++) {
         v.set(c & 1 ? box.max.x : box.min.x, c & 2 ? box.max.y : box.min.y, c & 4 ? box.max.z : box.min.z).applyMatrix4(bone.matrixWorld).project(camera);

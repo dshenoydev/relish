@@ -1,14 +1,9 @@
 // The guide as a real 3D model: loads a body built by scripts/guide/three/build.mjs, gives it its look and lights, and
 // turns a "pose" (see acts.js) into bone turns, morph weights and lids. Nothing here touches the page.
-import { CanvasTexture, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Skeleton } from "three";
+import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Skeleton, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-
-/** Three looks. "clay" is the default; "voxel" is the old sprite's cousin (see voxel.js). */
-export const STYLES = {
-  clay: { rough: 0.78, rim: 0.55, sheen: 0.22 },
-  gloss: { rough: 0.3, rim: 0.3, sheen: 0 },
-};
+import { toon, inkOf, addOutline } from "./toon.js";
 
 const cache = new Map();
 /** <body>.glb, or <body>-<costume>.glb (scripts/guide/three/split.mjs). A failed download is asked for again next time. */
@@ -32,47 +27,49 @@ export function dress(ch, costume, gltf) {
   if (!gltf || ch.extras[name]) return;
   const from = gltf.scene.getObjectByName(name), skin = ch.model.getObjectByName("skin");
   const mesh = from.clone(false);                  // shares the geometry with every other wearer
+  mesh.name = name;
   mesh.bind(new Skeleton(from.skeleton.bones.map((b) => ch.bones[b.name]), from.skeleton.boneInverses), from.bindMatrix);
-  mesh.material = skin.material;
+  mesh.material = toon("cloth");
   mesh.frustumCulled = false;
   skin.parent.add(mesh);
+  addOutline(mesh, ch.ink);
   ch.extras[name] = mesh;
   setCostume(ch, ch.costume);
 }
 
-/** A soft light round the edge: what makes a small figure read against cream paper. */
-function softEdge(material, rim, sheen) {
-  material.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `
-      float gdEdge = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
-      outgoingLight += diffuseColor.rgb * pow(gdEdge, 2.2) * ${rim.toFixed(2)};
-      outgoingLight += vec3(1.0, 0.93, 0.78) * pow(gdEdge, 4.0) * ${sheen.toFixed(2)};
-      #include <opaque_fragment>`);
-  };
-  material.customProgramCacheKey = () => `gd-edge-${rim}-${sheen}`;
-  return material;
-}
-
 export function addLights(scene) {
+  // the toon materials (toon.js) carry their own light; these are for the letters of the letter tricks (letter3d.js)
   scene.add(new HemisphereLight(0xfffdf6, 0xc3b083, 2.0));
   const key = new DirectionalLight(0xfff2da, 1.75); key.position.set(-2.4, 3.2, 3.4); scene.add(key);
   const back = new DirectionalLight(0xdfeaff, 0.9); back.position.set(3, 2, -2.5); scene.add(back);
 }
 
+/** one soft ground shadow */
 function shadowTexture() {
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
-  r.addColorStop(0, "rgba(40,30,10,.34)"); r.addColorStop(1, "rgba(40,30,10,0)");
+  r.addColorStop(0, "rgba(70,45,10,.36)"); r.addColorStop(0.55, "rgba(70,45,10,.22)"); r.addColorStop(1, "rgba(70,45,10,0)");
   g.fillStyle = r; g.fillRect(0, 0, 64, 64);
   return new CanvasTexture(c);
 }
 
+// A squash or stretch of the body must not pull its arms long or flat: each shoulder still rides on the body, but what
+// hangs from it undoes the body's scale.
+const unscale = new Matrix4(), nowhere = new Vector3();
+function rigidUnderScale(bone) {
+  bone.updateMatrix = function () {
+    const s = this.parent.scale;
+    this.matrix.compose(nowhere, this.quaternion, this.scale).premultiply(unscale.makeScale(1 / s.x, 1 / s.y, 1 / s.z)).setPosition(this.position);
+    this.matrixWorldNeedsUpdate = true;
+  };
+}
+
 /** Build one character from a loaded file. Several can share a file (the geometry is shared, the bones are not). */
-export function makeCharacter(gltf, style = "clay") {
-  const st = STYLES[style] || STYLES.clay;
+export function makeCharacter(gltf) {
   const model = gltf.scene;
   const bones = {}, rest = {};
   let mouth = null;
+  const outlined = [];
   const extras = {};                        // the stalk or curls a hat hides (topbit), and costumes (c_<name>) once worn
   model.traverse((o) => {
     if (o.name === "topbit" || o.name.startsWith("c_")) { extras[o.name] = o; o.visible = !o.name.startsWith("c_"); }
@@ -80,17 +77,20 @@ export function makeCharacter(gltf, style = "clay") {
     if (!o.isMesh) return;
     o.frustumCulled = false;
     const name = o.material?.name;
-    if (name === "eye") o.material = new MeshStandardMaterial({ name, vertexColors: true, roughness: 0.16, metalness: 0 });
-    else if (name === "mouth") { o.material = new MeshStandardMaterial({ name, vertexColors: true, roughness: 0.6, side: DoubleSide }); mouth = o; }
-    // both sides: the thin parts of a costume (book pages) are flat sheets, some built facing away (costumes_b.py _slab)
-    else if (name === "skin") o.material = softEdge(new MeshStandardMaterial({ name, vertexColors: true, roughness: st.rough, metalness: 0, side: DoubleSide }), st.rim, st.sheen);
+    if (name === "mouth") mouth = o;
+    if (name === "skin") outlined.push(o);
+    if (name === "eye" || name === "mouth" || name === "skin") o.material = toon(name);
   });
+  const ink = inkOf(model.getObjectByName("skin"));
+  for (const o of outlined) addOutline(o, ink);
+  for (const n of ["arm_L", "arm_R"]) if (bones[n]) rigidUnderScale(bones[n]);
   const group = new Group(); group.add(model);
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, 0.015, 0.05); group.add(shadow);
-  return { group, model, bones, rest, mouth, shadow, extras };
+  return { group, model, bones, rest, mouth, shadow, extras, ink };
 }
 
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const HATS = ["climbing", "cricket", "swimming", "music", "gardening"];
 /** Show the costume if it has arrived; until then (or if it never does) the plain body, stalk and all. */
 export function setCostume(ch, costume = "none") {
@@ -125,12 +125,20 @@ export function applyPose(ch, pose) {
     b.position.set(r.p.x + v[3], r.p.y + v[4], r.p.z + v[5]);
     b.scale.set(r.s.x * v[6], r.s.y * v[7], r.s.z * v[8]);
   }
+  // however hard the landing, the body stays inside its picture
+  const body = bones.body;
+  if (body) body.scale.set(clamp(body.scale.x, 0.87, 1.15), clamp(body.scale.y, 0.82, 1.18), clamp(body.scale.z, 0.87, 1.15));
+  // the shadow stays on the ground under it, smaller and fainter the higher it goes
+  const root = pose.bones.root, high = clamp(root ? root[4] : 0, 0, 0.8);
+  ch.shadow.position.x = root ? root[3] : 0;
+  ch.shadow.scale.setScalar(1 - high * 0.55);
+  ch.shadow.material.opacity = 1 - high * 0.9;
   keepLevel(ch);
   const f = pose.face;
   for (const [S, s] of [["L", -1], ["R", 1]]) {
     // pupils slide over the white; upper lid turns down, lower lid turns up, both about the eye's centre
     const pu = bones["pupil_" + S];
-    if (pu) pu.position.set(rest["pupil_" + S].p.x + f.lookX * 0.032, rest["pupil_" + S].p.y + f.lookY * 0.032, rest["pupil_" + S].p.z + (Math.abs(f.lookX) + Math.abs(f.lookY)) * 0.013);
+    if (pu) pu.position.set(rest["pupil_" + S].p.x + f.lookX * 0.042, rest["pupil_" + S].p.y + f.lookY * 0.04, rest["pupil_" + S].p.z + (Math.abs(f.lookX) + Math.abs(f.lookY)) * 0.017);
     const wink = S === "R" ? f.wink : 0;
     const top = bones["lidT_" + S], low = bones["lidB_" + S];
     if (top) top.rotation.x = -0.66 + Math.max(f.lid, wink) * 1.3;

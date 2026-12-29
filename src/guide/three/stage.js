@@ -8,6 +8,7 @@ import { animator, touchWeight, TOUCH_END } from "./acts.js";
 import { cellCamera, VIEW } from "./frame.js";
 import { tooSlow } from "./support.js";
 import { span } from "./inside.js";
+import { outlineFor } from "./toon.js";
 
 let shared = null;
 const EDGE = 2;             // css px the body keeps from either side of the screen
@@ -165,6 +166,7 @@ function create() {
       rect = { w: Math.max(1, Math.round(wide)), h: Math.max(1, Math.round(box.h)) };
       clipped = wide < box.w;
       cell = { ...cell, ...c };
+      outlineFor(cell.size);
       if (changed) {
         const big = rect.w * rect.h > 180000;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, big ? 1.5 : 2));

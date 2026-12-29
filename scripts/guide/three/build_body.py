@@ -29,7 +29,7 @@ def smooth(e0, e1, x):
 # ------------------------------------------------------------------ the body's shape and paint (per body)
 CARDAMOM = dict(
     cz=1.06, hz=0.86, rx=0.66, ry=0.60,
-    skin=lin("#a6cc5c"), light=lin("#cde48e"), dark=lin("#80a641"), deep=lin("#4f6d26"), tip=lin("#b39a62"),
+    skin=lin("#a6cc5c"), light=lin("#cde48e"), dark=lin("#668c2e"), deep=lin("#3f5a1c"), tip=lin("#b39a62"),
     blush=lin("#ee8f78"), brow=lin("#48621f"), limb=lin("#86aa48"), foot=lin("#6f8f3c"), lid=lin("#9cc055"),
 )
 # a rolled quill of bark: a soft-cornered cylinder with two scrolls on top and the seam where the edges curl in
@@ -40,7 +40,8 @@ CINNAMON = dict(
 )
 P = {"cardamom": CARDAMOM, "cinnamon": CINNAMON}.get(BODY)     # every other body brings P in bodies/<body>.py
 QUILL = BODY == "cinnamon"
-EYE_X, EYE_Z, EYE_R = 0.215, 1.24, 0.175
+K = 1.15                       # how much bigger than the first soft bodies the eyes are
+EYE_X, EYE_Z, EYE_R = 0.228, 1.25, 0.175 * K
 MOUTH_Z = 0.965
 
 def radius(theta, t):
@@ -56,7 +57,7 @@ def radius(theta, t):
     base *= 1 - 0.17 * max(t, 0) ** 1.6                      # narrows to a point at the top
     lobe = 1 + 0.038 * math.cos(3 * theta) * (1 - 0.5 * abs(t))  # three lobes, one faces the reader
     face = math.exp(-((theta / 0.85) ** 2)) * math.exp(-(((t - 0.05) / 0.5) ** 2))
-    ridge = (abs(math.sin(9 * theta)) ** 0.35 - 0.8) * 0.020 * (1 - 0.85 * face)
+    ridge = (abs(math.sin(9 * theta)) ** 0.35 - 0.8) * 0.030 * (1 - 0.85 * face)
     suture = -0.030 * math.exp(-(((math.cos(3 * theta) + 1) / 0.12) ** 2))
     return base * (lobe + ridge + suture)
 
@@ -96,7 +97,7 @@ def skin_colour(theta, t, p):
     groove = abs(math.sin(9 * theta))
     face = math.exp(-((theta / 0.8) ** 2)) * math.exp(-(((t - 0.0) / 0.55) ** 2))
     c = mix(c, P["dark"], (1 - smooth(0.0, 0.55, groove)) * 0.75 * (1 - 0.8 * face))
-    c = mix(c, P["deep"], math.exp(-(((math.cos(3 * theta) + 1) / 0.12) ** 2)) * 0.8)
+    c = mix(c, P["deep"], math.exp(-(((math.cos(3 * theta) + 1) / 0.16) ** 2)) * 0.95)
     c = mix(c, P["light"], face * 0.75)
     c = mix(c, P["dark"], smooth(-0.35, -1.0, t) * 0.7)        # weight at the bottom
     c = mix(c, P["light"], math.exp(-(((t - 0.62) / 0.22) ** 2)) * math.exp(-(((theta + 0.7) / 0.5) ** 2)) * 0.5)
@@ -150,7 +151,7 @@ def ellipsoid(name, center, r, colour, weight, seg=16, ring=10, kind="skin", rot
             cols.append(colour(v) if callable(colour) else colour)
     return make(name, verts, grid_faces(ring + 1, seg, True), cols, [weight] * len(verts), kind)
 
-def tube(name, pts, radii, colour, weights, seg=10, caps=True, N=14):
+def tube(name, pts, radii, colour, weights, seg=10, caps=True, N=14, kind="skin"):
     """A tube along pts (catmull-rom), radius and bone weights by the fraction along it."""
     def cr(t):
         n = len(pts) - 1
@@ -175,7 +176,7 @@ def tube(name, pts, radii, colour, weights, seg=10, caps=True, N=14):
     faces = grid_faces(N + 1, seg, True)
     if caps:
         faces.append(tuple(range(seg))[::-1]); faces.append(tuple(range(N * seg, (N + 1) * seg)))
-    return make(name, verts, faces, cols, grp)
+    return make(name, verts, faces, cols, grp, kind)
 
 # ------------------------------------------------------------------ the pod
 def body_weights(z):
@@ -201,8 +202,8 @@ def pod():
 # comes up out of the face as it shuts.
 eyes = {}
 lid_pivot = {}
-EYE_W = 0.165                  # half width of the white
-EYE_H = 0.175                  # half height
+EYE_W = 0.165 * K              # half width of the white
+EYE_H = 0.175 * K              # half height
 LID_W = dict(T=0.4, B=0.3)
 # per lid bone: the angle it is drawn at, how far back its pivot is, the pivot's lift
 LID = dict(T=(-0.66 + 1.30, 0.82, -0.47), B=(0.98 - 0.92, 1.50, 0.058))
@@ -256,7 +257,7 @@ def face():
         # a fine soft rim, so a flat eye still has an edge on a pale face
         ring = [Vector((x + math.cos(a) * EYE_W, eye_y(math.cos(a) * EYE_W, math.sin(a) * EYE_H) + 0.002, EYE_Z + math.sin(a) * EYE_H))
                 for a in (2 * math.pi * j / 32 for j in range(33))]
-        tube("eyerim" + S, ring, lambda t: 0.007, mix(P["lid"], P["deep"], 0.55), lambda t: {"body": 1}, 6, False, N=32)
+        tube("eyerim" + S, ring, lambda t: 0.013, mix(P["deep"], (0.01, 0.006, 0.003), 0.55), lambda t: {"body": 1}, 6, False, N=32, kind="eye")
         # iris and pupil: discs just above the white; they slide with the pupil bone
         def dome(name, dx, dz, r, lift, colour):
             verts, cols = [], []
@@ -269,17 +270,17 @@ def face():
                     verts.append(Vector((x + ux, eye_y(ux, uz) - lift * (1.0 - 0.3 * q * q), EYE_Z + uz)))
                     cols.append(colour(q, a) if callable(colour) else colour)
             make(name, verts, grid_faces(n + 1, m, True), cols, [{"pupil_" + S: 1}] * len(verts), "eye")
-        inx = -s * 0.012
-        dome("iris" + S, inx, -0.008, 0.108, 0.007, lambda q, a: mix(lin("#2a1608"), lin("#8a5522"), max(0, -math.sin(a)) * smooth(0.45, 0.85, q)))
-        dome("pupil" + S, inx, -0.004, 0.068, 0.010, lin("#0d0704"))
-        dome("glint" + S, inx - 0.036, 0.040, 0.034, 0.013, (1, 1, 1))
-        dome("glint2" + S, inx + 0.040, -0.046, 0.015, 0.013, (1, 1, 1))
+        inx = -s * 0.020
+        dome("iris" + S, inx, -0.010, 0.142, 0.007, lambda q, a: mix(lin("#1c0f06"), lin("#8a5522"), max(0, -math.sin(a)) * smooth(0.6, 0.9, q)))
+        dome("pupil" + S, inx, -0.004, 0.108, 0.010, lin("#0d0704"))
+        dome("glint" + S, inx - 0.046, 0.052, 0.047, 0.013, (1, 1, 1))
+        dome("glint2" + S, inx + 0.050, -0.062, 0.021, 0.013, (1, 1, 1))
         # ---- lids
         def place(name, dx, dz, off):
             """the rest point for something that shows at (dx, dz), off in front of the face, with the lid at its angle"""
             p, A, w = lid_pivot[name], LID[name[3]][0], LID_W[name[3]]
             # on a face that swells above the eye the lid rides further out, so it stays over the eye as it slides
-            over = min(front_y(x + dx, EYE_Z + min(dz + k, max(dz, 0.22))) for k in (0.0, 0.06, 0.12, 0.18, 0.24))
+            over = min(front_y(x + dx, EYE_Z + min(dz + k, max(dz, 0.25))) for k in (0.0, 0.06, 0.12, 0.18, 0.24))
             t = Vector((x + dx, over - off, EYE_Z + dz))
             f, u = p.y - t.y, t.z - p.z
             c, sn = 1 - w + w * math.cos(A), w * math.sin(A)
@@ -313,27 +314,27 @@ def face():
             tube(mesh, path, lambda t: thick * (0.35 + 0.65 * math.sin(math.pi * min(max(t, 0.07), 0.93))), colour,
                  lambda t: {name: LID_W[name[3]], "body": 1 - LID_W[name[3]]}, 8, N=24)
         round_ = lambda u: math.sqrt(max(0.0, 1 - min(1.0, u * u)))
-        top = lambda u: 0.205 * round_(u)
-        low = lambda u: -0.205 * round_(u)
-        arch = lambda u: -0.078 + 0.066 * (1 - u * u)          # the shut eye: a happy upward curve
+        top = lambda u: 0.205 * K * round_(u)
+        low = lambda u: -0.205 * K * round_(u)
+        arch = lambda u: K * (-0.078 + 0.066 * (1 - u * u))          # the shut eye: a happy upward curve
         T = "lidT_" + S
         lid(T, 0.047, top, low, lambda u, v, dz: max(0.45 * (1 - smooth(0.0, 0.09, v)) * round_(u * 0.8),
                                                     0.07 * math.exp(-((dz - arch(u) + 0.035) / 0.035) ** 2) * round_(u)))
         us = [k / 5 - 1 for k in range(11)]
-        line("lash" + S, T, 0.053, [(u * 0.130, arch(u)) for u in us], 0.0190, P["brow"])
-        line("flick" + S, T, 0.051, [(s * 0.124, arch(1) + 0.008), (s * 0.150, arch(1) - 0.006), (s * 0.172, arch(1) - 0.010)], 0.011, P["brow"])
+        line("lash" + S, T, 0.053, [(u * 0.130 * K, arch(u)) for u in us], 0.0230, P["brow"])
+        line("flick" + S, T, 0.051, [(s * 0.124 * K, arch(1) + 0.008), (s * 0.150 * K, arch(1) - 0.006), (s * 0.172 * K, arch(1) - 0.010)], 0.013, P["brow"])
         # lower lid: rises into a happy squint
-        upper = lambda u: max(under(u), -0.105 + 0.060 * (1 - u * u))
-        under = lambda u: -0.205 * round_(u)
+        upper = lambda u: max(under(u), K * (-0.105 + 0.060 * (1 - u * u)))
+        under = lambda u: -0.205 * K * round_(u)
         B = "lidB_" + S
         lid(B, 0.040, upper, under, lambda u, v, dz: 0.40 * smooth(0.88, 1.0, v) * round_(u * 0.8))
         # brow: a soft arc
-        bz = EYE_Z + EYE_R + 0.075
-        pts = [Vector((x + u * 0.11, front_y(x + u * 0.11, bz) - 0.040, bz + 0.028 * (1 - u * u) - 0.008 * s * u)) for u in (-1, -0.5, 0, 0.5, 1)]
-        tube("brow" + S, pts, lambda t: 0.012 + 0.016 * math.sin(math.pi * min(max(t, 0.04), 0.96)), P["brow"], lambda t, S=S: {"brow_" + S: 1}, 8)
+        bz = EYE_Z + EYE_R + 0.072
+        pts = [Vector((x + u * 0.12, front_y(x + u * 0.12, bz) - 0.040, bz + 0.028 * (1 - u * u) - 0.008 * s * u)) for u in (-1, -0.5, 0, 0.5, 1)]
+        tube("brow" + S, pts, lambda t: 0.017 + 0.018 * math.sin(math.pi * min(max(t, 0.04), 0.96)), P["brow"], lambda t, S=S: {"brow_" + S: 1}, 8)
 
 # mouth: a flat patch laid on the face; every shape has the same vertices
-MOUTH_SHAPES = dict(rest=(0.150, 0.050, 0.000, 0.024, 0.5), open=(0.140, 0.040, 0.115, 0.022, 0.55),
+MOUTH_SHAPES = dict(rest=(0.150, 0.052, 0.000, 0.032, 0.5), open=(0.140, 0.040, 0.115, 0.022, 0.55),
                     grin=(0.215, 0.075, 0.145, 0.022, 0.6), oh=(0.072, 0.000, 0.125, 0.020, 0.42), flat=(0.105, 0.004, 0.0, 0.022, 0.4))
 MW, MH = 24, 8
 
@@ -380,19 +381,19 @@ def limbs():
         def aw(t, S=S):
             f = smooth(0.38, 0.62, t); h = smooth(0.86, 0.99, t)
             return {"arm_" + S: (1 - f), "fore_" + S: f * (1 - h), "hand_" + S: f * h}
-        tube("armm" + S, [sh - Vector((s * 0.05, 0, 0.0)), el, wr], lambda t: 0.064 - 0.014 * t, P["limb"], aw, 12)
-        ellipsoid("shoulder" + S, sh, (0.074, 0.074, 0.074), P["limb"], {"arm_" + S: 1}, 12, 8)
+        tube("armm" + S, [sh - Vector((s * 0.05, 0, 0.0)), el, wr], lambda t: 0.086 + 0.004 * t, P["limb"], aw, 12)
+        ellipsoid("shoulder" + S, sh, (0.094, 0.094, 0.094), P["limb"], {"arm_" + S: 1}, 12, 8)
         d = (wr - el).normalized()
         hc = wr + d * 0.075
         R = d.to_track_quat("Z", "Y").to_matrix()
-        ellipsoid("palm" + S, hc, (0.098, 0.075, 0.108), P["limb"], {"hand_" + S: 1}, 16, 12, "skin", R)
-        ellipsoid("thumb" + S, hc + Vector((-s * 0.068, -0.055, 0.028)), (0.038, 0.038, 0.060), P["limb"], {"hand_" + S: 1}, 10, 8, "skin",
+        ellipsoid("palm" + S, hc, (0.128, 0.100, 0.138), P["limb"], {"hand_" + S: 1}, 16, 12, "skin", R)
+        ellipsoid("thumb" + S, hc + Vector((-s * 0.092, -0.070, 0.034)), (0.049, 0.049, 0.074), P["limb"], {"hand_" + S: 1}, 10, 8, "skin",
                   Matrix.Rotation(s * -0.7, 3, "Y") @ Matrix.Rotation(0.4, 3, "X"))
         hip = Vector((s * 0.22, -0.02, 0.33)); an = Vector((s * 0.25, -0.04, 0.09))
         JOINTS["palm_" + S] = hc
         JOINTS.update({"leg_" + S: hip, "foot_" + S: an})
-        tube("legg" + S, [hip, an], lambda t: 0.078 - 0.012 * t, P["foot"], lambda t, S=S: {"leg_" + S: 1 - smooth(0.6, 1, t), "foot_" + S: smooth(0.6, 1, t)}, 12)
-        ellipsoid("shoe" + S, an + Vector((s * 0.02, -0.075, -0.015)), (0.135, 0.195, 0.082), P["foot"], {"foot_" + S: 1}, 20, 12)
+        tube("legg" + S, [hip, an], lambda t: 0.100 - 0.010 * t, P["foot"], lambda t, S=S: {"leg_" + S: 1 - smooth(0.6, 1, t), "foot_" + S: smooth(0.6, 1, t)}, 12)
+        ellipsoid("shoe" + S, an + Vector((s * 0.025, -0.075, 0.008)), (0.170, 0.215, 0.108), P["foot"], {"foot_" + S: 1}, 20, 12)
 
 def scrolls():
     # seen from above, a quill's two edges roll in towards each other; one bark shaving stands up between them

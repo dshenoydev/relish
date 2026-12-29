@@ -46,6 +46,8 @@ export function breathe(p, t) {
   const g = Math.floor(t / 2.9), r = (n) => (sin(g * 127.1 + n * 311.7) * 43758.5) % 1;
   const on = ease(((t % 2.9) - 0.2) / 0.16) * (g % 3 === 2 ? 1 : 0);
   p.face.lookX += r(1) * 0.8 * on; p.face.lookY += r(2) * 0.4 * on;
+  // every other glance is a sly one: lids half down, brows level
+  if (g % 6 === 5) { p.face.lid += 0.4 * on; p.face.browTilt += 0.35 * on; }
   const blink = (at) => { const d = Math.abs((t % 3.7) - at); return d < 0.09 ? 1 - d / 0.09 : 0; };
   p.face.lid += Math.max(blink(1.4), g % 4 === 1 ? blink(1.68) : 0);
 }
@@ -235,7 +237,7 @@ export const ACTS = {
     const hit = pulse(u, -0.08, 0.26, 0.11), again = pulse(u, 0.56, 0.8, 0.1);                         // the weight, then the smaller one
     const air = u > 0.24 && u < 0.6 ? sin(((u - 0.24) / 0.36) * PI) : 0;                              // the bounce between
     move(p, "root", 0, air * 0.17 * k, 0);
-    squash(p, (hit * 0.25 + again * 0.11 - air * 0.07) * k);
+    squash(p, (hit * 0.21 + again * 0.1 - air * 0.07) * k);
     for (const S of ["L", "R"]) { arm(p, S, k * ease((0.85 - t) / 0.25), { up: 0.85 * hit + 0.45 * air + 0.2 * again }); rot(p, "leg_" + S, 0, 0, side(S) * (hit * 0.22) * k); }
     move(p, "top", 0, -hit * 0.05 * k, 0);
     face(p, { happy: 0.9 * ease((u - 0.3) / 0.2), grin: 0.7, lid: hit * 0.7, brow: air * 0.6, lookY: -0.3 }, k * ease((0.85 - t) / 0.2));

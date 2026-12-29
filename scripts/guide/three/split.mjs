@@ -28,7 +28,16 @@ function writeGlb(file, json, bin) {
   head.writeUInt32LE(text.length, 12); head.writeUInt32LE(0x4e4f534a, 16);
   mid.writeUInt32LE(bin.length, 0); mid.writeUInt32LE(0x004e4942, 4);
   fs.writeFileSync(file + ".tmp", Buffer.concat([head, text, mid, bin]));
-  fs.renameSync(file + ".tmp", file);          // a dev server must never see half a file
+  // Swapped in whole, so a dev server never sees half a file. Windows refuses the swap while something holds the old one
+  // open: wait a little, then write over it instead.
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(file + ".tmp", file); return; }
+    catch (e) {
+      if (!/EPERM|EBUSY|EACCES/.test(e.code)) throw e;
+      if (i >= 8) { fs.copyFileSync(file + ".tmp", file); fs.rmSync(file + ".tmp"); return; }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+  }
 }
 
 /** The raw (still filtered or quantised) bytes of a whole buffer view. */

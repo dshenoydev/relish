@@ -53,7 +53,7 @@ def boxing():
         ellipsoid("glove" + S, hc + d * 0.025, (0.150, 0.128, 0.162), RED, w, 20, 14, "skin", R)
         ellipsoid("gthumb" + S, hc + Vector((-s * 0.105, -0.075, 0.02)), (0.055, 0.055, 0.082), RED, w, 12, 9, "skin",
                   Matrix.Rotation(s * -0.7, 3, "Y"))
-        ellipsoid("cuff" + S, wr + d * -0.005, (0.098, 0.098, 0.052), WHITE, w, 16, 8, "skin", R)
+        ellipsoid("cuff" + S, wr + d * -0.005, (0.114, 0.114, 0.056), WHITE, w, 16, 8, "skin", R)
     band("headband", BRIM + 0.03, 0.05, 0.022, lambda th: RED if int((th + math.pi) / (2 * math.pi) * 20) % 4 == 0 else WHITE)
 
 def climbing():

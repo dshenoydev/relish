@@ -111,7 +111,8 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
   const [pos, setPos] = useState(null);
   const close = useCallback(() => closeFrom(depth, true), [depth]);
   const rcId = oldIdsOf(card?.id || id).map(cardForTerm).find(Boolean), [rc, setRc] = useState(null);
-  useEffect(() => { let on = true; loadCard(id).then((c) => { if (on) setCard(c); }); return () => { on = false; }; }, [id]);
+  // a new word in the same card must not keep the previous word's card on screen while its own loads (or after it fails)
+  useEffect(() => { let on = true; setCard(undefined); loadCard(id).then((c) => { if (on) setCard(c); }); return () => { on = false; }; }, [id]);
   useEffect(() => { let on = true; if (rcId) loadRef(rcId).then((c) => { if (on) setRc(c); }); return () => { on = false; }; }, [rcId]);
   // the insight basket: a card that stays open for about 3 seconds counts as read (opening alone does not)
   useEffect(() => {

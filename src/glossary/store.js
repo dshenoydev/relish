@@ -5,6 +5,8 @@ const base = import.meta.env.BASE_URL || "/";
 let old, index;
 const cards = new Map();
 const labels = new Map(); // id -> first form, for "See also" chips
+const ids = new Set(); // card ids that exist in the index
+const formId = new Map(); // a word form (lower case) -> the card id it belongs to, so an article's "cereal" finds "cereal-grain"
 let moved = {}; // an id the old glossary used -> the id the store gave that meaning (basket items, reference cards)
 
 const json = async (path) => {
@@ -16,7 +18,11 @@ const fallback = () => (old ||= import("./data.js").then((m) => m.ENTRIES));
 
 export function loadIndex() {
   return (index ||= json("terms/index.json").then((d) => { moved = d.moved || {}; return d.entries; }, () => fallback().then((all) => all.map((e) => ({ id: e.id, kind: e.kind, forms: [e.term, ...(e.aliases || [])] })))).then((entries) => {
-    for (const e of entries) labels.set(e.id, e.forms[0]);
+    for (const e of entries) {
+      labels.set(e.id, e.forms[0]);
+      ids.add(e.id);
+      for (const f of e.forms) { const k = String(f).toLowerCase(); if (!formId.has(k)) formId.set(k, e.id); }
+    }
     return entries;
   }));
 }
@@ -29,7 +35,7 @@ export const oldIdsOf = (id) => [id, ...Object.keys(moved).filter((k) => moved[k
 
 export async function loadCard(id0) {
   await loadIndex();
-  const id = moved[id0] || id0;
+  const id = moved[id0] || (ids.has(id0) ? id0 : formId.get(String(id0).toLowerCase())) || id0;
   if (!cards.has(id)) {
     cards.set(id, json(`terms/cards/${encodeURIComponent(id)}.json`).catch(() => fallback().then((all) => {
       const e = fromOld(all.find((x) => x.id === id));

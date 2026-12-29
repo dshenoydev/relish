@@ -1,7 +1,7 @@
 // The deep card on /nutrients/:id: what the molecule is, a 3D viewer, its name and journey up front; everything else in
 // drop-downs (docs: C:/Temp/relish-nutrient-cards/deliver/SCHEMA.md). Every claim carries numbered citations that open the
 // exact quoted passage; only sources read in full (or database records) are ever in the data (scripts/nutrients/import-deep.mjs).
-import { lazy, Suspense, useState, createContext, useContext } from "react";
+import { lazy, Suspense, useState, createContext, useContext, Fragment } from "react";
 import { Link } from "react-router-dom";
 import { Fold } from "../../ui/Fold.jsx";
 import "./deep.css";
@@ -122,7 +122,7 @@ export default function DeepCard({ card }) {
             {card.structure.notes?.map((c, i) => <Claim key={i} c={c} />)}
           </Fold>
           <Fold title="The journey in detail" level={3}>
-            {STAGES.filter((s) => card.journey.steps.some((x) => x.stage === s)).map((s) => <div key={s}><h4 className="dc-h4">{STAGE_LABEL[s]}</h4>{card.journey.steps.filter((x) => x.stage === s).map((x, i) => <p key={i}><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /> <span className="dc-meta"><P t={[x.mover !== "none" && x.mover, x.time, x.species].filter(Boolean).join(" · ")} refs={x.refs} />{x.fraction && <> · <P t={x.fraction} refs={x.refs} /></>}</span></p>)}</div>)}
+            {STAGES.filter((s) => card.journey.steps.some((x) => x.stage === s)).map((s) => <div key={s}><h4 className="dc-h4">{STAGE_LABEL[s]}</h4>{card.journey.steps.filter((x) => x.stage === s).map((x, i) => <Fragment key={i}><p><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /></p><p className="dc-meta"><P t={[x.mover !== "none" && x.mover, x.time, x.species].filter(Boolean).join(" · ")} refs={x.refs} />{x.fraction && <> · <P t={x.fraction} refs={x.refs} /></>}</p></Fragment>)}</div>)}
           </Fold>
           <Fold title="Proteins that grip it" meta={`${card.binders.items.length}`} level={3}>
             <Claim c={card.binders.note} />

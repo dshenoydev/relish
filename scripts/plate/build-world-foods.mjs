@@ -158,6 +158,7 @@ function fndds() {
     let [g, hep, e] = w.c;
     if ((w.cat >= 4002 && w.cat <= 4208) && WHOLE.test(w.desc)) hep = "whole";
     if (/olive oil|canola oil|vegetable oil|sunflower oil|soybean oil|corn oil|peanut oil|oil, /i.test(w.desc) && w.cat === 8012) hep = "oil";
+    if (/^Vermicelli, made from soy/i.test(w.desc)) { g = "grain"; hep = "refined"; e = "🍜"; }   // starch noodles, not a protein food
     const code8 = code.get(fdc);
     const name = w.desc.replace(/, NFS$/, "").replace(/\s+/g, " ").trim();
     // search words: the description, and "pho soup" for "Soup, pho, …"

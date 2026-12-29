@@ -138,17 +138,36 @@ for (const f of srFood) {
   let [g, hep, e] = G;
   if (g === "grain" && WHOLE.test(name)) hep = "whole";
   if (/^Egg/.test(name)) { g = "protein"; hep = "protein"; e = "🥚"; }
-  if (/^Cheese/.test(name)) { hep = "red"; e = "🧀"; }
-  if (/^Butter/.test(name)) { g = "fat"; hep = "butter"; e = "🧈"; }
+  if (/^Cheese(?! puffs)/.test(name)) { hep = "red"; e = "🧀"; }
+  if (/^Butter(?!bur)/.test(name)) { g = "fat"; hep = "butter"; e = "🧈"; }
   if (/^Oil, /.test(name) && !/coconut|palm|seal|whale/i.test(name)) hep = "oil";
   if (/juice/i.test(name) && g === "fruit") { hep = "juice"; e = "🧃"; }
   if (/^Potato/.test(name) && g === "veg") { g = "grain"; hep = "potato"; e = "🥔"; }
   if (/mushroom/i.test(name) && g === "veg") e = "🍄";
   if (/^(Crustaceans|Mollusks)/.test(name)) e = "🦐";
   if (f.cat.startsWith("American Indian")) {
-    if (/\b(meat|raw|dried|smoked|cooked)\b/i.test(name) && MEAT.test(strip(name))) { g = "protein"; hep = "protein"; e = /fish|salmon|whitefish|smelt|herring|pike/i.test(name) ? "🐟" : "🥩"; }
+    if (/^Fish, /.test(name) || (/\b(meat|raw|dried|smoked|cooked)\b/i.test(name) && MEAT.test(strip(name)))) { g = "protein"; hep = "protein"; e = /fish|salmon|whitefish|smelt|herring|pike/i.test(name) ? "🐟" : "🥩"; }
     else if (/berr|fruit|prickly/i.test(name)) { g = "fruit"; hep = "fruit"; e = "🫐"; }
     else if (/squash|greens|leaves|fireweed|willow|sourdock|celery|kelp|cactus|root|chiles/i.test(name)) { g = "veg"; hep = "veg"; e = "🌿"; }
+  }
+  // foods whose USDA category puts them on the wrong part of the plate (scripts/plate/test-section.mjs checks these)
+  const move = (to) => { [g, hep, e] = to; };
+  if (g === "pulse" && /soymilk|soy yogurt|soy creamer|\bcreamer\b|tofu yogurt/i.test(name)) move(["dairy", "dairy", "🥛"]);   // like the core soy milk
+  if (/cellophane|^Vermicelli, made from soy/i.test(name)) move(["grain", "refined", "🍜"]);                             // starch noodles
+  if (/^Carob flour/.test(name)) move(["extra", "extra", "🍫"]);
+  if (/^Egg rolls/.test(name)) move(["extra", "mixed", "🥟"]);
+  if (/^Egg custards/.test(name)) move(["extra", "extra", "🍮"]);
+  if (/^Nuts, coconut water/.test(name)) move(["extra", "drink", "🥥"]);
+  if (/^Nuts, coconut (cream|milk)/.test(name)) move(["fat", "fat", "🥥"]);
+  // American Indian / Alaska Native entries that are one food, not a dish: off the middle of the plate
+  if (f.cat.startsWith("American Indian") && hep === "mixed") {
+    if (/^(Octopus|Cockles|Chiton|Ascidians|Oopah|Sea cucumber)|^(Moose|Owl),|^(Sea lion|Seal)[^(]*(liver|kidney|heart)/.test(name)) move(["protein", "protein", "🥩"]);
+    else if (/^(Melon|Chokecherries|Plums|Rose Hips)/.test(name)) move(["fruit", "fruit", "🫐"]);
+    else if (/^(Lambsquarters|Stinging Nettles|Prairie Turnips|Cattail|Agave|Mouse nuts)/.test(name)) move(["veg", "veg", "🌿"]);
+    else if (/^(Pinon Nuts|Hazelnuts)/.test(name)) move(["nut", "protein", "🥜"]);
+    else if (/^(Corn|Cornmeal|Mush|Bread|Frybread|Piki|Tennis Bread)\b|^Tortilla, blue/.test(name)) move(["grain", "refined", "🌽"]);
+    else if (/^Oil,|blubber|^Sea lion, Steller, fat/.test(name)) move(["fat", "fat", "🫗"]);
+    else if (/^Tea,/.test(name)) move(["extra", "drink", "🍵"]);
   }
   let ml = null, mlFrom = null; const p = [];
   for (const x of pBy.get(f.fdc) || []) {

@@ -3,8 +3,8 @@
 
 const SKIP = "script,style,template,nav,[hidden],.rl-top,.rl-foot,.ar2-skip,.sr-only,.rl-sr,.rl-fold-end";
 // shown as one piece however tall they are
-const WHOLE = "p,figure,table,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,dl,details:not([open]),[role=dialog],[data-rm-whole]";
-const HEAD = "h1,h2,h3,h4,summary,.ar2-kicker,.rl-head-row";
+const WHOLE = "p,figure,tr,thead,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,details:not([open]),[role=dialog],[data-rm-whole]";
+const HEAD = "h1,h2,h3,h4,summary,dt,.ar2-kicker,.rl-head-row";
 export const KEEP = ".help-card,.sf-card,[data-gd-safe]";   // helplines: on every screen
 
 export const mainOf = () => document.querySelector("main") || document.querySelector("#root .rl-page");

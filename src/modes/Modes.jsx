@@ -17,7 +17,7 @@ const MODE = "relish.read.mode", DIR = "relish.read.dir", AT = "relish.read.at";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 // pages that are one tool or one form, not a sequence: one-at-a-time would hide the controls they work with
-const NO_STEPS = /^\/(play\/.+|plate\/build|account|survey|hi\/survey|welcome|start)\/?$/;
+const NO_STEPS = /^\/(play\/.+|plate\/build|account|survey|hi\/survey|welcome|start|mysteries)\/?$/;
 const still = () => isStill() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CONTROL = "a,button,summary,input,label,select,textarea,[role=button],[role=dialog],canvas,video,.gl-pop,.gd-layer";
 

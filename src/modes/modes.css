@@ -38,8 +38,9 @@ html[data-rm="down"] main { padding-bottom: 40vh; }
 
 /* sideways: one screen per unit */
 html[data-rm="side"] [data-rm-off] { display: none !important; }
-html[data-rm="side"] [data-rm-path] { display: block !important; margin: 0 !important; padding-block: 0 !important; min-height: 0 !important; max-width: none !important; border: 0 !important; box-shadow: none !important; background: none !important; }
+html[data-rm="side"] [data-rm-path]:not(table, tbody) { display: block !important; margin: 0 !important; padding-block: 0 !important; min-height: 0 !important; max-width: none !important; border: 0 !important; box-shadow: none !important; background: none !important; }
 html[data-rm="side"] summary[data-rm-off] { display: none !important; }
+html[data-rm="side"] thead[data-rm-off] { display: table-header-group !important; }   /* a row keeps its column names */
 html[data-rm="side"] main { display: flex !important; flex-direction: column; justify-content: safe center; min-height: 72vh; min-height: 72dvh; touch-action: pan-y pinch-zoom; }
 html[data-rm="side"] .rl-foot, html[data-rm="side"] footer:not(main footer) { display: none; }
 html[data-rm="side"] [data-rm-now] { animation: rm-in-fwd .28s cubic-bezier(.2, .8, .3, 1) both; }

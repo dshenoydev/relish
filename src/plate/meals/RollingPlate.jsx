@@ -6,11 +6,12 @@
 // focus and its foods float in it one at a time; tap one and it drops onto the plate. Three skins (data-dir a/b/c) share
 // this one component; the switch only shows with ?dirs=1 or on a preview build.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { FOODS, food, totals, recipe, spotFor, PLATE_ZONES, zoneOf, uid, citeOf } from "../build/lib.js";
+import { FOODS, food, totals, recipe, spotFor, PLATE_ZONES, zoneOf, uid, citeOf, gramsOf } from "../build/lib.js";
 import { photoFor } from "../build/Workbench.jsx";
 import { useReducedMotion } from "../../alive/kit.jsx";
 import { DISHES, SLOT_NAME } from "./dishes.js";
-import { itemsOf, DV, DV_SOURCE, MACROS, barred, patternOk } from "./rules.js";
+import { itemsOf, DV, DV_SOURCE, MACROS, barred, patternOk, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import { loadPrefs } from "./store.js";
 import PICS from "./dish-pics.json";
 import "./meals.css";
@@ -104,9 +105,10 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const still = useStill();
   const root = useRef(null);
   const onScreen = useOnScreen(root);
-  const [dir, setDir] = useState(() => { try { const q = /[?&]dir=([abc])/.exec(location.search)?.[1]; return q || localStorage.getItem("relish-plate-dir") || "b"; } catch { return "b"; } });
+  const [dir, setDir] = useState(() => { try { const q = /[?&]dir=([abc])/.exec(location.search)?.[1]; return q || localStorage.getItem("relish-plate-dir") || "c"; } catch { return "c"; } });
   const showSwitch = typeof location !== "undefined" && (/[?&]dirs=1/.test(location.search) || /\.pages\.dev$|localhost|127\.0\.0\.1/.test(location.hostname));
   const prefs = useMemo(loadPrefs, []);
+  const [mine, setMine] = useState(() => plate.items.length > 0);   // the studio shows your own plate once you change it
   const list = useMemo(() => {
     const h = new Date().getHours(), slot = h < 11 ? "b" : h < 16 ? "l" : "d";
     const ok = DISHES.filter((d) => picOf(d.id) && !barred(d, prefs.out) && patternOk(d, prefs.pattern));
@@ -115,15 +117,19 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   }, [prefs]);
   const [mi, setMi] = useState(0);
   const dish = list[mi % Math.max(1, list.length)];
-  const items = useMemo(() => (dish ? itemsOf(dish) : []), [dish]);
+  const has = plate.items.length > 0;
+  const [mode, setMode] = useState("meal");        // meal | browse
+  const yours = mine && has && mode === "meal";
+  const items = useMemo(() => (yours ? plate.items.filter((it) => food(it.k)).map((it) => ({ id: it.id, k: it.k, q: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y })) : dish ? itemsOf(dish) : []), [dish, yours, plate.items]);
+  const before = useRef(plate.items);
+  useEffect(() => { if (before.current !== plate.items) { before.current = plate.items; setMine(plate.items.length > 0); } }, [plate.items]);
   const [landed, setLanded] = useState(still ? 99 : 0);
   const [pic, setPic] = useState(still);
-  const [mode, setMode] = useState("meal");        // meal | browse
-  const [playing, setPlaying] = useState(!still);
+  const [playing, setPlaying] = useState(!still);   // move on to the next meal by itself
+  const [paused, setPaused] = useState(false);        // only the Pause button holds the drops themselves
   const [reason, setReason] = useState("");
   const n = items.length;
   const finalT = useMemo(() => totals(items), [items]);
-  const has = plate.items.length > 0;
 
   // the first meal holds the guide's hello back (it must not cover the plate), then lets it come
   useEffect(() => { const el = document.documentElement; el.dataset.rolling = "live"; const t = setTimeout(() => { el.dataset.rolling = "done"; }, still ? 600 : 9000); return () => { clearTimeout(t); delete el.dataset.rolling; }; }, [still]);
@@ -132,14 +138,14 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   useEffect(() => { setLanded(still ? n : 0); setPic(still); }, [mi, still, n]);
   // the timeline
   useEffect(() => {
-    if (!playing || still || mode !== "meal" || !onScreen || !n) return undefined;
+    if (yours || paused || still || mode !== "meal" || !onScreen || !n) return undefined;
     const per = Math.max(380, Math.min(620, 4300 / n));
     let t;
     if (landed < n) t = setTimeout(() => setLanded((x) => x + 1), landed === 0 ? 700 : per);
     else if (!pic) t = setTimeout(() => setPic(true), 380);
-    else t = setTimeout(() => setMi((x) => x + 1), 2600);
+    else if (playing) t = setTimeout(() => setMi((x) => x + 1), 2600);
     return () => clearTimeout(t);
-  }, [playing, still, mode, onScreen, landed, pic, n]);
+  }, [yours, playing, paused, still, mode, onScreen, landed, pic, n]);
 
   // anything the reader does stops the show
   const stop = useCallback(() => setPlaying(false), []);
@@ -150,7 +156,10 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
     return () => document.removeEventListener("focusin", typing);
   }, [has]);
 
-  const step = (d) => { setPlaying(false); setMode("meal"); setMi((x) => (x + d + list.length) % list.length); };
+  // a chosen meal still drops its food onto the plate; it just does not roll on by itself afterwards
+  const step = (d) => { setMine(false); setPlaying(false); setPaused(false); setMode("meal"); setLanded(still ? 99 : 0); setPic(still); setMi((x) => (x + d + list.length) % list.length); };
+  // things that carry an allergen only in some brands: said wherever a dish or your plate is shown
+  const label = mode === "meal" && dish ? checkLine(checksOf(dish, yours ? items : null, yours ? plate.name || "Your plate" : dish.name)) : "";
   const useThis = () => {
     const placed = []; const base = plate.items.slice();
     for (const it of items) { const f = food(it.k); const sp = spotFor([...base, ...placed], f); placed.push({ ...it, id: uid(), ...sp }); }
@@ -188,7 +197,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   }, [mode, still, onScreen, hold]);
   const focusFoods = bank[focus] || [];
   const beamFood = focusFoods.length ? focusFoods[fi % focusFoods.length] : null;
-  const beginBrowse = () => { setPlaying(false); setMode("browse"); };
+  const beginBrowse = () => { setMine(false); setPlaying(false); setMode("browse"); };
   const dropFood = (f) => {
     const sp = spotFor(plate.items, f);
     setPlate((p) => ({ ...p, items: [...p.items, { id: uid(), k: f.k, q: 1, unit: f.p?.[0] ? "p:" + f.p[0][0] : "g", ...sp }] }));
@@ -199,7 +208,8 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   if (!dish) return null;
   const zonePos = (k, r = 0.3) => { const z = PLATE_ZONES[k]; return polar((z.a0 + z.a1) / 2 + theta, r); };
   const arc = (a0, a1, r) => { const p = (a) => [50 + r * Math.sin((a * Math.PI) / 180), 50 - r * Math.cos((a * Math.PI) / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M50 50 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`; };
-  const placed = useMemo(() => { const out = []; for (const it of items.slice(0, landed)) { const f = food(it.k); out.push({ ...it, ...spotFor(out, f) }); } return out; }, [items, landed]);
+  const shown = yours ? n : landed;
+  const placed = useMemo(() => { if (yours) return items; const out = []; for (const it of items.slice(0, landed)) { const f = food(it.k); out.push({ ...it, ...spotFor(out, f) }); } return out; }, [items, landed, yours]);
   const rec = useMemo(() => recipe(items.map((i) => ({ ...i, unit: "g" })), 1), [items]);
   const p = picOf(dish.id);
   const lastFood = landed > 0 && landed <= n ? food(items[landed - 1].k) : null;
@@ -213,8 +223,9 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
         </div>
       )}
       <header className="rp-head">
-        <p className="rp-kicker">{SLOT_NAME[dish.slots[0]]} · {dish.cu[0].replace("-", " ")}</p>
-        <h2 className="rp-title" aria-live={playing ? "off" : "polite"}>{dish.name}</h2>
+        <p className="rp-kicker">{yours ? "Now" : <>{SLOT_NAME[dish.slots[0]]} · {dish.cu[0].replace("-", " ")}</>}</p>
+        <h2 className="rp-title" aria-live={playing ? "off" : "polite"}>{yours ? plate.name || "Your plate" : dish.name}</h2>
+        {label && <p className="rp-check" role="note">{label}</p>}
       </header>
 
       <div className="rp-stage">
@@ -243,29 +254,29 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
                 <span className="rp-bname" key={beamFood.k + "n"}>{beamFood.name.replace(/,.*$/, "")}<small>{brought(beamFood.k, 100) || "a plain staple"}</small></span></>)}
             </div>); })()}
         </div>
-        <figure className={"rp-pic" + (pic && mode === "meal" ? " is-in" : "")}>
+        {!yours && <figure className={"rp-pic" + (pic && mode === "meal" ? " is-in" : "")}>
           {p ? <img src={p.src} alt={`${dish.name}, a generated picture of the finished dish`} width="512" height="384" /> : <div className="rp-nopic">Picture coming</div>}
           <figcaption>{p?.ai ? "AI picture" : ""}</figcaption>
-        </figure>
-        <p className="rp-bring" aria-live="polite">{mode === "meal" && lastFood && landed <= n ? <><b>{lastFood.name.replace(/,.*$/, "")}</b> {brought(items[landed - 1].k, items[landed - 1].q) ? `brings ${brought(items[landed - 1].k, items[landed - 1].q)}` : "joins the plate"}</> : mode === "browse" ? "Swipe to turn the plate. Tap a food to drop it on." : ""}</p>
+        </figure>}
+        <p className="rp-bring" aria-live="polite">{mode === "meal" && !yours && lastFood && landed <= n ? <><b>{lastFood.name.replace(/,.*$/, "")}</b> {brought(items[landed - 1].k, items[landed - 1].q) ? `brings ${brought(items[landed - 1].k, items[landed - 1].q)}` : "joins the plate"}</> : mode === "browse" ? "Swipe to turn the plate. Tap a food to drop it on." : ""}</p>
       </div>
 
-      <Nutrients items={items} landed={mode === "meal" ? landed : 0} still={still} finalT={finalT} />
+      <Nutrients items={items} landed={mode === "meal" ? shown : 0} still={still} finalT={finalT} />
 
       <div className="rp-ctl" role="group" aria-label="Meals">
         <button type="button" onClick={() => step(-1)} aria-label="Previous meal">‹ Back</button>
-        <button type="button" onClick={() => { if (mode === "browse") { setMode("meal"); setPlaying(!still); } else setPlaying((v) => !v); }} aria-pressed={playing} disabled={still && mode === "meal"}>{playing ? "Pause" : mode === "browse" ? "Back to meals" : "Play"}</button>
+        <button type="button" onClick={() => { if (mode === "browse") { setMode("meal"); setPaused(false); setPlaying(!still); } else { setMine(false); setPaused(playing && !yours); setPlaying(yours || !playing); } }} aria-pressed={playing} disabled={still && mode === "meal"}>{playing ? "Pause" : mode === "browse" ? "Back to meals" : "Play"}</button>
         <button type="button" onClick={() => step(1)} aria-label="Next meal">Next ›</button>
-        <button type="button" className="rp-use" onClick={useThis}>{has ? "Add these to my plate" : "Use this one"}</button>
+        {!yours && <button type="button" className="rp-use" onClick={useThis}>{has ? "Add these to my plate" : "Use this one"}</button>}
         {mode === "meal" && <button type="button" onClick={beginBrowse}>Browse foods</button>}
         <button type="button" className="rp-show" onClick={() => window.dispatchEvent(new Event("relish-showme"))}>Show me a month of meals</button>
       </div>
-      <details className="rp-seeit rp-note"><summary>See the recipe</summary>
+      {!yours && <details className="rp-seeit rp-note"><summary>See the recipe</summary>
         <p>{reason}</p>
         <ul>{rec.ingredients.map((x, i) => <li key={i}>{x.amount} {x.name}</li>)}</ul>
         <ol>{rec.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
         <p>Picture: made with Google Gemini from the ingredient list above, then checked against it. Numbers: {(() => { const c = citeOf(food(items[0]?.k)); return c ? c.label : "USDA"; })()} and other public tables.</p>
-      </details>
+      </details>}
     </section>
   );
 }

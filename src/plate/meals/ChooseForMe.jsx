@@ -7,7 +7,8 @@
 import { useMemo, useState } from "react";
 import { totals, recipe, food } from "../build/lib.js";
 import { dishById, SLOT_NAME } from "./dishes.js";
-import { DV, itemsOf, ALLERGENS, barred } from "./rules.js";
+import { DV, itemsOf, ALLERGENS, barred, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import { generateMonth, auditMonth } from "./engine.js";
 import { loadPrefs, savePrefs } from "./store.js";
 import { coverage, prepGroups, prepLine, COVER_KEYS } from "./coverage.js";
@@ -102,6 +103,7 @@ function Slide({ id, cell, month, onPrev, onNext, i, n, onSwap }) {
       <div className="cf-body">
         <p className="sm-meal-slot">{SLOT_NAME[cell.slot]} · {d.min} min{d.gear === "ip" ? " · pressure cooker" : d.gear === "oven" ? " · oven" : ""} · {BAND_NAME[dishBand(d)]}</p>
         <h3 className="cf-name">{d.name}</h3>
+        {checksOf(d).length > 0 && <p className="sm-small">{checkLine(checksOf(d))}</p>}
         <details className="cf-reason"><summary>{line}</summary>
           <p className="sm-small">{rich.length ? `Rich in ${rich.map((k) => NUT[k].toLowerCase()).join(", ")} on one plate.` : "A lighter plate on the nutrients we track."} {BAND_NAME[dishBand(d)]} is a rough rank among our dishes, not a price. {n2.sa.length ? `Easiest to find at a South Asian grocery: ${n2.sa.map((k) => (food(k)?.name || k).toLowerCase()).join(", ")}.` : ""}</p>
           {d.batch > 1 && <p className="sm-small">Keeps for {d.batch} days: cook once, eat again.</p>}

@@ -1,7 +1,7 @@
 // Builds one food as a three.js group from its look (look.js). Geometry and materials are shared through `kit` and
 // freed together when the plate closes. Every group stands on y = 0, centred on x = z = 0.
 import {
-  BufferAttribute, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, Group, IcosahedronGeometry, InstancedMesh, LatheGeometry,
+  Box3, BufferAttribute, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, Group, IcosahedronGeometry, InstancedMesh, LatheGeometry,
   Matrix4, Mesh, MeshStandardMaterial, Quaternion, SphereGeometry, TorusGeometry, Vector2, Vector3, Euler, BoxGeometry,
 } from "three";
 import { sizeOf } from "./look.js";
@@ -14,7 +14,7 @@ export function makeKit() {
   const G = (k, f) => { if (!geo.has(k)) geo.set(k, f()); return geo.get(k); };
   const M = (color, o = {}) => {
     const k = color + JSON.stringify(o);
-    if (!mat.has(k)) mat.set(k, new MeshStandardMaterial({ color, roughness: o.gloss ? .28 : .72, metalness: 0, side: o.two ? DoubleSide : undefined, transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.alpha }));
+    if (!mat.has(k)) mat.set(k, new MeshStandardMaterial({ color, roughness: o.gloss ? .28 : .72, metalness: 0, ...(o.two ? { side: DoubleSide } : {}), transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.alpha }));
     return mat.get(k);
   };
   const bend = (g, k) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) + k * (x * x * 1.6 + y * y * .7) + .07 * Math.sin(y * 9)); } g.computeVertexNormals(); return g; };
@@ -122,6 +122,60 @@ function things(kit, look, sz, rand) {
     out.add(g);
   }
   return out;
+}
+
+// ---- the same food as separate pieces, each with a shape the physics can tumble (physics.js)
+const ROUND = new Set(["ball", "floret", "puff", "berry", "cap", "curl"]);
+const SOFT = new Set(["leaf", "strand", "strip"]);
+function heapBits(kit, look, sz, rand, max) {
+  // grains pour: small mounds that fall one after another. Everything bigger falls piece by piece.
+  if (look.size < .03 || look.piece === "strand") {
+    const n = Math.round(Math.min(max, Math.max(3, sz.r * 22))), r = sz.r * Math.min(.62, 1.5 / Math.sqrt(n)), h = r * .8;
+    return Array.from({ length: n }, () => {
+      const g = new Group(), m = heap(kit, look, r, h, rand); m.position.y = -h * .45; g.add(m);
+      return { obj: g, shape: ["cyl", r * .8, h * .9], mass: 1, mat: "soft", upright: true };
+    });
+  }
+  const s = Math.max(.052, look.size * 1.25), n = Math.round(Math.min(max, Math.max(3, (1.7 * sz.r * sz.r) / (s * s))));
+  const geo = kit.piece(look.piece); geo.computeBoundingBox();
+  const size = geo.boundingBox.getSize(new Vector3()), mid = geo.boundingBox.getCenter(new Vector3()), base = new Color(look.color);
+  return Array.from({ length: n }, () => {
+    const g = new Group(), k = s * (.86 + rand() * .28);
+    const tone = "#" + base.clone().multiplyScalar(.9 + Math.round(rand() * 3) * .06).getHexString();
+    const m = mesh(geo, kit.M(tone, { gloss: look.gloss, two: look.piece === "leaf" }), -mid.x * k, -mid.y * k, -mid.z * k, k); g.add(m);
+    if (look.edge) g.add(mesh(kit.G("edge", () => new CylinderGeometry(1.05, 1.05, .28, 16, 1, true)), kit.M(look.edge, { two: 1 }), 0, 0, 0, k));
+    if (look.stem && look.piece === "floret") g.add(mesh(kit.G("stem", () => new CylinderGeometry(.22, .34, 1, 7)), kit.M(look.stem), 0, -k * .8, 0, k));
+    const hx = size.x * k / 2, hy = Math.max(.008, size.y * k / 2), hz = size.z * k / 2;
+    const shape = ROUND.has(look.piece) ? ["sphere", (hx + hy + hz) / 3] : look.piece === "coin" || look.piece === "ring" ? ["cyl", hx, hy * 2] : ["box", hx, hy, hz];
+    return { obj: g, shape, mass: 1, mat: SOFT.has(look.piece) ? "soft" : ROUND.has(look.piece) ? "roll" : "hard" };
+  });
+}
+
+/** { bits, r, h }: the pieces of one food, at most `max` of them. Each piece is centred on its own middle. */
+export function buildBits(kit, look, grams, seed, china, max = 14) {
+  const out = rawBits(kit, look, grams, seed, china, max), box = new Box3(), size = new Vector3();
+  // ext: how far the drawn piece reaches sideways from its middle (what has to stay inside its section)
+  out.bits = out.bits.slice(0, max);
+  // (a piece that can tumble may come to rest on any side, so its longest side counts)
+  for (const b of out.bits) { b.obj.updateMatrixWorld(true); box.setFromObject(b.obj); box.getSize(size); b.ext = b.upright ? Math.hypot(size.x, size.z) / 2 * .96 : Math.max(size.x, size.y, size.z) / 2 * 1.08; }
+  return out;
+}
+function rawBits(kit, look, grams, seed, china, max) {
+  const sz = sizeOf(look, grams), rand = rng(seed);
+  if (look.kind === "heap") return { bits: heapBits(kit, look, sz, rand, max), r: sz.r, h: sz.h };
+  if (["bowl", "dish", "glass", "mug"].includes(look.kind)) {
+    const g = new Group(), v = vessel(kit, look, sz.r, sz.h, china, rand); v.position.y = -sz.h / 2; g.add(v);
+    return { bits: [{ obj: g, shape: ["cyl", sz.r * .95, sz.h], mass: 3, mat: "soft", upright: true }], r: sz.r, h: sz.h };
+  }
+  const box = new Box3(), size = new Vector3(), mid = new Vector3();
+  const bits = things(kit, look, sz, rand).children.slice(0, max).map((g) => {
+    g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.updateMatrixWorld(true); box.setFromObject(g); box.getSize(size); box.getCenter(mid);
+    for (const c of g.children) c.position.sub(mid);
+    const round = look.kind === "whole" || look.kind === "scoop";
+    const shape = round ? ["sphere", (size.x + size.y + size.z) / 6] : ["box", size.x / 2 * .9, Math.max(.01, size.y / 2), size.z / 2 * .9];
+    return { obj: g, shape, mass: round ? 2 : 1.5, mat: round ? "roll" : "hard", upright: look.kind === "flat" || look.kind === "slice" };
+  });
+  return { bits, r: sz.r, h: sz.h };
 }
 
 /** { group, r, h } for a look at a weight. `china` is the colour of bowls and mugs in this world. */

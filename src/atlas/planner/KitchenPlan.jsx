@@ -9,6 +9,7 @@ import { CADENCES } from "./engine";
 import { ALLERGY_CHIPS } from "./allergy";
 import { exportPlan, deletePlan } from "./planStore";
 import { householdMultiplier, ayurFlavors } from "./plannerData";
+import { checkLine, mergeChecks } from "../../lib/labelCheck.js";
 
 export const COOK_TYPES = [
   { id: "cook-lover", label: "I love to cook", cadence: "twice", timeCost: 0.8, maxActive: null },
@@ -135,10 +136,10 @@ export function KitchenOutputs({ s, set, plan, t, profile }) {
   const pantry = (kitchenData?.pantry || []).filter((p) => s.movedIn || (p.cuisines || []).some((c) => [...cuisines].some((x) => x.includes(c.replace(/-/g, " ").split(" ")[0]))));
   const cook = triageData?.cookTypes?.find((c) => c.id === s.cookType);
 
-  const mealRows = plan.batches.flatMap((b) => b.dishes.map((d) => [b.index + 1, `Week ${b.week}`, b.cookDay, d.slot, d.name, d.cuisine, d.servingsToCook, d.active || d.prepMinutes, d.keeps?.fridgeDays ?? "", d.keeps?.freezes ? "yes" : "no", (d.ingredients || []).map((i) => `${i.as || foodTable[i.food]?.name} ${Math.round(i.grams)} g`).join("; ")]));
-  const mealsCSV = [["Batch", "Week", "Cook day", "Slot", "Dish", "Cuisine", "Servings to cook", "Hands-on minutes", "Fridge days", "Freezes", "Ingredients per serving"], ...mealRows].map((r) => r.map(csvCell).join(",")).join("\n");
-  const shopCSV = [["Batch", "Item", "Grams"], ...plan.batches.flatMap((b) => b.shop.map((x) => [b.index + 1, x.as || foodTable[x.food]?.name, Math.round(x.grams)]))].map((r) => r.map(csvCell).join(",")).join("\n");
-  const mealsMD = plan.batches.map((b) => `### Batch ${b.index + 1} · Week ${b.week} · cook ${b.cookDay} · covers ${b.days} days\n` + b.dishes.map((d) => `- [ ] **${d.name}** (${d.slot}, ${d.cuisine}) · cook ${d.servingsToCook} servings · keeps ${d.keeps?.fridgeDays ?? "?"} days${d.keeps?.freezes ? ", freezes" : ""}`).join("\n")).join("\n\n");
+  const mealRows = plan.batches.flatMap((b) => b.dishes.map((d) => [b.index + 1, `Week ${b.week}`, b.cookDay, d.slot, d.name, d.cuisine, d.servingsToCook, d.active || d.prepMinutes, d.keeps?.fridgeDays ?? "", d.keeps?.freezes ? "yes" : "no", (d.ingredients || []).map((i) => `${i.as || foodTable[i.food]?.name} ${Math.round(i.grams)} g`).join("; "), checkLine(d.check)]));
+  const mealsCSV = [["Batch", "Week", "Cook day", "Slot", "Dish", "Cuisine", "Servings to cook", "Hands-on minutes", "Fridge days", "Freezes", "Ingredients per serving", "Label check"], ...mealRows].map((r) => r.map(csvCell).join(",")).join("\n");
+  const shopCSV = [["Batch", "Item", "Grams"], ...plan.batches.flatMap((b) => b.shop.map((x) => [b.index + 1, x.as || foodTable[x.food]?.name, Math.round(x.grams)])), ...plan.batches.map((b) => [b.index + 1, checkLine(mergeChecks([...b.dishes, ...b.addons])), ""]).filter((r) => r[1])].map((r) => r.map(csvCell).join(",")).join("\n");
+  const mealsMD = plan.batches.map((b) => `### Batch ${b.index + 1} · Week ${b.week} · cook ${b.cookDay} · covers ${b.days} days\n` + b.dishes.map((d) => `- [ ] **${d.name}** (${d.slot}, ${d.cuisine}) · cook ${d.servingsToCook} servings · keeps ${d.keeps?.fridgeDays ?? "?"} days${d.keeps?.freezes ? ", freezes" : ""}${d.check?.length ? `\n  - ${checkLine(d.check)}` : ""}`).join("\n") + (b.addons.length ? `\nAdd each day: ${b.addons.map((a) => a.name).join(" and ")}. ${checkLine(mergeChecks(b.addons))}` : "")).join("\n\n");
 
   const railsText = { never: "rarely", monthly: "about once a month", biweekly: "about every other week", weekly: "most weeks" }[s.rails] || "sometimes";
   const prompt = `You are my weekly meal-prep assistant. Set up a recurring task that emails me the day before each prep. Use my email and calendar connectors if they are available; if one is missing, tell me what to connect.

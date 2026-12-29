@@ -25,6 +25,22 @@
 .act-panel .act-note { margin: 0; font-size: 13.5px; }
 .act-items span { color: var(--rl-muted); }
 .act-items em { font-style: normal; font-weight: 700; }
+.act-panel .act-where { margin: 0; font: 700 14px/1.3 var(--rl-sans); }
+/* the walk through the shop: a line down the left, a dot per section, filled where something on the list sits */
+.act-walk { font: 400 13.5px/1.4 var(--rl-sans); overflow-wrap: anywhere; }
+.act-walk summary { min-height: 40px; padding: 10px 0; font-weight: 700; font-size: 14px; cursor: pointer; }
+.act-walk summary:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.act-walk-src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--rl-muted); }
+.act-walk-src .rl-i-text { flex-basis: 100%; }
+.act-walk-src a { display: block; margin-top: 6px; }
+.act-walk h5 { margin: 12px 0 6px; font: 700 15px/1.3 var(--rl-sans); }
+.arc-plan .act-walk ol { list-style: none; margin: 0 0 0 5px; padding: 0; display: grid; gap: 0; border-left: 2px solid var(--rl-line); font: inherit; }
+.arc-plan .act-walk li { position: relative; padding: 4px 0 4px 16px; color: var(--rl-muted); counter-increment: none; }
+.act-walk li::before { content: ""; position: absolute; left: -6px; top: 9px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--rl-line); border-radius: 50%; background: var(--rl-card); }
+.arc-plan .act-walk li.is-here { color: var(--rl-ink); }
+.act-walk li.is-here::before { border-color: var(--rl-accent); background: var(--rl-accent); }
+.act-walk li b { display: block; color: var(--rl-accent); }
+.act-walk p { margin: 6px 0 0; }
 .act-avoid { display: flex; gap: 6px; align-items: center; margin: 0; font: 400 15px/1.4 var(--rl-sans); }
 .act-warn { margin: 0; padding: 10px 12px; border: 2px solid var(--rl-low); border-radius: var(--rl-radius-sm); font: 400 14.5px/1.45 var(--rl-sans); }
 .act-alt { margin: 0; font: 400 14.5px/1.45 var(--rl-sans); }

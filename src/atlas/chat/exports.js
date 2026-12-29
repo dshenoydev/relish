@@ -1,6 +1,7 @@
 // Deterministic exports for "Ask Relish": everything here is built from the plan data or the visible
 // conversation. No model calls.
 import { foodTable } from "../data";
+import { checkLine, mergeChecks } from "../../lib/labelCheck.js";
 import { NUTRIENTS, coverage } from "../planner/engine";
 import { PRESETS } from "../planner/planStore";
 import { PATTERNS, GOALS } from "../planner/PlanBuilder";
@@ -52,6 +53,7 @@ export function chatContext(s, model, batchIdx = 0) {
     lowest: lowestRows(rows).map((r) => r.label),
     batch: b ? { cookDay: b.cookDay, days: b.days, dishes: b.dishes.map((d) => d.name), addons: b.addons.map((a) => a.name) } : null,
     monthDishes: [...new Set(later)].slice(0, 30),
+    labelChecks: mergeChecks((plan?.batches || []).flatMap(dishesOf)),
   };
 }
 
@@ -61,6 +63,8 @@ export function shoppingText(b) {
   const lines = [`Relish shopping list: ${batchTitle(b)}`, ""];
   for (const s of b.shop) lines.push(`- ${listName(s)}: ${fmtG(s.grams)}`);
   lines.push("", `For: ${b.dishes.map((d) => d.name).join("; ")}${b.addons.length ? `; add-ons: ${b.addons.map((a) => a.name).join(", ")}` : ""}`);
+  const check = checkLine(mergeChecks(dishesOf(b)));
+  if (check) lines.push("", check);
   return lines.join("\n");
 }
 
@@ -80,7 +84,7 @@ export function recipesJsonLd(b) {
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: d.name,
-    ...(d.why ? { description: d.why } : {}),
+    ...(d.why || d.check?.length ? { description: [d.why, checkLine(d.check)].filter(Boolean).join(" ") } : {}),
     ...(d.cuisine ? { recipeCuisine: d.cuisine } : {}),
     ...(d.slot ? { recipeCategory: { morning: "Breakfast", midday: "Lunch", evening: "Dinner", addon: "Side" }[d.slot] || d.slot } : {}),
     ...(DIET[d.diet] ? { suitableForDiet: DIET[d.diet] } : {}),
@@ -104,6 +108,7 @@ export function recipesText(b) {
     for (const i of d.ingredients || []) lines.push(`${Math.max(1, Math.round(i.grams))} g ${i.as || foodTable[i.food]?.name || i.food}`);
     lines.push("", "Directions");
     (d.steps || []).forEach((s, i) => lines.push(`${i + 1}. ${s}`));
+    if (d.check?.length) lines.push("", checkLine(d.check));
     if (d.keeps?.note) lines.push("", `Notes: ${d.keeps.note}`);
     lines.push("", "Source: Relish Nutrient Atlas");
     return lines.join("\n");
@@ -145,6 +150,7 @@ export function assistantPrompt(s, model, messages, { includeBody = true, batchI
     low.length ? `Lowest: ${low.map((r) => `${r.label} (${r.pct}%)`).join(", ")}.` : "Every tracked nutrient is met.",
     "",
     b ? `This batch, ${batchTitle(b)}: ${b.dishes.map((d) => d.name).join("; ")}${b.addons.length ? `; daily add-ons: ${b.addons.map((a) => a.name).join(", ")}` : ""}.` : "",
+    b ? checkLine(mergeChecks(dishesOf(b))) : "",
   ];
   const convo = messages.filter((m) => m.content);
   if (convo.length) {

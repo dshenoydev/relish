@@ -378,7 +378,7 @@ const { PLATES } = await import(pathToFileURL(path.join(ROOT, "src/atlas/chat/se
     `  <section>\n    <h2>The index of nutrients</h2>`,
     ...classes.map((c) => `    <h3>${esc(CLASS_LABEL[c] || c)}</h3>\n    <ul>\n${nutrients.filter((n) => n.class === c).map((n) => `      <li><strong>${esc(n.name)}</strong>${n.oneLiner ? `: ${esc(n.oneLiner)}` : ""}</li>`).join("\n")}\n    </ul>`),
     `  </section>`,
-    `  <p><a href="/articles">All articles</a></p>`,
+    `  <p><a href="/story">The short version</a> · <a href="/articles">All articles</a></p>`,
     footHtml(), `</main>`,
   ].join("\n");
   writePage(route, page({ route, title: `An Atlas of Nutrients · ${SITE_NAME}`, description, body,

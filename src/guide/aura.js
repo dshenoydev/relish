@@ -30,9 +30,6 @@ export function auraLook() {
 export function clearAura(host) {
   if (!host) return;
   host.querySelectorAll(`:scope > .${CLASS}`).forEach((n) => n.remove());
-  // the card look gives its block some air below (padding, not a move: the text keeps its place); restored here
-  if (host.dataset.gdPadB !== undefined) { host.style.paddingBottom = host.dataset.gdPadB; delete host.dataset.gdPadB; }
-  if (host.dataset.gdBgB !== undefined) { host.style.background = host.dataset.gdBgB; delete host.dataset.gdBgB; }
   window.CSS?.highlights?.delete("gd-aura");
   delete document.documentElement.dataset.auraLook;
   clearMark(host);
@@ -49,7 +46,6 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
   if (!boxes.length) return null;
   if (getComputedStyle(host).position === "static") { host.dataset.gdPos = host.style.position; host.dataset.gdZ = host.style.zIndex; host.style.position = "relative"; }
   host.dataset.gdMarkHost = "1"; host.style.zIndex = "0";
-  if (look === "card") { host.dataset.gdPadB = host.style.paddingBottom; host.style.paddingBottom = "14px"; host.dataset.gdBgB = host.style.background; host.style.background = "transparent"; }
 
   const layer = document.createElement("div");
   document.documentElement.dataset.auraLook = look;   // the word style reads it (guide.css)

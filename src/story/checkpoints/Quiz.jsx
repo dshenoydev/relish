@@ -23,11 +23,7 @@ export default function Quiz({ cp, id, ui }) {
     if (picked[qi] != null) return;
     const next = { ...picked, [qi]: oi };
     setPicked(next);
-    if (oi === items[qi].answer) {
-      setFire((f) => f + 1);
-      // the reading guide listens for this and reacts (src/guide/Guide.jsx); nothing else reads it
-      try { window.dispatchEvent(new CustomEvent("relish-answer", { detail: { id, question: qi, right: true } })); } catch { /* no window */ }
-    }
+    if (oi === items[qi].answer) setFire((f) => f + 1);
     if (Object.keys(next).length === items.length) plant(id, "sprout");
   };
 

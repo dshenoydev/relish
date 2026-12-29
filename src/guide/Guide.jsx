@@ -202,14 +202,6 @@ function GuideInner() {
   }, []);
   // the page's own intro (src/tabintro) and first-visit tour come first
   useEffect(() => { const look2 = () => setBusy(!!document.querySelector(".ti, .tt")); look2(); const id = setInterval(look2, 500); return () => clearInterval(id); }, []);
-  // a right answer in a quiz (dispatched by story/checkpoints/Quiz.jsx): the sprite does a short cheer hop
-  const [cheer, setCheer] = useState(false);
-  useEffect(() => {
-    let t;
-    const on = () => { setCheer(false); requestAnimationFrame(() => setCheer(true)); clearTimeout(t); t = setTimeout(() => setCheer(false), 700); };
-    window.addEventListener("relish-answer", on);
-    return () => { window.removeEventListener("relish-answer", on); clearTimeout(t); };
-  }, []);
   useEffect(() => { const on = (e) => setLookState(e.detail || getLook()); window.addEventListener(LOOK_EVENT, on); return () => window.removeEventListener(LOOK_EVENT, on); }, []);
 
   const active = mode === "on" && !!list && ready && calm < 3 && !paused && !busy;
@@ -559,7 +551,7 @@ function GuideInner() {
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />

@@ -1,11 +1,54 @@
-// What the body does while moves.js carries the guide from one sentence to the next. It follows the move's own clock, so
-// the landing is on the frame the feet touch, and a tap on Next (which finishes the move) lands at once. The little
-// things that make a move read (water, a balloon, dust) are drawn here as decoration inside the guide: no text, and
-// nothing outside it.
+// What the body does while moves.js carries the guide from one sentence to the next. The landing comes from moves.js's
+// own contact mark (contact.js), so the body's "land" starts on the frame the feet touch; a tap on Next cuts the move
+// and no landing is acted. The little things that make a move read (water, a balloon) are drawn here as decoration
+// inside the guide: no text, and nothing outside it.
+//
+// The body's own actions have contact moments too (the second bounce of a landing, the hops of a cheer, the hand on
+// the words, taking a letter): they are marked here on each action's OWN clock, the same t that poses the frame.
 
-// how far through the move (after its easing) the feet touch the words
-const TOUCH = { hop: 0.855, drop: 0.775, peek: 0.985, crawl: 0.975, swim: 0.975, float: 0.975 };
+import { ACTS, TOUCH_AT } from "./acts.js";
+import { contact } from "../contact.js";
+
 const BODY = { crawl: "crawl", swim: "swim", float: "float", peek: "peek", hop: "leap", drop: "leap" };
+
+// seconds into each action (acts.js) at which the body touches: cheer's two hops and hop come down at 0.82 of hop();
+// "land" bounces and comes down again at 0.6 of its 0.85 s
+const MARKS = {
+  cheer: [{ at: 0.05 + 0.82 * 0.68, speed: 500 }, { at: 0.74 + 0.82 * 0.62, speed: 300 }],
+  hop: [{ at: 0.82 * 0.62, speed: 400 }],
+  land: [{ at: 0.6 * 0.85, speed: 220 }],
+  touch: [{ at: TOUCH_AT, speed: 250, kind: "grab", hand: true }],
+  tug: [{ at: 0, speed: 250, kind: "grab", hand: true }],
+};
+let shown = null;                 // the stage that is drawing (one shared renderer)
+function acted(o, mark) {
+  const s = shown, canvas = s?.canvas;
+  if (!canvas?.isConnected) return;
+  const c = canvas.getBoundingClientRect(), sprite = canvas.closest(".gd-sprite");
+  // while moves.js is carrying the guide it is in the air: its own hops touch nothing (the move marks the real landing)
+  if (!mark.hand && sprite?.getAnimations().some((v) => !v.animationName && !v.transitionProperty && v.playState === "running")) return;
+  let x = c.left + s.cell.x + s.cell.size / 2, y = c.top + s.cell.y + s.cell.size * 0.875;
+  if (mark.hand) {
+    const S = (o.x ?? (mark.kind === "grab" ? 0.6 : -1)) < 0 ? "L" : "R";
+    const h = s.boneAt("hand_" + S), f = s.boneAt("fore_" + S);   // the palm is a little past the wrist bone
+    x = c.left + h.x + (h.x - f.x) * 0.4; y = c.top + h.y + (h.y - f.y) * 0.4;
+  }
+  // the model squashes itself in these actions
+  contact({ kind: mark.kind || "land", x: x + scrollX, y: y + scrollY, speed: mark.speed, el: sprite || canvas, squash: false, source: "act" });
+  o.onContact?.({ x, y });        // viewport pixels
+}
+for (const [name, marks] of Object.entries(MARKS)) {
+  const def = ACTS[name];
+  if (!def || def.marked) continue;
+  const pose = def.fn;
+  def.marked = true;
+  def.fn = (p, t, k, o = {}) => {
+    pose(p, t, k, o);
+    const was = o.seen ?? -1;
+    o.seen = t;
+    for (const m of marks) if (t >= m.at && (was < m.at || t < was)) acted(o, m);
+  };
+}
 
 const svg = (w, h, inner) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${inner}</svg>`;
 
@@ -57,20 +100,9 @@ function vine(host, size) {
   return [el];
 }
 
-/** Two puffs of dust from under the feet: the weight of the landing. They leave by themselves. */
-function dust(host, size, feet) {
-  for (const s of [-1, 1]) {
-    for (let i = 0; i < 3; i++) {
-      const d = 9 - i * 2;
-      const el = prop(host, "", { left: `${size * (0.5 + s * 0.2) - d / 2}px`, top: `${size * feet - d}px`, width: `${d}px`, height: `${d}px`, borderRadius: "50%", background: "#c9ad7c", zIndex: "1" });
-      el.animate([{ transform: "translate(0,0) scale(.5)", opacity: 0.95 }, { transform: `translate(${s * (16 + i * 9)}px, ${-3 - i * 5}px) scale(1.25)`, opacity: 0 }],
-        { duration: 430 + i * 60, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" }).finished.then(() => el.remove(), () => el.remove());
-    }
-  }
-}
-
 /** Returns { start(kind), moving(), stop() } for the guide drawn in `host`. */
-export function traveller(stage, host, size, feet = 0.875) {
+export function traveller(stage, host, size) {
+  shown = stage;
   let raf = 0, timer = 0, props = [], anim = null, act = "";
   const clear = () => {
     cancelAnimationFrame(raf); clearTimeout(timer);
@@ -78,11 +110,14 @@ export function traveller(stage, host, size, feet = 0.875) {
     if (act) stage.stop(act);
     act = ""; anim = null;
   };
-  const touch = () => {
+  // the move's last contact mark: the feet are down
+  const touch = (e) => {
+    const d = e.detail;
+    if (!anim || d.source !== "move" || !d.final || d.el !== host.closest(".gd-sprite")) return;
     clear();
-    stage.wake(); stage.play("land", { fade: 0.05 });
-    dust(host, size, feet);
+    stage.wake(); if (d.effects) stage.play("land", { cut: true });
   };
+  window.addEventListener("relish-contact", touch);
   const follow = (kind) => {
     const el = host.closest(".gd-sprite");
     anim = el?.getAnimations().find((a) => !a.animationName && !a.transitionProperty && a.playState !== "finished") || null;
@@ -96,8 +131,8 @@ export function traveller(stage, host, size, feet = 0.875) {
     const mine = anim;
     const watch = () => {
       if (anim !== mine) return;
-      const p = mine.effect.getComputedTiming().progress;
-      if (mine.playState === "finished" || p === null || p >= TOUCH[kind]) { touch(); return; }
+      // cut short (no landing mark will come): drop the travelling pose
+      if (mine.playState === "idle" || (mine.playState === "finished" && mine.currentTime >= mine.effect.getComputedTiming().endTime)) { timer = setTimeout(() => { if (anim === mine) clear(); }, 0); return; }
       stage.wake();
       raf = requestAnimationFrame(watch);
     };
@@ -109,6 +144,6 @@ export function traveller(stage, host, size, feet = 0.875) {
     /** a move already under way when the model arrived (the first one of a walk) */
     join() { const kind = host.closest(".gd-sprite")?.dataset.move; if (BODY[kind] && !anim) follow(kind); },
     moving: () => !!anim,
-    stop: clear,
+    stop: () => { clear(); window.removeEventListener("relish-contact", touch); },
   };
 }

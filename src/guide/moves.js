@@ -3,11 +3,17 @@
 // clip paths only (no layout, so it stays smooth on a mid-range phone). Reduced motion and calm: no moves at all.
 // Each move returns an Animation-like handle with finish(), so a tap on Next skips straight to the end.
 //
+// Contact (contact.js): every move marks the keyframe offsets where the drawn guide touches something, and the squash,
+// dust, shake and sound fire from the animation's own progress on that frame. `handle.landed` resolves there too.
+//
 // Coordinates are page (document) pixels for the sprite's top-left corner; `c` is the cell size; `m` is the body's
 // measured box in the cell (src/guide/sprites.json): m.box = [left, top, right, bottom] fractions, m.feet.
 
-const EASE = "cubic-bezier(.3,.7,.4,1)";
+import { onContact } from "./contact.js";
+
 const T = (x, y, extra = "") => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${extra}`;
+
+const GRAVITY = "cubic-bezier(.55,0,1,.45)";   // speeding up into the contact
 
 /** Pictures on the page, in page coordinates, that are on screen or near it. */
 export function pictures(root = document.querySelector("main")) {
@@ -53,75 +59,104 @@ export function nearStart(from, to, vh) {
 
 /** Run a move on the sprite element `el` (absolutely placed, transform-origin set by CSS). Returns { finish, done }. */
 export function run(el, mv, from, to, ctx, onPose) {
-  const anims = [];
-  const add = (target, frames, opts) => { const a = target.animate(frames, { fill: "none", ...opts }); anims.push(a); return a; };
-  const handle = { finish: () => anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }), done: Promise.resolve() };
+  const anims = [], watching = [];
+  // outline-offset (no visible outline) keeps the move off the compositor thread: a composited move runs ahead of the
+  // main thread when it is busy, and the sprite was seen touching 1 to 2 frames before its squash and dust
+  const add = (target, frames, opts) => { const a = target.animate(frames.map((f) => ({ ...f, outlineOffset: "0px" })), { fill: "none", ...opts }); anims.push(a); return a; };
+  const handle = {
+    finish: () => { watching.forEach((w) => w.skip()); anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }); },   // cut short: no impact
+    done: Promise.resolve(),
+  };
   el.style.transform = T(to.x, to.y);
   el.style.clipPath = "";
   el.dispatchEvent(new CustomEvent("gd-move", { bubbles: true, detail: { kind: mv.kind } }));   // the 3D body acts it out (three/Live3D.jsx)
   // still / calm: nothing moves, so the landing is now (the caller waits on it, so it must be a promise)
   if (mv.kind === "appear") { onPose("idle"); handle.landed = Promise.resolve(); return handle; }
-  const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx}, ${sy})`);
-  const land = (d0) => [ // takeoff squash, stretch in the air, land squash, settle
-    { transform: sq(to.x, to.y, 1.12, 0.86), offset: d0 },
-    { transform: sq(to.x, to.y, 0.97, 1.04), offset: d0 + (1 - d0) * 0.55 },
-    { transform: sq(to.x, to.y, 1, 1), offset: 1 },
-  ];
-  let a;
+  const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+  const feet = (x, y) => ({ x: x + ctx.c / 2, y: y + ctx.c * ctx.m.feet });   // the point under the body whose corner is at x, y
+  const lerp = (a, b, u) => a + (b - a) * u;
+  let a, marks = [];
   if (mv.kind === "drop") {
     onPose("hop");
-    a = add(el, [{ transform: sq(to.x, to.y - 220, 0.92, 1.12), opacity: 0 }, { transform: sq(to.x, to.y - 30, 0.94, 1.1), opacity: 1, offset: 0.55 }, ...land(0.78)], { duration: 640, easing: "cubic-bezier(.5,0,.6,1)" });
+    // a fall under gravity, stretched by its speed; it touches at C, and the squash is contact.js's from that frame
+    const C = 0.75, H = 220, frames = [];
+    for (let i = 0; i <= 10; i++) {
+      const u = i / 10;
+      frames.push({ transform: sq(to.x, to.y - H * (1 - u * u), 1 - 0.07 * u, 1 + 0.12 * u), opacity: Math.min(1, u * 2.5), offset: C * u });
+    }
+    frames.push({ transform: sq(to.x, to.y, 1, 1), offset: C + 0.05 }, { transform: sq(to.x, to.y, 1, 1), offset: 1 });
+    a = add(el, frames, { duration: 640, easing: "linear" });
+    marks = [{ offset: C, kind: "land", speed: (2 * H) / (C * 0.64), ...feet(to.x, to.y) }];
   } else if (mv.kind === "hop") {
     onPose("hop");
-    const lift = Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), mx = (from.x + to.x) / 2, my = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
-    a = add(el, [
-      { transform: sq(from.x, from.y, 1, 1) },
-      { transform: sq(from.x, from.y, 1.1, 0.84), offset: 0.12 },
-      { transform: T(mx, my, ` rotate(${tilt}deg) scale(.94, 1.1)`), offset: 0.5 },
-      ...land(0.86),
-    ], { duration: 680, easing: EASE });
+    // crouch, then a true arc (x steady, y a parabola) that lands at C
+    const C = 0.82, go = 0.12, D = 680;
+    const lift = Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), top = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
+    const up = from.y - top, down = to.y - top, split = Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(down));
+    const frames = [{ transform: sq(from.x, from.y, 1, 1), offset: 0 }, { transform: sq(from.x, from.y, 1.1, 0.84), offset: go }];
+    for (let i = 1; i <= 16; i++) {
+      const u = i / 16, v = u < split ? 1 - u / split : (u - split) / (1 - split);     // v: how fast, 0 at the top
+      const y = top + (u < split ? up : down) * v * v;
+      frames.push({ transform: T(lerp(from.x, to.x, u), y, ` rotate(${(tilt * Math.sin(Math.PI * u)).toFixed(1)}deg) scale(${(1 - 0.06 * v).toFixed(3)}, ${(1 + 0.11 * v).toFixed(3)})`), offset: go + (C - go) * u });
+    }
+    frames.push({ transform: sq(to.x, to.y, 1, 1), offset: C + 0.04 }, { transform: sq(to.x, to.y, 1, 1), offset: 1 });
+    a = add(el, frames, { duration: D, easing: "linear" });
+    marks = [{ offset: C, kind: "land", speed: (2 * down) / (((C - go) * (1 - split) * D) / 1000), ...feet(to.x, to.y) }];
   } else if (mv.kind === "peek") {
     // behind the picture's top edge: clip away everything below the edge, rise until the eyes show, pause, climb over
-    const p = mv.pic, edge = p.top - to.y;                     // picture top in sprite-local pixels at the end spot
+    const p = mv.pic;
     const sx = Math.min(Math.max(p.left + 10, to.x), p.right - ctx.c);   // peek where the picture is
     const below = p.top - ctx.c * ctx.m.box[1] + 4;            // fully hidden: head just under the edge
     const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.38);        // up to the eyes (lowered from 0.22 so the peek shows: relish-sprite, 27 Dec)
+    const stand = p.top - ctx.c * ctx.m.feet;
     const clip = (y) => `inset(0 0 ${Math.max(0, ctx.c - (p.top - y))}px 0)`;
+    const open = "inset(0 0 0 0)", io = "ease-in-out";
     onPose("idle");
     a = add(el, [
-      { transform: T(sx, below), clipPath: clip(below) },
-      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.3 },
-      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.55 },
-      { transform: T(sx, p.top - ctx.c * ctx.m.feet), clipPath: "inset(0 0 0 0)", offset: 0.75 },
-      { transform: T((sx + to.x) / 2, Math.min(p.top - ctx.c * ctx.m.feet, to.y) - 60, " rotate(6deg)"), clipPath: "inset(0 0 0 0)", offset: 0.88 },
-      { transform: T(to.x, to.y), clipPath: "inset(0 0 0 0)" },
-    ], { duration: 2200, easing: "ease-in-out" });
-    void edge;
+      { transform: T(sx, below), clipPath: clip(below), easing: io },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.3, easing: io },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.55, easing: io },
+      { transform: T(sx, stand), clipPath: open, offset: 0.75, easing: "ease-out" },
+      { transform: T((sx + to.x) / 2, Math.min(stand, to.y) - 60, " rotate(6deg)"), clipPath: open, offset: 0.85, easing: GRAVITY },
+      { transform: T(to.x, to.y), clipPath: open, offset: 0.95 },
+      { transform: T(to.x, to.y), clipPath: open },
+    ], { duration: 2200, easing: "linear" });
+    marks = [
+      { offset: 0.3, kind: "grab", speed: 250, x: sx + ctx.c / 2, y: p.top },          // paws on the edge
+      { offset: 0.75, kind: "land", speed: 300, ...feet(sx, stand) },                  // up on the picture
+      { offset: 0.95, kind: "land", speed: 700, ...feet(to.x, to.y) },
+    ];
   } else if (mv.kind === "crawl") {
     // down the left margin, small side-to-side steps, then a hop onto the word
     onPose("hop");
     const gx = ctx.keyLeft - ctx.c * ctx.m.box[2] - 6, steps = 8, frames = [{ transform: T(from.x, from.y) }, { transform: T(gx, from.y, " rotate(-12deg)"), offset: 0.12 }];
     for (let i = 1; i < steps; i++) frames.push({ transform: T(gx + (i % 2 ? 4 : -4), from.y + ((to.y - from.y) * i) / steps, ` rotate(${i % 2 ? -14 : -6}deg)`), offset: 0.12 + (0.7 * i) / steps });
-    frames.push({ transform: T(gx, to.y - 40, " rotate(-8deg)"), offset: 0.86 }, { transform: T(to.x, to.y) });
+    frames.push({ transform: T(gx, to.y - 40, " rotate(-8deg)"), offset: 0.86, easing: GRAVITY }, { transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
     a = add(el, frames, { duration: 1500, easing: "linear" });
+    marks = [
+      { offset: 0.12, kind: "grab", speed: 250, x: gx + ctx.c / 2, y: from.y + ctx.c * ctx.m.box[1] },   // takes the vine
+      { offset: 0.95, kind: "land", speed: 500, ...feet(to.x, to.y) },
+    ];
   } else if (mv.kind === "float") {
     onPose("blink");
     const frames = [{ transform: T(from.x, from.y) }, { transform: T(from.x, from.y - 30, " scale(1.04)"), offset: 0.12 }];
     for (let i = 1; i <= 5; i++) frames.push({ transform: T(from.x + (to.x - from.x) * (i / 6) + (i % 2 ? 16 : -16), from.y - 30 + (to.y - from.y) * (i / 6), ` rotate(${i % 2 ? 5 : -5}deg)`), offset: 0.12 + 0.13 * i });
-    frames.push({ transform: T(to.x, to.y) });
-    a = add(el, frames, { duration: 1400, easing: "ease-in-out" });
+    frames.push({ transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
+    a = add(el, frames, { duration: 1400, easing: "linear" });
+    marks = [{ offset: 0.95, kind: "land", speed: 220, ...feet(to.x, to.y) }];
   } else if (mv.kind === "swim") {
     // a wave path past the wide picture, body tilted forward like a swimmer
     onPose("hop");
     const p = mv.pic, sy = (p.top + p.bottom) / 2 - ctx.c / 2, frames = [{ transform: T(from.x, from.y) }];
     for (let i = 0; i <= 6; i++) frames.push({ transform: T(p.left + ((p.right - p.left - ctx.c) * i) / 6, sy + (i % 2 ? -14 : 14), ` rotate(${i % 2 ? 14 : 22}deg)`), offset: 0.15 + 0.1 * i });
-    frames.push({ transform: T(to.x, to.y) });
-    a = add(el, frames, { duration: 1600, easing: "ease-in-out" });
+    frames.push({ transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
+    a = add(el, frames, { duration: 1600, easing: "linear" });
+    marks = [{ offset: 0.95, kind: "land", speed: 350, ...feet(to.x, to.y) }];
   }
   handle.done = a ? a.finished.then(() => { el.style.clipPath = ""; }, () => {}) : Promise.resolve();
-  // the landing moment (relish-sprite: the word dips at keyframe 0.78 for a drop, 0.86 for a hop or a crawl)
-  const dur = a ? a.effect.getTiming().duration : 0;
-  handle.landed = a ? new Promise((r) => setTimeout(r, dur * (mv.kind === "drop" ? 0.78 : 0.86))) : Promise.resolve();
+  if (a) watching.push(onContact(a, marks, { el, source: "move" }));
+  // the landing moment: the frame of the last mark (the caller dips the word then)
+  handle.landed = a ? watching[0].done : Promise.resolve();
   return handle;
 }
 

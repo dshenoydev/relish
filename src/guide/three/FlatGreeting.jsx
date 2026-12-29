@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { sheet } from "../Sprite.jsx";
 import { burst } from "../moves.js";
+import { contact } from "../contact.js";
 import { CRUMBS } from "./support.js";
 import { MET, get, set, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
 
@@ -95,7 +96,10 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
           place(p, loop ? -((u - 0.34) / 0.34) * 360 : lean);
           if ((puff += dt) > 0.09 && p.x < vw - 44) { puff = 0; burst(p.x + scrollX, p.y + scrollY + c * 0.2, body, false, CRUMBS[body] || "#c9b98a"); }
         } else {
-          if (!skidding) { skidding = 1; pose(HOP); }
+          if (!skidding) {
+            skidding = 1; pose(HOP);
+            contact({ kind: "land", x: rest.x - c * 0.35 + scrollX, y: top + rest.y + c * 0.355, speed: 700, el: art.current, squash: false });   // the skid squashes itself
+          }
           const u = Math.min(1, (t - FLY) / 0.55), v = 1 - (1 - u) ** 3;
           const p = { x: rest.x - c * 0.35 * (1 - v), y: rest.y };
           place(p, 12 * (1 - v), 1 + 0.12 * (1 - v), 1 - 0.12 * (1 - v));

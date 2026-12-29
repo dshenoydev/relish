@@ -7,6 +7,7 @@ import { getStage } from "./stage.js";
 import { perform, letters, canPlay, WANT } from "./play.js";
 import { mayPlayAlone, played, tapped } from "./memory.js";
 import { burst } from "../moves.js";
+import { contact } from "../contact.js";
 import { CRUMBS } from "./support.js";
 import FlatGreeting from "./FlatGreeting.jsx";
 import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
@@ -98,7 +99,10 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
         setAt(p, lean);
         s.turn.y = inLoop ? -0.3 : -0.55 * Math.sign(q.x - p.x || 1);
         if ((puff += dt) > 0.09 && p.x < vw - 44) { puff = 0; burst(p.x - Math.cos(a) * c * 0.3, top + p.y + Math.sin(a) * c * 0.3, body, false, CRUMBS[body]); }
-        if (u >= 1) { skidding = 1e-3; s.stop("fly"); s.free(false); s.play("skid", { cut: false }); }
+        if (u >= 1) {
+          skidding = 1e-3; s.stop("fly"); s.free(false); s.play("skid", { cut: false });
+          contact({ kind: "land", x: rest0.x - c * 0.35 + scrollX, y: top + rest0.y + c * 0.355, speed: 700, el: s.canvas });
+        }
       });
       // any tap or key ends the entrance (the key still does whatever it does: nothing is swallowed)
       const skip = () => { if (s.owns(host)) { arrive(); skidding = 9; } };

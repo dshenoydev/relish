@@ -5,7 +5,6 @@ import { getStage } from "./stage.js";
 import { perform, letters, canPlay, clearOfControls, WANT } from "./play.js";
 import { mayPlayAlone, played } from "./memory.js";
 import { traveller } from "./travel.js";
-import { TOUCH_AT } from "./acts.js";
 
 // the moment of contact, drawn at the fingertip: a flash, a ring going out and a few rays. Decoration only, gone in under
 // a second, and small enough that the words under it stay readable.
@@ -33,7 +32,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let live = true, release = null, timer = 0, reach = 0, spark = null;
+    let live = true, release = null, timer = 0, spark = null;
     const wake = () => stage.current?.wake();
     const step = (e) => { if (e.target.closest?.(".gd-bar")) { still.current = Date.now(); trick.current?.stop(); } };
     const clap = () => setTimeout(() => { stage.current?.wake(); stage.current?.play("clap"); }, 1500);
@@ -51,25 +50,23 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       const gx = at ? at.x - r.left - 7 : size * 0.4, gy = at ? at.y - r.top - 5 : size * 0.98;
       const x = gx - size / 2, S = x < 0 ? "L" : "R";
       s.wake(); s.stop("point"); s.stop("touch"); // near the left edge of the screen it bows less and stretches more, so it stays in view
-      s.play("touch", { x: x / size, lean: Math.max(0.3, Math.min(1, (r.left + size * 0.2) / 34)), fade: 0.12 });
-      s.reachFor(S, gx - (c.left - r.left), gy - (c.top - r.top));
-      clearTimeout(reach); spark?.remove();
-      reach = setTimeout(() => {
+      // onContact: the action's own clock says the hand has arrived (travel.js marks TOUCH_AT), never a timer
+      const onContact = (p) => {
         if (!live || !s.owns(host) || !host.current) return;
-        const now = s.canvas.getBoundingClientRect(), f = s.boneAt("fore_" + S), h = s.boneAt("hand_" + S);
-        // the palm is a little past the wrist bone
-        const px = now.left + h.x + (h.x - f.x) * 0.4, py = now.top + h.y + (h.y - f.y) * 0.4;
         const cellAt = host.current.getBoundingClientRect();
-        spark = fingertip(host.current, px - cellAt.left, py - cellAt.top);
-        host.current.dispatchEvent(new CustomEvent("gd-touch", { bubbles: true, detail: { x: px, y: py } }));
-      }, TOUCH_AT * 1000);
+        spark = fingertip(host.current, p.x - cellAt.left, p.y - cellAt.top);
+        host.current.dispatchEvent(new CustomEvent("gd-touch", { bubbles: true, detail: { x: p.x, y: p.y } }));
+      };
+      s.play("touch", { x: x / size, lean: Math.max(0.3, Math.min(1, (r.left + size * 0.2) / 34)), fade: 0.12, onContact });
+      s.reachFor(S, gx - (c.left - r.left), gy - (c.top - r.top));
+      spark?.remove();
     };
     const travel = (e) => {
       const s = stage.current, kind = e.detail?.kind;
       const mine = host.current && (e.target.contains?.(host.current) || e.target.closest?.(".gd-sprite")?.contains(host.current));
       if (!s?.owns(host) || !mine || !trip.current) return;
       trick.current?.stop();
-      if (kind !== "touch") { s.letGo(); s.stop("touch"); clearTimeout(reach); spark?.remove(); }
+      if (kind !== "touch") { s.letGo(); s.stop("touch"); spark?.remove(); }
       if (kind === "touch") touch(s, e.detail.at); else trip.current.start(kind);
     };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
@@ -121,7 +118,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
-      live = false; clearInterval(timer); clearTimeout(reach); spark?.remove(); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
+      live = false; clearInterval(timer); spark?.remove(); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
       document.removeEventListener("click", step, true); document.removeEventListener("gd-move", travel); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);

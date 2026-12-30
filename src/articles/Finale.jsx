@@ -13,6 +13,9 @@ import { total, EVENT as NOURISH } from "../insights/nourish.js";
 import { BY_SLUG } from "./meta";
 import { artReal, artScene } from "./art";
 import { W } from "../ui/world.jsx";
+import { useSituation } from "../tailor/useTailor.js";
+import { situationsFor } from "../tailor/variants/index.js";
+import { favourSituation } from "./finaleOrder.js";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import "./finale.css";
 
@@ -70,6 +73,8 @@ export default function Finale({ a, quiet, first }) {
   const root = useRef(null), rail = useRef(null);
   const [look] = useState(getLook);
   const [trail, setTrail] = useState([]);
+  const sit = useSituation();   // the reader's own situation: read doors for it move up (nothing hidden)
+  const ordered = useMemo(() => favourSituation(doors, sit, situationsFor, get("relish.finale.last", "")), [doors, sit]);
 
   useEffect(() => {
     let live = true;
@@ -95,14 +100,14 @@ export default function Finale({ a, quiet, first }) {
   }, []);
 
   const lead = useMemo(() => {
-    if (!doors) return [];
-    const d = quiet ? doors.filter((x) => x.kind === "read").slice(0, 1) : doors;
+    if (!ordered) return [];
+    const d = quiet ? ordered.filter((x) => x.kind === "read").slice(0, 1) : shown;
     return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "The rest of the kitchen." }, ...d] : d;
-  }, [doors, quiet, first]);
+  }, [ordered, quiet, first]);
   const point = a.arc?.point || (a.skim || [])[0] || a.dek;
   const still = typeof document !== "undefined" && isStill();
   const next = (dir) => { const r = rail.current; if (r) r.scrollBy({ left: dir * (r.firstChild?.getBoundingClientRect().width || 280), behavior: still ? "auto" : "smooth" }); };
-  const ahead = (doors || []).filter((d) => d.kind !== "words").slice(0, 3);
+  const ahead = (ordered || []).filter((d) => d.kind !== "words").slice(0, 3);
 
   if (quiet) return (
     <section ref={root} className="fin fin-quiet" id="finale" aria-labelledby="fin-t">

@@ -1,6 +1,7 @@
 // Behaviour "peek": slip behind a card or picture, fingers on its edge, peek, duck, peek again somewhere else, wave,
 // and pop out. Over the top edge, or upside down under the bottom one; only where the paper on that side is blank.
 import { NO, mix, io, clamp, edgesOf, blank, seen, watchOf, puppet, hop, say } from "./perch-kit.js";
+import { MIN_BODY } from "./room.js";
 
 export default {
   name: "peek",
@@ -14,7 +15,7 @@ export default {
         if (!ok || e.el.tagName === "HR" || e.bottom - e.top < 46 || (opts.edge && side !== opts.edge) || (opts.in && !e.el.closest(opts.in))) continue;
         if (y < v.top + 56 || y > v.bottom - 56) continue;
         const up = side === "top" ? -1 : 1;
-        for (const tall of [50, 42, 34, 28]) {
+        for (const tall of [50, MIN_BODY]) {
           const h = tall * 0.82;
           const run = blank(map, Math.max(v.left + 4, e.left + 6), Math.min(v.right - 4, e.right - 6), Math.min(y + up * 3, y + up * h), Math.max(y + up * 3, y + up * h), tall * 1.2);
           if (!run) continue;
@@ -68,7 +69,7 @@ export default {
 
     // 1. a hop to the edge, and down behind it
     const lip = { x: p.x1, y: p.y + up * small.h * 0.7, ...small, rot: turn };
-    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, lip, 420, 40);
+    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, lip, 40, 3, p.from ? {} : { fade: "in" });
     await tween(220, (k) => show(p.x1, mix(1.2, -0.1, k * k), { face: "cheer", hands: 0 }));
     await tween(160, () => show(p.x1, -0.3, { hands: 0 }));
     // 2. fingers, then eyes, slowly
@@ -96,6 +97,6 @@ export default {
     await tween(200, (k) => show(p.x2, mix(0.72, 0.2, io(k)), { face: "blink" }));
     await tween(230, (k) => show(p.x2, mix(0.2, 1.05, io(k)), { face: "cheer", hands: 0 }));
     contact("pop", p.x2, p.y, 0.4);
-    await hop(actor, tween, at(p.x2, 1.05), { x: home.x, y: home.y, w: full.w, h: full.h, rot: 0 }, 460, 30);
+    await hop(actor, tween, at(p.x2, 1.05), { x: home.x, y: home.y, w: full.w, h: full.h, rot: 0 }, 30, 3, { settle: !!p.from, fade: p.from ? "" : "out" });
   },
 };

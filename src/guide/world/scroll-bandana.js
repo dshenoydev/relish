@@ -4,10 +4,11 @@ import { landingScale } from "../landing.js";
 
 const act = {
   name: "scroll-bandana",
-  dur: 3.7,
+  dur: 3.2,
   at(t, env) {
     const y0 = env.lane(0.24), y1 = env.lane(0.7);
     let x = mix(env.out, env.X, outBack(span(t, 0, 0.35))), y = y0, rot = 0, sx = 1, sy = 1, frame = FRAME.idle;
+    if (t > 0.9) t += 0.3;                              // (the knot, then straight down: no standing over a line)
     const tug = hump(span(t, 0.82, 1.05));
     sx += 0.14 * tug; sy -= 0.12 * tug;                 // the knot pulled tight
     if (t > 1.0) frame = FRAME.blink;
@@ -20,11 +21,12 @@ const act = {
     }
     const stop = span(t, 2.85, 3.2);
     if (t >= 2.85) { y = y1; rot = 14 * (1 - stop); ({ sx, sy } = landingScale(t - 2.85, 0.4, -0.05)); }
-    const leave = span(t, 3.3, 3.7);
+    const leave = span(t, 3.1, 3.5);
     if (leave > 0) { x = mix(env.X, env.out, leave * leave); rot = -12 * leave; frame = FRAME.blink; }
     return { x, y, rot, sx, sy, frame };
   },
   local(g, t, env) {
+    if (t > 0.9) t += 0.3;
     const wrap = io(span(t, 0.4, 0.82));
     if (wrap <= 0) return;
     const c = env.cell, [lx, ly] = at(env, 0.285, 0.325), [rx] = at(env, 0.715, 0.325), h = c * 0.062;
@@ -57,6 +59,7 @@ const act = {
     }
   },
   screen(g, t, env, s) {
+    if (t > 0.9) t += 0.3;
     const down = span(t, 1.35, 2.85);
     if (down <= 0) return;
     const ex = env.vw - 2.5, top = env.lane(0.24) + env.W * 0.45, bottom = s.y + env.W * 0.4;
@@ -77,7 +80,7 @@ const act = {
     }
     g.globalAlpha = 1;
   },
-  contacts: [{ t: 1.38, kind: "grab" }, { t: 2.85, kind: "land" }],
+  contacts: [{ t: 1.08, kind: "grab" }, { t: 2.55, kind: "land" }],
 };
 
 export default scrollAct(act);

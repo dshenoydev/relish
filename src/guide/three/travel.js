@@ -1,7 +1,7 @@
 // What the body does while moves.js carries the guide from one sentence to the next. The landing comes from moves.js's
 // own contact mark (contact.js), so the body's "land" starts on the frame the feet touch; a tap on Next cuts the move
-// and no landing is acted. The little things that make a move read (water, a balloon) are drawn here as decoration
-// inside the guide: no text, and nothing outside it.
+// and no landing is acted. The balloon it hangs from is drawn here, as decoration inside the guide (the vine and the
+// water stay on the page, so moves.js draws them).
 //
 // The body's own actions have contact moments too (the second bounce of a landing, the hops of a cheer, the hand on
 // the words, taking a letter): they are marked here on each action's OWN clock, the same t that poses the frame.
@@ -63,21 +63,6 @@ function prop(host, markup, style) {
   return s;
 }
 
-function water(host, size) {
-  const w = Math.round(size * 1.5), h = Math.round(size * 0.34), y = h * 0.45, step = w / 6;
-  let d = `M0 ${y}`;
-  for (let i = 0; i < 6; i++) d += ` q${step / 2} ${i % 2 ? h * 0.3 : -h * 0.3} ${step} 0`;
-  const el = prop(host, svg(w, h, `<path d="${d} L${w} ${h} Q${w / 2} ${h * 1.1} 0 ${h} Z" fill="#7cc4ea" fill-opacity=".72"/><path d="${d}" fill="none" stroke="#2f86b8" stroke-width="2.5" stroke-linecap="round"/>`),
-    { left: `${(size - w) / 2}px`, top: `${size * 0.6}px`, zIndex: "1" });
-  el.animate([{ transform: "rotate(-18deg) translateX(-7px)" }, { transform: "rotate(-18deg) translateX(7px)" }], { duration: 320, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
-  const drops = [0, 1, 2, 3].map((i) => {
-    const dot = prop(host, "", { left: `${size * 0.12}px`, top: `${size * 0.68}px`, width: "6px", height: "7px", borderRadius: "50%", background: "#4aa3d6", zIndex: "1" });
-    dot.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${-14 - i * 6}px, ${-20 + i * 7}px) scale(.5)`, opacity: 0 }], { duration: 430, delay: i * 105, iterations: Infinity, fill: "backwards" });
-    return dot;
-  });
-  return [el, ...drops];
-}
-
 function balloon(host, size) {
   const w = Math.round(size * 0.42), h = Math.round(size * 0.86), r = w / 2 - 1.5;
   const el = prop(host, svg(w, h, `<path d="M${w / 2} ${r * 2.3} q${-w * 0.3} ${h * 0.2} ${-w * 0.02} ${h * 0.34} t${-w * 0.36} ${h - r * 2.3 - h * 0.34 - 1}" fill="none" stroke="#6b5a3a" stroke-width="1.3"/><ellipse cx="${w / 2}" cy="${r * 1.14 + 1}" rx="${r}" ry="${r * 1.14}" fill="#ef6f5e"/><path d="M${w / 2 - 4} ${r * 2.45} L${w / 2} ${r * 2.22} L${w / 2 + 4} ${r * 2.45} Z" fill="#d8503f"/><ellipse cx="${w * 0.34}" cy="${r * 0.7}" rx="${r * 0.2}" ry="${r * 0.34}" fill="#fff" fill-opacity=".72"/>`),
@@ -87,27 +72,19 @@ function balloon(host, size) {
   return [el];
 }
 
-function vine(host, size) {
-  const w = Math.round(size * 0.34), h = Math.round(size * 1.5), m = w / 2;
-  let d = `M${m} 0`, leaves = "";
-  for (let i = 0; i < 6; i++) {
-    const y = (i * h) / 6, s = i % 2 ? 1 : -1;
-    d += ` Q${m + s * w * 0.16} ${y + h / 12} ${m} ${y + h / 6}`;
-    leaves += `<ellipse cx="${m + s * w * 0.27}" cy="${y + h / 12}" rx="${w * 0.2}" ry="${w * 0.1}" fill="#8db65a" transform="rotate(${s * -28} ${m + s * w * 0.27} ${y + h / 12})"/>`;
-  }
-  const el = prop(host, svg(w, h, `<path d="${d}" fill="none" stroke="#5f8a3a" stroke-width="3" stroke-linecap="round"/>${leaves}`),
-    { left: `${(size - w) / 2}px`, top: `${-size * 0.42}px`, zIndex: "-1" });
-  el.animate([{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }], { duration: 180, fill: "backwards" });
-  return [el];
+/** It lands and lets go: the balloon drifts on up and fades (it used to blink out). */
+function release(el) {
+  el.animate([{ translate: "0 0", opacity: 1 }, { translate: `6px ${-el.offsetHeight * 1.1}px`, opacity: 0 }], { duration: 650, easing: "ease-in", fill: "forwards" })
+    .finished.then(() => el.remove(), () => el.remove());
 }
 
 /** Returns { start(kind), moving(), stop() } for the guide drawn in `host`. */
 export function traveller(stage, host, size) {
   shown = stage;
   let raf = 0, timer = 0, props = [], anim = null, act = "";
-  const clear = () => {
+  const clear = (landed) => {
     cancelAnimationFrame(raf); clearTimeout(timer);
-    props.forEach((p) => p.remove()); props = [];
+    props.forEach((p) => (landed ? release(p) : p.remove())); props = [];
     if (act) stage.stop(act);
     act = ""; anim = null;
   };
@@ -117,7 +94,7 @@ export function traveller(stage, host, size) {
     if (!anim || d.source !== "move" || !d.final || d.el !== host.closest(".gd-sprite")) return;
     const air = act === "leap";
     if (air) { stage.stop(act, true); act = ""; }        // "land" starts from that very pose
-    clear();
+    clear(true);
     stage.wake(); if (d.effects) stage.play("land", { cut: true, air, s: fallStrength(d.speed) });
   };
   window.addEventListener("relish-contact", touch);
@@ -128,8 +105,6 @@ export function traveller(stage, host, size) {
     act = BODY[kind];
     stage.wake(); stage.stop("talk"); stage.stop("point");
     stage.play(act);
-    if (kind === "swim") props = water(host, size);
-    if (kind === "crawl") props = vine(host, size);
     if (kind === "float") props = balloon(host, size);
     const mine = anim;
     const watch = () => {

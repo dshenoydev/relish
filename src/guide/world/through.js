@@ -6,10 +6,11 @@ import { warmRig } from "./ledge.js";
 import { ground, solesOf } from "./touch.js";
 import { FRAME } from "./actor.js";
 import { landing } from "../landing.js";
+import { leap } from "./flight.js";
 
 const PREF = { O: 3, o: 2.6, 0: 2.2, D: 1.8, p: 1.5, b: 1.5, d: 1.5, q: 1.4, a: 1.2, e: 1, g: 1, P: 1, 8: 1, 6: 0.8, 9: 0.8, R: 0.6, Q: 1.6 };
-const MIN_HOLE = 4;          // px: a smaller hole cannot be seen being crawled through
-const MIN_TALL = 9;          // px: the squeezed body is never shorter than about 8, so a lower hole does not fit it
+const MIN_HOLE = 8;          // px: a smaller hole cannot be seen being crawled through
+const MIN_TALL = 20;         // px: in a lower hole the squeezed face is a smudge (only big letters pass; body text never does)
 
 const mix = (a, b, t) => a + (b - a) * t;
 const io3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -56,7 +57,7 @@ export default {
     return {
       top: top.y, topX: top.x,
       ch, size: c.font.size, glyph: c, hole: h, base, stuck,
-      mask: { ink: g.ink.canvas, x: ox + g.ink.x, y: base + g.ink.y, w: g.ink.w, h: g.ink.h, splitX: h.cx },
+      mask: { ink: g.ink.canvas, x: ox + g.ink.x, y: base + g.ink.y, w: g.ink.w, h: g.ink.h, splitX: ox + g.ink.x + g.ink.w + 4 },   // the whole letter in front: seen only through the counter and outside it
       left: r.left, right: r.right,
     };
   },
@@ -71,7 +72,7 @@ export default {
   async run(p, { actor, tween, contact, look }) {
     const study = await warmRig(look, actor.meta);
     const { full } = actor, h = p.hole, hw = h.x1 - h.x0, hh = h.y1 - h.y0;
-    const thin = { h: Math.min(hh * 0.9, Math.max(8, hh * 0.82)), w: Math.max(12, hh * 0.9, hw * 1.9) };   // putty: fits the hole; a floor so body text still shows it
+    const thin = { h: hh * 0.96, w: Math.max(28, hh * 1.5, hw * 2) };   // putty: fits the hole, wide enough that the face is there
     const dir = 1;                                                       // left to right: in behind the left stroke, out over the right one
     const mouth = { x: p.left - thin.w * 0.42, y: h.cy };
     const exit = { x: p.right + thin.w * 0.55, y: h.cy };
@@ -83,18 +84,18 @@ export default {
     const perch = { x: h.cx };
     let now = { x: start.x, y: start.y, w: full.w, h: full.h, rot: 0, frame: FRAME.idle };
     const show = (s, behind) => { now = { ...now, rot: 0, ...s }; actor.draw(now, behind ? p.mask : null); };
-    const hop = (from, to, ms, size0, size1, lift, frame) => tween(ms, (t) => {
-      const u = io3(t), s = Math.sin(Math.PI * t);
-      show({ x: mix(from.x, to.x, u), y: mix(from.y, to.y, u) - s * lift, w: mix(size0.w, size1.w, u) * (1 - 0.1 * s), h: mix(size0.h, size1.h, u) * (1 + 0.14 * s), rot: 0.18 * s * Math.sign(to.x - from.x), frame });
-    });
+    const hop = async (from, to, size0, size1, lift, opts) => {
+      await leap(tween, actor, { x: from.x, y: from.y, ...size0 }, { x: to.x, y: to.y, ...size1 }, { lift, frame: FRAME.hop, ...opts });
+      now = { ...now, x: to.x, y: to.y, ...size1, rot: 0 };
+    };
 
     // 1. hop down beside the letter and take a look
-    await hop(start, { x: perch.x, y: stand(FRAME.hop) }, 360, full, small, 46, FRAME.hop);
+    await hop(start, { x: perch.x, y: stand(FRAME.hop) }, full, small, 40, { rest: FRAME.hop, ...(home ? {} : { fade: "in" }) });
     contact("land", p.topX, p.top, 0.6);
-    await tween(340, (t) => { const { q } = landing(t * 0.34, 0.6); show({ x: perch.x, y: stand(FRAME.idle, 1 - q), w: small.w * (1 + q * 0.6), h: small.h * (1 - q), frame: FRAME.idle }); });
+    await tween(90, (t) => { const { q } = landing(t * 0.09, 0.6, -0.1); show({ x: perch.x, y: stand(FRAME.idle, 1 - q), w: small.w * (1 + q * 0.6), h: small.h * (1 - q), frame: FRAME.idle }); });
     // 2. squeeze down to the size of the hole, at its mouth
     const at = { x: now.x, y: now.y };
-    await tween(150, (t) => {
+    await tween(110, (t) => {           // (shorter than before: the word under it is covered for under 1 s)
       const u = io3(t);
       show({ x: mix(at.x, mouth.x, u), y: mix(at.y, mouth.y, u), w: mix(small.w, thin.w * 0.8, u), h: mix(small.h, thin.h * 1.06, u), rot: Math.sin(t * 14) * 0.08 * (1 - t), frame: FRAME.blink }, true);
     });
@@ -119,17 +120,15 @@ export default {
       const from = now.x;
       await tween(70, (t) => show({ x: mix(from, exit.x + thin.w * 0.5 * dir, t), y: h.cy, w: thin.w * (1.6 - 0.6 * t), h: thin.h, rot: 0.1 * t, frame: FRAME.cheer }, t < 0.45));
     } else {
-      await crawl(mouth.x, exit.x, 420, 2);
+      await crawl(mouth.x, exit.x, 220, 2);
     }
     // 4. out: spring back to shape, then leave the words at once
     const out = { x: now.x, y: now.y };
-    await tween(90, (t) => {
+    await tween(180, (t) => {
       const u = back(t);
       show({ y: mix(out.y, stand(FRAME.cheer), Math.min(1, t * 1.0)), x: mix(out.x, h.cx, io3(t)), w: mix(thin.w, small.w, u), h: mix(thin.h, small.h, u), frame: FRAME.cheer });
     });
     contact("land", p.topX, p.top, p.stuck ? 0.9 : 0.5);
-    const on = { x: now.x };                                             // take the weight before jumping off
-    await tween(150, (t) => { const { q } = landing(t * 0.15, p.stuck ? 0.9 : 0.5); show({ x: on.x, y: stand(FRAME.cheer, 1 - q), w: small.w * (1 + q * 0.6), h: small.h * (1 - q), frame: FRAME.cheer }); });
-    await hop({ x: now.x, y: now.y }, home || { x: -full.w, y: h.cy - 40 }, 320, small, full, 62, FRAME.hop);
+    await hop({ x: now.x, y: now.y }, home || { x: -full.w, y: h.cy - 40 }, small, full, 46, { crouch: false, settle: !!home, fade: home ? "" : "out" });
   },
 };

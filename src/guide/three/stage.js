@@ -34,6 +34,8 @@ function create() {
   let rect = { w: 1, h: 1 }, cell = { x: 0, y: 0, size: 1 }, slow = 0, frames = 0;
   const look = { x: 0, y: 0, tx: 0, ty: 0, until: 0 };
   const turn = { y: 0, x: 0, z: 0 };
+  let gaze = 0;                             // 0..1: how much of the pointer's look is on; eased both ways, never cut
+  let lift = 0;                             // px the cell is off its ground (the letter tricks' hops)
   let shift = 0;                            // px the body is slid sideways to keep it on screen
   let slid = 0, clipped = false;            // how much of that is the canvas itself moved; canvas cut at the page's edge
   let drawnAt = 0;                          // where the canvas was (unslid) when last drawn
@@ -47,7 +49,7 @@ function create() {
   function draw(now) {
     raf = 0;
     if (!owner || !ch || !visible || document.hidden || !canvas.isConnected) return;
-    const busy = anim.busy.length || onFrame || now < look.until || anim.blinking;    // a blink is drawn at full rate
+    const busy = anim.busy.length || onFrame || now < look.until || gaze > 0 || anim.blinking;    // a blink is drawn at full rate
     const dozing = anim.busy.includes("doze");
     const gap = busy && !dozing ? 0 : dozing ? 90 : 33;
     raf = requestAnimationFrame(draw);
@@ -60,13 +62,27 @@ function create() {
     onFrame?.(dt, now);
     const pose = anim.step(dt);
     look.x += (look.tx - look.x) * Math.min(1, dt * 9); look.y += (look.ty - look.y) * Math.min(1, dt * 9);
-    if (now < look.until) { pose.face.lookX += look.x; pose.face.lookY += look.y; }
+    gaze = now < look.until ? Math.min(1, gaze + dt / 0.2) : Math.max(0, gaze - dt / 0.3);
+    const w = gaze * gaze * (3 - 2 * gaze);
+    pose.face.lookX += look.x * w; pose.face.lookY += look.y * w;
     applyPose(ch, pose);
-    ch.group.rotation.set(turn.x, turn.y + (now < look.until ? look.x * 0.28 : 0), turn.z);
+    ch.group.rotation.set(turn.x, turn.y + look.x * 0.28 * w, turn.z);
+    ground();
     view();
     keepIn(dt);
     drawnAt = canvas.getBoundingClientRect().left - slid;
     renderer.render(scene, camera);
+  }
+  // The shadow lies on the ground, not under the feet: while moves.js carries the guide (it draws the ground's shadow on
+  // the page itself) or it flies in, this one is off; while a letter trick hops the cell, it stays down where it was.
+  function ground() {
+    const sprite = canvas.closest(".gd-sprite");
+    // (also a move the model arrived in the middle of: it has no page shadow, and this one must not ride along)
+    const carried = sprite && (sprite.dataset.air !== undefined || sprite.getAnimations().some((a) => !a.animationName && !a.transitionProperty && a.playState === "running"));
+    ch.shadow.visible = !carried && !anim.busy.includes("fly");
+    const high = Math.min(1, lift / (cell.size * 0.5));
+    ch.shadow.position.y = 0.015 - (lift > 0 ? lift * api.unit(0.05) : 0);
+    if (high > 0) { ch.shadow.scale.multiplyScalar(1 - high * 0.55); ch.shadow.material.opacity *= 1 - high * 0.85; }
   }
   // These wide bodies' arms are wider than the cell they are placed by, so near a side of the screen the body slides
   // inward by as much as the pose needs: at once when it grows, gently back when it shrinks. The canvas itself moves
@@ -116,7 +132,7 @@ function create() {
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {
-      owner = who; onFrame = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
+      owner = who; onFrame = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0; gaze = lift = 0;
       if (ch) ch.group.visible = true;
       host.appendChild(canvas); visible = true; kick();
       return () => { if (owner !== who) return; owner = null; onFrame = null; anim.clear(); cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
@@ -143,6 +159,8 @@ function create() {
       view(); kick();
     },
     moveCell(x, y) { cell.x = x; cell.y = y; },
+    /** how far above its ground the cell is, px */
+    hover(px) { lift = Math.max(0, px); },
     frame(fn) { onFrame = fn; kick(); },
     /** look towards a direction (each -1..1), for a while */
     lookAt(x, y, ms = 1800) { if (Math.hypot(Math.max(-1, Math.min(1, x)) - look.x, Math.max(-1, Math.min(1, y)) - look.y) > 0.9) anim.blink(); look.tx = Math.max(-1, Math.min(1, x)); look.ty = Math.max(-1, Math.min(1, y)); look.until = performance.now() + ms; idleSince = performance.now(); kick(); },

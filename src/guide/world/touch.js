@@ -5,10 +5,11 @@ import { edgesOf } from "./perch-kit.js";
 
 /** The highest surface under document columns [x0, x1] between y0 and y1: { x, y } or null. Standing on it, one foot
  *  is on it exactly and none is inside anything. Words count by their glyph outlines, not their line boxes. */
-export function ground(map, x0, x1, y0, y1) {
+export function ground(map, x0, x1, y0, y1, { text = true } = {}) {
   let best = null;
   const take = (y, x) => { if (y >= y0 && y <= y1 && (!best || y < best.y)) best = { x, y }; };
-  for (const q of map.lines) {
+  // text: false = blank paper and drawn edges only (a behaviour that must never stand on a word passes it)
+  for (const q of text ? map.lines : []) {
     if (q.right <= x0 || q.left >= x1 || q.bottom < y0 || q.top > y1) continue;
     for (const c of charsAt(map, q.el, x0, x1, (q.top + q.bottom) / 2)) {
       const a = Math.max(x0, c.ink.left), b = Math.min(x1, c.ink.right);

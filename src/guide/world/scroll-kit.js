@@ -4,6 +4,7 @@
 import { META_OF } from "../Sprite.jsx";
 import { FRAME } from "./actor.js";
 import { torso } from "./limbs.js";
+import { MIN_BODY } from "./room.js";
 export { FRAME };
 export const clamp01 = (v) => Math.max(0, Math.min(1, v));
 export const span = (t, a, b) => clamp01((t - a) / (b - a));          // 0..1 while t goes from a to b
@@ -70,8 +71,8 @@ export function scrollAct(act, extra = {}) {
       const el = sprite(), m = META_OF(ctx.look.body);
       const bw = m.box[2] - m.box[0], bh = m.feet - m.box[1];
       const vw = document.documentElement.clientWidth, gap = margin();
-      const W = gap >= 72 ? Math.min(76, gap - 8) : 32;                              // body width on screen
-      const seen = gap >= 72 ? W + 4 : Math.min(W, Math.max(22, gap + 3));           // how much of it is this side of the edge
+      const W = gap >= 72 ? Math.min(76, gap - 8) : Math.round((MIN_BODY * bw) / bh);   // body width on screen
+      const seen = W + 3;                                                            // all of it this side of the edge
       const top = banner(), bottom = floor();
       const env = { cell: el.offsetWidth, cx: (m.box[0] + m.box[2]) / 2, cy: (m.box[1] + m.feet) / 2, W, H: (W * bh) / bw, k: W / (el.offsetWidth * bw), vw, margin: gap, seen,
         X: vw - seen + W / 2, out: vw + W * 1.1, lane: (f) => top + W + (bottom - top - 2 * W) * f };

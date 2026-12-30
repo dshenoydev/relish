@@ -13,7 +13,8 @@ const base = arg("base", "http://localhost:4741"), save = arg("save", "");
 const SHOTS = "D:/scratch/relish-sprite-world/shots/eyes";
 
 // world units; the guide's square is 3 across, so 0.01 is under half a pixel on a 140 px guide
-export const TOL = { out: 0.008, slip: 0.02, leak: 0 };
+export const TOL = { out: 0.008, slip: 0.02, leak: 0, bite: 0.02 };      // bite: fraction of an iris hidden with the lids open
+const pupilsOnly = process.argv.includes("--pupils-only");
 
 const sides = [-1, 1], aim = (ys) => sides.flatMap((x) => ys.map((y) => ({ x, y })));
 const AIMS = { point: aim([-0.9, -0.3, 0.4]), touch: aim([-1]), reach: aim([-0.6, 0.4]), tug: aim([-0.6, 0.4]), dust: aim([0]), fly: [{ dirX: -1 }, { dirX: 1 }] };
@@ -37,6 +38,21 @@ function specsFor(acts) {
   for (const happy of [0.5, 1]) for (const lookY of [-1, 0, 1]) specs.push({ face: { lid: 1, happy, lookY }, shut: true });
   return specs;
 }
+
+// bitten pupils: every gaze extreme (and half way) at every yaw the page can show, then every act with the pointer's gaze on top
+function pupilSpecs(acts) {
+  const specs = [], g = [-2, -1, -0.5, 0, 0.5, 1, 2];
+  for (const x of g) for (const y of g) specs.push({ face: { lookX: x, lookY: y } });
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const yaw of [-0.56, -0.28, 0.28, 0.56]) specs.push({ face: { lookX: x, lookY: y }, turn: [0, yaw, 0] });
+  for (const [act, dur] of Object.entries(acts))
+    for (const opts of AIMS[act] || [{}]) for (const u of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) {
+      const t = +(u * (dur || 2.4)).toFixed(2);
+      for (const look of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1]]) specs.push({ act, t, opts, look });
+    }
+  return specs;
+}
+const SHEET = [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2]].map(([x, y]) => [`look ${x},${y}`, { face: { lookX: x, lookY: y } }])
+  .concat([["look 2,1 yaw .56", { face: { lookX: 2, lookY: 1 }, turn: [0, 0.56, 0] }], ["touch", { act: "touch", t: 0.7, opts: { x: -1 } }], ["cheer", { act: "cheer", t: 0.5 }], ["clap", { act: "clap", t: 0.7 }]]);
 
 // Blink timing, on the animator itself (no browser): ten minutes at 30 frames a second with every act played over and over.
 function blinkRun() {
@@ -67,7 +83,31 @@ const c = await open({ w: 500, h: 500 });
 await c.go(`${base}/scripts/guide/three/eyes-check.html`, 1500);
 for (let i = 0; i < 120 && !(await c.ev("window.ready === true")); i++) await sleep(500);
 if (!(await c.ev("window.ready === true"))) { console.log("harness did not load", c.errs.slice(0, 5)); await c.close(); process.exit(2); }
-const specs = specsFor(await c.ev("window.acts"));
+const ACTNAMES = await c.ev("window.acts");
+const bspecs = pupilSpecs(ACTNAMES), bitten = { checked: 0, bad: 0, max: 0, bodies: {} };
+for (const body of bodies) {
+  const res = [];
+  for (let i = 0; i < bspecs.length; i += 100) {
+    const r = await c.ev(`bite(${JSON.stringify(body)}, ${JSON.stringify(bspecs.slice(i, i + 100))})`);
+    if (!Array.isArray(r)) { console.log("failed", body, String(r).slice(0, 600)); process.exit(2); }
+    res.push(...r);
+  }
+  let n = 0, max = 0, at = null;
+  res.forEach((r, i) => { if (!r) return; bitten.checked++; const w = Math.max(...r); if (w > TOL.bite) n++; if (w > max) { max = w; at = bspecs[i]; } });
+  bitten.bad += n; bitten.max = Math.max(bitten.max, max); bitten.bodies[body] = { bad: n, max };
+  console.log(body.padEnd(11), `pupils bitten ${n} (worst ${(max * 100).toFixed(1)}% ${n ? JSON.stringify(at) : ""})`);
+}
+console.log("PUPILS", JSON.stringify({ checked: bitten.checked, bad: bitten.bad, max: bitten.max, tol: TOL.bite }));
+if (save) {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  await c.ev("window.tiles = []");
+  for (const body of bodies) for (const [cap, s] of SHEET)
+    await c.ev(`(async () => window.tiles.push([await face(${JSON.stringify(body)}, ${JSON.stringify(s)}), ${JSON.stringify(`${body} ${cap}`)}]))()`);
+  const url = await c.ev(`sheetOf(window.tiles, ${SHEET.length}, 180)`);
+  fs.writeFileSync(`${SHOTS}/pupils-${save}.png`, Buffer.from(url.split(",")[1], "base64"));
+}
+if (pupilsOnly) { if (c.errs.length) console.log("browser errors:", c.errs.slice(0, 5)); await c.close(); process.exit(bitten.bad ? 1 : 0); }
+const specs = specsFor(ACTNAMES);
 const total = { frames: 0, out: 0, slip: 0, centre: 0, leak: 0 }, exempt = {};
 const worst = { out: null, slip: null, leak: null }, rows = [], perBody = [];
 for (const body of bodies) {
@@ -118,4 +158,4 @@ if (save) {
 }
 if (c.errs.length) console.log("browser errors:", c.errs.slice(0, 5));
 await c.close();
-process.exit(total.out + total.slip + total.centre + total.leak + blink.bad ? 1 : 0);
+process.exit(total.out + total.slip + total.centre + total.leak + blink.bad + bitten.bad ? 1 : 0);

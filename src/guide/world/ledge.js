@@ -97,14 +97,14 @@ async function measure(url, meta) {
   const { n, frames } = await pixels(url);
   // soles: the lowest painted row. crown: the first row wide enough to be the head, not the curl of a stalk
   const poses = frames.map((d) => {
-    let crown = -1, soles = -1;
+    let crown = -1, soles = -1, tip = -1;
     for (let y = 0; y < n; y++) {
       let count = 0;
       for (let x = 0; x < n; x++) if (d[(y * n + x) * 4 + 3] > 60) count++;
-      if (count) soles = y + 1;
+      if (count) { soles = y + 1; if (tip < 0) tip = y; }
       if (crown < 0 && count > n * 0.16) crown = y;
     }
-    return { crown: crown / n - mid.y, soles: soles / n - mid.y };          // in cells, from the centre of the body
+    return { tip: tip / n - mid.y, crown: crown / n - mid.y, soles: soles / n - mid.y };          // in cells, from the centre of the body
   });
   const idle = frames[0];
 
@@ -157,14 +157,16 @@ export async function rig(actor, look, size) {
    * Draw the sprite with its soles at `soles` (or its crown at `crown`), centred on x. sx, sy stretch it.
    * Returns at(dx, dy): a point given in cells from the body's centre, as document px (follows stretch and tilt).
    */
-  const pose = ({ x, soles, crown, sx = 1, sy = 1, rot = 0, frame = 0, k = 1 }, mask = null, over = null) => {
+  // (standing on its soles it turns about its feet, so a sway never slides them)
+  const pose = ({ x, soles, crown, tip, sx = 1, sy = 1, rot = 0, frame = 0, k = 1, art, alpha }, mask = null, over = null) => {
     const m = poses[frame], u = unit * k;
-    const y = soles != null ? soles - m.soles * u * sy : crown - m.crown * u * sy;
     const c = Math.cos(rot), s = Math.sin(rot);
+    let y = tip != null ? tip - m.tip * u * sy : crown - m.crown * u * sy;
+    if (soles != null) { const d = m.soles * u * sy; x += d * s; y = soles - d * c; }
     const at = (dx, dy) => [x + dx * u * sx * c - dy * u * sy * s, y + dx * u * sx * s + dy * u * sy * c];
     Object.assign(at, { x, y, u, rot, sx, sy, crown: m.crown, soles: m.soles });
-    actor.draw({ x, y, w: ratio.w * u * sx, h: ratio.h * u * sy, rot, frame }, mask, over ? { over: (g) => over(g, at) } : undefined);
+    actor.draw({ x, y, w: ratio.w * u * sx, h: ratio.h * u * sy, rot, frame, art, alpha }, mask, over ? { over: (g) => over(g, at) } : undefined);
     return at;
   };
-  return { H: size, unit, pose, eyes, arm };
+  return { H: size, unit, pose, eyes, arm, reach: (poses[0].soles - poses[0].tip) * unit };      // soles to the very top, standing
 }

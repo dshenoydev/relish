@@ -5,6 +5,7 @@ import { FRAME } from "./actor.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { free } from "./room.js";
 import { inHands } from "./props.js";
+import { leap } from "./flight.js";
 
 export const mix = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -93,7 +94,7 @@ export function puppet(actor, tall) {
   const faces = {};
   for (const [name, frame] of Object.entries(FRAME)) faces[name] = torso(actor.sheet, frame);
   const small = { w: actor.full.w * (tall / actor.full.h), h: tall };
-  const size = Math.max(2.4, tall * 0.08);
+  const size = Math.max(3.4, tall * 0.1);
   const at = (s, fx, fy, face = "idle") => pointOn(actor, s, faces[face], fx, fy);
   let last = null;
   function draw(s, { face = "idle", arms, legs, clear, grips, extra } = {}) {
@@ -107,6 +108,8 @@ export function puppet(actor, tall) {
           g.save(); g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000";
           g.beginPath(); g.roundRect(clear.x, clear.y, clear.w, clear.h, clear.r || 0); g.fill(); g.restore();
         }
+        // a body out in the open always has legs: short ones hanging from its own hips when the act gives none
+        if (legs === undefined && !clear) legs = [0, 1].map((i) => { const hip = at(s, i ? 0.66 : 0.34, 0.9, face); return { x: hip.x, y: hip.y + tall * 0.17 }; });
         legs?.forEach((end, i) => end && limb(g, t, at(s, i ? 0.66 : 0.34, 0.9, face), end, size, i ? -2 : 2, true));
         const shoulder = (i) => at(s, i ? 0.88 : 0.12, 0.56, face);
         arms?.forEach((end, i) => end && limb(g, t, shoulder(i), end, size, end.bend ?? (i ? 4 : -4)));
@@ -118,12 +121,9 @@ export function puppet(actor, tall) {
   return { draw, small, size, at, get last() { return last; } };
 }
 
-/** A hop in an arc between two places, growing or shrinking on the way. */
-export function hop(actor, tween, a, b, ms, lift, frame = FRAME.hop) {
-  return tween(ms, (k) => {
-    const u = io(k), s = Math.sin(Math.PI * k);
-    actor.draw({ x: mix(a.x, b.x, u), y: mix(a.y, b.y, u) - s * lift, w: mix(a.w, b.w, u) * (1 - 0.08 * s), h: mix(a.h, b.h, u) * (1 + 0.12 * s), rot: mix(a.rot || 0, b.rot || 0, u) + 0.16 * s * Math.sign(b.x - a.x), frame });
-  });
+/** A jump between two places (flight.js). settle: it is the last one, so land it properly. */
+export function hop(actor, tween, a, b, lift, frame = FRAME.hop, opts = {}) {
+  return leap(tween, actor, a, b, { lift, frame, ...opts });
 }
 
 /** Little marks beside the head: "!" for a fright, "hee" for a giggle. */

@@ -3,7 +3,7 @@ import { FRAME, scrollAct, span, mix, io, hump, outBack, at, laughMarks } from "
 
 const act = {
   name: "scroll-robe",
-  dur: 4,
+  dur: 3.8,
   at(t, env) {
     const y0 = env.lane(0.26), y1 = env.lane(0.66);
     let x = mix(env.out, env.X, outBack(span(t, 0, 0.35))), y = y0, rot = 0, sx = 1, sy = 1, frame = FRAME.idle;
@@ -15,7 +15,7 @@ const act = {
     if (t > 1.85 && t < 2.75) { frame = FRAME.cheer; const k = Math.abs(Math.sin(t * 17)); y -= k * env.W * 0.07; sy += 0.07 * k; sx -= 0.04 * k; }
     const stow = span(t, 3.1, 3.5);
     if (stow > 0) { frame = FRAME.idle; const k = hump(span(t, 3.3, 3.55)); sx += 0.12 * k; sy -= 0.1 * k; }
-    const leave = span(t, 3.6, 4);
+    const leave = span(t, 3.4, 3.8);
     if (leave > 0) { x = mix(env.X, env.out, leave * leave); y -= hump(leave) * env.W * 0.4; frame = FRAME.hop; }
     return { x, y, rot, sx, sy, frame };
   },

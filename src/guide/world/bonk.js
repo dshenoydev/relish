@@ -3,10 +3,14 @@
 // ink below (or blank paper), and the sprite is only as big as the gap, so no word is covered while it is there.
 import { FRAME } from "./actor.js";
 import { landingScale } from "../landing.js";
+import { leapFeet, G } from "./flight.js";
+import { limb, oneArm, torso } from "./limbs.js";
+import { MIN_BODY } from "./room.js";
 import { mix, clamp, io, charsAt, edges, clear, rig } from "./ledge.js";
 import { ground } from "./touch.js";
 
-const MIN_GAP = 40, RISE = 14;            // px: less room than this and there is nothing to jump in
+const TALL = 1.3;                          // the stretched sprite, stalk and all, over its head-to-soles height
+const MIN_GAP = MIN_BODY * TALL + 8, RISE = 14;   // px: less room than this and there is nothing to jump in
 
 export default {
   name: "bonk",
@@ -33,10 +37,10 @@ export default {
             y = o.top; floorLine = o;
           }
           depth = y - L.bottom;
-          h = clamp(depth - RISE + 4, 30, Math.min(h, 56));
+          h = clamp((depth - 8) / TALL, MIN_BODY, Math.min(h, 56));
         }
         const half = h * 0.6;
-        if (depth < MIN_GAP - 6 || x - half < v.left + 2 || x + half > v.right - 2) continue;
+        if (depth < MIN_GAP - 8 || x - half < v.left + 2 || x + half > v.right - 2) continue;
         out.push({ map, el: L.el, L, x, h, depth, floorLine, score: Math.min(depth, 66) + (L.bottom - L.top) * 0.3 - Math.abs(L.bottom - mid) / 40 });
       }
     }
@@ -53,13 +57,13 @@ export default {
     let ceil = -Infinity, hit = null;
     for (const ch of chars) { const e = edges(ch, x - h * 0.14, x + h * 0.14); if (e && e.bottom > ceil) { ceil = e.bottom; hit = ch; } }
     if (!hit) return null;                               // only a space overhead: nothing to hit
-    // the floor is what is really there: the highest ink or drawn edge under the feet. Nothing there, no act
-    const below = ground(map, x - h * 0.2, x + h * 0.2, ceil + MIN_GAP, ceil + h + RISE + 8);
+    // the floor is what is really there: the highest drawn edge (not a word) under the feet. Nothing blank there, no act
+    const below = ground(map, x - h * 0.2, x + h * 0.2, ceil + MIN_GAP, ceil + h * TALL + RISE + 8, { text: false });   // blank floors only: never stands on a word
     if (!below) return null;
     const floor = below.y;
     for (const k of [-0.5, -0.25, 0, 0.25, 0.5]) for (let y = ceil + h * 0.6; y < floor - 2; y += 3) if (!clear(x + k * h, y)) return null;
-    h = Math.min(h, floor - ceil - RISE);
-    if (h < 28 || floor - ceil < MIN_GAP) return null;
+    h = Math.min(h, (floor - ceil - 8) / TALL);
+    if (h < MIN_BODY || floor - ceil < MIN_GAP) return null;
     // nothing to tap or look at where it will stand
     if (![-0.5, 0, 0.5].every((k) => clear(x + k * h, ceil + h * 0.7))) return null;
     return { ch: hit.ch, size: hit.size, glyph: hit.entry, area: { left: x - h * 0.6, right: x + h * 0.6, top: ceil, bottom: floor }, x, ceil, floor, h };
@@ -77,28 +81,30 @@ export default {
     const home = p.from || { x: -full.w, y: floor - 80 };
     const homeSoles = home.y + full.h / 2;
     r.pose({ x: home.x, soles: homeSoles, k: big });
-    const hop = (ax, ay, bx, by, ak, bk, ms, lift) => tween(ms, (t) => {
-      const u = io(t), s = Math.sin(Math.PI * t);
-      r.pose({ x: mix(ax, bx, u), soles: mix(ay, by, u) - s * lift, k: mix(ak, bk, u), sx: 1 - 0.08 * s, sy: 1 + 0.12 * s, rot: 0.14 * s * Math.sign(bx - ax), frame: t < 1 ? FRAME.hop : FRAME.idle });
-    });
+    const hop = (ax, ay, bx, by, ak, bk, lift, opts) => leapFeet(tween, { x: ax, feet: ay, w: ak, h: ak }, { x: bx, feet: by, w: bk, h: bk }, { lift, frame: FRAME.hop, ...opts },
+      (s) => r.pose({ x: s.x, soles: s.feet, k: s.w, sx: s.sx, sy: s.sy, rot: s.rot, frame: s.frame, alpha: s.alpha }));
 
     // 1. hop into the gap
-    await hop(home.x, homeSoles, x, floor, big, 1, 520, 34);
+    await hop(home.x, homeSoles, x, floor, big, 1, 30, p.from ? {} : { fade: "in" });
     contact("land", x, floor, 0.45);
-    await tween(420, (t) => r.pose({ x, soles: floor, ...landingScale(t * 0.42, 0.45) }));
+    await tween(420, (t) => r.pose({ x, soles: floor, ...landingScale(t * 0.42, 0.45, -0.1) }));
     // 2. crouch, looking pleased with itself, and jump
     await tween(230, (t) => r.pose({ x, soles: floor, sx: 1 + 0.2 * io(t), sy: 1 - 0.22 * io(t), frame: FRAME.cheer }));
-    const tall = 1.1, hitSoles = ceil + H * tall;                // soles when the stretched head meets the ink
-    await tween(150, (t) => {
-      const u = 1.5 * t - 0.5 * t * t;                           // slowing, but still moving when it hits
+    const tall = 1.1, reach = r.reach, hitSoles = ceil + 0.5 + reach * tall;   // the very top stops just under the ink
+    // one gravity (flight.js G): the rise is the top half of a real jump, so the head reaches the words at the apex,
+    // where the speed is zero. The time it takes is the time that height takes to fall under G.
+    const D = floor - hitSoles, rise = Math.sqrt((2 * D) / G) * 1000;
+    await tween(rise, (t) => {
+      const soles = floor - D * (2 * t - t * t);                  // a parabola: 2t - t^2 is its height, 1 at the apex
       const sy = mix(0.82, tall, Math.min(1, t * 2));
-      r.pose({ x, soles: mix(floor, hitSoles, u), sx: 2 - sy > 1.1 ? 1.1 : 2 - sy, sy, frame: FRAME.idle });
-      if (t === 1) contact("bump", x, ceil, 0.85, null, "up");   // this frame: crown on the ink
+      r.pose({ x, soles, sx: 2 - sy > 1.1 ? 1.1 : 2 - sy, sy, frame: FRAME.idle });
+      if (t === 1) contact("bump", x, ceil, 0.85, null, "up");   // this frame: crown on the ink, speed zero
     });
     // 3. flattened against the underside of the words for a moment, then down on its seat
-    await tween(90, (t) => r.pose({ x, crown: ceil, sx: 1 + 0.24 * t, sy: tall - 0.34 * t, frame: FRAME.blink }));
-    const offCeil = ceil + H * 0.76;
-    await tween(210, (t) => {
+    await tween(90, (t) => r.pose({ x, tip: ceil + 1.5, sx: 1 + 0.24 * t, sy: tall - 0.34 * t, frame: FRAME.blink }));
+    const offCeil = ceil + 1.5 + reach * 0.76;
+    // the fall from rest under the same G (its time is the time that drop takes)
+    await tween(Math.sqrt((2 * (floor - offCeil)) / G) * 1000, (t) => {
       const u = t * t;
       r.pose({ x, soles: mix(offCeil, floor, u), sx: mix(1.24, 0.96, t), sy: mix(0.76, 1.06, t), rot: 0.12 * t, frame: FRAME.blink });
       if (t === 1) contact("land", x, floor, 0.6);
@@ -112,9 +118,10 @@ export default {
       g.fillStyle = paint; g.beginPath(); g.ellipse(bx, by, rad * 1.15, rad, 0, Math.PI, 0); g.quadraticCurveTo(bx, by + rad * 0.7, bx - rad * 1.15, by); g.fill();
     };
     const stars = (g, at, turn, show) => {
-      const [sx, sy] = at(0, at.crown + 0.03);
+      // round the forehead, not above the crown: up there the stars sat on the words overhead for over a second
+      const [sx, sy] = at(0, at.crown + 0.12);
       for (let i = 0; i < 3; i++) {
-        const a = turn + (i * Math.PI * 2) / 3, px = sx + Math.cos(a) * H * 0.42, py = sy + Math.sin(a) * H * 0.11;
+        const a = turn + (i * Math.PI * 2) / 3, px = sx + Math.cos(a) * H * 0.42, py = sy + Math.sin(a) * H * 0.05;
         const rad = H * 0.09 * show * (1 + 0.25 * Math.sin(a));
         g.beginPath();
         for (let k = 0; k < 10; k++) { const q = (k * Math.PI) / 5 - Math.PI / 2 + turn, d = k % 2 ? rad * 0.45 : rad; g[k ? "lineTo" : "moveTo"](px + Math.cos(q) * d, py + Math.sin(q) * d); }
@@ -123,57 +130,45 @@ export default {
     };
     const daze = (g, at, turn) => {
       for (let n = 0; n < r.eyes.length; n++) {
-        const e = r.eyes[n], [ex, ey] = at(e.x, e.y), rad = Math.max(2.6, e.r * at.u * 1.3);
+        const e = r.eyes[n], [ex, ey] = at(e.x, e.y), rad = Math.max(3.2, e.r * at.u * 1.3);
         g.fillStyle = "#fffdf6"; g.beginPath(); g.arc(ex, ey, rad, 0, Math.PI * 2); g.fill();
         g.strokeStyle = "#2f1a0c"; g.lineCap = "round"; g.beginPath();
         const spin = turn * (n ? -1 : 1) * 0.5;
-        if (rad < 5) {                                              // too small for a spiral to read: crossed eyes, turning
-          g.lineWidth = Math.max(1, rad * 0.34);
-          for (const a of [spin + Math.PI / 4, spin - Math.PI / 4]) { g.moveTo(ex - Math.cos(a) * rad * 0.7, ey - Math.sin(a) * rad * 0.7); g.lineTo(ex + Math.cos(a) * rad * 0.7, ey + Math.sin(a) * rad * 0.7); }
-        } else {
-          g.lineWidth = rad * 0.2;
-          for (let i = 0; i <= 40; i++) { const q = i / 40, a = q * Math.PI * 4.4 + spin * 3.2, d = q * rad * 0.85; g[i ? "lineTo" : "moveTo"](ex + Math.cos(a) * d, ey + Math.sin(a) * d); }
-        }
+        g.lineWidth = Math.max(0.9, rad * 0.22);
+        const turns = rad < 5 ? 1.7 : 2.2;                             // a small eye has room for fewer windings
+        for (let i = 0; i <= 40; i++) { const q = i / 40, a = q * Math.PI * 2 * turns + spin * 3.2, d = q * rad * 0.86; g[i ? "lineTo" : "moveTo"](ex + Math.cos(a) * d, ey + Math.sin(a) * d); }
         g.stroke();
       }
     };
 
-    // 4. dazed: it sways, the stars go round
-    await tween(1150, (t) => {
+    // 4. dazed: it sways, the stars go round (kept short: the words overhead are covered for the whole of it)
+    await tween(900, (t) => {
       const sway = Math.sin(t * Math.PI * 3.2) * (1 - 0.4 * t);
       const down = landingScale(t * 1.15, 0.6, -0.06);           // settling from the fall, which left it a little tall
-      r.pose({ x: x + sway * H * 0.05, soles: floor, ...down, rot: 0.13 * sway, frame: r.eyes.length ? FRAME.idle : FRAME.blink }, null, (g, at) => {
+      r.pose({ x, soles: floor, ...down, rot: 0.13 * sway, frame: r.eyes.length ? FRAME.idle : FRAME.blink }, null, (g, at) => {
         daze(g, at, t * 14);
         bump(g, at, Math.min(1, t * 2.5), Math.max(0, Math.sin(t * 24)));
         stars(g, at, t * 9, Math.min(1, t * 5));
       });
     });
-    // 5. rub it
-    await tween(1250, (t) => {
-      const circle = t * Math.PI * 7, up = io(clamp(t / 0.18, 0, 1)) * io(clamp((1 - t) / 0.14, 0, 1));
-      r.pose({ x, soles: floor, sy: 1 - 0.03 * Math.abs(Math.sin(circle)), rot: -0.07 * up, frame: FRAME.blink }, null, (g, at) => {
-      const u = at.u;
-      // the near arm leaves the side and goes to the top of the head
-      if (r.arm.lift && !actor.sheet.held) {        // lifting it off would take the held thing too
-        g.save(); g.globalCompositeOperation = "destination-out";
-        g.translate(at.x, at.y); g.rotate(at.rot); g.scale(at.sx, at.sy);
-        g.fillRect(0.232 * u, -0.05 * u, 0.3 * u, 0.3 * u); g.restore();
-      }
-      bump(g, at, 1 - 0.3 * t, Math.max(0, Math.sin(circle * 0.5)) * 0.6);
-      const from = at(0.22, 0.04);
-      const rest = at(0.36, 0.16), on = at(0.09 + Math.cos(circle) * 0.06, at.crown + 0.035 + Math.sin(circle) * 0.018);
-      const to = [mix(rest[0], on[0], up), mix(rest[1], on[1], up)];
-      const elbow = at(mix(0.3, 0.4, up), mix(0.12, -0.08, up));
-      g.lineCap = "round"; g.strokeStyle = r.arm.colour; g.lineWidth = Math.max(1.6, u * 0.034);
-      g.beginPath(); g.moveTo(...from); g.quadraticCurveTo(elbow[0], elbow[1], to[0], to[1]); g.stroke();
-      g.fillStyle = r.arm.colour; g.strokeStyle = "rgba(40,50,10,.45)"; g.lineWidth = 0.7;
-      g.beginPath(); g.arc(to[0], to[1], Math.max(2.2, u * 0.052), 0, Math.PI * 2); g.fill(); g.stroke();
-      if (t < 0.45) stars(g, at, 10 + t * 9, 1 - t / 0.45);
+    // 5. rub it: that arm leaves the side and goes to the top of the head, the same arm in the same colour
+    const skin = torso(actor.sheet, 1), lifted = actor.sheet.held ? null : oneArm(actor.sheet, 1);     // (hands full: it just winces)
+    await tween(950, (t) => {
+      const circle = t * Math.PI * 7, up = io(clamp(t / 0.22, 0, 1)) * io(clamp((1 - t) / 0.18, 0, 1));
+      const art = lifted && up > 0.04 ? lifted : undefined;
+      r.pose({ x, soles: floor, sy: 1 - 0.03 * Math.abs(Math.sin(circle)), rot: -0.07 * up, frame: FRAME.blink, art }, null, (g, at) => {
+        bump(g, at, 1 - 0.3 * t, Math.max(0, Math.sin(circle * 0.5)) * 0.6);
+        if (art) {
+          const rest = at(0.34, 0.16), on = at(0.1 + Math.cos(circle) * 0.06, at.crown + 0.05 + Math.sin(circle) * 0.018);
+          const [sx, sy] = at(0.2, 0.05);
+          limb(g, skin, { x: sx, y: sy }, { x: mix(rest[0], on[0], up), y: mix(rest[1], on[1], up) }, Math.max(3.2, H * 0.1), -H * 0.22 * up);
+        }
+        if (t < 0.45) stars(g, at, 10 + t * 9, 1 - t / 0.45);
       });
     });
     // 6. shake it off and go home
-    await tween(300, (t) => r.pose({ x: x + Math.sin(t * Math.PI * 8) * H * 0.05 * (1 - t), soles: floor, rot: Math.sin(t * Math.PI * 8) * 0.1 * (1 - t), frame: FRAME.blink }));
+    await tween(300, (t) => r.pose({ x, soles: floor, rot: Math.sin(t * Math.PI * 8) * 0.1 * (1 - t), frame: FRAME.blink }));
     await tween(240, (t) => r.pose({ x, soles: floor - Math.sin(Math.PI * t) * 4, frame: FRAME.cheer }));
-    await hop(x, floor, home.x, homeSoles, 1, big, 540, 40);
+    await hop(x, floor, home.x, homeSoles, 1, big, 40, { settle: !!p.from, fade: p.from ? "" : "out" });
   },
 };

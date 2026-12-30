@@ -120,6 +120,62 @@ function leak(c) {
   return n;
 }
 
+// ---- bitten pupils: the whole iris must show while the lids are open. Each iris is drawn in its own flat colour, once with
+// the model round it (white, lids, face, brows) and once alone; a pixel missing from the first is bitten off by something.
+// The arms are shrunk away: a paw over an eye is a pose, not a fault of the eye. Returns per spec [left, right] bitten
+// fractions, or null where the lids are not open.
+async function irisOnly(c) {
+  if (c.paint) return;
+  const g = c.eyes.geometry, col = new Float32Array(g.attributes.position.count * 3), side = new Map();
+  for (const [j, S] of ["L", "R"].entries()) for (const i of c.E[S].iris) { col[i * 3 + j] = 1; side.set(i, j); }
+  c.paint = g.clone(); c.paint.setAttribute("color", new Float32BufferAttribute(col, 3));
+  const ix = g.index, only = [];
+  for (let f = 0; f < ix.count; f += 3) { const t = [ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)]; if (t.every((i) => side.has(i))) only.push(...t); }
+  c.alone = c.paint.clone(); c.alone.setIndex(only);
+  c.flat = hideShutEyes(red.clone(), c.ch.lids);
+}
+window.bite = async (body, specs) => {
+  const c = await get(body); await irisOnly(c);
+  const geo = c.eyes.geometry, mat = c.eyes.material, size = 200, buf = new Uint8Array(size * size * 4), gl = renderer.getContext();
+  renderer.setSize(size, size, false);
+  const count = () => { renderer.render(c.scene, c.cam2); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    let l = 0, r = 0; for (let i = 0; i < buf.length; i += 4) { if (buf[i] > 250 && buf[i + 1] < 4 && buf[i + 2] < 4) l++; else if (buf[i + 1] > 250 && buf[i] < 4 && buf[i + 2] < 4) r++; } return [l, r]; };
+  c.cam2 ||= cellCamera();
+  const out = specs.map((spec) => {
+    const pose = poseOf(spec), f = pose.face;
+    if (f.lid > 0.02 || f.wink > 0.02 || exemption(spec)) return null;
+    put(c, spec);
+    for (const S of ["L", "R"]) c.ch.bones["arm_" + S].scale.setScalar(0.001);
+    c.ch.group.updateMatrixWorld(true);
+    // a close window about the two eyes, wherever the act has taken them
+    const mid = c.ch.bones.pupil_L.getWorldPosition(new Vector3()).add(c.ch.bones.pupil_R.getWorldPosition(v)).multiplyScalar(0.5);
+    c.cam2.clearViewOffset(); c.cam2.updateMatrixWorld(); mid.project(c.cam2);
+    c.cam2.setViewOffset(1000, 1000, (mid.x + 1) * 500 - 200, (1 - mid.y) * 500 - 200, 400, 400);
+    const hidden = [];
+    c.ch.model.traverse((o) => { if (o.isMesh && o.userData.outline && o.visible) { hidden.push(o); o.visible = false; } });
+    c.ch.shadow.visible = false;
+    c.eyes.geometry = c.paint; c.eyes.material = c.flat;
+    const seen = count();
+    c.ch.model.traverse((o) => { if (o.isMesh && o !== c.eyes && o.visible) { hidden.push(o); o.visible = false; } });
+    c.eyes.geometry = c.alone;
+    const whole = count();
+    c.eyes.geometry = geo; c.eyes.material = mat; for (const o of hidden) o.visible = true; c.ch.shadow.visible = true;
+    return [0, 1].map((e) => (whole[e] > 20 ? +Math.max(0, 1 - seen[e] / whole[e]).toFixed(3) : 0));
+  });
+  return out;
+};
+/** one face, close up (for the pupils sheet) */
+window.face = async (body, spec, size = 200) => {
+  const c = await get(body); put(c, spec);
+  renderer.setSize(size, size, false); outlineFor(size * 2);
+  c.ch.group.updateMatrixWorld(true);
+  const cam = cellCamera(), mid = c.ch.bones.pupil_L.getWorldPosition(new Vector3()).add(c.ch.bones.pupil_R.getWorldPosition(v)).multiplyScalar(0.5);
+  cam.updateMatrixWorld(); mid.project(cam);
+  cam.setViewOffset(1000, 1000, (mid.x + 1) * 500 - 130, (1 - mid.y) * 500 - 130, 260, 260);
+  renderer.render(c.scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+
 // Poses whose eyes are deliberately not normal eyes (a later "dizzy" gag draws swirls instead). Named here, skipped, and
 // counted as exempt: an act says so with `eyes: "dizzy"` in ACTS, a pose with `pose.eyes = "dizzy"`, a frame with
 // `eyes: "dizzy"` or `act: "dizzy"`.

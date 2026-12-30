@@ -92,7 +92,17 @@ const HARNESS = `(() => {
   const at = (x, y) => (x >= 0 && y >= 0 && x < T.W && y < T.H ? T.dist[(y | 0) * T.W + (x | 0)] : 1e4);
   function gap(s) { let g = 1e4; for (let i = 0; i < s.px.length; i += 2) { const d = at(s.px[i], s.px[i + 1]); if (d < g) g = d; } return g; }
   // lowest drawn pixel of each column, the lowest few columns are the soles; signed against the first ink below sole-8
-  function feet(s) {
+  // A seated landing (full-stop) has its legs dangling 10-15 px below the seat. The seat is the torso's own underside:
+  // the highest-lying bottom of the columns just right of the dot, read against the glyph's top edge under the dot.
+  function feet(s, name, e) {
+    if (name === "full-stop") {
+      const cx = Math.round(e.x - scrollX), seat = e.y - scrollY, col = new Map();
+      for (let i = 0; i < s.px.length; i += 2) { const x = s.px[i], y = s.px[i + 1]; if (x >= cx - 4 && x <= cx + 16 && !(col.get(x) >= y)) col.set(x, y); }
+      if (!col.size) return -99;
+      const notch = Math.min(...col.values());
+      for (let v = Math.max(0, Math.floor(notch) - 2); v < Math.min(T.H, Math.round(seat) + 24); v++) if (T.edge[v * T.W + Math.max(0, Math.min(T.W - 1, cx))]) return notch + 1 - v;   // first ink below the torso, not above it (an edge 8 px up lies inside the body)
+      return -99;
+    }
     const low = new Map();
     for (let i = 0; i < s.px.length; i += 2) { const x = s.px[i], y = s.px[i + 1]; if (!(low.get(x) >= y)) low.set(x, y); }
     let best = null;
@@ -138,7 +148,7 @@ const HARNESS = `(() => {
         if (still >= 4 && onScreen) { out.rest++; if (g > 2) { out.air++; out.worstAir = Math.max(out.worstAir, Math.min(99, g)); if (out.air === 3) out.shots.push(["air", picture(s)]); } else if (out.rest === 3) out.shots.push(["rest", picture(s)]); }
         for (const e of ev) {
           const dx = e.x - scrollX, dy = e.y - scrollY;
-          out.contacts.push({ kind: e.kind, gap: Math.round(g * 10) / 10, feet: e.kind === "land" ? feet(s) : null, dust: Math.round(Math.min(99, at(dx, dy)) * 10) / 10 });
+          out.contacts.push({ kind: e.kind, gap: Math.round(g * 10) / 10, feet: e.kind === "land" ? feet(s, name, e) : null, dust: Math.round(Math.min(99, at(dx, dy)) * 10) / 10 });
           if (out.shots.filter((p) => p[0] === e.kind).length < 1) out.shots.push([e.kind, picture(s)]);
         }
         // words under the sprite

@@ -6,7 +6,8 @@ import { torso, pointOn, limb } from "./limbs.js";
 import { place, edged } from "./map.js";
 import { warmRig } from "./ledge.js";
 import { solesOf, leftInk, sideSeen } from "./touch.js";
-import { free } from "./room.js";
+import { free, MIN_BODY } from "./room.js";
+import { leap, G } from "./flight.js";
 import { inHands } from "./props.js";
 
 const STEMS = /[lhbkHIBDEFKLMNPR]/;       // an upright on the left side, which is the side it climbs
@@ -38,7 +39,7 @@ export default {
         // either edge: -1 it hangs left of the card, 1 right of it. The roomier margin first
         for (const side of [1, -1]) {
           const margin = side > 0 ? v.right - b.right : b.left - v.left;
-          if (margin >= 8 && (!opts.side || opts.side === side) && (b.el.tagName !== "IMG" || sideSeen(b.el, side))) out.push({ kind: "card", map, b, side, margin, el: b.el, score: 60 + Math.random() * 60 + (side > 0 ? 5 : 0) });
+          if (margin >= 14 && (!opts.side || opts.side === side) && (b.el.tagName !== "IMG" || sideSeen(b.el, side))) out.push({ kind: "card", map, b, side, margin, el: b.el, score: 60 + Math.random() * 60 + (side > 0 ? 5 : 0) });
         }
       }
     }
@@ -52,14 +53,14 @@ export default {
       if (!p) return null;
       const h = p.ink.bottom - p.ink.top;
       if (h < 20) return null;
-      const tall = Math.max(34, Math.min(56, h * 1.15));
+      const tall = Math.max(MIN_BODY, Math.min(56, h * 1.15));
       const edge = leftInk(p, (p.ink.top + p.ink.bottom) / 2), wide = tall * ratio;
       // it hangs here for seconds: only beside blank paper, and at most a third of it off the screen
-      if (edge - wide * 0.9 < f.map.view.left - wide * 0.3 || !free(f.map, { left: edge - wide * 0.9, right: edge - 2, top: p.ink.top - tall * 0.1, bottom: p.ink.bottom })) return null;
+      if (edge - wide * 0.92 < f.map.view.left + 2 || !free(f.map, { left: edge - wide * 0.9, right: edge - 2, top: p.ink.top - tall * 0.1, bottom: p.ink.bottom })) return null;
       const perch = leftInk(p, p.ink.top + 2) + 2;
       const face = (y) => leftInk(p, y);
       return {
-        what: "letter", home: { x: Math.max(f.map.view.left + 70, edge - 120), y: p.ink.top - 80 },
+        what: "letter", hx: edge - wide * 0.4, home: { x: Math.max(f.map.view.left + 70, edge - 120), y: p.ink.top - 80 },
         stand: free(f.map, { left: perch - wide / 2, right: perch + wide / 2, top: p.ink.top - tall - 7, bottom: p.ink.top - 2 }), ch: p.ch, size: p.size, glyph: f.c, edge, foot: p.ink.bottom, top: p.ink.top,
         tall, wide, perch, face,
         area: { left: p.ink.left - tall, right: p.ink.right + 8, top: p.ink.top - tall, bottom: p.ink.bottom },
@@ -67,20 +68,23 @@ export default {
     }
     const { b, side, margin } = f, v = { bottom: scrollY + innerHeight };
     // no more than about a third of it off a narrow margin
-    const tall = Math.max(38, Math.min(52, margin * 1.9)), edge = side < 0 ? b.left + 1 : b.right - 1;
+    const tall = Math.max(MIN_BODY, Math.min(52, margin * 1.9)), edge = side < 0 ? b.left + 1 : b.right - 1;
     const uncovered = (y) => { const hit = document.elementFromPoint(edge - side * 3 - scrollX, y - scrollY); return !!hit && (hit === b.el || b.el.contains(hit)); };
     // start no lower than the card can be seen: a sheet or a floating bar may lie over its foot
     let foot = Math.min(b.bottom, v.bottom - 30, b.top + 190);
     while (foot - b.top >= 70 && !uncovered(foot + 8)) foot -= 14;
     if (foot - b.top < 70 || !uncovered(b.top + 6)) return null;
     const wide = tall * ratio;
-    const out = edge + side * wide * 0.9, perch = edge - side * 24;
-    if (!free(f.map, { left: Math.min(out, edge - side * 3), right: Math.max(out, edge - side * 3), top: b.top - tall * 0.1, bottom: foot })) return null;
+    // the whole body on the screen: in a narrow margin it hangs partly over the card's own padding
+    const half = wide / 2, hx = side > 0 ? Math.min(edge + wide * 0.4, scrollX + document.documentElement.clientWidth - half - 2) : Math.max(edge - wide * 0.4, scrollX + half + 2);
+    if ((hx - edge) * side < -wide * 0.12) return null;     // (never mostly on top of the card)
+    const out = hx + side * half, perch = edge - side * 24;
+    if (!free(f.map, { left: Math.min(out, hx - side * half), right: Math.max(out, hx - side * half), top: b.top - tall * 0.1, bottom: foot })) return null;
     const round = parseFloat(getComputedStyle(b.el).borderTopLeftRadius) || 0;
     return {
       round: Math.min(round, 24),
       stand: free(f.map, { left: perch - wide / 2, right: perch + wide / 2, top: b.top - tall - 7, bottom: b.top - 2 }),
-      what: "card", home: { x: edge - side * 120, y: b.top - 80 }, side, edge, foot, top: b.top, tall, wide, perch,
+      what: "card", hx, home: { x: edge - side * 120, y: b.top - 80 }, side, edge, foot, top: b.top, tall, wide, perch,
       watch: () => { const r = b.el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; },
       area: { left: Math.min(edge + side * tall * 0.7, edge - side * 40), right: Math.max(edge + side * tall * 0.7, edge - side * 40), top: b.top - tall, bottom: foot },
     };
@@ -99,11 +103,11 @@ export default {
     const grip = p.top + Math.max(1, (p.round || 0) * 0.6);      // the highest a hand can hold: below a rounded corner
     const t = torso(actor.sheet, 0), shut = torso(actor.sheet, 1), glad = torso(actor.sheet, 4), open = torso(actor.sheet, 2);
     const small = { w: full.w * (p.tall / full.h), h: p.tall };
-    const size = Math.max(3, p.tall * 0.085);
+    const size = Math.max(3.6, p.tall * 0.1);
     // body centre when hanging beside the edge with its feet at y
     const side = p.side || -1, q = -side;                  // q = 1: the edge is to its right, -1: to its left
     const fx = (v) => (q > 0 ? v : 1 - v);
-    const hangX = p.edge + side * small.w * 0.4, centre = (feet) => feet - small.h * 0.5;
+    const hangX = p.hx, centre = (feet) => feet - small.h * 0.5;
     const home = p.from || p.home;
     let now = { x: home.x, y: home.y, w: full.w, h: full.h, rot: 0 };
 
@@ -125,18 +129,21 @@ export default {
         },
       });
     };
-    const fly = (a, b, ms, s0, s1, lift, frame) => tween(ms, (k) => {
-      const u = io(k), s = Math.sin(Math.PI * k);
-      now = { x: mix(a.x, b.x, u), y: mix(a.y, b.y, u) - s * lift, w: mix(s0.w, s1.w, u) * (1 - 0.08 * s), h: mix(s0.h, s1.h, u) * (1 + 0.12 * s), rot: 0.15 * s * Math.sign(b.x - a.x), frame };
-      actor.draw(now);
-    });
+    const fly = async (a, b, s0, s1, lift, opts) => {
+      await leap(tween, actor, { ...a, ...s0 }, { ...b, ...s1 }, { lift, frame: FRAME.hop, ...opts });
+      now = { x: b.x, y: b.y, ...s1, rot: 0, frame: FRAME.idle };
+    };
 
     // 1. jump at the edge and catch it
     let feet = p.foot, y = centre(feet);
-    await fly(home, { x: hangX, y }, 560, full, small, 40, FRAME.hop);
+    await fly(home, { x: hangX, y }, full, small, 40, p.from ? {} : { fade: "in" });
     contact("grab", face(y - small.h * 0.06), y - small.h * 0.06, 0.5);
     let hands = [y - small.h * 0.24, y - small.h * 0.06], toes = [feet - 2, feet - small.h * 0.14];
-    await tween(330, (k) => climbing({ x: hangX, y: y + Math.sin(k * Math.PI) * 4, ...small, rot: 0.1 * Math.sin(k * 9) * (1 - k) }, hands, toes));
+    // the arms and legs reach out of the body to the edge, then the weight swings and settles
+    await tween(360, (k) => {
+      const r = io(Math.min(1, k * 3.5)), s = { x: hangX, y: y + Math.sin(k * Math.PI) * 4, ...small, rot: 0.1 * Math.sin(k * 9) * (1 - k) };
+      climbing(s, hands.map((v) => mix(y, v, r)), toes.map((v) => mix(y + small.h * 0.35, v, r)));
+    });
 
     // 2. up, one hand then the other; half way the grip slips
     const goal = p.top - small.h * 0.1;            // feet level when the chin is over the top
@@ -172,12 +179,16 @@ export default {
     // words above the top: a glad look with its chin over the edge, and away, rather than standing on them
     if (!p.stand) {
       await tween(300, (k) => climbing({ x: hangX, y: lip.y - Math.sin(Math.PI * k) * 3, ...small, rot: 0.08 * Math.sin(k * 9) }, hands, toes, glad));
-      await fly(lip, home, 480, small, full, 24, FRAME.hop);
+      await fly(lip, home, small, full, 24, { settle: !!p.from, fade: p.from ? "" : "out" });
       return;
     }
-    await tween(420, (k) => {
-      const u = io(k), s = { x: mix(lip.x, up.x, io(Math.max(0, k * 1.5 - 0.5))), y: mix(lip.y, up.y, u) - Math.sin(Math.PI * k) * 6, ...small, rot: 0.3 * Math.sin(Math.PI * k) };
-      if (k < 0.55) climbing(s, [grip, grip + 2], [s.y + small.h * 0.45, s.y + small.h * 0.3], t);
+    // the hop onto the top: one gravity (flight.js G), x even in time, y on a parabola that clears the lip by 6 px
+    const A = Math.min(lip.y, up.y) - 6, t1 = Math.sqrt((2 * (lip.y - A)) / G), T = t1 + Math.sqrt((2 * (up.y - A)) / G);
+    await tween(T * 1000, (k) => {
+      const tt = k * T, u = tt / T;                       // (not t: that is the torso sheet below)
+      const s = { x: mix(lip.x, up.x, u), y: A + (G / 2) * (tt - t1) ** 2, ...small, rot: 0.3 * Math.sin(Math.PI * u) };
+      const tuck = io(Math.max(0, k - 0.35) / 0.2);       // the hands let go into the body before the pose changes
+      if (k < 0.55) climbing(s, [grip, grip + 2].map((v) => mix(v, s.y, tuck)), [s.y + small.h * 0.45, s.y + small.h * 0.3], t);
       else { now = s; actor.draw({ ...s, frame: FRAME.hop }); }
     });
     contact("land", up.x, p.top, 0.5);
@@ -188,6 +199,6 @@ export default {
       now = { x: up.x, y: onTop(frame, h) - 7 * s, w: small.w, h, rot: 0.1 * Math.sin(k * 12) * s, frame };
       actor.draw(now);
     });
-    await fly({ x: now.x, y: now.y }, home, 620, small, full, 60, FRAME.hop);
+    await fly({ x: now.x, y: now.y }, home, small, full, 60, { settle: !!p.from, fade: p.from ? "" : "out" });
   },
 };

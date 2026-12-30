@@ -76,17 +76,83 @@ export function run(el, mv, from, to, ctx, onPose) {
   const feet = (x, y) => ({ x: x + ctx.c / 2, y: y + ctx.c * ctx.m.feet });   // the point under the body whose corner is at x, y
   const lerp = (a, b, u) => a + (b - a) * u;
   let a, marks = [];
+  // ---- the ground. The model's shadow would ride along in mid-air, so during a move it is put out (stage.js) and one is
+  // drawn on the page where the floor is: smaller and fainter the higher the body is over it
+  const air = el.querySelector(".gd-model.is-drawn") ? {} : null;
+  let shade = [];
+  /** a moment of the shadow: the body's corner is at (x, y) over a floor at page y `floor`; see: 0 hides it */
+  const under = (offset, x, y, floor, see = 1, easing) => {
+    if (!air) return;
+    const w = ctx.c * 0.57, h = ctx.c * 0.14, high = Math.max(0, Math.min(1, (floor - (y + ctx.c * ctx.m.feet)) / 180)), s = 1 - 0.55 * high;
+    shade.push({ offset, transform: T(x + (ctx.c - w) / 2, floor - h / 2, ` scale(${s.toFixed(3)})`), opacity: see * (1 - 0.9 * high), ...(easing ? { easing } : {}) });
+  };
+  const floorOf = (p) => p.y + ctx.c * ctx.m.feet;
+  const ground = (opts) => {
+    if (!air || !shade.length) return;
+    const s = document.createElement("span");
+    s.className = "gd-ground"; s.setAttribute("aria-hidden", "true");
+    Object.assign(s.style, { width: `${ctx.c * 0.57}px`, height: `${ctx.c * 0.14}px` });
+    el.before(s);
+    el.dataset.air = ""; el.gdAir = air;
+    const down = () => { s.remove(); if (el.gdAir === air) delete el.dataset.air; };
+    add(s, shade, opts).finished.then(down, down);
+  };
+  /** a thing drawn on the page for the length of a move */
+  const scenery = (css, html, where) => {
+    const s = document.createElement("span");
+    s.className = "gd-scene"; s.setAttribute("aria-hidden", "true"); s.innerHTML = html;
+    Object.assign(s.style, css);
+    el[where](s);
+    return s;
+  };
+  const gone = (s, anim) => anim.finished.then(() => s.remove(), () => s.remove());
+  // the vine is rooted to the page: it unrolls from the top, stays put while the body climbs it, and fades afterwards
+  const vine = (x, y0, y1, D) => {
+    const w = Math.round(ctx.c * 0.34), h = Math.round(y1 - y0), step = Math.round(ctx.c * 0.25), m = w / 2;
+    let d = `M${m} 0`, leaves = "";
+    for (let i = 0; i * step < h; i++) {
+      const y = i * step, s = i % 2 ? 1 : -1;
+      d += ` Q${m + s * w * 0.16} ${y + step / 2} ${m} ${y + step}`;
+      leaves += `<ellipse cx="${m + s * w * 0.27}" cy="${y + step / 2}" rx="${w * 0.2}" ry="${w * 0.1}" fill="#8db65a" transform="rotate(${s * -28} ${m + s * w * 0.27} ${y + step / 2})"/>`;
+    }
+    const s = scenery({ left: `${x - w / 2}px`, top: `${y0}px`, width: `${w}px`, height: `${h}px` },
+      `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" focusable="false"><path d="${d}" fill="none" stroke="#5f8a3a" stroke-width="3" stroke-linecap="round"/>${leaves}</svg>`, "before");
+    gone(s, add(s, [{ opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.14 }, { opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.9 }, { opacity: 0, clipPath: "inset(0 0 0% 0)" }], { duration: D + 250 }));
+  };
+  // the water is cut to the picture's own box, so it never lies over words; its wave follows the swimmer
+  const water = (p, level, D) => {
+    const w = Math.round(ctx.c * 1.5), h = Math.round(ctx.c * 0.34), y = h * 0.45, step = w / 6;
+    let d = `M0 ${y}`;
+    for (let i = 0; i < 6; i++) d += ` q${step / 2} ${i % 2 ? h * 0.3 : -h * 0.3} ${step} 0`;
+    const box = scenery({ left: `${p.left}px`, top: `${p.top}px`, width: `${p.width}px`, height: `${p.height}px`, overflow: "hidden", borderRadius: "12px" },
+      `<span style="position:absolute;left:0;top:${level - p.top - y}px;line-height:0"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" focusable="false"><path d="${d} L${w} ${h} Q${w / 2} ${h * 1.1} 0 ${h} Z" fill="#7cc4ea" fill-opacity=".72"/><path d="${d}" fill="none" stroke="#2f86b8" stroke-width="2.5" stroke-linecap="round"/></svg></span>`, "after");
+    const span = p.width - ctx.c, at = (u, bob) => `translate(${(span * u - ctx.c * 0.25).toFixed(1)}px, ${bob}px)`;
+    const wave = [{ transform: at(0, 0), offset: 0 }];
+    for (let i = 0; i <= 6; i++) wave.push({ transform: at(i / 6, i % 2 ? -4 : 4), offset: 0.15 + 0.1 * i });
+    wave.push({ transform: at(1, 0), offset: 1 });
+    add(box.firstChild, wave, { duration: D });
+    gone(box, add(box, [{ opacity: 0 }, { opacity: 0, offset: 0.08 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.72 }, { opacity: 0, offset: 0.86 }, { opacity: 0 }], { duration: D }));
+  };
   if (mv.kind === "drop") {
     onPose("hop");
-    // a fall under gravity, stretched by its speed; it touches at C, and the squash is contact.js's from that frame
-    const C = 0.75, H = 220, frames = [];
-    for (let i = 0; i <= 10; i++) {
-      const u = i / 10;
-      frames.push({ transform: sq(to.x, to.y - H * (1 - u * u), 1 - 0.07 * u, 1 + 0.12 * u), opacity: Math.min(1, u * 2.5), offset: C * u });
+    // it shows up, gathers itself for a tenth of a second (a little dip and a lift), then falls under gravity, stretched by
+    // its speed; it touches at C, and the squash is contact.js's from that frame
+    const D = 760, W = 150 / D, C = (150 + 480) / D, H = 220, top = to.y - H, frames = [
+      { transform: sq(to.x, top, 1, 1), opacity: 0, offset: 0, easing: "ease-out" },
+      { transform: sq(to.x, top + 6, 1.1, 0.87), opacity: 1, offset: W * 0.55, easing: "ease-in-out" },
+      { transform: sq(to.x, top - 5, 0.95, 1.07), opacity: 1, offset: W },
+    ];
+    under(0, to.x, top, floorOf(to), 0); under(W, to.x, top - 5, floorOf(to));
+    for (let i = 1; i <= 10; i++) {
+      const u = i / 10, y = top - 5 * (1 - u) + H * u * u;
+      frames.push({ transform: sq(to.x, y, 1 - 0.07 * u, 1 + 0.12 * u), opacity: 1, offset: lerp(W, C, u) });
+      under(lerp(W, C, u), to.x, y, floorOf(to));
     }
     frames.push({ transform: sq(to.x, to.y, 1, 1), offset: C + 0.05 }, { transform: sq(to.x, to.y, 1, 1), offset: 1 });
-    a = add(el, frames, { duration: 640, easing: "linear" });
-    marks = [{ offset: C, kind: "land", speed: (2 * H) / (C * 0.64), ...feet(to.x, to.y) }];
+    under(1, to.x, to.y, floorOf(to));
+    a = add(el, frames, { duration: D, easing: "linear" });
+    ground({ duration: D, easing: "linear" });
+    marks = [{ offset: C, kind: "land", speed: (2 * H) / (((C - W) * D) / 1000), ...feet(to.x, to.y) }];
   } else if (mv.kind === "hop") {
     onPose("hop");
     // crouch, then a true arc (x steady, y a parabola) that lands at C
@@ -94,13 +160,17 @@ export function run(el, mv, from, to, ctx, onPose) {
     const lift = Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), top = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
     const up = from.y - top, down = to.y - top, split = Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(down));
     const frames = [{ transform: sq(from.x, from.y, 1, 1), offset: 0 }, { transform: sq(from.x, from.y, 1.1, 0.84), offset: go }];
+    under(0, from.x, from.y, floorOf(from)); under(go, from.x, from.y, floorOf(from));
     for (let i = 1; i <= 16; i++) {
       const u = i / 16, v = u < split ? 1 - u / split : (u - split) / (1 - split);     // v: how fast, 0 at the top
       const y = top + (u < split ? up : down) * v * v;
+      under(go + (C - go) * u, lerp(from.x, to.x, u), y, lerp(floorOf(from), floorOf(to), u));
       frames.push({ transform: T(lerp(from.x, to.x, u), y, ` rotate(${(tilt * Math.sin(Math.PI * u)).toFixed(1)}deg) scale(${(1 - 0.06 * v).toFixed(3)}, ${(1 + 0.11 * v).toFixed(3)})`), offset: go + (C - go) * u });
     }
     frames.push({ transform: sq(to.x, to.y, 1, 1), offset: C + 0.04 }, { transform: sq(to.x, to.y, 1, 1), offset: 1 });
+    under(1, to.x, to.y, floorOf(to));
     a = add(el, frames, { duration: D, easing: "linear" });
+    ground({ duration: D, easing: "linear" });
     marks = [{ offset: C, kind: "land", speed: (2 * down) / (((C - go) * (1 - split) * D) / 1000), ...feet(to.x, to.y) }];
   } else if (mv.kind === "peek") {
     // behind the picture's top edge: clip away everything below the edge, rise until the eyes show, pause, climb over
@@ -112,19 +182,26 @@ export function run(el, mv, from, to, ctx, onPose) {
     const clip = (y) => `inset(0 0 ${Math.max(0, ctx.c - (p.top - y))}px 0)`;
     const open = "inset(0 0 0 0)", io = "ease-in-out";
     onPose("idle");
+    // up in 660 ms, 300 ms looking, over the edge by 1360, the hop down lands at 1830
+    const D = 1950, RISE = 660 / D, HOLD = 960 / D, UP = 1360 / D, TOP = 1600 / D, DOWN = 1830 / D;
+    const mid = { x: (sx + to.x) / 2, y: Math.min(stand, to.y) - 60 };
     a = add(el, [
       { transform: T(sx, below), clipPath: clip(below), easing: io },
-      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.3, easing: io },
-      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.55, easing: io },
-      { transform: T(sx, stand), clipPath: open, offset: 0.75, easing: "ease-out" },
-      { transform: T((sx + to.x) / 2, Math.min(stand, to.y) - 60, " rotate(6deg)"), clipPath: open, offset: 0.85, easing: GRAVITY },
-      { transform: T(to.x, to.y), clipPath: open, offset: 0.95 },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: RISE, easing: io },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: HOLD, easing: io },
+      { transform: T(sx, stand), clipPath: open, offset: UP, easing: "ease-out" },
+      { transform: T(mid.x, mid.y, " rotate(6deg)"), clipPath: open, offset: TOP, easing: GRAVITY },
+      { transform: T(to.x, to.y), clipPath: open, offset: DOWN },
       { transform: T(to.x, to.y), clipPath: open },
-    ], { duration: 2200, easing: "linear" });
+    ], { duration: D, easing: "linear" });
+    // no shadow until it is over the edge; then on the picture, then under the hop down
+    under(0, sx, stand, p.top, 0); under((HOLD + UP) / 2, sx, stand, p.top, 0); under(UP, sx, stand, p.top, 1, "ease-out");
+    under(TOP, mid.x, mid.y, (p.top + floorOf(to)) / 2, 1, GRAVITY); under(DOWN, to.x, to.y, floorOf(to)); under(1, to.x, to.y, floorOf(to));
+    ground({ duration: D, easing: "linear" });
     marks = [
-      { offset: 0.3, kind: "grab", speed: 250, x: sx + ctx.c / 2, y: p.top },          // paws on the edge
-      { offset: 0.75, kind: "land", speed: 300, ...feet(sx, stand) },                  // up on the picture
-      { offset: 0.95, kind: "land", speed: 700, ...feet(to.x, to.y) },
+      { offset: RISE, kind: "grab", speed: 250, x: sx + ctx.c / 2, y: p.top },          // paws on the edge
+      { offset: UP, kind: "land", speed: 300, ...feet(sx, stand) },                    // up on the picture
+      { offset: DOWN, kind: "land", speed: 700, ...feet(to.x, to.y) },
     ];
   } else if (mv.kind === "crawl") {
     // down the left margin, small side-to-side steps, then a hop onto the word
@@ -133,6 +210,10 @@ export function run(el, mv, from, to, ctx, onPose) {
     for (let i = 1; i < steps; i++) frames.push({ transform: T(gx + (i % 2 ? 4 : -4), from.y + ((to.y - from.y) * i) / steps, ` rotate(${i % 2 ? -14 : -6}deg)`), offset: 0.12 + (0.7 * i) / steps });
     frames.push({ transform: T(gx, to.y - 40, " rotate(-8deg)"), offset: 0.86, easing: GRAVITY }, { transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
     a = add(el, frames, { duration: 1500, easing: "linear" });
+    vine(gx + ctx.c / 2, Math.min(from.y, to.y) - ctx.c * 0.2, Math.max(from.y, to.y) + ctx.c * ctx.m.feet, 1500);
+    under(0, from.x, from.y, floorOf(from)); under(0.1, gx, from.y, floorOf(from), 0); under(0.72, gx, to.y - 40, floorOf(to), 0);
+    under(0.86, gx, to.y - 40, floorOf(to)); under(0.95, to.x, to.y, floorOf(to)); under(1, to.x, to.y, floorOf(to));
+    ground({ duration: 1500, easing: "linear" });
     marks = [
       { offset: 0.12, kind: "grab", speed: 250, x: gx + ctx.c / 2, y: from.y + ctx.c * ctx.m.box[1] },   // takes the vine
       { offset: 0.95, kind: "land", speed: 500, ...feet(to.x, to.y) },
@@ -143,6 +224,9 @@ export function run(el, mv, from, to, ctx, onPose) {
     for (let i = 1; i <= 5; i++) frames.push({ transform: T(from.x + (to.x - from.x) * (i / 6) + (i % 2 ? 16 : -16), from.y - 30 + (to.y - from.y) * (i / 6), ` rotate(${i % 2 ? 5 : -5}deg)`), offset: 0.12 + 0.13 * i });
     frames.push({ transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
     a = add(el, frames, { duration: 1400, easing: "linear" });
+    under(0, from.x, from.y, floorOf(from)); under(0.12, from.x, from.y - 30, floorOf(from)); under(0.26, from.x, from.y - 30, floorOf(from), 0);
+    under(0.74, to.x, to.y, floorOf(to), 0); under(0.95, to.x, to.y, floorOf(to)); under(1, to.x, to.y, floorOf(to));
+    ground({ duration: 1400, easing: "linear" });
     marks = [{ offset: 0.95, kind: "land", speed: 220, ...feet(to.x, to.y) }];
   } else if (mv.kind === "swim") {
     // a wave path past the wide picture, body tilted forward like a swimmer
@@ -151,6 +235,10 @@ export function run(el, mv, from, to, ctx, onPose) {
     for (let i = 0; i <= 6; i++) frames.push({ transform: T(p.left + ((p.right - p.left - ctx.c) * i) / 6, sy + (i % 2 ? -14 : 14), ` rotate(${i % 2 ? 14 : 22}deg)`), offset: 0.15 + 0.1 * i });
     frames.push({ transform: T(to.x, to.y), offset: 0.95 }, { transform: T(to.x, to.y) });
     a = add(el, frames, { duration: 1600, easing: "linear" });
+    water(p, sy + ctx.c * 0.6, 1600);
+    under(0, from.x, from.y, floorOf(from)); under(0.12, from.x, from.y, floorOf(from), 0); under(0.8, to.x, to.y, floorOf(to), 0);
+    under(0.95, to.x, to.y, floorOf(to)); under(1, to.x, to.y, floorOf(to));
+    ground({ duration: 1600, easing: "linear" });
     marks = [{ offset: 0.95, kind: "land", speed: 350, ...feet(to.x, to.y) }];
   }
   handle.done = a ? a.finished.then(() => { el.style.clipPath = ""; }, () => {}) : Promise.resolve();

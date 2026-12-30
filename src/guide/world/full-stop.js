@@ -3,7 +3,8 @@ import { FRAME } from "./actor.js";
 import { landing } from "../landing.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { place } from "./map.js";
-import { free } from "./room.js";
+import { free, MIN_BODY } from "./room.js";
+import { leap } from "./flight.js";
 import { inHands } from "./props.js";
 import { underside } from "./touch.js";
 
@@ -35,14 +36,16 @@ export default {
   plan(f, ctx) {
     const p = place(f.c);
     if (!p) return null;
-    const tall = Math.max(38, Math.min(60, p.size * 2.1));
+    const tall = Math.max(MIN_BODY, Math.min(60, p.size * 2.1));
     const cx = (p.ink.left + p.ink.right) / 2;
+    if (cx - tall * 0.6 < f.map.view.left || cx + tall * 0.7 > f.map.view.right) return null;   // all of it on the screen
     // blank paper above and to the right of the dot: it may sit and stay. Otherwise a quick sit and away
     const roomy = free(f.map, { left: cx - 4, right: cx + tall * 0.9, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.35 });
     return {
       // where it comes from when the real sprite is off screen: the side with room for it
       home: { x: cx + 140 < f.map.view.right - 60 ? cx + 140 : cx - 140, y: p.ink.top - 121 },
-      ch: ".", size: p.size, glyph: f.c, cx, half: (p.ink.right - p.ink.left) / 2, seat: p.ink.top + 1, under: p.ink.bottom, tall, roomy,
+      ch: ".", size: p.size, glyph: f.c, cx, half: (p.ink.right - p.ink.left) / 2,
+      seat: p.ink.top - 2.5, under: p.ink.bottom, tall, roomy,   // measured: the body's underside sat 3-4 px inside the dot's top edge at +1
       area: { left: cx - tall * 0.5, right: cx + tall * 0.5, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.2 },
     };
   },
@@ -56,7 +59,7 @@ export default {
     const { full } = actor;
     const t = torso(actor.sheet, 0), shut = torso(actor.sheet, 1), open = torso(actor.sheet, 2);
     const small = { w: full.w * (p.tall / full.h), h: p.tall };
-    const size = Math.max(2.6, p.tall * 0.08);
+    const size = Math.max(3.4, p.tall * 0.1);
     // how far the bottom of the torso is below the centre of the sprite's box, as drawn at this size
     const restX = p.cx + small.w * (p.roomy ? 0.22 : 0.08);
     const low = underside(actor.meta, t.art, { x: restX, ...small }, p.cx);     // the underside right over the dot
@@ -90,18 +93,15 @@ export default {
       });
     };
 
-    // 1. hop up and drop onto it
-    await tween(d ? 620 : 440, (k) => {
-      const u = io(k), s = Math.sin(Math.PI * k);
-      now = { x: mix(home.x, rest.x, u), y: mix(home.y, rest.y, u) - s * 48, w: mix(full.w, small.w, u) * (1 - 0.08 * s), h: mix(full.h, small.h, u) * (1 + 0.12 * s), rot: 0.16 * s * Math.sign(rest.x - home.x), frame: FRAME.hop };
-      actor.draw(now);
-    });
-    contact("land", p.cx, p.seat, 0.45);
     // the bottom stays on the dot while the body squashes and settles
     const seated = (sq, rot, dy = 0) => { const box = { x: rest.x, w: small.w * (1 + sq * 0.7), h: small.h * (1 - sq), rot }; return { ...box, y: p.seat - underside(actor.meta, t.art, box, p.cx) + dy }; };
-    await tween(d ? 450 : 300, (k) => sit(seated(landing(k * (d ? 0.45 : 0.3), 0.45).q, 0), 0.9 * (1 - k), -0.5 * (1 - k)));
+    // 1. hop up and drop onto it from above
+    await leap(tween, actor, { x: home.x, y: home.y, w: full.w, h: full.h }, { ...rest, ...small }, { lift: p.tall * 0.9, frame: FRAME.hop, fade: p.from ? "" : "in" });
+    sit(seated(-0.1, 0), 0.5, 0.5);                  // the same frame as the touch: seated, not standing through the dot
+    contact("land", p.cx, p.seat, 0.45);
+    await tween(d ? 450 : 300, (k) => sit(seated(landing(k * (d ? 0.45 : 0.3), 0.45, -0.1).q, 0), 0.9 * (1 - k), -0.5 * (1 - k)));
     // 2. sit: kick idly, breathe, look about, blink
-    const linger = d ? 2600 : 260;
+    const linger = d ? 2600 : 150;
     await tween(linger, (k) => {
       const w = k * linger / 1000, ease = Math.min(1, k * 4);
       const blink = d && ((k > 0.3 && k < 0.34) || (k > 0.62 && k < 0.66));
@@ -111,11 +111,6 @@ export default {
     // 3. a big swing back, then push off
     await tween(d ? 300 : 80, (k) => sit(seated(0.14 * io(k), -0.12 * io(k)), -0.9 * io(k), -0.9 * io(k), open));
     contact("pop", p.cx, p.seat, 0.3);
-    const from = { x: now.x, y: now.y };
-    await tween(d ? 620 : 380, (k) => {
-      const u = io(k), s = Math.sin(Math.PI * k);
-      now = { x: mix(from.x, home.x, u), y: mix(from.y, home.y, u) - s * 62, w: mix(small.w, full.w, u) * (1 - 0.08 * s), h: mix(small.h, full.h, u) * (1 + 0.12 * s), rot: 0.2 * s * Math.sign(home.x - from.x), frame: k < 0.6 ? FRAME.cheer : FRAME.hop };
-      actor.draw(now);
-    });
+    await leap(tween, actor, { x: now.x, y: now.y, ...small, rot: now.rot }, { x: home.x, y: home.y, w: full.w, h: full.h }, { lift: 46, frame: FRAME.cheer, rest: FRAME.idle, settle: !!p.from, fade: p.from ? "" : "out" });
   },
 };

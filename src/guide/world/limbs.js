@@ -79,6 +79,18 @@ export function torso(sheetImg, frame = 0) {
     }
     if (y >= y0) px[i * 4 + 3] = 0;                 // a stalk or hat above the head stays
   }
+  // the legs go as well (the acts draw their own): cut under the lowest row where the body is whole across its middle
+  const mid = (x0 + x1) >> 1, solid = (x, y) => px[(y * SIDE + x) * 4 + 3] > 120;
+  for (let y = y1; y > y0 + (y1 - y0) / 2; y--) {
+    let a = mid, b = mid;
+    if (!solid(mid, y)) continue;
+    while (a > x0 && solid(a - 1, y)) a--;
+    while (b < x1 && solid(b + 1, y)) b++;
+    if (b - a < (x1 - x0) * 0.34) continue;
+    for (let i = (y + 1) * SIDE * 4 + 3; i < px.length; i += 4) px[i] = 0;
+    y1 = y;
+    break;
+  }
   dropLoose(px, y0 + (y1 - y0) * 0.25);
   clearGhosts(px);
   c.putImageData(img, 0, 0);
@@ -103,15 +115,39 @@ export function pointOn(actor, s, t, fx, fy) {
   return { x: s.x + x * c - y * n, y: s.y + x * n + y * c };
 }
 
-/** One limb from a to b, bowed sideways by `bend` px, with a mitt or a foot at the end. */
+/** One limb from a to b, bowed sideways by `bend` px: thick at the body, tapering, with a round mitt or a boot. */
 export function limb(g, t, a, b, size, bend = 0, foot = false) {
   const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   const mx = (a.x + b.x) / 2 - ((b.y - a.y) / len) * bend, my = (a.y + b.y) / 2 + ((b.x - a.x) / len) * bend;
-  g.lineCap = "round"; g.strokeStyle = t.colour; g.lineWidth = size;
-  g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(mx, my, b.x, b.y); g.stroke();
-  g.fillStyle = t.dark;
-  g.beginPath();
-  if (foot) g.ellipse(b.x + size * 0.25, b.y, size * 1.15, size * 0.75, 0, 0, 7);
-  else g.arc(b.x, b.y, size * 0.85, 0, 7);
-  g.fill();
+  const n = Math.max(8, Math.min(24, Math.ceil(len / 2)));
+  const end = () => {
+    g.beginPath();
+    if (foot) g.ellipse(b.x + size * 0.25, b.y, size * 1.15, size * 0.75, 0, 0, 7);
+    else g.arc(b.x, b.y, size * 0.85, 0, 7);
+  };
+  g.lineJoin = "round";
+  // the outline first, all of it, then the fill over it: one smooth shape
+  g.strokeStyle = t.dark; g.lineWidth = 1.8; end(); g.stroke();
+  for (const [grow, paint] of [[0.9, t.dark], [0, t.colour]]) {
+    g.fillStyle = paint; g.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, v = 1 - u, r = size * (0.74 - 0.24 * u) + grow;
+      const x = v * v * a.x + 2 * v * u * mx + u * u * b.x, y = v * v * a.y + 2 * v * u * my + u * u * b.y;
+      g.moveTo(x + r, y); g.arc(x, y, r, 0, 7);
+    }
+    g.fill();
+  }
+  g.fillStyle = foot ? t.dark : t.colour; end(); g.fill();
+}
+
+/** A frame with its right arm taken off (legs and left arm kept), for an act that draws that arm somewhere else. */
+export function oneArm(sheetImg, frame = 0) {
+  const t = torso(sheetImg, frame);
+  if (t.one) return t.one;
+  const c = document.createElement("canvas"); c.width = c.height = SIDE;
+  const g = c.getContext("2d"), fw = sheetImg.height, half = SIDE / 2, low = Math.round(t.box.y1 * SIDE);
+  g.drawImage(sheetImg, frame * fw, 0, fw, fw, 0, 0, SIDE, SIDE);
+  g.clearRect(half, 0, half, low);
+  g.drawImage(t.art, half, 0, half, low, half, 0, half, low);
+  return (t.one = c);
 }

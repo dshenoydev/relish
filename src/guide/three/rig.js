@@ -1,6 +1,6 @@
 // The guide as a real 3D model: loads a body built by scripts/guide/three/build.mjs, gives it its look and lights, and
 // turns a "pose" (see acts.js) into bone turns, morph weights and lids. Nothing here touches the page.
-import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Skeleton, Vector3 } from "three";
+import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, Skeleton, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { toon, inkOf, addOutline } from "./toon.js";
@@ -90,9 +90,48 @@ export function makeCharacter(gltf) {
   const group = new Group(); group.add(model);
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, 0.015, 0.05); group.add(shadow);
-  return { group, model, bones, rest, mouth, shadow, extras, ink, lids };
+  const meet = bones.hand_L && bones.fore_L ? meetingPoint(model, bones) : null;
+  return { group, model, bones, rest, mouth, shadow, extras, ink, lids, meet };
 }
 
+// Where two hands can clap: these arms are far too short to meet by turning (the hands stay 0.3 to 1.6 units apart,
+// body by body), so the hands are carried to a point just in front of the belly and the arms stretch after them.
+const CLAP_Y = 0.66;       // under the mouth
+function meetingPoint(model, bones) {
+  model.updateMatrixWorld(true);
+  const skin = model.getObjectByName("skin"), body = bones.body.getWorldPosition(new Vector3()), v = new Vector3();
+  const names = skin.skeleton.bones.map((b) => b.name), { position, skinIndex, skinWeight } = skin.geometry.attributes;
+  let front = 0, x0 = 9, x1 = -9;
+  for (let i = 0; i < position.count; i++) {
+    let on = "";
+    for (let k = 0; k < 4; k++) if (skinWeight.getComponent(i, k) > 0.5) on = names[skinIndex.getComponent(i, k)];
+    if (on !== "body" && on !== "hand_R" && on !== "hips") continue;
+    v.fromBufferAttribute(position, i); skin.applyBoneTransform(i, v); v.applyMatrix4(skin.matrixWorld);
+    if (on === "hand_R") { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
+    else if (Math.abs(v.x) < 0.25 && Math.abs(v.y - CLAP_Y) < 0.15) front = Math.max(front, v.z);
+  }
+  const half = x1 > x0 ? (x1 - x0) / 2 : 0.14;
+  return { half, y: CLAP_Y - body.y, z: front + half * 0.8 - body.z };
+}
+const along = new Vector3(), to = new Vector3(), q = new Quaternion(), straight = new Quaternion();
+/** pose.meet = { k: how much (0..1), open: how far apart (0 = touching) }. Each arm is aimed at its point and stretched
+ *  along its own length (turning it first keeps the tube round: pulled sideways it flattened into a ribbon). */
+function joinHands(ch, { k, open }) {
+  if (!ch.meet || k <= 0) return;
+  const { bones, rest } = ch, m = ch.meet;
+  for (const [S, s] of [["L", -1], ["R", 1]]) {
+    const arm = bones["arm_" + S], fore = bones["fore_" + S], hand = bones["hand_" + S];
+    arm.position.z += m.z * 0.7 * k;                             // the shoulders come round to the front
+    along.copy(rest["fore_" + S].p).add(rest["hand_" + S].p);
+    const reach = along.length();
+    to.set(s * (m.half * 0.9 + open * 0.3), m.y, m.z).sub(arm.position);
+    const stretch = 1 + (clamp((to.length() - m.half * 0.6) / reach, 0.7, 2.4) - 1) * k;
+    arm.quaternion.slerp(q.setFromUnitVectors(along.normalize(), to.normalize()), k);
+    fore.quaternion.slerp(straight, k);
+    fore.position.lerp(rest["fore_" + S].p, k).multiplyScalar(stretch);
+    hand.position.lerp(rest["hand_" + S].p, k).multiplyScalar(stretch);
+  }
+}
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const HATS = ["climbing", "cricket", "swimming", "music", "gardening"];
 /** Show the costume if it has arrived; until then (or if it never does) the plain body, stalk and all. */
@@ -122,13 +161,15 @@ function keepLevel(ch) {
 // build_body.py), so it can only travel if it draws in a little as it goes. Whatever was added to the gaze (an act and
 // the reader's pointer together), it is a point in a unit circle here, so the iris stays inside its white. As the lid
 // comes down the eye goes back to the middle and sits back, so it cannot show through a shut lid.
-const TRAVEL = 0.036, DRAW_IN = 0.15;
+const TRAVEL = 0.036, DRAW_IN = 0.15, LIFT = 0.048;
 function gazeAt(bone, rest, x, y, shut) {
   const far = Math.hypot(x, y), k = (far > 1 ? 1 / far : 1) * clamp((1 - shut) * 2, 0, 1);
   const gx = x * k, gy = y * k, out = Math.min(1, far) * clamp((1 - shut) * 2, 0, 1);
-  bone.position.set(rest.x + gx * TRAVEL, rest.y + gy * TRAVEL, rest.z + out * 0.006 - clamp((shut - 0.85) / 0.15, 0, 1) * 0.02);
+  bone.position.set(rest.x + gx * TRAVEL, rest.y + gy * TRAVEL, rest.z + out * LIFT - clamp((shut - 0.85) / 0.15, 0, 1) * 0.02);
   bone.scale.set(1 - DRAW_IN * out, 1 - DRAW_IN * out, 1);
 }
+
+const HAPPY_OPEN = 0.4;
 
 /** Put a pose (acts.js) on the bones. */
 export function applyPose(ch, pose) {
@@ -149,8 +190,11 @@ export function applyPose(ch, pose) {
   ch.shadow.scale.setScalar(1 - high * 0.55);
   ch.shadow.material.opacity = 1 - high * 0.9;
   keepLevel(ch);
+  if (pose.meet) joinHands(ch, pose.meet);
   const f = pose.face;
-  const lid = clamp(f.lid, 0, 1), happy = clamp(f.happy, 0, 1), wink = clamp(f.wink, 0, 1);
+  const lid = clamp(f.lid, 0, 1), wink = clamp(f.wink, 0, 1);
+  // the lower (happy) lid stops short of the pupils while the eyes are open; only closing eyes let it come further
+  const happy = Math.min(clamp(f.happy, 0, 1), HAPPY_OPEN + (1 - HAPPY_OPEN) * clamp((lid - 0.15) / 0.3, 0, 1));
   for (const [S, s] of [["L", -1], ["R", 1]]) {
     // pupils slide over the white; upper lid turns down, lower lid turns up, both about the eye's centre
     const pu = bones["pupil_" + S];

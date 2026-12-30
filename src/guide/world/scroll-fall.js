@@ -1,9 +1,10 @@
 // (d) It wobbles, "falls", shoots out one long arm to the screen's edge, swings there, and laughs at you for worrying.
 import { FRAME, scrollAct, span, mix, io, hump, outBack, at, laughMarks } from "./scroll-kit.js";
+import { limb } from "./limbs.js";
 
 const act = {
   name: "scroll-fall",
-  dur: 3.8,
+  dur: 3.5,
   at(t, env) {
     const y0 = env.lane(0.28), y1 = env.lane(0.62);
     let x = mix(env.out, env.X, outBack(span(t, 0, 0.3))), y = y0, rot = 0, sx = 1, sy = 1, frame = FRAME.idle;
@@ -20,8 +21,8 @@ const act = {
       x = env.X; sy = 1 + 0.2 * Math.max(0, Math.sin(d * 15)) * damp; sx = 1 / sy;
       frame = hang < 0.6 ? FRAME.blink : FRAME.idle;
     }
-    if (t > 2.4 && t < 3.3) { frame = FRAME.cheer; const k = Math.abs(Math.sin(t * 17)); y -= k * env.W * 0.08; rot = Math.sin(t * 8.5) * 8; sy = 1 + 0.07 * k; sx = 1 - 0.04 * k; }
-    const leave = span(t, 3.4, 3.8);
+    if (t > 2.4 && t < 3.1) { frame = FRAME.cheer; const k = Math.abs(Math.sin(t * 17)); y -= k * env.W * 0.08; rot = Math.sin(t * 8.5) * 8; sy = 1 + 0.07 * k; sx = 1 - 0.04 * k; }
+    const leave = span(t, 3.1, 3.5);
     if (leave > 0) { x = mix(env.X, env.out, leave * leave); y -= hump(leave) * env.W * 0.5; rot = 0; frame = FRAME.hop; }
     return { x, y, rot, sx, sy, frame };
   },
@@ -33,12 +34,10 @@ const act = {
     }
     const reach = io(span(t, 1.26, 1.42)), letGo = span(t, 2.3, 2.5);
     if (reach > 0 && letGo < 1) {                       // the arm: from its side to the edge, straight while it takes the weight
-      const hx = env.vw - 3, hy = env.lane(0.62) - env.W * 0.75;
-      const fx = s.x + env.W * 0.2, fy = s.y - env.W * 0.05;
+      const hx = env.vw - 4, hy = env.lane(0.62) - env.W * 1.25;          // up to the edge above it
+      const fx = s.x, fy = s.y - env.W * 0.25;
       const u = reach * (1 - letGo), ex = mix(fx, hx, u), ey = mix(fy, hy, u);
-      g.strokeStyle = env.skin.colour; g.lineWidth = Math.max(3, env.W * 0.09); g.lineCap = "round";
-      g.beginPath(); g.moveTo(fx, fy); g.quadraticCurveTo((fx + ex) / 2 + 7 * letGo, (fy + ey) / 2, ex, ey); g.stroke();
-      g.fillStyle = env.skin.dark; g.beginPath(); g.arc(ex, ey, Math.max(3.5, env.W * 0.11), 0, 7); g.fill();
+      limb(g, env.skin, { x: fx, y: fy }, { x: ex, y: ey }, Math.max(4, env.W * 0.13), -7 * letGo - 4);
     }
     laughMarks(g, env, s, span(t, 2.4, 3.45));
   },

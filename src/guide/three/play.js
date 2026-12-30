@@ -131,9 +131,10 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       stage.play("hop");
       stage.lookAt(Math.sign(to.x - from.x), 0, ms);
       await time.tween(ms, (u) => {
-        const v = io(Math.max(0, Math.min(1, (u - 0.16) / 0.68)));
-        pos.x = mix(from.x, to.x, v); pos.y = mix(from.y, to.y, v) - Math.sin(v * Math.PI) * size * 0.28;
-        put();
+        // a thrown body: steady across, a parabola up and down; the shadow runs along the ground under it
+        const v = Math.max(0, Math.min(1, (u - 0.16) / 0.68)), air = 4 * v * (1 - v) * size * 0.28;
+        pos.x = mix(from.x, to.x, v); pos.y = mix(from.y, to.y, v) - air;
+        stage.hover(air); put();
       });
     };
     const dir = () => ({ x: side, y: -0.75 });
@@ -182,20 +183,20 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       });
     };
     const settle = async (l) => {   // home again, with a small bounce
-      await flyTo(l, { ...l.home, s: 1, z: 0.05 }, 420, { arc: size * 0.12, ry: 1, ease: out });
+      await flyTo(l, { ...l.home, s: 1, z: 0.05 }, 300, { arc: size * 0.12, ry: 1, ease: out });
       const y = l.home.y;
-      await time.tween(360, (u) => { const b = Math.sin(u * Math.PI * 2) * (1 - u); l.at.y = y - Math.max(0, b) * 7; l.at.sy = 1 - Math.max(0, -b) * 0.3; l.at.sx = 1 + Math.max(0, -b) * 0.2; });
+      await time.tween(220, (u) => { const b = Math.sin(u * Math.PI * 2) * (1 - u); l.at.y = y - Math.max(0, b) * 7; l.at.sy = 1 - Math.max(0, -b) * 0.3; l.at.sx = 1 + Math.max(0, -b) * 0.2; });
       Object.assign(l.at, { y, sx: 1, sy: 1, ry: 0, rx: 0 });
     };
     const pop = (l) => burst(l.at.x, l.at.y, body, false, CRUMBS[body]);
     const pluck = async (l) => {    // reach, take hold, pull: it resists, then gives
       stage.play("reach", dir());
-      await time.tween(380);
+      await time.tween(300);
       lift();
       stage.stop("reach"); stage.play("tug", dir());
       const { x, y } = l.home;
-      await time.tween(820, (u) => {
-        const pull = io(u) * (0.75 + 0.25 * Math.sin(u * 26));
+      await time.tween(380, (u) => {
+        const pull = io(u) * (0.75 + 0.25 * Math.sin(u * 14));
         l.at.x = x - side * pull * 7; l.at.y = y - pull * 9;
         l.at.sy = 1 + pull * 0.42; l.at.sx = 1 - pull * 0.18; l.at.rz = side * Math.sin(u * 40) * 0.12 * u;
       });
@@ -208,13 +209,13 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
     if (kind === "tug" || kind === "juggle" || kind === "peek" || kind === "give") {
       await pluck(main);
       stage.play("hold");
-      await flyTo(main, () => ({ ...hand("R"), s: big(main), z: Z }), 360, { ry: 1, ease: back });
+      await flyTo(main, () => ({ ...hand("R"), s: big(main), z: Z }), 220, { ry: 1, ease: back });
     }
     if (kind === "tug") {
-      await time.tween(1100, (u) => { const h = hand("R"); main.at.x = h.x; main.at.y = h.y; main.at.ry = io(u) * Math.PI * 4; main.at.rx = Math.sin(u * Math.PI * 2) * 0.35; });
+      await time.tween(300, (u) => { const h = hand("R"); main.at.x = h.x; main.at.y = h.y; main.at.ry = io(u) * Math.PI * 2; main.at.rx = Math.sin(u * Math.PI * 2) * 0.35; });
       stage.stop("hold"); stage.play("toss");
       const from = hand("R");
-      await time.tween(720, (u) => { main.at.x = from.x; main.at.y = from.y - Math.sin(u * Math.PI) * Math.max(10, Math.min(size * 0.55, from.y - scrollY - 90));  /* never up behind the top bar */ main.at.rx = io(u) * Math.PI * 4; });
+      await time.tween(440, (u) => { main.at.x = from.x; main.at.y = from.y - 4 * u * (1 - u) * Math.max(10, Math.min(size * 0.55, from.y - scrollY - 90));  /* never up behind the top bar */ main.at.rx = io(u) * Math.PI * 2; });
       stage.play("reach", dir());
       await settle(main);
       stage.stop("reach");
@@ -222,10 +223,10 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       // held up to one eye like a spyglass: the eye looks through the hole
       stage.stop("hold"); stage.play("reach", { x: 0.3, y: 0.4 });
       const eye = () => { const e = stage.boneAt("pupil_R"); return { x: e.x + x0, y: e.y + y0, s: (size * 0.3) / Math.max(8, main.height), z: 1.0 }; };
-      await flyTo(main, eye, 420);
-      await time.tween(1500, (u) => { const e = eye(); main.at.x = e.x + Math.sin(u * 9) * 2; main.at.y = e.y; main.at.rz = Math.sin(u * 7) * 0.1; });
+      await flyTo(main, eye, 260);
+      await time.tween(600, (u) => { const e = eye(); main.at.x = e.x + Math.sin(u * 9) * 2; main.at.y = e.y; main.at.rz = Math.sin(u * 7) * 0.1; });
       stage.play("proud");
-      await time.tween(500);
+      await time.tween(250);
       stage.stop("reach"); stage.play("reach", dir());
       await settle(main);
       stage.stop("reach");
@@ -233,7 +234,7 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       // handed to the reader: it grows and waits; a tap spins it, then it goes home either way
       stage.stop("hold"); stage.play("point", { x: side, y: -0.2 });
       const near = { x: pos.x + size * (side > 0 ? 0.95 : 0.05), y: pos.y + size * 0.55, s: big(main, 0.42), z: 1.1 };
-      await flyTo(main, near, 500, { ry: 1 });
+      await flyTo(main, near, 300, { ry: 1 });
       const tap = document.createElement("button");
       tap.type = "button"; tap.className = "gd-take"; tap.setAttribute("aria-label", "Spin the letter");
       Object.assign(tap.style, { left: `${near.x - 34}px`, top: `${near.y - 34}px` });
@@ -242,20 +243,20 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       tap.addEventListener("click", () => { tapped = true; onTap?.(); });
       try {
         const y = near.y;
-        for (let i = 0; i < 60 && !tapped; i++) await time.tween(100, (u) => { main.at.y = y + Math.sin((i + u) * 0.35) * 5; main.at.ry = Math.sin((i + u) * 0.22) * 0.5; });
+        for (let i = 0; i < 15 && !tapped; i++) await time.tween(100, (u) => { main.at.y = y + Math.sin((i + u) * 0.35) * 5; main.at.ry = Math.sin((i + u) * 0.22) * 0.5; });
       } finally { tap.remove(); }
-      if (tapped) { stage.play("cheer"); await flyTo(main, near, 900, { ry: 3 }); }
+      if (tapped) { stage.play("cheer"); await flyTo(main, near, 600, { ry: 2 }); }
       stage.stop("point"); stage.play("reach", dir());
       await settle(main);
       stage.stop("reach");
     } else if (kind === "juggle" && second) {
       lift();
       const c = hand("R"), a = { x: pos.x + size * 0.2, y: c.y }, b = { x: pos.x + size * 0.8, y: c.y };
-      await flyTo(second, { x: a.x, y: a.y, s: big(second, 0.2), z: Z }, 320, { arc: Math.min(size * 0.3, 24), ry: 1 });
+      await flyTo(second, { x: a.x, y: a.y, s: big(second, 0.2), z: Z }, 220, { arc: Math.min(size * 0.3, 24), ry: 1 });
       stage.stop("hold"); stage.play("clap");
       const s0 = main.at.s;
-      await time.tween(2200, (u) => {
-        const t = u * Math.PI * 5;
+      await time.tween(900, (u) => {
+        const t = u * Math.PI * 2;
         [main, second].forEach((l, i) => {
           const q = t + i * Math.PI;
           l.at.x = mix(a.x, b.x, (1 - Math.cos(q)) / 2); l.at.y = c.y - Math.abs(Math.sin(q)) * Math.max(14, Math.min(size * 0.62, c.y - scrollY - 90));
@@ -287,7 +288,7 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
         main.at.rz = a; main.at.x = x - Math.sin(a) * foot; main.at.y = y + (1 - Math.cos(a)) * foot;
         stage.turn.z = a; pos.x = from.x - Math.sin(a) * (main.height + size * 0.05); pos.y = from.y + (1 - Math.cos(a)) * main.height; put();
       });
-      stage.turn.z = 0; stage.play("cheer"); await time.tween(1400);
+      stage.turn.z = 0; stage.play(pos.y - scrollY > size * 0.6 ? "cheer" : "proud"); await time.tween(1400);
     } else if (kind === "dust") {
       stage.play("dust", dir());
       for (let i = 0; i < 3; i++) { await time.tween(260); burst(main.home.x, main.home.y - 4, body, false, "#cbbd92"); }

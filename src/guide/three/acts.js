@@ -31,8 +31,10 @@ const squash = (p, q) => { size(p, "body", 1 + q * 0.6, 1 - q, 1 + q * 0.6); mov
 /** a whole-body hop: height h over 0..1 */
 function hop(p, u, h, k) {
   if (u < 0 || u > 1) return;
-  const air = u > 0.18 && u < 0.82 ? sin(((u - 0.18) / 0.64) * PI) : 0;
+  const a = (u - 0.18) / 0.64, air = a > 0 && a < 1 ? 4 * a * (1 - a) : 0;   // a thrown body: a parabola, not a sine
   move(p, "root", 0, h * air * k, 0);
+  const b = a - 0.1, was = b > 0 && b < 1 ? 4 * b * (1 - b) : 0;
+  move(p, "top", 0, -(air - was) * 0.1 * k, 0);                               // what sticks up trails behind
   squash(p, (pulse(u, 0, 0.2, 0.1) * 0.13 + pulse(u, 0.8, 1, 0.09) * 0.14 - air * 0.07) * k);
   for (const S of ["L", "R"]) rot(p, "leg_" + S, -air * 0.5 * k, 0, side(S) * air * 0.25 * k);
 }
@@ -83,16 +85,17 @@ function blinker(rand) {
   };
 }
 
-/** The base: breathing, weight shifting from foot to foot, looking round. Always on. (Blinks: the animator.) */
-export function breathe(p, t) {
-  const b = sin(t * 2.1);
-  size(p, "body", 1 - b * 0.007, 1 + b * 0.014);
-  const w = sin(t * 0.55);
-  move(p, "hips", w * 0.022, -Math.abs(w) * 0.008, 0); rot(p, "body", 0, sin(t * 0.37) * 0.07, -w * 0.022);
+/** The base: breathing, weight shifting from foot to foot, looking round. Only at rest: `rest` (0..1) falls while the
+ *  guide is doing something, so no idle sway or sly glance is laid over an act. (Blinks: the animator.) */
+export function breathe(p, t, rest = 1) {
+  const b = sin(t * 2.1) * rest;
+  size(p, "body", 1 - b * 0.01, 1 + b * 0.02);
+  const w = sin(t * 0.55) * rest;
+  move(p, "hips", w * 0.022, -Math.abs(w) * 0.008, 0); rot(p, "body", 0, sin(t * 0.37) * 0.07 * rest, -w * 0.022);
   rot(p, "arm_L", 0, 0, -b * 0.045); rot(p, "arm_R", 0, 0, b * 0.045);
   // a glance now and then: quick to move, slow to leave
   const g = Math.floor(t / 2.9), r = (n) => (sin(g * 127.1 + n * 311.7) * 43758.5) % 1;
-  const on = ease(((t % 2.9) - 0.2) / 0.16) * ease((2.9 - (t % 2.9)) / 0.16) * (g % 3 === 2 ? 1 : 0);
+  const on = ease(((t % 2.9) - 0.2) / 0.16) * ease((2.9 - (t % 2.9)) / 0.16) * (g % 3 === 2 ? 1 : 0) * ease(rest * 2 - 1);
   p.face.lookX += r(1) * 0.8 * on; p.face.lookY += r(2) * 0.4 * on;
   // every other glance is a sly one: lids half down, brows level
   if (g % 6 === 5) { p.face.lid += 0.4 * on; p.face.browTilt += 0.35 * on; }
@@ -129,13 +132,14 @@ export const ACTS = {
   } },
   talk: { dur: 0, fn(p, t, k) {
     const syl = Math.abs(sin(t * 9.3)) * (0.55 + 0.45 * sin(t * 3.1)), round = Math.max(0, sin(t * 4.7));
-    face(p, { open: syl * (1 - round * 0.6), oh: syl * round * 0.6, brow: Math.max(0, sin(t * 1.9)) * 0.45 }, k);
+    face(p, { open: Math.min(1, syl * 1.3) * (1 - round * 0.6), oh: syl * round * 0.7, brow: Math.max(0, sin(t * 1.9)) * 0.45 }, k);
     rot(p, "body", sin(t * 4.6) * 0.022 * k, 0, 0);
     arm(p, "L", k * Math.max(0, sin(t * 1.3)), { up: 0.35, fwd: 0.5, bend: 0.5 });
   } },
   think: { dur: 0, fn(p, t, k) {
-    arm(p, "R", k, { up: -0.05, fwd: 0.85, bend: 0.5, inw: 1.9 });
-    rot(p, "body", 0, 0, 0.07 * k);
+    const tap = Math.max(0, sin(t * 2.3)) * sin(t * 13);
+    arm(p, "R", k, { up: -0.05, fwd: 0.85, bend: 0.5, inw: 1.9, hand: tap * 0.3 });
+    rot(p, "body", sin(t * 1.3) * 0.025 * k, sin(t * 0.9) * 0.06 * k, (0.07 + sin(t * 1.7) * 0.025) * k);
     face(p, { flat: 1, lookX: 0.75, lookY: 0.9, browTilt: -0.4, brow: 0.5 }, k);
     move(p, "brow_R", 0, 0.035 * k, 0);
   } },
@@ -165,9 +169,11 @@ export const ACTS = {
     face(p, { grin: 1, happy: 0.85, brow: 0.8 }, up);
   } },
   clap: { dur: 1.5, fn(p, t, k) {
-    const up = ease(t / 0.2) * ease((1.5 - t) / 0.25) * k, c = Math.abs(sin(t * 11));
-    for (const S of ["L", "R"]) arm(p, S, up, { up: 0.1, fwd: 1.15, inw: 0.95 + c * 0.55, bend: 0.25 });
-    squash(p, c * 0.02 * up);
+    // about three and a half claps a second; |sin| turns sharply at zero, which is the smack
+    const up = ease(t / 0.2) * ease((1.5 - t) / 0.25) * k, open = Math.abs(sin(t * 11)), hit = (1 - open) ** 5;
+    for (const S of ["L", "R"]) arm(p, S, up, { up: 0.1, fwd: 1.15, inw: 1.2, bend: 0.25 });
+    p.meet = { k: ease(up), open };
+    squash(p, hit * 0.032 * up); move(p, "top", 0, -hit * 0.02 * up, 0);
     face(p, { grin: 0.8, happy: 0.7 }, up);
   } },
   giggle: { dur: 1.1, fn(p, t, k) {
@@ -189,16 +195,16 @@ export const ACTS = {
     face(p, { open: 0.5 }, sin(clamp(t / 0.62) * PI) * k);
   } },
   // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
-  peek: { dur: 2.1, fn(p, t, k) {
+  peek: { dur: 1.85, fn(p, t, k) {
     // moves.js shows only what is above the picture's edge, down to just under the eyes: the body only bobs up a little
-    // (times follow moves.js's 2200 ms: up by 0.8 s, looking until 1.2 s, over the edge by 1.5 s)
-    const hide = k * ease((1.4 - t) / 0.2), lift = k * ease((t - 0.6) / 0.3) * ease((1.45 - t) / 0.3);
-    const look = sin(clamp((t - 0.75) / 0.55) * PI * 2), lean = ease((t - 0.6) / 0.3) * hide;
+    // (times follow moves.js's "peek": up by 0.66 s, looking until 0.96 s, over the edge by 1.36 s)
+    const hide = k * ease((1.2 - t) / 0.2), lift = k * ease((t - 0.45) / 0.25) * ease((1.25 - t) / 0.3);
+    const look = sin(clamp((t - 0.55) / 0.45) * PI * 2), lean = ease((t - 0.45) / 0.25) * hide;
     move(p, "root", 0, 0.06 * lift, 0);
     for (const S of ["L", "R"]) { arm(p, S, hide, { up: 1.5, bend: 0.85, fwd: 0.45, hand: -0.5 }); }   // two paws up on the edge
-    rot(p, "body", 0.06 * hide, look * 0.2 * hide, (0.13 - 0.1 * ease((t - 1.0) / 0.3)) * lean);        // one eye first
+    rot(p, "body", 0.06 * hide, look * 0.2 * hide, (0.13 - 0.1 * ease((t - 0.8) / 0.25)) * lean);        // one eye first
     face(p, { oh: 0.3, brow: 0.9, lookX: look }, hide);
-    const over = pulse(t, 1.3, 2.1, 0.16) * k;                                                        // and over it
+    const over = pulse(t, 1.1, 1.85, 0.16) * k;                                                        // and over it
     for (const S of ["L", "R"]) { arm(p, S, over, { up: 1.5 }); rot(p, "leg_" + S, -0.7 * over, 0, side(S) * 0.3 * over); }
     face(p, { grin: 1, happy: 0.7 }, over);
   } },
@@ -294,7 +300,7 @@ export const ACTS = {
 /** Runs actions over the breathing base, crossfading so nothing snaps. */
 export function animator(rand = Math.random) {
   const live = [];   // { name, t, k, want, opts, done }
-  let clock = rand() * 7;
+  let clock = rand() * 7, rest = 1;
   const blinks = blinker(rand);
   return {
     blink: () => blinks.ask(),
@@ -311,7 +317,10 @@ export function animator(rand = Math.random) {
     step(dt) {
       clock += dt;
       const p = blank();
-      breathe(p, clock);
+      // settling back to rest is slower than leaving it
+      const calm = 1 - Math.max(0, ...live.map((a) => (a.name === "idle" ? 0 : ease(a.k))));
+      rest += (calm - rest) * Math.min(1, dt * (calm < rest ? 10 : 2.5));
+      breathe(p, clock, rest);
       for (let i = live.length - 1; i >= 0; i--) {
         const a = live[i], def = ACTS[a.name];
         a.t += dt;

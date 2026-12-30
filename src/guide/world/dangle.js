@@ -3,9 +3,11 @@
 import { place } from "./map.js";
 import { ground } from "./touch.js";
 import { landing } from "../landing.js";
+import { MIN_BODY } from "./room.js";
 import { NO, mix, io, clamp, edgesOf, blank, seen, watchOf, puppet, hop, say } from "./perch-kit.js";
 
 const TAILS = /[gypqj]/;
+const FRAME_HOP = 3;
 
 // where the lowest ink of the tail is: the middle of its bottom two rows
 function tip(p) {
@@ -20,7 +22,7 @@ function tip(p) {
 
 // how much blank paper hangs under a grip point: the sprite's height that fits, or 0
 function roomUnder(map, x, y) {
-  for (const tall of [46, 40, 34, 28]) {
+  for (const tall of [46, MIN_BODY]) {
     if (blank(map, x - tall * 0.85, x + tall * 0.85, y + 4, y + tall * 1.3, tall * 1.7 - 1)) return tall;
   }
   return 0;
@@ -47,7 +49,8 @@ export default {
       for (const e of edgesOf(map)) {
         const y = e.bottom;
         if (!e.under || y < v.top + 50 || y > v.bottom - 80 || (opts.in && !e.el.closest(opts.in))) continue;
-        const run = blank(map, e.left + 14, e.right - 14, y + 4, y + 38, 56);
+        // the whole swing: the body hangs about 1.5 tall below the rule and sways about 17 px to each side
+        const run = blank(map, e.left + 14, e.right - 14, y + 4, y + MIN_BODY * 1.5, 84);
         if (run && seen(e.el, (run[0] + run[1]) / 2, y - 2)) out.push({ kind: "rule", map, e, run, el: e.el, score: 40 - near(run[0]) + Math.random() * 30 });
       }
     }
@@ -62,7 +65,7 @@ export default {
       if (!t || t.y < p.base + p.size * 0.08) return null;      // no tail below the line in this font
       ({ x, y } = t); y -= 1; ch = p.ch; glyph = f.c;
     } else {
-      x = clamp(ctx.from?.x ?? f.run[0], f.run[0] + 24, f.run[1] - 24); y = f.e.bottom - 1; watch = watchOf(f.e.el);
+      x = clamp(ctx.from?.x ?? f.run[0], f.run[0] + 40, f.run[1] - 40); y = f.e.bottom - 1; watch = watchOf(f.e.el);
     }
     const tall = roomUnder(f.map, x, y);
     if (!tall) return null;
@@ -94,7 +97,7 @@ export default {
 
     // 1. leap for it
     const first = at(0);
-    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, first, 480, 36);
+    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, first, 36, FRAME_HOP, p.from ? {} : { fade: "in" });
     contact("grab", p.x, p.y, 0.5);
     // the grip takes its weight: a stretch and a bounce
     await tween(240, (k) => hang(at(0.1 * Math.sin(k * 7), Math.sin(k * Math.PI * 2) * 4 * (1 - k)), { face: "cheer" }));
@@ -134,6 +137,6 @@ export default {
       await tween(300, (k) => { const s = stood(0.06 * Math.abs(Math.sin(k * 12))); me.draw(s, { face: "cheer", legs: feetAt, extra: (g, t) => say(g, "again!", s.x, s.y - p.tall * 0.62, t.dark, k) }); });
     }
     const last = me.last;
-    await hop(actor, tween, last, { x: home.x, y: home.y, w: full.w, h: full.h }, 460, 44, p.floor ? 4 : 3);
+    await hop(actor, tween, last, { x: home.x, y: home.y, w: full.w, h: full.h }, 44, p.floor ? 4 : 3, { settle: !!p.from, fade: p.from ? "" : "out" });
   },
 };

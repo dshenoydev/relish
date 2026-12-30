@@ -11,7 +11,7 @@ const act = {
     let x = mix(env.out, env.X, io(span(t, 0, 0.25))), y = y0, rot = 0, sx = 1, sy = 1, frame = FRAME.idle;
     const crouch = hump(span(t, 0.12, 0.34));
     sx += 0.18 * crouch; sy -= 0.2 * crouch; y += crouch * env.W * 0.1;
-    if (jump > 0) { y = mix(y0, peak, 1 - (1 - jump) ** 2) - hump(jump) * env.W * 0.3; sx -= 0.12 * hump(jump); sy += 0.18 * hump(jump); rot = -10 * hump(jump); frame = FRAME.hop; }
+    if (jump > 0) { y = mix(y0, peak, 1 - (1 - jump) ** 2); sx -= 0.12 * hump(jump); sy += 0.18 * hump(jump); rot = -10 * hump(jump); frame = FRAME.hop; }
     if (t >= 0.85) { y = peak; frame = FRAME.hop; }
     if (down > 0) { y = mix(peak, y1, down * down * (2 - down)); rot = -22 * Math.min(1, down * 6); sy = 1.04; sx = 0.97; frame = FRAME.cheer; x += Math.sin(t * 19) * 1.2; }
     const land = span(t, 2.35, 2.65);

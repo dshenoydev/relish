@@ -477,3 +477,42 @@ Written in the big-read format from the start, with the same rules as rounds 2â€
 | BT | two-houses-one-plate | Two houses, one kid's plate | home any | none | pick | P-T46 P-T47 |
 | BT | roommate-fridge | Roommates, one fridge, no fights | home 8, 9, 1 | none | pick | P-T49 |
 | BT | back-in-my-room | Living at home again, eating well | home 5, 6, 9 | none | pick | P-T50 P-T51 P-T15 |
+
+## Round 7 catalog (powders and myths, 2026-12-30): 18 articles
+
+Added by the relish-tailor session. Each card has a verdict and a source list in powders-wave; the lead reviews before any push.
+
+| Writer | Slug | Title | Kind | Art |
+|---|---|---|---|---|
+| RT | avocado-honestly | Avocado, honestly | science | a-farmers-market |
+| RT | chewing-gum-after-meal-weight | Does gum after meals help weight loss? | mind | scene-myths |
+| RT | cinnamon-fixes-blood-sugar | Does cinnamon fix blood sugar? | mind | scene-myths |
+| RT | coffee-stunts-growth | Does coffee stunt a child's growth? | mind | scene-myths |
+| RT | cracking-knuckles-arthritis | Does cracking your knuckles cause arthritis? | mind | scene-myths |
+| RT | eat-every-two-hours-metabolism | Does eating every two hours speed metabolism? | mind | scene-myths |
+| RT | eat-fish-get-smart | Will eating fish make your child smarter? | mind | scene-myths |
+| RT | eight-glasses-water | Must you drink eight glasses daily? | mind | scene-myths |
+| RT | garlic-empty-stomach | Is garlic on an empty stomach helpful? | mind | scene-myths |
+| RT | jaggery-healthier-than-sugar | Is jaggery healthier than sugar? | mind | scene-myths |
+| RT | milk-makes-mucus | Does milk make phlegm in a cold? | mind | scene-myths |
+| RT | raw-honey-cures-cough | Does raw honey cure a cough? | mind | scene-myths |
+| RT | red-meat-always-cancer | Does red meat always cause cancer? | mind | scene-myths |
+| RT | reheated-rice-food-poisoning | Does reheated rice cause food poisoning? | mind | scene-myths |
+| RT | salt-bad-for-everyone | Is salt bad for everyone? | mind | scene-myths |
+| RT | sprouts-always-healthy | Are sprouts always healthy? | mind | scene-myths |
+| RT | sweet-potato-or-yam | Sweet potato or yam? | science | a-farmers-market |
+| RT | why-they-work-together | Why they work together | science | a-farmers-market |
+| RT | myth-carrots-night-vision | Do carrots give you night vision? | mind | scene-myths |
+| RT | myth-cold-water-after-meals | Is cold water after a meal bad for digestion? | mind | scene-myths |
+| RT | myth-eggs-cholesterol | Do eggs raise your cholesterol? | mind | scene-myths |
+| RT | myth-fasting-faster-than-eating | Does fasting make you lose weight faster than eating? | mind | scene-myths |
+| RT | myth-ghee-blocks-arteries | Is ghee pure fat that blocks your arteries? | mind | scene-myths |
+| RT | myth-honey-cough-children | Does honey soothe a child's cough? | mind | scene-myths |
+| RT | myth-late-eating-fat | Does eating late at night make you fat? | mind | scene-myths |
+| RT | myth-msg-dangerous | Is MSG dangerous? | mind | scene-myths |
+| RT | myth-soaking-almonds | Does soaking almonds make them easier to digest? | mind | scene-myths |
+| RT | myth-starve-a-fever | Should you starve a fever? | mind | scene-myths |
+| RT | myth-sugar-hyperactivity | Does sugar make children hyperactive? | mind | scene-myths |
+| RT | myth-turmeric-milk-cures-cold | Does turmeric milk cure a cold? | mind | scene-myths |
+| RT | myth-spinach-iron | Is spinach really good for iron? | mind | scene-myths |
+| RT | myth-after-a-feast | Does a post-feast cleanse work? | mind | scene-myths |

@@ -52,6 +52,7 @@ const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
 const BuildPage = lazy(() => import('./plate/build/BuildPage'));
+const ScanPage = lazy(() => import('./plate/scan/ScanPage.jsx'));   // photograph a plate (docs/plate-scan.md)
 const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
 const FoodPage = lazy(() => import('./foods/FoodPage'));
 const DigestionPage = lazy(() => import('./digestion/DigestionPage.jsx'));
@@ -108,6 +109,7 @@ export default function App() {
       <Route path="/nutrients/:id" element={L(<NutrientPage />)} />
       <Route path="/plate" element={L(<PlatePage />)} />
       <Route path="/plate/build" element={L(<BuildPage />)} />
+      <Route path="/plate/scan" element={L(<ScanPage />)} />
       <Route path="/foods" element={L(<FoodsIndex />)} />
       <Route path="/foods/:id" element={L(<FoodPage />)} />
       <Route path="/digestion" element={L(<DigestionPage />)} />

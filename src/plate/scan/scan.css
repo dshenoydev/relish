@@ -1,0 +1,41 @@
+/* /plate/scan. Tokens only (docs/v2-plan.md). */
+.sc-main { display: grid; gap: 14px; max-width: 640px; padding-bottom: 32px; }
+.sc-main h2 { font: var(--rl-head-weight) 1.4rem/1.2 var(--rl-serif); margin: 0 0 6px; }
+.sc-main p { margin: 0 0 6px; }
+.sc-care, .sc-small { color: var(--rl-muted); font-size: .9rem; }
+.sc-ways { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.sc-ways legend { font-weight: 700; margin-bottom: 6px; }
+.sc-ways label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; min-height: 44px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); }
+.sc-ways label.is-on { border-color: var(--rl-accent); background: var(--rl-accent-soft); }
+.sc-ways span b { display: block; }
+.sc-pick, .sc-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.sc-pick label { position: relative; cursor: pointer; }
+.sc-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sc-pick label:focus-within { box-shadow: var(--rl-focus); }
+.sc-row { display: grid; gap: 8px; }
+.sc-row input[type="range"], .sc-find input { width: 100%; }
+.sc-row select, .sc-find input[type="search"] { min-height: 44px; font: inherit; padding: 6px 10px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); }
+.sc-photo { width: 100%; height: auto; border-radius: var(--rl-radius); touch-action: pan-y; user-select: none; }
+.sc-photo circle { fill: transparent; cursor: move; touch-action: none; }
+.sc-photo .sc-plate { stroke: #fff; stroke-dasharray: 3% 2%; pointer-events: stroke; }
+.sc-spot circle { stroke: #ffd34d; fill: rgba(0, 0, 0, .08); }
+.sc-spot.is-ok circle { stroke: #5fe08f; }
+.sc-spot text { fill: #fff; stroke: #000; stroke-width: .08em; paint-order: stroke; text-anchor: middle; dominant-baseline: central; font-weight: 800; }
+.sc-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.sc-items li { display: grid; gap: 8px; padding: 12px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); }
+.sc-items li.is-ok { border-color: var(--rl-good); }
+.sc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sc-x, .sc-link { background: none; border: 0; min-height: 44px; color: var(--rl-muted); text-decoration: underline; cursor: pointer; font: inherit; justify-self: start; padding: 0 4px; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sc-chips span { flex-basis: 100%; }
+.sc-chips button, .sc-count button { min-height: 44px; min-width: 44px; padding: 6px 14px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-accent-soft); color: var(--rl-ink); font: inherit; cursor: pointer; }
+.sc-count { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sc-find { display: grid; gap: 4px; font-size: .9rem; }
+.sc-range { font-weight: 700; }
+.sc-sum, .sc-truth, .sc-help, .sc-consent { padding: 14px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); }
+.sc-macros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.sc-macros dt { color: var(--rl-muted); font-size: .85rem; }
+.sc-macros dd { margin: 0; font-weight: 700; }
+.sc-hide { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.sc-warn { font-weight: 700; color: var(--rl-low); }
+.sc-help li a { display: inline-block; min-height: 44px; line-height: 44px; }

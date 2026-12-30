@@ -6,6 +6,7 @@
 // Health rules (CLAUDE.md): energy is per plate, never summed into a day; no targets, "left today", streaks or food
 // log; saved plates are recipes; energy can be hidden.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import TopBar from "../../ui/TopBar.jsx";
 import { PageHead, Fold } from "../../ui/Fold.jsx";
 import SiteFooter from "../../ui/SiteFooter.jsx";
@@ -61,6 +62,7 @@ export default function BuildPage() {
           <button type="button" role="tab" aria-selected={mode === "one"} onClick={() => setMode("one")}><W real="One plate" cozy="One plate" /></button>
           <button type="button" role="tab" aria-selected={mode === "plan"} onClick={() => setMode("plan")}><W real="Plan 4 weeks" cozy="Plan my month" /></button>
         </div>
+        {mode === "one" && <p className="bp-scan"><Link to="/plate/scan" className="rl-btn is-ghost">Scan your plate with a photo</Link></p>}
         {mode === "one" ? <OnePlate showEnergy={showEnergy} setShowEnergy={setShowEnergy} openPlan={() => setMode("plan")} /> : (
           <Suspense fallback={<p className="bp-note" aria-busy="true">Opening the planner…</p>}>
             <ChooseForMe onOpenMonth={() => { setMode("one"); setTimeout(() => window.dispatchEvent(new Event("relish-showme")), 350); }} />

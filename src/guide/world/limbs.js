@@ -2,6 +2,8 @@
 // "shrink the picture, then grow it back" (a morphological opening) keeps the torso and drops the limbs, for any body or
 // costume. The limbs are then drawn as strokes in the colour that was removed. Not a behaviour: no default export.
 
+import { emptyHands } from "./props.js";
+
 const cache = new WeakMap();   // sheet image -> Map(frame -> torso)
 const SIDE = 192, CUT = 10;    // working size; anything thinner than about 2 * CUT of 192 is a limb
 
@@ -32,6 +34,17 @@ function dropLoose(px, head) {
   for (const at of pieces) if (at !== main && !at.some((i) => i < head * SIDE)) for (const i of at) px[i * 4 + 3] = 0;
 }
 
+// the faint rim of whatever was taken off (limbs, held things) goes too: a soft pixel stays only beside a solid one
+function clearGhosts(px) {
+  const solid = new Uint8Array(SIDE * SIDE);
+  for (let i = 0; i < solid.length; i++) solid[i] = px[i * 4 + 3] >= 100 ? 1 : 0;
+  for (let y = 2; y < SIDE - 2; y++) for (let x = 2; x < SIDE - 2; x++) {
+    const i = y * SIDE + x;
+    if (solid[i] || !px[i * 4 + 3]) continue;
+    if (![-2, -1, 1, 2].some((d) => solid[i + d] || solid[i + d * SIDE]) && ![-SIDE - 1, -SIDE + 1, SIDE - 1, SIDE + 1].some((d) => solid[i + d])) px[i * 4 + 3] = 0;
+  }
+}
+
 /** { art (the frame without limbs), box: {x0,y0,x1,y1} (fractions of a cell), colour, dark } */
 export function torso(sheetImg, frame = 0) {
   let per = cache.get(sheetImg);
@@ -42,6 +55,7 @@ export function torso(sheetImg, frame = 0) {
   const c = art.getContext("2d", { willReadFrequently: true });
   const fw = sheetImg.height;
   c.drawImage(sheetImg, frame * fw, 0, fw, fw, 0, 0, SIDE, SIDE);
+  emptyHands(c, sheetImg, frame);                 // a held thing is drawn again in the posed hand (props.js)
   const img = c.getImageData(0, 0, SIDE, SIDE), px = img.data;
   const clear = new Uint8Array(SIDE * SIDE);
   for (let i = 0; i < clear.length; i++) clear[i] = px[i * 4 + 3] < 100 ? 1 : 0;
@@ -66,6 +80,7 @@ export function torso(sheetImg, frame = 0) {
     if (y >= y0) px[i * 4 + 3] = 0;                 // a stalk or hat above the head stays
   }
   dropLoose(px, y0 + (y1 - y0) * 0.25);
+  clearGhosts(px);
   c.putImageData(img, 0, 0);
   const from = lift.length > 40 ? lift : any;
   const rgb = from.length ? [0, 1, 2].map((k) => from.map((v) => v[k]).sort((a, b) => a - b)[from.length >> 1]) : [120, 140, 60];

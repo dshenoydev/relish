@@ -131,5 +131,73 @@ window.bounds = async (body, costume, jobs, size = 160) => {
   ch.shadow.visible = true;
   return out;
 };
+// The things held in the hands, each drawn alone (the triangles of the costume that ride on a hand bone), and where each
+// body's palms are in every pose of its sheet (props.mjs). src/guide/world/props.js puts them back in posed hands.
+const POSES = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.18 }, { act: "cheer", t: 1.36 }];
+const CELL = 192, ROOM = 0.75;
+// a palm (and the way the hand points) as it shows in the cell: thousandths of the cell, radians
+function palm(ch, S, cam) {
+  const at = (n) => { const v = new Vector3(), b = ch.bones[n]; for (let o = b; o && o !== ch.model; o = o.parent) v.add(ch.rest[o.name]?.p || new Vector3()); return v; };
+  const off = at("hand_" + S).sub(at("fore_" + S)).normalize().multiplyScalar(0.075);
+  ch.group.updateMatrixWorld(true);
+  const flat = (v) => { v.project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2]; };
+  const w = flat(ch.bones["hand_" + S].getWorldPosition(new Vector3())), p = flat(ch.bones["hand_" + S].localToWorld(off.clone()));
+  return [Math.round(p[0] * 1000), Math.round(p[1] * 1000), +Math.atan2(p[1] - w[1], p[0] - w[0]).toFixed(2)];
+}
+async function wearing(body, costume) {
+  const { scene, ch } = await get(body, "clay");
+  dress(ch, costume, await loadWear(body, costume)); setCostume(ch, costume);
+  if (!ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
+  return { scene, ch };
+}
+window.palms = async (body, costume) => {
+  const { ch } = await wearing(body, costume), cam = cellCamera();
+  return POSES.map((p) => {
+    const pose = animator().still(p.act, p.t ?? 0.5, {}); Object.assign(pose.face, p.face || {}); applyPose(ch, pose);
+    return [...palm(ch, "L", cam), ...palm(ch, "R", cam)];
+  });
+};
+window.prop = async (body, costume, S) => {
+  const { scene, ch } = await wearing(body, costume), px = CELL * (1 + 2 * ROOM);
+  const worn = ch.extras[`c_${costume}`], keep = [], was = [];
+  worn.traverse((o) => { if (o.isSkinnedMesh && !o.userData.outline) keep.push(o); });
+  let n = 0;
+  for (const mesh of keep) {
+    const g = mesh.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, ix = g.index, out = [];
+    const bone = mesh.skeleton.bones.findIndex((b) => b.name === "hand_" + S);
+    const on = (i) => [0, 1, 2, 3].reduce((w, k) => w + (si.getComponent(i, k) === bone ? sw.getComponent(i, k) : 0), 0) > 0.5;
+    for (let f = 0; f < ix.count; f += 3) { const t = [ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)]; if (t.every(on)) out.push(...t); }
+    n += out.length;
+    const only = g.clone(); only.setIndex(out);
+    was.push([mesh, g]); mesh.geometry = only;
+    for (const c of mesh.children) if (c.userData.outline) c.geometry = only;
+  }
+  const hidden = [];
+  ch.model.traverse((o) => { if (o.isMesh && !o.userData.outline && !keep.includes(o) && o.visible) { o.visible = false; hidden.push(o); } });
+  renderer.setPixelRatio(1); renderer.setSize(px, px, false); outlineFor(96); ch.shadow.visible = false;
+  const cam = cellCamera(); cam.setViewOffset(CELL, CELL, -CELL * ROOM, -CELL * ROOM, px, px);
+  applyPose(ch, blank()); renderer.render(scene, cam);
+  const grip = palm(ch, S, cellCamera());
+  const c = document.createElement("canvas"); c.width = c.height = px;
+  const g2 = c.getContext("2d", { willReadFrequently: true }); g2.drawImage(renderer.domElement, 0, 0);
+  for (const [mesh, g] of was) { mesh.geometry = g; for (const k of mesh.children) if (k.userData.outline) k.geometry = g; }
+  for (const o of hidden) o.visible = true;
+  ch.shadow.visible = true;
+  if (!n) return null;
+  const d = g2.getImageData(0, 0, px, px).data;
+  let x0 = px, x1 = 0, y0 = px, y1 = 0;
+  for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) if (d[(y * px + x) * 4 + 3] > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
+  const cut = document.createElement("canvas"); cut.width = x1 - x0; cut.height = y1 - y0;
+  cut.getContext("2d").drawImage(c, -x0, -y0);
+  return { url: cut.toDataURL("image/png"), w: x1 - x0, h: y1 - y0, gx: +(grip[0] / 1000 * CELL + CELL * ROOM - x0).toFixed(1), gy: +(grip[1] / 1000 * CELL + CELL * ROOM - y0).toFixed(1), a: grip[2] };
+};
+// the cut pictures side by side in one file
+window.atlas = async (urls) => {
+  const all = await Promise.all(urls.map(async (u) => { const i = new Image(); i.src = u; await i.decode(); return i; }));
+  const c = document.createElement("canvas"); c.width = all.reduce((n, i) => n + i.width + 2, 0); c.height = Math.max(...all.map((i) => i.height));
+  const g = c.getContext("2d"); let x = 0;
+  for (const i of all) { g.drawImage(i, x, 0); x += i.width + 2; }
+  return c.toDataURL("image/webp", 0.85);
+};
 window.ready = true;
 </script>

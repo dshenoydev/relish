@@ -2,13 +2,14 @@
 // The canvas is an overlay (pointer-events none); "behind" means erasing the sprite where the letter's ink is, which lets
 // the real printed letter show through. The page's text is never touched.
 import { sheet, META_OF } from "../Sprite.jsx";
+import { equip } from "./props.js";
 
 export const FRAME = { idle: 0, blink: 1, speak: 2, hop: 3, cheer: 4 };
 const images = new Map();
 function load(url) {
   let p = images.get(url);
   if (!p) {
-    p = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { images.delete(url); rej(new Error("no sheet")); }; i.src = url; });
+    p = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(equip(i)); i.onerror = () => { images.delete(url); rej(new Error("no sheet")); }; i.src = url; });
     images.set(url, p);
   }
   return p;

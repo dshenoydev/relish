@@ -61,7 +61,8 @@ export default {
     };
     const show = (x, out, o = {}) => {
       const s = at(x, out, o.tilt || 0);
-      me.draw(s, { face: o.face || "idle", clear: behind, arms: o.arms, extra: (g, t) => { if (o.hands !== 0) grip(g, t, x, o.free); o.extra?.(g, t); } });
+      const grips = o.hands === 0 || o.arms ? null : [-1, 1].map((d) => ({ x: x + d * small.w * 0.34, y: p.y + up * me.size * 0.3 }));
+      me.draw(s, { face: o.face || "idle", clear: behind, arms: o.arms, grips, extra: (g, t) => { if (o.hands !== 0) grip(g, t, x, o.free); o.extra?.(g, t); } });
       return s;
     };
 

@@ -4,6 +4,7 @@ import { FRAME } from "./actor.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { place, edged } from "./map.js";
 import { free } from "./room.js";
+import { inHands } from "./props.js";
 
 const STEMS = /[lhbkdHIBDEFKLMNPRT1]/;
 const NO = "[data-gd-key], a, summary, label, button";
@@ -108,6 +109,8 @@ export default {
         over: (g) => {
           limb(g, art, pointOn(actor, s, art, fx(0.45), 0.92), { x: p.edge - q, y: feet[0] }, size, 3 * q, true);
           limb(g, art, pointOn(actor, s, art, fx(0.6), 0.6), { x: p.edge + 2 * q, y: hands[0] }, size, -5 * q);
+          // the near hand (hands[0]) takes a lone bat or book; the far one has the second glove
+          inHands(g, actor, s, [[1, 0.88, 0.58], [0, 0.6, 0.6]].map(([n, x, y]) => ({ x: p.edge + 2 * q, y: hands[n], from: pointOn(actor, s, art, fx(x), y) })));
           extra?.(g);
         },
       });

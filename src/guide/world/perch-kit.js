@@ -4,6 +4,7 @@
 import { FRAME } from "./actor.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { free } from "./room.js";
+import { inHands } from "./props.js";
 
 export const mix = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -95,9 +96,11 @@ export function puppet(actor, tall) {
   const size = Math.max(2.4, tall * 0.08);
   const at = (s, fx, fy, face = "idle") => pointOn(actor, s, faces[face], fx, fy);
   let last = null;
-  function draw(s, { face = "idle", arms, legs, clear, extra } = {}) {
+  function draw(s, { face = "idle", arms, legs, clear, grips, extra } = {}) {
     const t = faces[face];
     last = s;
+    // no arms asked for (standing after a drop): something in a hand still needs a hand to be in
+    if (!arms && grips === undefined && actor.sheet.held) arms = [0, 1].map((i) => at(s, i ? 1.04 : -0.04, 0.74, face));
     actor.draw({ ...s, art: t.art }, null, {
       over: (g) => {
         if (clear) {
@@ -105,7 +108,9 @@ export function puppet(actor, tall) {
           g.beginPath(); g.roundRect(clear.x, clear.y, clear.w, clear.h, clear.r || 0); g.fill(); g.restore();
         }
         legs?.forEach((end, i) => end && limb(g, t, at(s, i ? 0.66 : 0.34, 0.9, face), end, size, i ? -2 : 2, true));
-        arms?.forEach((end, i) => end && limb(g, t, at(s, i ? 0.88 : 0.12, 0.56, face), end, size, end.bend ?? (i ? 4 : -4)));
+        const shoulder = (i) => at(s, i ? 0.88 : 0.12, 0.56, face);
+        arms?.forEach((end, i) => end && limb(g, t, shoulder(i), end, size, end.bend ?? (i ? 4 : -4)));
+        inHands(g, actor, s, [0, 1].map((i) => { const end = arms?.[i] || grips?.[i]; return end ? { ...end, from: shoulder(i) } : null; }));
         extra?.(g, t);
       },
     });

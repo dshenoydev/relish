@@ -155,7 +155,7 @@ export default {
       r.pose({ x, soles: floor, sy: 1 - 0.03 * Math.abs(Math.sin(circle)), rot: -0.07 * up, frame: FRAME.blink }, null, (g, at) => {
       const u = at.u;
       // the near arm leaves the side and goes to the top of the head
-      if (r.arm.lift) {
+      if (r.arm.lift && !actor.sheet.held) {        // lifting it off would take the held thing too
         g.save(); g.globalCompositeOperation = "destination-out";
         g.translate(at.x, at.y); g.rotate(at.rot); g.scale(at.sx, at.sy);
         g.fillRect(0.232 * u, -0.05 * u, 0.3 * u, 0.3 * u); g.restore();

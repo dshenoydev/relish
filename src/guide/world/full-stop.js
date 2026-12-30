@@ -3,6 +3,7 @@ import { FRAME } from "./actor.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { place } from "./map.js";
 import { free } from "./room.js";
+import { inHands } from "./props.js";
 
 const NO = "[data-gd-key], a, summary, label, button";
 const mix = (a, b, t) => a + (b - a) * t;
@@ -78,10 +79,11 @@ export default {
           leg(g, 0.3, a, -small.w * 0.34);
           leg(g, 0.7, b, small.w * 0.42);
           if (!hands) return;
-          for (const [fx, side] of [[0.08, -1], [0.92, 1]]) {
-            const sh = pointOn(actor, s, art, fx, 0.6);
-            limb(g, art, sh, { x: sh.x + side * small.w * 0.16, y: p.seat - 1 }, size, side * -4);   // hands resting beside the seat
-          }
+          inHands(g, actor, s, [[0.08, -1], [0.92, 1]].map(([fx, side]) => {
+            const sh = pointOn(actor, s, art, fx, 0.6), end = { x: sh.x + side * small.w * 0.16, y: p.seat - 1 };
+            limb(g, art, sh, end, size, side * -4);   // hands resting beside the seat
+            return { ...end, from: sh };
+          }));
         },
       });
     };

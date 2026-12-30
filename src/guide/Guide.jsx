@@ -27,6 +27,8 @@ import VoiceChooser from "./VoiceChooser.jsx";
 import { startWorld } from "./world/index.js";
 import { setNarrating } from "../ui/audioBus.js";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
+// sprite exit and re-entry on page change (relish-sprite-world; side effect only, no default export)
+import "./world/page-change.js";
 import "./guide.css";
 import { has3D, canLive, whenIdle } from "./three/support.js";
 const FlatGreeting = lazy(() => import("./three/FlatGreeting.jsx"));   // the same hello without three.js

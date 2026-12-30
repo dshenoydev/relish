@@ -79,6 +79,9 @@
   /* floating site buttons sit above the dock, never on it */
   .bp-spot-on .calm-btn, .bp-spot-on .rm-float { bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
   .bp-spot-on .bp-listen { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* deployed previews only (VITE_VERSION_SWITCH=1): the version pill sat on the Plate and Meals tiles */
+  .bp-spot-on .rl-ver { display: none; }
+  .bp-spot-on .rl-ask { bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
 }
 
 /* little height (usually the on-screen keyboard): a smaller plate and dock, so typing and warnings keep their room */

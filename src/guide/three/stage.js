@@ -100,7 +100,16 @@ function create() {
       // further out than this is a body that is leaving on purpose
       if (Math.abs(need) > cell.size * 0.45) need = 0;
     }
-    let next = free || need * shift < 0 || Math.abs(need) >= Math.abs(shift) ? need : shift + (need - shift) * Math.min(1, dt * 1.5);
+    // Standing still (no act, not carried by a move): the edge's need moves with the arm sway every frame, so easing
+    // toward it made the whole body, feet included, creep by a pixel or two. While standing the shift may only grow
+    // (an arm reaching past the edge) and is never eased back; easing back happens when it moves again.
+    const standing = !free && !onFrame && anim.busy.length === 0;
+    const ease = shift + (need - shift) * Math.min(1, dt * 1.5);
+    const grows = need * shift >= 0 && Math.abs(need) >= Math.abs(shift);
+    let next;
+    if (free || need * shift < 0) next = need;                    // leaving on purpose, or crossing the middle: at once
+    else if (grows) next = standing ? ease : need;                // an arm reaching out: at once when moving, eased when standing
+    else next = standing ? shift : ease;                          // room again: held while standing, eased back otherwise
     if (Math.abs(next) < 0.05) next = 0;
     const move = !onFrame && (next > 0 || !clipped) ? next : 0;
     if (next === shift && move === slid) return;
@@ -188,5 +197,7 @@ function create() {
     render: kick,
   };
   void VIEW;
+  // test hook for scripts/guide/three/drift-check.mjs only: visible when the page is opened with ?drift=1
+  if (typeof location !== "undefined" && /[?&]drift=1\b/.test(location.search)) window.__gdStage = api;
   return api;
 }

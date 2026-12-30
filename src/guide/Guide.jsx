@@ -16,6 +16,7 @@ import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
 import { plan, run, pictures, dipWord, sparkle, burst, popNumber, nearStart } from "./moves.js";
+import { rideLimit, stepSpring, RIDE_WAIT_MS } from "./anchor.js";
 import { paintMark } from "./mark.js";
 import { paintAura, clearAura, auraLook } from "./aura.js";
 import CHEER from "./cheer.json";
@@ -297,12 +298,61 @@ function GuideInner() {
     return { x, y, bx, by, right, range: onFirst(startRect) ? range : null };
   }, [view, cell, m]);
 
-  const place = useCallback((animate) => {
+  // The drawn sprite's own spring and step timer (anchor.js). A small change in the page is ridden by the spring; a large
+  // one waits RIDE_WAIT_MS, then the sprite steps to the new spot through place(true). Nothing here sets its size.
+  const drawn = useRef({ x: 0, y: 0, vx: 0, vy: 0, raf: 0, t: 0, timer: 0, latest: null, target: null });
+  const followRef = useRef(null);
+  const springOn = useCallback(() => {
+    const d = drawn.current;
+    const tick = (now) => {
+      d.raf = 0;
+      if (!sprite.current || !d.target || move.current) { d.t = 0; return; }   // a move owns the sprite now
+      const dt = d.t ? (now - d.t) / 1000 : 0;
+      d.t = now;
+      const rest = stepSpring(d, d.target, dt);
+      sprite.current.style.transform = `translate(${d.x}px, ${d.y}px)`;
+      if (rest) d.t = 0; else d.raf = requestAnimationFrame(tick);
+    };
+    if (!d.raf) d.raf = requestAnimationFrame(tick);
+  }, []);
+  // the drawn sprite is set to a spot at once (a placement, a landing): the spring starts from there
+  const setDrawn = (s) => { Object.assign(drawn.current, { x: s.x, y: s.y, vx: 0, vy: 0, target: null }); };
+  const follow = useCallback(() => {
+    const d = drawn.current, s = measure();
+    if (!s || !sprite.current || !bubble.current || !spot.current || move.current) return;
+    const settled = spot.current;
+    if (Math.hypot(s.x - settled.x, s.y - settled.y) <= rideLimit(cell)) {
+      // a small change: ride it. The step timer (if one was waiting) is cancelled: the page came back.
+      clearTimeout(d.timer); d.timer = 0; d.latest = null; d.noticeAt = 0; d.prev = null;
+      bubble.current.style.transform = `translate(${s.bx}px, ${s.by}px)`;
+      bubble.current.dataset.side = s.right ? "right" : "left";
+      d.target = { x: s.x, y: s.y };
+      springOn();
+      return;
+    }
+    // a large change: notice it, and step once the page has been still for RIDE_WAIT_MS (the newest measure is used).
+    // While the page is still changing (a card growing), the wait starts again, but never for more than 4x that, so a
+    // long animation still gets its step.
+    d.latest = s;
+    const now = performance.now();
+    if (!d.noticeAt) d.noticeAt = now;
+    const changing = !d.prev || Math.hypot(s.x - d.prev.x, s.y - d.prev.y) >= 2;
+    d.prev = s;
+    if (d.timer && changing && now - d.noticeAt < RIDE_WAIT_MS * 4) { clearTimeout(d.timer); d.timer = 0; }
+    if (!d.timer) d.timer = setTimeout(() => {
+      d.timer = 0; d.noticeAt = 0; d.prev = null;
+      const t = d.latest; d.latest = null;
+      if (t && !move.current) placeRef.current?.(true, { quietScroll: true });
+    }, RIDE_WAIT_MS);
+  }, [cell, m, measure, springOn]);
+  followRef.current = follow;
+
+  const place = useCallback((animate, opts) => {
     const s = measure();
     if (!s || !sprite.current || !bubble.current) return;
     bubble.current.style.transform = `translate(${s.bx}px, ${s.by}px)`;
     bubble.current.dataset.side = s.right ? "right" : "left";
-    if (!animate) { if (!move.current) sprite.current.style.transform = `translate(${s.x}px, ${s.y}px)`; spot.current = s; return; }
+    if (!animate) { if (!move.current) { sprite.current.style.transform = `translate(${s.x}px, ${s.y}px)`; setDrawn(s); } spot.current = s; return; }
     const still = isStill();
     const from = spot.current;
     const mv = plan(from, s, { c: cell, m, first: firstMove.current, still, phone, gutter: view.key.getBoundingClientRect().left, keyLeft: view.key.getBoundingClientRect().left + scrollX, pics: pictures() });
@@ -317,7 +367,9 @@ function GuideInner() {
     h.landed.then(() => { if (move.current === h || !move.current) dipWord(spot.current?.range, still); });
     spot.current = s;
     const want = Math.max(0, Math.min(s.by, s.y + cell * m.box[1]) - Math.min(120, innerHeight * 0.16));
-    window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
+    // a step caused by the page changing (not by the reader moving on) does not scroll when the sprite is still in view
+    const seen = s.y - scrollY > 0 && s.y - scrollY < innerHeight;
+    if (!(opts?.quietScroll && seen)) window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
   }, [measure, cell, m, phone, view]);
 
   useLayoutEffect(() => {
@@ -427,20 +479,24 @@ function GuideInner() {
     const b = bubble.current;
     if (!view || !b || typeof ResizeObserver === "undefined") return undefined;
     let last = b.offsetHeight;
-    const ro = new ResizeObserver(() => { const h = b.offsetHeight; if (h !== last) { last = h; placeRef.current?.(false); } });
+    const ro = new ResizeObserver(() => { const h = b.offsetHeight; if (h !== last) { last = h; followRef.current?.(); } });
     ro.observe(b);
     return () => ro.disconnect();
   }, [view]);
 
   // keep everything in place when the page reflows (fonts, pictures, a word card opening)
+  // (damped: a small change is ridden, a large one is noticed and stepped to after RIDE_WAIT_MS; see follow above)
   useEffect(() => {
     if (!view) return undefined;
     let raf = 0;
-    const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => place(false)); };
+    const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => followRef.current?.()); };
     const ro = new ResizeObserver(again); ro.observe(document.body);
     window.addEventListener("resize", again);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("resize", again); };
-  }, [view, place]);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("resize", again);
+      const d = drawn.current; clearTimeout(d.timer); d.timer = 0; d.latest = null; d.target = null; cancelAnimationFrame(d.raf); d.raf = 0;
+    };
+  }, [view]);
 
   useEffect(() => {
     if (!active || isStill()) return undefined;

@@ -28,15 +28,34 @@ export function arm(p, S, k, { up = 0, fwd = 0, bend = 0, inw = 0, hand = 0 }) {
 }
 /** squash (q > 0) or stretch (q < 0), keeping the volume about the same */
 const squash = (p, q) => { size(p, "body", 1 + q * 0.6, 1 - q, 1 + q * 0.6); move(p, "body", 0, -q * 0.12, 0); };
-/** a whole-body hop: height h over 0..1 */
-function hop(p, u, h, k) {
+// A hop, in fractions of its length u (0..1). The knees bend until take-off (TAKE_OFF), the body flies a parabola until
+// the feet touch (HOP_CONTACT), and the touchdown is the shared spring from ../landing.js, started on the contact frame.
+const TAKE_OFF = 0.18, HOP_CONTACT = 0.82;
+const airAt = (u) => { const a = (u - TAKE_OFF) / (HOP_CONTACT - TAKE_OFF); return a > 0 && a < 1 ? 4 * a * (1 - a) : 0; };
+// the spring runs at twice its speed, so the squash has settled inside about 150 ms (the shared curve is 0.6 s)
+const IMPACT_SPEED = 2;
+// exaggeration on impact: the shared curve (landing.js) is kept for the drawn art, so the 3D body is flattened by this
+// multiple of it (about 1.5x: the body drops to about 0.8 of its height on a hop, where it read as 0.86 and invisible)
+const IMPACT_GAIN = 1.5;
+/** a whole-body hop: height h over 0..1; dur: its length in seconds (converts the spring to real time) */
+function hop(p, u, h, k, dur = 0.62) {
   if (u < 0 || u > 1) return;
-  const a = (u - 0.18) / 0.64, air = a > 0 && a < 1 ? 4 * a * (1 - a) : 0;   // a thrown body: a parabola, not a sine
+  const air = airAt(u);                                                        // a thrown body: a parabola, not a sine
+  const tau = (u - HOP_CONTACT) * dur;                                         // seconds since the feet touched (< 0 in the air)
+  // anticipation: a crouch of about 0.11 s before take-off, the same gravity after it
+  const crouch = pulse(u, 0, TAKE_OFF, 0.08);
+  // a fall's speed is sqrt(2 g h), so the squash it leaves is sized by the square root of the height
+  const s = 0.6 * Math.sqrt(h / 0.42);
+  const imp = landing(tau * IMPACT_SPEED, s).q;
   move(p, "root", 0, h * air * k, 0);
-  const b = a - 0.1, was = b > 0 && b < 1 ? 4 * b * (1 - b) : 0;
+  const b = (u - TAKE_OFF) / (HOP_CONTACT - TAKE_OFF) - 0.1, was = b > 0 && b < 1 ? 4 * b * (1 - b) : 0;
   move(p, "top", 0, -(air - was) * 0.1 * k, 0);                               // what sticks up trails behind
-  squash(p, (pulse(u, 0, 0.2, 0.1) * 0.13 + pulse(u, 0.8, 1, 0.09) * 0.14 - air * 0.07) * k);
-  for (const S of ["L", "R"]) rot(p, "leg_" + S, -air * 0.5 * k, 0, side(S) * air * 0.25 * k);
+  squash(p, (crouch * 0.2 + imp * IMPACT_GAIN - air * 0.07) * k);
+  // follow-through: the hair and bandana (the top bone) get the same spring, a few frames late, and settle
+  rot(p, "top", 0.6 * landing((tau - 0.06) * IMPACT_SPEED, s).q * k, 0, 0);
+  // overlap: the legs lag the body by about 0.05 s
+  const legAir = airAt(u - 0.08);
+  for (const S of ["L", "R"]) rot(p, "leg_" + S, -legAir * 0.5 * k, 0, side(S) * legAir * 0.25 * k);
 }
 
 // ---- blinking
@@ -164,8 +183,16 @@ export const ACTS = {
   } },
   cheer: { dur: 1.6, fn(p, t, k) {
     const up = ease(t / 0.18) * ease((1.6 - t) / 0.28) * k;
-    arm(p, "L", up, { up: 2.0 + sin(t * 14) * 0.18 }); arm(p, "R", up, { up: 2.0 - sin(t * 14) * 0.18 });
-    hop(p, (t - 0.05) / 0.68, 0.42, k); hop(p, (t - 0.74) / 0.62, 0.24, k);
+    // the arms reach the rig's limit (arm() caps "up" at 1.8 rad, so the old +/-0.18 wobble was clipped to nothing).
+    // Now the arms lag the body by 0.05 s (overlap), hold at the top between the hops, and the wobble runs through the
+    // elbows and wrists instead. The second touchdown sends a damped flick out through the hands (follow-through).
+    const tu = ease((t - 0.05) / 0.18) * ease((1.6 - t) / 0.28) * k, wob = sin(t * 14), hang = pulse(t, 0.25, 1.3, 0.25) * k;
+    const flick = landing(t - 1.248, 0.8).q;
+    arm(p, "L", tu, { up: 2.0, bend: 0.25 + 0.2 * wob, hand: 0.35 * wob + 0.9 * flick });
+    arm(p, "R", tu, { up: 2.0, bend: 0.25 - 0.2 * wob, hand: -0.35 * wob - 0.9 * flick });
+    rot(p, "body", -0.09 * hang, 0, 0); squash(p, -0.05 * hang);                                   // a stretch at the top, leaning back into the reach
+    rot(p, "top", -0.08 * hang, 0, 0);                                                              // the hair lifts last
+    hop(p, (t - 0.05) / 0.68, 0.42, k, 0.68); hop(p, (t - 0.74) / 0.62, 0.24, k);
     face(p, { grin: 1, happy: 0.85, brow: 0.8 }, up);
   } },
   clap: { dur: 1.5, fn(p, t, k) {
@@ -191,7 +218,14 @@ export const ACTS = {
   } },
   hop: { dur: 0.62, fn(p, t, k) {
     hop(p, t / 0.62, 0.3, k);
-    for (const S of ["L", "R"]) arm(p, S, sin(clamp(t / 0.62) * PI) * k, { up: 0.8 });
+    // anticipation: the arms swing a little down and back during the crouch, then up; overlap: they lag the body by 0.04 s
+    const dip = pulse(t / 0.62, 0, TAKE_OFF, 0.08) * k;
+    // arcs: the forearms curl through the swing (bend), so each hand travels on a curve rather than a straight line
+    for (const S of ["L", "R"]) {
+      arm(p, S, dip, { up: -0.35 });
+      const sw = sin(clamp((t - 0.04) / 0.62) * PI) * k;
+      arm(p, S, sw, { up: 0.8, bend: 0.5 * sin(clamp((t - 0.04) / 0.62) * PI) * k });
+    }
     face(p, { open: 0.5 }, sin(clamp(t / 0.62) * PI) * k);
   } },
   // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
@@ -286,8 +320,9 @@ export const ACTS = {
     const { q, give, hands } = landing(t, s, -0.1 * air), head = landing(t - 0.045, s).q;            // the head follows
     const fall = air * (1 - ease(t / 0.28)) * k, tuck = air * (1 - ease(t / 0.09)) * k;
     const w = k * ease((0.75 - t) / 0.2);
-    squash(p, q * k);
+    squash(p, q * k * IMPACT_GAIN);
     move(p, "top", 0, -head * 0.25 * w, 0);
+    rot(p, "top", 0.6 * landing(t - 0.09, s).q * w, 0, 0);                                            // follow-through: the hair settles last
     rot(p, "body", 0.2 * hands * k, 0, 0);                                                            // hard falls: fold forward
     for (const S of ["L", "R"]) {
       arm(p, S, 1, { up: 1.35 * fall + ((0.3 + 0.4 * s) * give - 0.85 * hands) * w, fwd: 0.8 * hands * w, bend: 0.3 * fall });

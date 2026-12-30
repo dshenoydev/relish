@@ -108,6 +108,10 @@ if (save) {
 }
 if (pupilsOnly) { if (c.errs.length) console.log("browser errors:", c.errs.slice(0, 5)); await c.close(); process.exit(bitten.bad ? 1 : 0); }
 const specs = specsFor(ACTNAMES);
+// The scroll sandwich (src/guide/world/scroll-sandwich.js) is not in three/acts.js, so it was never in the list above and
+// its dizzy frames were never looked at. Its DIZZY step runs from 0.75 s to 1.35 s; those frames are named "dizzy" here, so
+// the harness answers with the named exemption instead of a measurement. Its other steps are flat sprite art, not 3D eyes.
+for (let t = 0.75; t < 1.35 - 1e-6; t += 0.08) specs.push({ act: "scroll-sandwich", t: +t.toFixed(2), opts: {}, eyes: "dizzy" });
 const total = { frames: 0, out: 0, slip: 0, centre: 0, leak: 0 }, exempt = {};
 const worst = { out: null, slip: null, leak: null }, rows = [], perBody = [];
 for (const body of bodies) {

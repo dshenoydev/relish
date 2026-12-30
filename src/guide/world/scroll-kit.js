@@ -42,7 +42,9 @@ export const COOLDOWN_MS = 18000;
 const TRIGGER_PX = 180;         // this much downward scrolling by the reader's own hand
 let api = null;
 
-const sprite = () => document.querySelector(".gd-layer > .gd-sprite");
+// the guide's own sprite element (the one whose transform moves it). Found as the planner finds it: the layer's sprite,
+// or, if the layer's markup changes, the sprite that wraps the drawn picture (.gd-sprite-art). Read only, no layout.
+const sprite = () => document.querySelector(".gd-layer > .gd-sprite") || document.querySelector(".gd-sprite-art")?.closest(".gd-sprite") || null;
 const banner = () => Math.max(0, document.querySelector(".rl-top")?.getBoundingClientRect().bottom ?? 0);
 const floor = () => { const r = document.querySelector(".gd-bar")?.getBoundingClientRect(); return r && r.height ? r.top : innerHeight; };
 /** Has the reader left the spot behind entirely? (from Guide's own transform; the element is only read) */
@@ -90,7 +92,9 @@ export function scrollAct(act, extra = {}) {
       on("pointerup", (e) => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10 && performance.now() - down.t < 450) end("tap"); down = null; });
       on("keydown", (e) => { if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) end("key"); });
       on("popstate", () => end("route"));
-      on("scroll", () => { if (!forced && !spotGone()) end("spot back"); });
+      // the reader scrolling back over the spot ends the act; checked once per frame, never inside the scroll event
+      let check = 0;
+      on("scroll", () => { if (!forced && !check) check = requestAnimationFrame(() => { check = 0; if (!spotGone()) end("spot back"); }); });
       try {
         await tween(act.dur * 1000, (u) => {
           const t = u * act.dur, s = act.at(t, env), rot = (s.rot * Math.PI) / 180;
@@ -104,6 +108,7 @@ export function scrollAct(act, extra = {}) {
         });
       } finally {
         offs.forEach((f) => f());
+        cancelAnimationFrame(check);
       }
     },
     ...extra,
@@ -121,17 +126,24 @@ export function scrollTrigger(planner) {
   for (const t of ["wheel", "touchmove", "touchend"]) on(t, byHand);
   on("keydown", (e) => { if (["ArrowDown", "PageDown", "End", " "].includes(e.key)) byHand(); });
   on("click", (e) => { if (e.target.closest?.("button, a, summary")) { tapped = performance.now(); gone = 0; } });
-  on("scroll", () => {
-    const d = scrollY - y, now = performance.now(); y = scrollY;
-    if (path !== location.pathname) { path = location.pathname; gone = 0; return; }
-    if (d <= 0 || now - hand > 1500 || now - tapped < 900) { if (d < 0) gone = 0; return; }
-    gone += d;
-    if (busy || gone < TRIGGER_PX || now - endedAt < COOLDOWN_MS || api.blocked() || !spotGone()) return;
+  // the scroll event only adds up the distance (scrollY and the clock: no layout). The decision, which reads the guide's
+  // place and the page's state, runs once in the next frame, however many scroll events came before it.
+  let frame = 0;
+  const decide = () => {
+    frame = 0;
+    if (busy || gone < TRIGGER_PX || performance.now() - endedAt < COOLDOWN_MS || api.blocked() || !spotGone()) return;
     busy = true;
     api.play(NAMES[turn % NAMES.length]).then((r) => {
       busy = false;
       if (r.ok || r.state === "cut") { turn++; gone = 0; endedAt = performance.now(); }
     });
+  };
+  on("scroll", () => {
+    const d = scrollY - y, now = performance.now(); y = scrollY;
+    if (path !== location.pathname) { path = location.pathname; gone = 0; return; }
+    if (d <= 0 || now - hand > 1500 || now - tapped < 900) { if (d < 0) gone = 0; return; }
+    gone += d;
+    if (!busy && gone >= TRIGGER_PX && !frame) frame = requestAnimationFrame(decide);
   });
-  return () => { offs.forEach((f) => f()); api = null; };
+  return () => { offs.forEach((f) => f()); cancelAnimationFrame(frame); api = null; };
 }

@@ -1,0 +1,432 @@
+{
+  "slug": "electrolyte-powders-what-they-do",
+  "title": "Electrolyte powders: what they do",
+  "dek": "How the sachet's sodium and sugar enter the gut, how the pump sets the cell's voltage, and what sweat takes out.",
+  "skim": [
+    "Sodium and glucose share one gut door, SGLT1, powered by the sodium gradient.",
+    "The pump spends ATP to keep sodium high outside and potassium high inside cells.",
+    "Trials studied long, hot, heavy-sweating sessions; ordinary days and light gym sessions were not studied."
+  ],
+  "hand": {
+    "word": "नमक",
+    "latin": "namak",
+    "gloss": "salt"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "When someone asks what is actually in an electrolyte sachet, and why salt and sugar come together in it",
+  "personas": [
+    "P-X1",
+    "P-X7"
+  ],
+  "intents": [
+    "what is in an electrolyte powder",
+    "why salt and sugar drinks are used",
+    "ORS for exercise",
+    "what sodium does in the body",
+    "what the sodium pump does",
+    "electrolyte drink for heat and sweat"
+  ],
+  "tags": [
+    "electrolytes",
+    "hydration",
+    "sodium",
+    "potassium",
+    "myths",
+    "sweat"
+  ],
+  "sensitive": true,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Sodium and the gut door",
+      "steps": [
+        {
+          "text": "Electrolytes are minerals such as sodium, potassium and magnesium that dissolve in body fluid as charged particles (ions).",
+          "cue": "🫧 what they are",
+          "beats": [
+            "Electrolytes are minerals such as sodium, potassium and magnesium that dissolve in body fluid as charged particles (ions)."
+          ],
+          "mark": "charged particles (ions)"
+        },
+        {
+          "text": "Sodium and glucose can enter the gut lining together. Peden et al. describe glucose as helping water and sodium cross the intestine through a transporter protein called SLC5A1.",
+          "cue": "🚪 the shared door",
+          "fact": {
+            "claim": "Peden et al. 2023, Introduction: 'glucose can facilitate water and sodium absorption across the intestine through the cotransporter protein SLC5A1.'",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Sodium and glucose can enter the gut lining together.",
+            "Peden et al. describe glucose as helping water and sodium cross the intestine through a transporter protein called SLC5A1."
+          ],
+          "mark": "enter the gut lining together"
+        },
+        {
+          "text": "SLC5A1 is the gene name for SGLT1, sodium-glucose cotransporter 1: a protein set in the cell's outer membrane, the fatty wall around each cell.",
+          "cue": "🧱 the membrane door",
+          "beats": [
+            "SLC5A1 is the gene name for SGLT1, sodium-glucose cotransporter 1: a protein set in the cell's outer membrane, the fatty wall around each cell."
+          ],
+          "mark": "the cell's outer membrane"
+        },
+        {
+          "text": "It binds two sodium ions and one glucose molecule and carries all three in together.",
+          "cue": "🔑 two sodium, one sugar",
+          "fact": {
+            "claim": "Meinild et al. 1998 (J Physiol; abstract read): the human Na+-glucose cotransporter couples two Na+ ions and one sugar molecule per transport.",
+            "src": "meinild1998"
+          },
+          "beats": [
+            "It binds two sodium ions and one glucose molecule and carries all three in together."
+          ],
+          "mark": "two sodium ions and one glucose molecule"
+        },
+        {
+          "text": "Sodium is far more concentrated outside the cell than inside, and that sodium gradient is the energy: sodium flows in and drags the glucose with it.",
+          "cue": "🔋 the gradient pays",
+          "fact": {
+            "claim": "Sala-Rabanal et al. 2012 (abstract read): SGLT1 harnesses Na+ electrochemical gradients to drive uphill solute transport.",
+            "src": "sala-rabanal2012"
+          },
+          "beats": [
+            "Sodium is far more concentrated outside the cell than inside, and that sodium gradient is the energy: sodium flows in and drags the glucose with it."
+          ],
+          "mark": "that sodium gradient is the energy"
+        },
+        {
+          "text": "Peden's two drinks differ in sugar as well as sodium, so the trial cannot say whether sodium, sugar, or both caused the difference.",
+          "cue": "⚖️ two differences",
+          "fact": {
+            "claim": "Peden et al. 2023, Table 2: glucose-based drink (G-ORS) sodium 45 mmol/L, carbohydrate 28 g/L; sugar-free drink (Z-ORS) sodium 31 mmol/L, carbohydrate 3 g/L. mmol/L is millimoles per litre, a count of dissolved particles. ORS is oral rehydration solution, a salt-and-sugar drink for replacing fluid.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Peden's two drinks differ in sugar as well as sodium, so the trial cannot say whether sodium, sugar, or both caused the difference."
+          ],
+          "mark": "cannot say whether sodium, sugar, or both"
+        }
+      ]
+    },
+    {
+      "title": "The pump and the membrane voltage",
+      "steps": [
+        {
+          "text": "The Na+/K+ pump (Na+ is the sodium ion, K+ the potassium ion) is an enzyme that uses ATP, the cell's fuel molecule.",
+          "cue": "🔋 the pump",
+          "beats": [
+            "The Na+/K+ pump (Na+ is the sodium ion, K+ the potassium ion) is an enzyme that uses ATP, the cell's fuel molecule."
+          ],
+          "mark": "uses ATP, the cell's fuel molecule"
+        },
+        {
+          "text": "Per ATP broken down (hydrolysed), it pushes three sodium ions out and two potassium ions in, keeping sodium high outside and potassium high inside each nerve and muscle cell.",
+          "cue": "🔋 the pump's ratio",
+          "fact": {
+            "claim": "Spontarelli et al. 2022 (J Gen Physiol; abstract read): the Na+/K+ pump exports three Na+ and imports two K+ per ATP hydrolysed.",
+            "src": "spontarelli2022"
+          },
+          "beats": [
+            "Per ATP broken down (hydrolysed), it pushes three sodium ions out and two potassium ions in, keeping sodium high outside and potassium high inside each nerve and muscle cell."
+          ],
+          "mark": "pushes three sodium ions out"
+        },
+        {
+          "text": "The resting voltage across the membrane depends on the membrane's different permeabilities to potassium and sodium (Xu 2013).",
+          "cue": "⚡ the voltage",
+          "fact": {
+            "claim": "Xu 2013 (J Membr Biol; abstract read): the resting potential of animal cells is established by the concentration gradients of sodium and potassium ions and the different permeabilities of the membrane to them; the large gradients are maintained by the Na+/K+ pump.",
+            "src": "xu2013"
+          },
+          "beats": [
+            "The resting voltage across the membrane depends on the membrane's different permeabilities to potassium and sodium (Xu 2013)."
+          ],
+          "mark": "different permeabilities to potassium and sodium"
+        },
+        {
+          "text": "Potassium leaks out down its gradient, and that charge difference sets the voltage (general knowledge, not sourced).",
+          "cue": "⚡ the leak",
+          "beats": [
+            "Potassium leaks out down its gradient, and that charge difference sets the voltage (general knowledge, not sourced)."
+          ],
+          "mark": "sets the voltage"
+        },
+        {
+          "text": "The pump keeps the gradients in place. The more specific claim that potassium leak channels set most of the voltage is unverified: general knowledge, not from a source we opened.",
+          "cue": "⚡ pump keeps, leak sets",
+          "beats": [
+            "The pump keeps the gradients in place.",
+            "The more specific claim that potassium leak channels set most of the voltage is unverified: general knowledge, not from a source we opened."
+          ],
+          "mark": "The pump keeps the gradients in place"
+        },
+        {
+          "text": "Magnesium is a cofactor, a small helper an enzyme needs to work. A review states it is a cofactor for more than 350 enzymes, especially those that use ATP.",
+          "cue": "🔋 the helper",
+          "fact": {
+            "claim": "Agarwal et al. 2012 (Exp Eye Res; abstract read): magnesium plays a role as a cofactor for more than 350 enzymes in the body, especially those utilizing ATP.",
+            "src": "agarwal2012"
+          },
+          "beats": [
+            "Magnesium is a cofactor, a small helper an enzyme needs to work.",
+            "A review states it is a cofactor for more than 350 enzymes, especially those that use ATP."
+          ],
+          "mark": "more than 350 enzymes"
+        }
+      ]
+    },
+    {
+      "title": "What the trial's sweat contained",
+      "steps": [
+        {
+          "text": "The trial evidence sits in long, hot, heavy-sweating sessions, and in illness with vomiting or diarrhoea.",
+          "cue": "🌡️ long and hot",
+          "beats": [
+            "The trial evidence sits in long, hot, heavy-sweating sessions, and in illness with vomiting or diarrhoea."
+          ],
+          "mark": "long, hot, heavy-sweating sessions"
+        },
+        {
+          "text": "Peden et al. studied people dehydrated by about 2.5% of body mass through about 73 minutes of cycling in about 36°C heat.",
+          "cue": "🌡️ the trial's dose",
+          "fact": {
+            "claim": "Peden et al. 2023, Table 3: total exercise duration 73 ± 10 min (G-ORS trial); total body mass loss 2.56 ± 0.11%. Methods 2.7: intermittent cycling in a chamber at 36.3 ± 0.2°C until about 2.2% of body mass was lost.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Peden et al. studied people dehydrated by about 2.5% of body mass through about 73 minutes of cycling in about 36°C heat."
+          ],
+          "mark": "dehydrated by about 2.5% of body mass"
+        },
+        {
+          "text": "Vomiting and diarrhoea also cause large losses of electrolytes, which the Introduction names.",
+          "cue": "🤒 illness",
+          "fact": {
+            "claim": "Peden et al. 2023, Introduction: illness with diarrhoea and/or vomiting causes large electrolyte losses.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Vomiting and diarrhoea also cause large losses of electrolytes, which the Introduction names."
+          ],
+          "mark": "large losses of electrolytes"
+        },
+        {
+          "text": "Peden's Table 3 gives whole-body sweat sodium loss of 49, 51 and 53 mmol across the three trials, over body-mass losses of 1.90, 1.92 and 1.91 kg.",
+          "cue": "🧂 sweat sodium",
+          "fact": {
+            "claim": "Peden et al. 2023, Table 3: sweat sodium loss 49 ± 12, 51 ± 15, 53 ± 17 mmol; total body mass loss 1.90 ± 0.33, 1.92 ± 0.29, 1.91 ± 0.29 kg.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Peden's Table 3 gives whole-body sweat sodium loss of 49, 51 and 53 mmol across the three trials, over body-mass losses of 1.90, 1.92 and 1.91 kg."
+          ],
+          "mark": "49, 51 and 53 mmol"
+        },
+        {
+          "text": "Peden treats body-mass loss as sweat volume in litres (Methods 2.11). Dividing gives about 26 to 28 mmol of sodium per litre of sweat.",
+          "cue": "🧪 the table's arithmetic",
+          "fact": {
+            "claim": "Peden et al. 2023, Methods 2.11: total sweat loss (L) calculated from body mass loss. Our arithmetic: 49/1.90 = 25.8, 51/1.92 = 26.6, 53/1.91 = 27.7 mmol/L.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Peden treats body-mass loss as sweat volume in litres (Methods 2.11).",
+            "Dividing gives about 26 to 28 mmol of sodium per litre of sweat."
+          ],
+          "mark": "Dividing gives about 26 to 28 mmol"
+        },
+        {
+          "text": "That is our arithmetic on their table, not a figure Peden states.",
+          "cue": "🧪 our sum",
+          "beats": [
+            "That is our arithmetic on their table, not a figure Peden states."
+          ],
+          "mark": "our arithmetic on their table"
+        }
+      ]
+    },
+    {
+      "title": "Products, labels and what we did not test",
+      "steps": [
+        {
+          "text": "Relish does not sell or recommend any product, and this article names no brands. Peden et al. compared three commercial drinks (Table 2). This article does not rank them.",
+          "cue": "🥄 no ranking",
+          "beats": [
+            "Relish does not sell or recommend any product, and this article names no brands.",
+            "Peden et al. compared three commercial drinks (Table 2).",
+            "This article does not rank them."
+          ],
+          "mark": "does not sell or recommend any product"
+        },
+        {
+          "text": "We give no home recipe, because the trials we read did not test one.",
+          "cue": "🥄 no recipe",
+          "beats": [
+            "We give no home recipe, because the trials we read did not test one."
+          ],
+          "mark": "We give no home recipe"
+        },
+        {
+          "text": "Check your own product's label: it lists sodium, potassium and sugar per serving. This article does not name, rank or compare any product.",
+          "cue": "🏷️ read the label",
+          "beats": [
+            "Check your own product's label: it lists sodium, potassium and sugar per serving.",
+            "This article does not name, rank or compare any product."
+          ],
+          "mark": "lists sodium, potassium and sugar per serving"
+        },
+        {
+          "text": "The US Food and Drug Administration (FDA) regulates supplements under different rules from foods and drugs. Manufacturers are responsible for safety and labelling before marketing.",
+          "cue": "🏷️ label gap",
+          "fact": {
+            "claim": "Labels are not checked like drugs. FDA dietary supplements page (regulatory section read; rest of page not read): FDA regulates supplements under a different set of rules from conventional foods and drugs; manufacturers are responsible for safety and labelling before marketing.",
+            "src": "fda-supplements"
+          },
+          "beats": [
+            "The US Food and Drug Administration (FDA) regulates supplements under different rules from foods and drugs.",
+            "Manufacturers are responsible for safety and labelling before marketing."
+          ],
+          "mark": "different rules from foods and drugs"
+        },
+        {
+          "text": "A 2017 analysis of 44 internet products sold as selective androgen receptor modulators (a drug class, not electrolytes) found 59% had amounts that differed from the label.",
+          "cue": "🧪 the label gap, measured",
+          "fact": {
+            "claim": "Van Wagoner et al. 2017, JAMA (abstract read): 26 of 44 products (59%) differed substantially from the label; most contained unapproved drugs and substances.",
+            "src": "vanwagoner2017"
+          },
+          "beats": [
+            "A 2017 analysis of 44 internet products sold as selective androgen receptor modulators (a drug class, not electrolytes) found 59% had amounts that differed from the label."
+          ],
+          "mark": "found 59% had amounts"
+        },
+        {
+          "text": "Most contained unapproved substances. It is an example of the gap, not evidence about electrolyte powders.",
+          "cue": "🧪 an example",
+          "beats": [
+            "Most contained unapproved substances.",
+            "It is an example of the gap, not evidence about electrolyte powders."
+          ],
+          "mark": "not evidence about electrolyte powders"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Sachet check",
+    "items": [
+      {
+        "q": "How many sodium ions does the SGLT1 transporter move in with each glucose?",
+        "options": [
+          "Two",
+          "One",
+          "Three"
+        ],
+        "answer": 0,
+        "why": "Meinild et al. 1998 (abstract read) report two Na+ ions and one sugar molecule per transport. The sodium gradient provides the energy.",
+        "src": "meinild1998"
+      },
+      {
+        "q": "How many potassium ions does the Na+/K+ pump bring in for each ATP broken down?",
+        "options": [
+          "Two",
+          "One",
+          "Three"
+        ],
+        "answer": 0,
+        "why": "Spontarelli et al. 2022 (abstract read): the pump exports three Na+ and imports two K+ per ATP hydrolysed.",
+        "src": "spontarelli2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your sachet card",
+    "checklist": [
+      "Ask yourself: am I sweating heavily in a long session, or ill with vomiting or diarrhoea?",
+      "Check the sodium per serving and divide by 2000 to see the share of the WHO daily limit.",
+      "Blood pressure, heart or kidney medicine, or kidney disease? Ask a clinician first.",
+      "Potassium: if your kidneys cannot clear potassium, ask a clinician before using potassium-rich food or drinks."
+    ],
+    "shop": [],
+    "prompt": "I want to know whether an electrolyte powder helps me.\nGround rules: whole foods first, no brand names, no calorie or gram targets, no weight talk, and tell me when to see a doctor.\nHelp me with: a plan for a hot or long session and for an ordinary day, and a home option for long sweaty sessions, with its limits stated.\nIf I have heart, kidney or blood-pressure problems, or I am vomiting or unable to keep fluids down, point me to a clinician right away.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have heart, kidney or blood-pressure problems, or are taking medicine for them, talk to your clinician before any electrolyte powder. If you are vomiting, have diarrhoea that will not stop, or cannot keep fluids down, get medical help rather than a powder.",
+  "related": [
+    "bloating-and-strength",
+    "why-we-skip-powders"
+  ],
+  "refs": {
+    "peden2023": {
+      "title": "Peden DL et al. Post-exercise rehydration: Comparing the efficacy of three commercial oral rehydration solutions. Frontiers in Sports and Active Living (2023). doi:10.3389/fspor.2023.1158167",
+      "url": "https://doi.org/10.3389/fspor.2023.1158167"
+    },
+    "vanwagoner2017": {
+      "title": "Van Wagoner RM et al. Chemical Composition and Labeling of Substances Marketed as Selective Androgen Receptor Modulators and Sold via the Internet. JAMA (2017). doi:10.1001/jama.2017.17069",
+      "url": "https://doi.org/10.1001/jama.2017.17069"
+    },
+    "fda-supplements": {
+      "title": "US Food and Drug Administration: Dietary Supplements (regulatory section)",
+      "url": "https://www.fda.gov/food/dietary-supplements"
+    },
+    "spontarelli2022": {
+      "title": "Spontarelli K et al. Role of a conserved ion-binding site tyrosine in ion selectivity of the Na+/K+ pump. J Gen Physiol (2022). doi:10.1085/jgp.202113039",
+      "url": "https://doi.org/10.1085/jgp.202113039"
+    },
+    "xu2013": {
+      "title": "Xu N. On the concept of resting potential: pumping ratio of the Na+/K+ pump and concentration ratios of potassium ions. J Membr Biol (2013). doi:10.1007/s00232-012-9507-6",
+      "url": "https://doi.org/10.1007/s00232-012-9507-6"
+    },
+    "meinild1998": {
+      "title": "Meinild A et al. The human Na+-glucose cotransporter is a molecular water pump. J Physiol (1998). doi:10.1111/j.1469-7793.1998.015br.x",
+      "url": "https://doi.org/10.1111/j.1469-7793.1998.015br.x"
+    },
+    "sala-rabanal2012": {
+      "title": "Sala-Rabanal M et al. Bridging the gap between structure and kinetics of human SGLT1. Am J Physiol Cell Physiol (2012). doi:10.1152/ajpcell.00397.2011",
+      "url": "https://doi.org/10.1152/ajpcell.00397.2011"
+    },
+    "lapointe2002": {
+      "title": "Lapointe JY et al. Controversy regarding the secondary active water transport hypothesis. Biochem Cell Biol (2002). doi:10.1139/o02-150",
+      "url": "https://doi.org/10.1139/o02-150"
+    },
+    "agarwal2012": {
+      "title": "Agarwal R et al. Magnesium deficiency: does it have a role to play in cataractogenesis? Exp Eye Res (2012). doi:10.1016/j.exer.2012.05.008",
+      "url": "https://doi.org/10.1016/j.exer.2012.05.008"
+    }
+  },
+  "arc": {
+    "point": "Electrolyte powders may matter in long, hot, heavy-sweating sessions, which is what the trial we read studied. For ordinary days we found no evidence either way, and we found no study of bloating.",
+    "why": {
+      "text": "Sodium and glucose enter the gut lining together through SGLT1, which carries two sodium ions and one glucose per trip, driven by the sodium gradient. That is one reason salt and sugar drinks are used for rehydration. Whether the same door pulls extra water is still debated.",
+      "src": [
+        "peden2023",
+        "meinild1998",
+        "sala-rabanal2012",
+        "lapointe2002"
+      ]
+    },
+    "women": {
+      "status": "mostly-men",
+      "text": "Most participants in the Peden et al. study were men (17 men and 3 women among 20). We did not check sex-split results; treat the numbers as general, not as a sex-specific answer.",
+      "src": [
+        "peden2023"
+      ]
+    }
+  }
+}

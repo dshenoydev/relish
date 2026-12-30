@@ -1,0 +1,302 @@
+{
+  "slug": "powder-collagen",
+  "title": "Collagen powder, honestly",
+  "dek": "Collagen trials for skin and knee pain: what they found, what they did not show, and when to ask a clinician.",
+  "skim": [
+    "Skin trials: a 2021 meta-analysis found hydrolysed collagen beat placebo on hydration, elasticity and wrinkles.",
+    "Knee: 2025 meta-analysis found better function and pain scores than placebo; trials disagreed.",
+    "No trial we found shows collagen builds muscle; that claim is unverified."
+  ],
+  "hand": {
+    "word": "पाउडर",
+    "latin": "paudar",
+    "gloss": "powder"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "When someone says a tub will fix your joints or your skin",
+  "personas": [
+    "P-X1",
+    "P-X7"
+  ],
+  "intents": [
+    "is collagen good for joints",
+    "does collagen help skin",
+    "collagen for knee pain",
+    "collagen builds muscle",
+    "collagen powder safe",
+    "collagen with kidney disease"
+  ],
+  "tags": [
+    "supplements-question",
+    "myths"
+  ],
+  "sensitive": true,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What it is and the skin trials",
+      "steps": [
+        {
+          "text": "The skin review below tested 'hydrolyzed collagen' supplements. The knee review tested 'collagen-based supplements'.",
+          "cue": "🧬 what it is",
+          "beats": [
+            "The skin review below tested 'hydrolyzed collagen' supplements.",
+            "The knee review tested 'collagen-based supplements'."
+          ],
+          "mark": "hydrolyzed collagen",
+          "fact": {
+            "claim": "de Miranda et al. 2021 (title, abstract read): 'Effects of hydrolyzed collagen supplementation on skin aging'.",
+            "src": "collskin2021"
+          }
+        },
+        {
+          "text": "What the trials show for skin: a 2021 meta-analysis of 19 randomised, double-blind trials (1,125 people, aged 20 to 70, 95% women).",
+          "cue": "🔬 skin trials",
+          "beats": [
+            "What the trials show for skin: a 2021 meta-analysis of 19 randomised, double-blind trials (1,125 people, aged 20 to 70, 95% women)."
+          ],
+          "mark": "19 randomised, double-blind trials",
+          "fact": {
+            "claim": "Hydrolyzed collagen skin-aging meta-analysis 2021 (19 RCTs, 1,125 participants, 95% women; abstract read).",
+            "src": "collskin2021"
+          }
+        },
+        {
+          "text": "The pooled trials found hydrolysed collagen beat placebo on skin hydration, elasticity and wrinkles.",
+          "cue": "🔬 skin trials",
+          "beats": [
+            "The pooled trials found hydrolysed collagen beat placebo on skin hydration, elasticity and wrinkles."
+          ],
+          "mark": "beat placebo on skin hydration",
+          "fact": {
+            "claim": "Hydrolyzed collagen skin-aging meta-analysis 2021 (abstract read): favourable results vs placebo for skin hydration, elasticity and wrinkles.",
+            "src": "collskin2021"
+          }
+        },
+        {
+          "text": "Firmness was an outcome the review looked for, but it is not among the favourable findings in the abstract, so we do not claim it.",
+          "cue": "🔬 skin trials",
+          "beats": [
+            "Firmness was an outcome the review looked for, but it is not among the favourable findings in the abstract, so we do not claim it."
+          ],
+          "mark": "we do not claim it",
+          "fact": {
+            "claim": "Hydrolyzed collagen skin-aging meta-analysis 2021 (abstract read): firmness was a screened outcome but not among the favourable findings in the abstract.",
+            "src": "collskin2021"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Knee osteoarthritis",
+      "steps": [
+        {
+          "text": "What the trials show for knee osteoarthritis: a 2025 meta-analysis of 11 trials (870 people) found better function and pain scores than placebo.",
+          "cue": "🔬 knee trials",
+          "beats": [
+            "What the trials show for knee osteoarthritis: a 2025 meta-analysis of 11 trials (870 people) found better function and pain scores than placebo."
+          ],
+          "mark": "better function and pain scores than placebo",
+          "fact": {
+            "claim": "Knee osteoarthritis collagen meta-analysis 2025 (11 RCTs, 870 participants; abstract read); title: 'clinical efficacy of collagen-based supplements on knee osteoarthritis' (Simental-Mendia et al. 2025, abstract read).",
+            "src": "collknee2025"
+          }
+        },
+        {
+          "text": "The pooled differences were function MD -6.46 (95% CI -9.52 to -3.40) and pain MD -13.63 (95% CI -20.67 to -6.58). MD is the mean difference on the scoring scale.",
+          "cue": "🔬 knee trials",
+          "beats": [
+            "The pooled differences were function MD -6.46 (95% CI -9.52 to -3.40) and pain MD -13.63 (95% CI -20.67 to -6.58).",
+            "MD is the mean difference on the scoring scale."
+          ],
+          "mark": "function MD -6.46",
+          "fact": {
+            "claim": "Knee osteoarthritis collagen meta-analysis 2025 (abstract read): function MD -6.46 (95% CI -9.52 to -3.40), I-squared 75%; pain MD -13.63 (95% CI -20.67 to -6.58), I-squared 88%.",
+            "src": "collknee2025"
+          }
+        },
+        {
+          "text": "The trials disagreed a lot with each other (I-squared 75% for function, 88% for pain; I-squared is the share of the variation between trials that is not chance).",
+          "cue": "🔬 knee trials",
+          "beats": [
+            "The trials disagreed a lot with each other (I-squared 75% for function, 88% for pain; I-squared is the share of the variation between trials that is not chance)."
+          ],
+          "mark": "I-squared 75% for function",
+          "fact": {
+            "claim": "Knee osteoarthritis collagen meta-analysis 2025 (abstract read): I-squared 75% for function, 88% for pain.",
+            "src": "collknee2025"
+          }
+        },
+        {
+          "text": "Trial sizes: the knee review covered 870 people in 11 trials, about 79 per trial on average (our arithmetic).",
+          "cue": "👥 who it is for",
+          "beats": [
+            "Trial sizes: the knee review covered 870 people in 11 trials, about 79 per trial on average (our arithmetic)."
+          ],
+          "mark": "870 people in 11 trials",
+          "fact": {
+            "claim": "Knee review: 870 people in 11 trials, with function and pain scores better than placebo (2025 meta-analysis).",
+            "src": "collknee2025"
+          }
+        },
+        {
+          "text": "Joint pain that is new, hot or swollen needs a clinician first (general advice, not a sourced claim).",
+          "cue": "👥 who it is for",
+          "beats": [
+            "Joint pain that is new, hot or swollen needs a clinician first (general advice, not a sourced claim)."
+          ],
+          "mark": "needs a clinician first"
+        }
+      ]
+    },
+    {
+      "title": "Muscle, food and cautions",
+      "steps": [
+        {
+          "text": "No muscle claim: we found no primary trial in this pass showing collagen builds muscle; that claim is unverified.",
+          "cue": "🚫 not shown",
+          "beats": [
+            "No muscle claim: we found no primary trial in this pass showing collagen builds muscle; that claim is unverified."
+          ],
+          "mark": "that claim is unverified"
+        },
+        {
+          "text": "Food route, examples rather than a required list, in any cuisine: eggs, tofu, fish, chicken, lentils or beans, yogurt or milk, paneer.",
+          "cue": "🍳 the food route",
+          "beats": [
+            "Food route, examples rather than a required list, in any cuisine: eggs, tofu, fish, chicken, lentils or beans, yogurt or milk, paneer."
+          ],
+          "mark": "examples rather than a required list"
+        },
+        {
+          "text": "Cautions (general advice, not a sourced claim): if you have kidney disease, ask a clinician before any protein supplement, collagen included.",
+          "cue": "⚠️ cautions",
+          "beats": [
+            "Cautions (general advice, not a sourced claim): if you have kidney disease, ask a clinician before any protein supplement, collagen included."
+          ],
+          "mark": "ask a clinician before any protein supplement"
+        },
+        {
+          "text": "Pregnancy: not addressed in the collagen abstracts we read (unverified; ask a clinician).",
+          "cue": "⚠️ cautions",
+          "beats": [
+            "Pregnancy: not addressed in the collagen abstracts we read (unverified; ask a clinician)."
+          ]
+        },
+        {
+          "text": "If you have a fish or shellfish allergy, check the label for fish or shellfish sources.",
+          "cue": "⚠️ cautions",
+          "beats": [
+            "If you have a fish or shellfish allergy, check the label for fish or shellfish sources."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Collagen check",
+    "items": [
+      {
+        "q": "What did the 2021 skin meta-analysis find about firmness?",
+        "options": [
+          "It is not among the favourable findings in the abstract",
+          "Firmness clearly improved",
+          "Firmness was not measured"
+        ],
+        "answer": 0,
+        "why": "Firmness was an outcome the review looked for, but it is not among the favourable findings in the abstract, so we do not claim it.",
+        "src": "collskin2021"
+      },
+      {
+        "q": "What did the 2025 knee review find?",
+        "options": [
+          "Better function and pain scores than placebo, with trials that disagreed a lot",
+          "No difference from placebo",
+          "Worse pain than placebo"
+        ],
+        "answer": 0,
+        "why": "It found better function and pain scores than placebo; the trials disagreed a lot with each other.",
+        "src": "collknee2025"
+      },
+      {
+        "q": "Does the source show that collagen builds muscle?",
+        "options": [
+          "Yes, the trials show it",
+          "No primary trial in this pass shows it; that claim is unverified",
+          "The knee review proves it"
+        ],
+        "answer": 1,
+        "why": "We found no primary trial in this pass showing collagen builds muscle; that claim is unverified."
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your collagen card",
+    "checklist": [
+      "Protein foods on the plate, examples: eggs, tofu, fish, chicken, lentils or beans, yogurt or milk, paneer",
+      "Joint pain that is new, hot or swollen needs a clinician first",
+      "Before any protein supplement, collagen included, ask a clinician, especially with kidney disease",
+      "Fish or shellfish allergy? Check the label for fish or shellfish sources",
+      "No muscle claim here: we found no primary trial showing collagen builds muscle"
+    ],
+    "shop": [
+      "Eggs",
+      "Tofu",
+      "Fish",
+      "Chicken",
+      "Lentils or beans",
+      "Milk or plain yogurt",
+      "Paneer or cottage cheese"
+    ],
+    "prompt": "Be my calm, practical older sister who knows sport. I want to understand one collagen powder in my family before deciding anything.\nGround rules: food first, no product recommendations, no calorie or gram targets, no weight talk, and tell me when to see a doctor or dietitian.\nAsk me which foods I already eat, and build food options from those without assuming any cuisine. Ask me three questions first, then explain what the evidence for that powder does and does not show, and what food to eat instead.",
+    "shop_label": "Examples, not a required list. Pick what you already eat; none of these is needed."
+  },
+  "careLine": "If a teen is skipping meals, always injured, losing periods, or never feels big enough, see a doctor first, not a tub. If food or body worries are taking over, a doctor or a helpline in your country can help. Anyone with kidney disease, heart rhythm problems, pregnancy, or who takes medicines should ask a clinician before starting any powder (general advice, not a sourced claim). Relish does not sell or recommend any product.",
+  "related": [
+    "powders-honestly",
+    "powder-protein",
+    "gym-myths-checked"
+  ],
+  "refs": {
+    "collskin2021": {
+      "title": "de Miranda RB, Weimer P, Rossi RC. Effects of hydrolyzed collagen supplementation on skin aging: a systematic review and meta-analysis. Int J Dermatol. 2021;60(12):1449-1461 (abstract read)",
+      "url": "https://doi.org/10.1111/ijd.15518"
+    },
+    "collknee2025": {
+      "title": "Simental-Mendía M, et al. Effect of collagen supplementation on knee osteoarthritis: an updated systematic review and meta-analysis of randomised controlled trials. Clin Exp Rheumatol. 2025;43(1):126-134 (abstract read)",
+      "url": "https://doi.org/10.55563/clinexprheumatol/kflfr5"
+    }
+  },
+  "arc": {
+    "point": "Collagen has trials for skin and knee osteoarthritis; we found no trial in this pass showing it builds muscle.",
+    "why": {
+      "text": "Collagen: skin and knee trials with favourable pooled results, but no muscle trial found in this pass.",
+      "src": [
+        "collskin2021",
+        "collknee2025"
+      ]
+    },
+    "plan": [
+      "Joint pain that is new, hot or swollen: see a clinician first.",
+      "Before any protein supplement, ask a clinician, especially with kidney disease."
+    ]
+  }
+}

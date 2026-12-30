@@ -516,3 +516,12 @@ Added by the relish-tailor session. Each card has a verdict and a source list in
 | RT | myth-turmeric-milk-cures-cold | Does turmeric milk cure a cold? | mind | scene-myths |
 | RT | myth-spinach-iron | Is spinach really good for iron? | mind | scene-myths |
 | RT | myth-after-a-feast | Does a post-feast cleanse work? | mind | scene-myths |
+| RT | electrolyte-powders-what-they-do | Electrolyte powders: what they do | train | scene-myths |
+| RT | bloating-and-strength | Bloating and strength: the two questions | train | scene-myths |
+| RT | powder-protein | Protein powder, honestly | train | scene-myths |
+| RT | powder-creatine | Creatine, honestly | train | scene-myths |
+| RT | powder-greens | Greens powder, honestly | train | scene-myths |
+| RT | powder-collagen | Collagen, honestly | train | scene-myths |
+| RT | powder-pre-workout | Pre-workout, honestly | train | scene-myths |
+| RT | powder-fibre | Fibre powder, honestly | train | scene-myths |
+| RT | powders-honestly | Powders, honestly | train | scene-myths |

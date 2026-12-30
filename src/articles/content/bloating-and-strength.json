@@ -1,0 +1,395 @@
+{
+  "slug": "bloating-and-strength",
+  "title": "Bloating and strength: the two questions",
+  "dek": "Does a sachet help a bloated belly, or build muscle? Two honest answers, and the sodium arithmetic behind them.",
+  "skim": [
+    "Bloating: no study found. The closest trial measured fluid kept, not puffiness.",
+    "Strength: in the sources we opened, none show electrolytes alone build strength.",
+    "Potassium builds up if kidneys cannot clear it. Ask a clinician before potassium foods or powders."
+  ],
+  "hand": {
+    "word": "नमक",
+    "latin": "namak",
+    "gloss": "salt"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "When someone says 'just drink the electrolyte sachet and you'll bloat less and get stronger'",
+  "personas": [
+    "P-X1",
+    "P-X7"
+  ],
+  "intents": [
+    "electrolyte powder for bloating",
+    "does electrolyte powder help gain strength",
+    "electrolyte sachet after gym",
+    "salt water for bloating",
+    "sodium and water retention",
+    "does electrolyte powder cause water retention"
+  ],
+  "tags": [
+    "electrolytes",
+    "hydration",
+    "sodium",
+    "potassium",
+    "myths",
+    "sweat"
+  ],
+  "sensitive": true,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Bloating: the one trial and what it measured",
+      "steps": [
+        {
+          "text": "Does an electrolyte powder help bloating? We found no study of electrolyte powders and puffiness or gas bloating, so this article makes no claim that it helps either.",
+          "cue": "🫧 no study found",
+          "beats": [
+            "Does an electrolyte powder help bloating?",
+            "We found no study of electrolyte powders and puffiness or gas bloating, so this article makes no claim that it helps either."
+          ],
+          "mark": "no study of electrolyte powders and puffiness"
+        },
+        {
+          "text": "The closest trial is Peden et al. 2023 (Peden and colleagues). It measured 'fluid retained (%)': the share of the drink the body kept, after urine loss was subtracted.",
+          "cue": "💧 kept, not puffy",
+          "fact": {
+            "claim": "Peden et al. 2023 (full text read): 'fluid retained (%)' = 100 minus cumulative urine output as a share of drink volume plus food water (Methods 2.11).",
+            "src": "peden2023"
+          },
+          "beats": [
+            "The closest trial is Peden et al. 2023 (Peden and colleagues).",
+            "It measured 'fluid retained (%)': the share of the drink the body kept, after urine loss was subtracted."
+          ],
+          "mark": "fluid retained (%)"
+        },
+        {
+          "text": "Higher is better: more of the drink stayed in the body. It is not a measure of puffiness; the trial people were dehydrated by exercise, not bloated.",
+          "cue": "💧 kept, not puffy",
+          "beats": [
+            "Higher is better: more of the drink stayed in the body.",
+            "It is not a measure of puffiness; the trial people were dehydrated by exercise, not bloated."
+          ],
+          "mark": "It is not a measure of puffiness"
+        },
+        {
+          "text": "At 5 hours it was 77% for the glucose-based drink (G-ORS, sodium 45 mmol/L) and 67% for the sugar-free drink (Z-ORS, sodium 31 mmol/L).",
+          "cue": "📊 the 5-hour numbers",
+          "fact": {
+            "claim": "Peden et al. 2023, Table 4 (full text read): at 5 hours, 77% fluid retained for G-ORS and 67% for Z-ORS. Participants were dehydrated by about 2.5% of body mass through exercise in heat.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "At 5 hours it was 77% for the glucose-based drink (G-ORS, sodium 45 mmol/L) and 67% for the sugar-free drink (Z-ORS, sodium 31 mmol/L)."
+          ],
+          "mark": "77% for the glucose-based drink"
+        },
+        {
+          "text": "Whether this door also pulls extra water across the gut wall is disputed: one group proposed a fixed number of water molecules per transport cycle.",
+          "cue": "❓ still debated",
+          "beats": [
+            "Whether this door also pulls extra water across the gut wall is disputed: one group proposed a fixed number of water molecules per transport cycle."
+          ],
+          "mark": "is disputed"
+        },
+        {
+          "text": "A 2002 review from a group that argues osmotic gradients explain the water movement sets out both sides.",
+          "cue": "❓ both sides",
+          "fact": {
+            "claim": "Lapointe et al. 2002 (Biochem Cell Biol; abstract read): reviews evidence for and against the secondary active water transport hypothesis for SGLT1, and argues osmotic gradients are responsible for the cell swelling observed.",
+            "src": "lapointe2002"
+          },
+          "beats": [
+            "A 2002 review from a group that argues osmotic gradients explain the water movement sets out both sides."
+          ],
+          "mark": "sets out both sides"
+        }
+      ]
+    },
+    {
+      "title": "Water, sodium and the WHO limit",
+      "steps": [
+        {
+          "text": "So this article does not claim that oral rehydration pulls water faster than plain water.",
+          "cue": "❓ no claim made",
+          "beats": [
+            "So this article does not claim that oral rehydration pulls water faster than plain water."
+          ],
+          "mark": "does not claim that oral rehydration"
+        },
+        {
+          "text": "The World Health Organization (WHO) sets under 2000 mg of sodium a day for adults: under 5 g of salt, just under one teaspoon (our conversion).",
+          "cue": "🏛️ the WHO target",
+          "fact": {
+            "claim": "WHO fact sheet 'Sodium reduction' (updated 11 May 2026): for adults, less than 2000 mg/day sodium (less than 5 g/day salt).",
+            "src": "who-salt"
+          },
+          "beats": [
+            "The World Health Organization (WHO) sets under 2000 mg of sodium a day for adults: under 5 g of salt, just under one teaspoon (our conversion)."
+          ],
+          "mark": "under 2000 mg of sodium"
+        },
+        {
+          "text": "The global mean adult intake in 2021 was 4278 mg of sodium, or 11 g of salt.",
+          "cue": "🌍 the world's average",
+          "fact": {
+            "claim": "WHO fact sheet 'Sodium reduction' (same page): global mean adult intake 4278 mg/day sodium (11 g/day salt) in 2021.",
+            "src": "who-salt"
+          },
+          "beats": [
+            "The global mean adult intake in 2021 was 4278 mg of sodium, or 11 g of salt."
+          ],
+          "mark": "4278 mg of sodium"
+        },
+        {
+          "text": "WHO's own converter says 1 g of salt is 400 mg of sodium, so 1 g of sodium is 2.5 g of salt.",
+          "cue": "🧮 the converter",
+          "fact": {
+            "claim": "WHO fact sheet 'Sodium reduction' (same page): 1 gram of salt is equivalent to 400 mg of sodium; 5 grams of salt is equivalent to 2000 mg of sodium.",
+            "src": "who-salt"
+          },
+          "beats": [
+            "WHO's own converter says 1 g of salt is 400 mg of sodium, so 1 g of sodium is 2.5 g of salt."
+          ],
+          "mark": "1 g of salt is 400 mg"
+        },
+        {
+          "text": "To read a powder label, find the sodium per serving in milligrams and divide by 2000 to get the share of the WHO daily limit.",
+          "cue": "🧮 the division",
+          "beats": [
+            "To read a powder label, find the sodium per serving in milligrams and divide by 2000 to get the share of the WHO daily limit."
+          ],
+          "mark": "divide by 2000"
+        },
+        {
+          "text": "We have not read any product label, so this gives the method, not a number.",
+          "cue": "🔎 the method",
+          "beats": [
+            "We have not read any product label, so this gives the method, not a number."
+          ],
+          "mark": "gives the method, not a number"
+        }
+      ]
+    },
+    {
+      "title": "Strength: what we found, and who it covers",
+      "steps": [
+        {
+          "text": "Does it help gain strength? Hydration after a long, hot session is one question; muscle gain is another.",
+          "cue": "🏋️ two questions",
+          "beats": [
+            "Does it help gain strength?",
+            "Hydration after a long, hot session is one question; muscle gain is another."
+          ],
+          "mark": "muscle gain is another"
+        },
+        {
+          "text": "We found no source showing that electrolytes alone build strength. This is an absence in the sources we opened, not a finished review of search results.",
+          "cue": "🚫 absence, not proof",
+          "beats": [
+            "We found no source showing that electrolytes alone build strength.",
+            "This is an absence in the sources we opened, not a finished review of search results."
+          ],
+          "mark": "no source showing that electrolytes alone"
+        },
+        {
+          "text": "A PubMed search (the US National Library of Medicine's index of biomedical papers) for electrolyte AND resistance training AND strength returned 140 hits on 30 December 2026.",
+          "cue": "🔎 what we searched",
+          "beats": [
+            "A PubMed search (the US National Library of Medicine's index of biomedical papers) for electrolyte AND resistance training AND strength returned 140 hits on 30 December 2026."
+          ],
+          "mark": "140 hits"
+        },
+        {
+          "text": "We have not read them. So the claim is 'no source found in what we opened', not 'does not exist'.",
+          "cue": "🔎 a narrow claim",
+          "beats": [
+            "We have not read them.",
+            "So the claim is 'no source found in what we opened', not 'does not exist'."
+          ],
+          "mark": "not 'does not exist'"
+        },
+        {
+          "text": "Peden et al. studied heavy sweating after exercise in heat, not ordinary days, light gym sessions or walks, so this article does not say whether those need a powder.",
+          "cue": "🚶 outside the study",
+          "fact": {
+            "claim": "Peden et al. 2023, Methods 2.7: dehydration by intermittent cycling in a chamber at 36.3 ± 0.2°C until about 2.2% of body mass was lost. No ordinary-day or low-intensity group.",
+            "src": "peden2023"
+          },
+          "beats": [
+            "Peden et al. studied heavy sweating after exercise in heat, not ordinary days, light gym sessions or walks, so this article does not say whether those need a powder."
+          ],
+          "mark": "not ordinary days"
+        },
+        {
+          "text": "Relish does not sell or recommend any product.",
+          "cue": "🏷️ no products",
+          "beats": [
+            "Relish does not sell or recommend any product."
+          ],
+          "mark": "does not sell or recommend"
+        }
+      ]
+    },
+    {
+      "title": "Cautions, never hidden",
+      "steps": [
+        {
+          "text": "Potassium and kidneys: the kidneys clear potassium from the blood (general knowledge, unverified). When they cannot, potassium can build up.",
+          "cue": "🫘 the kidney limit",
+          "beats": [
+            "Potassium and kidneys: the kidneys clear potassium from the blood (general knowledge, unverified).",
+            "When they cannot, potassium can build up."
+          ],
+          "mark": "potassium can build up"
+        },
+        {
+          "text": "In adults with chronic kidney disease (stage G3b to 4), 40 mmol of potassium chloride a day for 2 weeks raised blood potassium by about 0.4 mmol/L on average.",
+          "cue": "🧪 the kidney trial",
+          "fact": {
+            "claim": "Gritter et al. 2022 (J Am Soc Nephrol; abstract read): a trial of adults with CKD stage G3b-4 given 40 mmol KCl/day for 2 weeks; plasma potassium rose from 4.3 to 4.7 mmol/L. Single-group run-in of a trial.",
+            "src": "gritter2022"
+          },
+          "beats": [
+            "In adults with chronic kidney disease (stage G3b to 4), 40 mmol of potassium chloride a day for 2 weeks raised blood potassium by about 0.4 mmol/L on average."
+          ],
+          "mark": "40 mmol of potassium chloride"
+        },
+        {
+          "text": "21 of 191 people (11%) developed hyperkalaemia (high blood potassium); they were older and started with higher potassium. High blood potassium can also affect heart rhythm.",
+          "cue": "👵 who was at risk",
+          "fact": {
+            "claim": "Gritter et al. 2022 (abstract read): 21 of 191 (11%) developed hyperkalaemia (plasma potassium 5.9 ± 0.4 mmol/L); they were older and had higher baseline plasma potassium. High blood potassium can also affect heart rhythm (general knowledge, unverified).",
+            "src": "gritter2022"
+          },
+          "beats": [
+            "21 of 191 people (11%) developed hyperkalaemia (high blood potassium); they were older and started with higher potassium.",
+            "High blood potassium can also affect heart rhythm."
+          ],
+          "mark": "21 of 191 people (11%)"
+        },
+        {
+          "text": "Food options, each with a caution: banana with a pinch of salt; dahi (plain yogurt) with a pinch of salt; lassi (a yogurt drink); coconut water.",
+          "cue": "🥥 food, with caution",
+          "beats": [
+            "Food options, each with a caution: banana with a pinch of salt; dahi (plain yogurt) with a pinch of salt; lassi (a yogurt drink); coconut water."
+          ],
+          "mark": "Food options, each with a caution"
+        },
+        {
+          "text": "Caution for every item: these foods contain potassium; we did not check amounts (unverified). If kidneys cannot clear potassium, skip them as a potassium source. Ask a clinician first.",
+          "cue": "🩺 ask first",
+          "beats": [
+            "Caution for every item: these foods contain potassium; we did not check amounts (unverified).",
+            "If kidneys cannot clear potassium, skip them as a potassium source. Ask a clinician first."
+          ],
+          "mark": "Ask a clinician first"
+        },
+        {
+          "text": "WHO says high-sodium diets raise blood pressure, which raises risk of cardiovascular and kidney disease. With heart failure, high blood pressure, or blood-pressure or kidney medicine, ask a clinician.",
+          "cue": "❤️ the pressure",
+          "fact": {
+            "claim": "WHO fact sheet 'Sodium reduction': the primary health effect of diets high in sodium is raised blood pressure, which increases the risk of cardiovascular diseases and kidney disease. General knowledge, not from a source we opened (unverified): the mechanism by which sodium strains a weak heart, and how potassium and sodium interact with blood-pressure or kidney medicines.",
+            "src": "who-salt"
+          },
+          "beats": [
+            "WHO says high-sodium diets raise blood pressure, which raises risk of cardiovascular and kidney disease.",
+            "With heart failure, high blood pressure, or blood-pressure or kidney medicine, ask a clinician."
+          ],
+          "mark": "ask a clinician"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Sachet check",
+    "items": [
+      {
+        "q": "In Peden et al. 2023, what does a higher 'fluid retained (%)' mean?",
+        "options": [
+          "More of the drink the body kept after exercise, which is better rehydration",
+          "More puffiness or bloating",
+          "More sweat produced during exercise"
+        ],
+        "answer": 0,
+        "why": "Fluid retained is 100 minus the urine share of drink and food water. Peden et al. dehydrated people by exercise; they did not measure bloating.",
+        "src": "peden2023"
+      },
+      {
+        "q": "In the Gritter et al. 2022 trial, who was most likely to develop high blood potassium on potassium chloride?",
+        "options": [
+          "Older people with chronic kidney disease who started with higher potassium",
+          "A runner on a cool morning",
+          "Anyone who drinks water"
+        ],
+        "answer": 0,
+        "why": "21 of 191 participants (11%) developed hyperkalaemia; they were older and had higher baseline plasma potassium (abstract read).",
+        "src": "gritter2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your bloating and strength card",
+    "checklist": [
+      "Feeling puffy after a salty drink? We found no study that tests this; ask a clinician if it keeps happening.",
+      "Check the sodium per serving and divide by 2000 to see the share of the WHO daily limit.",
+      "Blood pressure, heart or kidney medicine, or kidney disease? Ask a clinician first.",
+      "Potassium: if your kidneys cannot clear potassium, ask a clinician before using potassium-rich food or drinks."
+    ],
+    "shop": [],
+    "prompt": "I want to know whether an electrolyte powder helps me.\nGround rules: whole foods first, no brand names, no calorie or gram targets, no weight talk, and tell me when to see a doctor.\nHelp me with: a plan for a hot or long session and for an ordinary day, and a home option for long sweaty sessions, with its limits stated.\nIf I have heart, kidney or blood-pressure problems, or I am vomiting or unable to keep fluids down, point me to a clinician right away.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have heart, kidney or blood-pressure problems, or are taking medicine for them, talk to your clinician before any electrolyte powder. If you are vomiting, have diarrhoea that will not stop, or cannot keep fluids down, get medical help rather than a powder.",
+  "related": [
+    "electrolyte-powders-what-they-do",
+    "why-we-skip-powders"
+  ],
+  "refs": {
+    "peden2023": {
+      "title": "Peden DL et al. Post-exercise rehydration: Comparing the efficacy of three commercial oral rehydration solutions. Frontiers in Sports and Active Living (2023). doi:10.3389/fspor.2023.1158167",
+      "url": "https://doi.org/10.3389/fspor.2023.1158167"
+    },
+    "gritter2022": {
+      "title": "Gritter M et al. Effects of Short-Term Potassium Chloride Supplementation in Patients with CKD. J Am Soc Nephrol (2022). doi:10.1681/ASN.2022020147",
+      "url": "https://doi.org/10.1681/ASN.2022020147"
+    },
+    "who-salt": {
+      "title": "WHO fact sheet: Sodium reduction (updated 11 May 2026)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"
+    },
+    "lapointe2002": {
+      "title": "Lapointe JY et al. Controversy regarding the secondary active water transport hypothesis. Biochem Cell Biol (2002). doi:10.1139/o02-150",
+      "url": "https://doi.org/10.1139/o02-150"
+    }
+  },
+  "arc": {
+    "proof": {
+      "text": "In Peden et al. 2023, after exercise-induced dehydration, the glucose-based drink (45 mmol/L sodium, 28 g/L carbohydrate) led the body to keep 77% of the fluid at 5 hours, against 67% for the sugar-free drink (31 mmol/L sodium, 3 g/L carbohydrate). Sodium and sugar differed together, so the trial cannot say which caused the difference. We found no source showing that electrolytes alone build strength.",
+      "src": [
+        "peden2023"
+      ]
+    },
+    "plan": [
+      "On an ordinary day, we found no source saying you need a powder; food is an option, and this article does not say more.",
+      "For a long, hot, heavy-sweating session, the kind of session Peden et al. studied, a drink is an option to discuss. The trial does not tell you your own sweat losses.",
+      "Puffy, on blood-pressure or kidney medicine, or with kidney disease? Ask a clinician before any powder."
+    ]
+  }
+}

@@ -48,7 +48,7 @@ export default function Takeaway({ a }) {
   const tk = a.takeaway || {};
   const tabs = [
     tk.checklist?.length ? ["list", "Checklist", "check"] : null,
-    tk.shop?.length ? ["shop", "Shopping list", "cart"] : null,
+    tk.shop?.length ? ["shop", tk.shop_label || "Shopping list", "cart"] : null,
     tk.calendar?.length ? ["cal", "Reminders", "calendar"] : null,
     tk.prompt ? ["coach", "AI coach", "chat"] : null,
   ].filter(Boolean);

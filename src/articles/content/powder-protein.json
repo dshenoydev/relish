@@ -1,0 +1,279 @@
+{
+  "slug": "powder-protein",
+  "title": "Protein powder, honestly",
+  "dek": "Protein powder is protein in a tub: what the pooled trials found, the food route, and when to ask first.",
+  "skim": [
+    "Protein powder is protein. Your total protein across the day matters more than the shake.",
+    "Adults doing resistance training: pooled trials added about 0.3 kg of fat-free mass.",
+    "Kidney disease: ask a clinician before you change how much protein you eat."
+  ],
+  "hand": {
+    "word": "पाउडर",
+    "latin": "paudar",
+    "gloss": "powder"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "When someone says a tub will fix your gains",
+  "personas": [
+    "P-X1",
+    "P-X7"
+  ],
+  "intents": [
+    "is protein powder safe",
+    "do i need whey to build muscle",
+    "whey lena chahiye",
+    "supplement chahiye kya",
+    "is protein powder better than food",
+    "protein powder for kidney disease"
+  ],
+  "tags": [
+    "fitness",
+    "supplements-question",
+    "protein",
+    "myths"
+  ],
+  "sensitive": true,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What protein powder is",
+      "steps": [
+        {
+          "text": "Protein powder gives you protein in powder form. The trials pooled below used whey, casein, soy, pea and milk protein, mixed blends, and in some study arms whole foods.",
+          "cue": "🥛 what it is",
+          "beats": [
+            "Protein powder gives you protein in powder form.",
+            "The trials pooled below used whey, casein, soy, pea and milk protein, mixed blends, and in some study arms whole foods."
+          ],
+          "mark": "whey, casein, soy, pea and milk protein",
+          "fact": {
+            "claim": "Morton et al. 2018: the study conditions (arms) supplied protein as whey, casein, soy, pea, milk or milk protein, whole food, or mixed protein blends.",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "What it does: adds protein. What the trials show: a pooled analysis of 49 randomised trials (1,863 adults) found protein supplements added about 0.3 kg of fat-free mass.",
+          "cue": "🔬 what trials show",
+          "beats": [
+            "What it does: adds protein.",
+            "What the trials show: a pooled analysis of 49 randomised trials (1,863 adults) found protein supplements added about 0.3 kg of fat-free mass."
+          ],
+          "mark": "about 0.3 kg of fat-free mass",
+          "fact": {
+            "claim": "Morton et al. 2018 pooled 49 RCTs (1,863 participants): protein supplementation added 0.30 kg fat-free mass (95% CI 0.09 to 0.52) and 2.49 kg on 1RM; the authors state resistance training alone is the much more potent stimulus.",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "The trials were adults doing six weeks or longer of resistance training. Fat-free mass is everything in the body that is not fat.",
+          "cue": "🔬 what trials show",
+          "beats": [
+            "The trials were adults doing six weeks or longer of resistance training.",
+            "Fat-free mass is everything in the body that is not fat."
+          ],
+          "fact": {
+            "claim": "Morton et al. 2018: pooled analysis of 49 randomised trials (1,863 adults, six weeks or longer of resistance training).",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "The same pooled analysis found about 2.5 kg more on a one-repetition maximum test, the heaviest single lift you can do once.",
+          "cue": "🏋️ the strength result",
+          "beats": [
+            "The same pooled analysis found about 2.5 kg more on a one-repetition maximum test, the heaviest single lift you can do once."
+          ],
+          "mark": "about 2.5 kg more",
+          "fact": {
+            "claim": "Morton et al. 2018: protein supplementation added 2.49 kg on a one-repetition maximum (1RM) test.",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "The authors' own main message: resistance training is a far more potent stimulus for muscle strength than protein supplements.",
+          "cue": "🏋️ the authors' message",
+          "beats": [
+            "The authors' own main message: resistance training is a far more potent stimulus for muscle strength than protein supplements."
+          ],
+          "mark": "far more potent stimulus",
+          "fact": {
+            "claim": "Morton et al. 2018 (full text read): the authors say resistance training is a far more potent stimulus for muscle strength than protein supplements.",
+            "src": "morton2018"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The ceiling and what it means",
+      "steps": [
+        {
+          "text": "The study also found a ceiling: above a certain total daily protein intake, the pooled data showed no further gain in fat-free mass.",
+          "cue": "📏 the ceiling",
+          "beats": [
+            "The study also found a ceiling: above a certain total daily protein intake, the pooled data showed no further gain in fat-free mass."
+          ],
+          "mark": "no further gain in fat-free mass",
+          "fact": {
+            "claim": "Morton et al. 2018 (full text read): above a break point in total protein intake, the pooled data show no further resistance-training-induced gain in fat-free mass. The break point value is given in the paper and is not repeated on this card, because it would read as a target.",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "That point is a statistical estimate from the trials and it is uncertain. It is not a target for you, and Relish sets no protein numbers for anyone.",
+          "cue": "📏 the ceiling",
+          "beats": [
+            "That point is a statistical estimate from the trials and it is uncertain.",
+            "It is not a target for you, and Relish sets no protein numbers for anyone."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Food, contamination and cautions",
+      "steps": [
+        {
+          "text": "Food route: of the study conditions in the pooled analysis, seven gave protein as whole foods, for example beef, yogurt or a between-meal snack.",
+          "cue": "🍛 the food route",
+          "beats": [
+            "Food route: of the study conditions in the pooled analysis, seven gave protein as whole foods, for example beef, yogurt or a between-meal snack."
+          ],
+          "mark": "seven gave protein as whole foods",
+          "fact": {
+            "claim": "Morton et al. 2018: of the study conditions (arms) in the included trials, 7 supplied protein as whole foods (for example beef, yogurt or a between-meal snack), 23 whey, 3 casein, 1 pea, 10 milk or milk protein, 6 soy and 13 mixed blends. The listed counts sum to 63.",
+            "src": "morton2018"
+          }
+        },
+        {
+          "text": "A condition is one study arm, not one trial. Examples, not a required list, in any cuisine: eggs, tofu, fish, chicken, milk or yogurt, paneer, dal or beans.",
+          "cue": "🍛 the food route",
+          "beats": [
+            "A condition is one study arm, not one trial.",
+            "Examples, not a required list, in any cuisine: eggs, tofu, fish, chicken, milk or yogurt, paneer, dal or beans."
+          ]
+        },
+        {
+          "text": "A 2016 paediatric report names high rates of product contamination as a concern about legal performance-enhancing substances.",
+          "cue": "🧪 the contamination finding",
+          "beats": [
+            "A 2016 paediatric report names high rates of product contamination as a concern about legal performance-enhancing substances."
+          ],
+          "mark": "high rates of product contamination",
+          "fact": {
+            "claim": "LaBotz & Griesemer 2016 (AAP; abstract read): concerns regarding use of legal performance-enhancing substances include high rates of product contamination.",
+            "src": "labotz2016"
+          }
+        },
+        {
+          "text": "Cautions (general advice, not a sourced claim): if you have kidney disease, ask a clinician before you change how much protein you eat.",
+          "cue": "⚠️ cautions",
+          "beats": [
+            "Cautions (general advice, not a sourced claim): if you have kidney disease, ask a clinician before you change how much protein you eat."
+          ],
+          "mark": "ask a clinician before"
+        },
+        {
+          "text": "Pregnancy: not addressed in the abstracts we read for this card; ask a clinician (unverified).",
+          "cue": "⚠️ cautions",
+          "beats": [
+            "Pregnancy: not addressed in the abstracts we read for this card; ask a clinician (unverified)."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Protein check",
+    "items": [
+      {
+        "q": "In the 2018 pooled protein trials, what mattered most?",
+        "options": [
+          "Total protein across the day",
+          "Taking the shake within 30 minutes of training",
+          "Which brand it is"
+        ],
+        "answer": 0,
+        "why": "The authors conclude that the specifics of supplementation (timing, post-exercise dose, source) play a minor, if any, role. They also report a ceiling on total daily protein: above a point, the pooled data showed no further gain in fat-free mass.",
+        "src": "morton2018"
+      },
+      {
+        "q": "Which food route did the pooled trials include?",
+        "options": [
+          "Whole foods, such as beef or yogurt, in some study arms",
+          "No whole foods at all",
+          "Only whey"
+        ],
+        "answer": 0,
+        "why": "Seven study conditions supplied protein as whole foods, for example beef, yogurt or a between-meal snack.",
+        "src": "morton2018"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your protein card",
+    "checklist": [
+      "Put a protein on every plate (examples, not a required list: eggs, tofu, fish, chicken, milk or yogurt, beans or lentils)",
+      "Pack a snack for after practice (examples: a banana, or yogurt with fruit)",
+      "Protect sleep, especially on school nights",
+      "Before any protein supplement, ask a clinician, especially with kidney disease",
+      "The 2016 AAP report names high rates of product contamination as a concern about legal performance-enhancing substances"
+    ],
+    "shop": [
+      "Eggs",
+      "Tofu",
+      "Chicken",
+      "Fish",
+      "Milk or plain yogurt",
+      "Paneer or cottage cheese",
+      "Lentils or beans"
+    ],
+    "prompt": "Be my calm, practical older sister who knows sport. I want to understand one protein powder in my family before deciding anything.\nGround rules: food first, no product recommendations, no calorie or gram targets, no weight talk, and tell me when to see a doctor or dietitian.\nAsk me which foods I already eat, and build food options from those without assuming any cuisine. Ask me three questions first, then explain what the evidence for that powder does and does not show, and what food to eat instead.",
+    "shop_label": "Examples, not a required list. Pick what you already eat; none of these is needed."
+  },
+  "careLine": "If a teen is skipping meals, always injured, losing periods, or never feels big enough, see a doctor first, not a tub. If food or body worries are taking over, a doctor or a helpline in your country can help. Anyone with kidney disease, heart rhythm problems, pregnancy, or who takes medicines should ask a clinician before starting any powder (general advice, not a sourced claim). Relish does not sell or recommend any product.",
+  "related": [
+    "powders-honestly",
+    "powder-creatine",
+    "find-the-protein",
+    "gym-myths-checked"
+  ],
+  "refs": {
+    "morton2018": {
+      "title": "Morton RW, Murphy KT, McKellar SR, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2018;52(6):376-384 (full text read)",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    },
+    "labotz2016": {
+      "title": "LaBotz M, Griesemer BA; Council on Sports Medicine and Fitness. Use of Performance-Enhancing Substances. Pediatrics. 2016;138(1):e20161300 (abstract read)",
+      "url": "https://doi.org/10.1542/peds.2016-1300"
+    }
+  },
+  "arc": {
+    "point": "Protein powder is protein. Your total protein across the day matters more than the shake.",
+    "why": {
+      "text": "Protein powder is protein, and the authors of the pooled protein trials say the training itself is the far stronger stimulus.",
+      "src": [
+        "morton2018"
+      ]
+    },
+    "plan": [
+      "This week, eat a proper meal after practice with people you like.",
+      "Before any powder, ask the clinician or team doctor, and name the exact product."
+    ]
+  }
+}

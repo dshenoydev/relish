@@ -15,6 +15,23 @@ function distance(zero) {
   return d;
 }
 
+// what was at the end of an arm (a glove, a ball) is left hanging in the air once the arm is off: keep the biggest piece,
+// and whatever reaches above `head` (a hat, a stalk)
+function dropLoose(px, head) {
+  const seen = new Uint8Array(SIDE * SIDE), pieces = [];
+  for (let start = 0; start < seen.length; start++) {
+    if (seen[start] || px[start * 4 + 3] < 40) continue;
+    const at = [start]; seen[start] = 1;
+    for (let n = 0; n < at.length; n++) {
+      const i = at[n];
+      for (const j of [i - 1, i + 1, i - SIDE, i + SIDE]) if (j >= 0 && j < seen.length && !seen[j] && px[j * 4 + 3] >= 40) { seen[j] = 1; at.push(j); }
+    }
+    pieces.push(at);
+  }
+  const main = pieces.reduce((a, b) => (b.length > a.length ? b : a), []);
+  for (const at of pieces) if (at !== main && !at.some((i) => i < head * SIDE)) for (const i of at) px[i * 4 + 3] = 0;
+}
+
 /** { art (the frame without limbs), box: {x0,y0,x1,y1} (fractions of a cell), colour, dark } */
 export function torso(sheetImg, frame = 0) {
   let per = cache.get(sheetImg);
@@ -36,18 +53,26 @@ export function torso(sheetImg, frame = 0) {
     const x = i % SIDE, y = (i - x) / SIDE;
     if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
   }
-  let r = 0, g = 0, b = 0, n = 0;
+  // the limb's own colour: the middle value of what comes off the left side (props are held on the right), outlines
+  // left out. A mean of everything removed went brown or olive on pale bodies (guitar, ball, outlines)
+  const lift = [], any = [];
   for (let i = 0; i < core.length; i++) {
     if (clear[i] || grown[i] <= (CUT + 1) * 3) continue;
     const x = i % SIDE, y = (i - x) / SIDE;
-    if (y > y0 && px[i * 4 + 3] > 240) { r += px[i * 4]; g += px[i * 4 + 1]; b += px[i * 4 + 2]; n++; }
+    if (y > y0 && px[i * 4 + 3] > 240 && px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2] > 200) {
+      const v = [px[i * 4], px[i * 4 + 1], px[i * 4 + 2]];
+      any.push(v); if (x < x0 + (x1 - x0) * 0.2 && y < y1) lift.push(v);
+    }
     if (y >= y0) px[i * 4 + 3] = 0;                 // a stalk or hat above the head stays
   }
+  dropLoose(px, y0 + (y1 - y0) * 0.25);
   c.putImageData(img, 0, 0);
-  const rgb = n ? [r / n, g / n, b / n] : [120, 140, 60];
+  const from = lift.length > 40 ? lift : any;
+  const rgb = from.length ? [0, 1, 2].map((k) => from.map((v) => v[k]).sort((a, b) => a - b)[from.length >> 1]) : [120, 140, 60];
   out = {
     art, box: { x0: x0 / SIDE, x1: (x1 + 1) / SIDE, y0: y0 / SIDE, y1: (y1 + 1) / SIDE },
-    colour: `rgb(${rgb.map((v) => v | 0)})`, dark: `rgb(${rgb.map((v) => (v * 0.7) | 0)})`,
+    // one colour for every pose, taken from the idle one (arms raised, a hat or headphones would win the count)
+    ...(frame ? (({ colour, dark }) => ({ colour, dark }))(torso(sheetImg, 0)) : { colour: `rgb(${rgb.map((v) => v | 0)})`, dark: `rgb(${rgb.map((v) => (v * 0.7) | 0)})` }),
   };
   per.set(frame, out);
   return out;

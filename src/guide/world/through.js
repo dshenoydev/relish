@@ -77,12 +77,12 @@ export default {
     });
 
     // 1. hop down beside the letter and take a look
-    await hop(start, { x: perch.x, y: p.base - small.h / 2 }, 420, full, small, 46, FRAME.hop);
+    await hop(start, { x: perch.x, y: p.base - small.h / 2 }, 360, full, small, 46, FRAME.hop);
     contact("land", perch.x, p.base, 0.6);
-    await tween(110, (t) => { const s = Math.sin(Math.PI * t); show({ x: perch.x, y: p.base - (small.h / 2) * (1 - 0.18 * s), w: small.w * (1 + 0.18 * s), h: small.h * (1 - 0.18 * s), frame: FRAME.idle }); });
+    await tween(70, (t) => { const s = Math.sin(Math.PI * t); show({ x: perch.x, y: p.base - (small.h / 2) * (1 - 0.18 * s), w: small.w * (1 + 0.18 * s), h: small.h * (1 - 0.18 * s), frame: FRAME.idle }); });
     // 2. squeeze down to the size of the hole, at its mouth
     const at = { x: now.x, y: now.y };
-    await tween(180, (t) => {
+    await tween(150, (t) => {
       const u = io3(t);
       show({ x: mix(at.x, mouth.x, u), y: mix(at.y, mouth.y, u), w: mix(small.w, thin.w * 0.8, u), h: mix(small.h, thin.h * 1.06, u), rot: Math.sin(t * 14) * 0.08 * (1 - t), frame: FRAME.blink }, true);
     });
@@ -93,29 +93,29 @@ export default {
     });
     const middle = h.cx + thin.w * 0.04;
     if (p.stuck) {
-      await crawl(mouth.x, middle, 180, 1);
+      await crawl(mouth.x, middle, 130, 1);
       contact("bump", h.x1, h.cy, 0.4, null, "right");
-      await tween(50, () => show({ x: middle, y: h.cy, w: thin.w * 0.8, h: thin.h * 1.06, frame: FRAME.blink }, true));
+      await tween(30, () => show({ x: middle, y: h.cy, w: thin.w * 0.8, h: thin.h * 1.06, frame: FRAME.blink }, true));
       // wriggle: harder each time, going nowhere
-      await tween(260, (t) => {
+      await tween(170, (t) => {
         const a = 0.4 + 0.6 * t, k = Math.sin(t * 17);
         show({ x: middle + k * hw * 0.11 * a, y: h.cy + Math.sin(t * 47) * 0.8 * a, w: thin.w * (1 + 0.16 * k * a), h: thin.h * (1 - 0.07 * k * a), rot: Math.sin(t * 25) * 0.2 * a, frame: t > 0.55 ? FRAME.speak : FRAME.blink }, true);
       });
       // a big strain: the front half stretches away while the back stays put
-      await tween(110, (t) => { const u = t * t; show({ x: middle + thin.w * 0.3 * u, y: h.cy, w: thin.w * (1 + 0.6 * u), h: thin.h * (1 - 0.14 * u), frame: FRAME.blink }, true); });
+      await tween(90, (t) => { const u = t * t; show({ x: middle + thin.w * 0.3 * u, y: h.cy, w: thin.w * (1 + 0.6 * u), h: thin.h * (1 - 0.14 * u), frame: FRAME.blink }, true); });
       contact("pop", h.x1, h.cy, 1, null, "left");
       const from = now.x;
-      await tween(80, (t) => show({ x: mix(from, exit.x + thin.w * 0.5 * dir, t), y: h.cy, w: thin.w * (1.6 - 0.6 * t), h: thin.h, rot: 0.1 * t, frame: FRAME.cheer }, t < 0.45));
+      await tween(70, (t) => show({ x: mix(from, exit.x + thin.w * 0.5 * dir, t), y: h.cy, w: thin.w * (1.6 - 0.6 * t), h: thin.h, rot: 0.1 * t, frame: FRAME.cheer }, t < 0.45));
     } else {
-      await crawl(mouth.x, exit.x, 450, 2);
+      await crawl(mouth.x, exit.x, 420, 2);
     }
     // 4. out: spring back to shape, then leave the words at once
     const out = { x: now.x, y: now.y };
-    await tween(120, (t) => {
+    await tween(90, (t) => {
       const u = back(t);
       show({ x: out.x + 6 * t, y: mix(out.y, p.base - small.h / 2 - 10, u), w: mix(thin.w, small.w, u), h: mix(thin.h, small.h, u), frame: FRAME.cheer });
     });
     contact("land", now.x, p.base, p.stuck ? 0.9 : 0.5);
-    await hop({ x: now.x, y: now.y }, home || { x: -full.w, y: h.cy - 40 }, 400, small, full, 54, FRAME.hop);
+    await hop({ x: now.x, y: now.y }, home || { x: -full.w, y: h.cy - 40 }, 320, small, full, 62, FRAME.hop);
   },
 };

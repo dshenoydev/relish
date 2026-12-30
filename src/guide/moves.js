@@ -14,6 +14,50 @@ import { onContact } from "./contact.js";
 const T = (x, y, extra = "") => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${extra}`;
 
 const GRAVITY = "cubic-bezier(.55,0,1,.45)";   // speeding up into the contact
+// a hop's crouch lasts this fraction of its 680 ms (0.22 = about 0.15 s, 4-5 frames at 30 fps), before the lift-off
+const HOP_CROUCH = 0.22;
+
+/** Text lines (page pixels) inside the band [lo, hi] that a hop could pass over. Read from the real page, once per hop. */
+function textLines(lo, hi) {
+  const root = document.querySelector("main");
+  if (!root) return [];
+  const out = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), r = document.createRange();
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.data.trim() || node.parentElement?.closest(".gd-layer, .gd-bubble, [aria-hidden='true']")) continue;
+    r.selectNodeContents(node);
+    for (const b of r.getClientRects()) {
+      const t = b.top + scrollY, bt = b.bottom + scrollY;
+      if (b.width && bt >= lo && t <= hi) out.push({ l: b.left + scrollX, r: b.right + scrollX, t, b: bt });
+    }
+  }
+  return out;
+}
+
+/** The hop's apex. The arc is sampled (x straight, y a parabola); a body box that would cover a text line on the way is
+ *  not allowed. The apex is lowered in steps (100%, 60%, 30%, 0%) until the path is clear. If no step is clear, the one
+ *  with the fewest covered samples is used and the page's text is left to the move's own rules. Contact (C) is unaffected. */
+function clearLift(from, to, lift0, C, ctx) {
+  const c = ctx.c, [bx0, by0, bx1] = ctx.m.box, feet = ctx.m.feet;
+  const lo = Math.min(from.y, to.y) - lift0 - c, hi = Math.max(from.y, to.y) + c * feet + c * 0.2;
+  const lines = textLines(lo, hi);
+  if (!lines.length) return lift0;
+  let best = lift0, fewest = Infinity;
+  for (const f of [1, 0.6, 0.3, 0]) {
+    const L = lift0 * f, top = Math.min(from.y, to.y) - L, up = from.y - top, down = to.y - top;
+    const split = Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(down));
+    let hits = 0;
+    for (let a = 0.04; a <= 0.9; a += 0.02) {                      // the body near take-off and touchdown is handled by the contact
+      const v = a < split ? 1 - a / split : (a - split) / (1 - split), y = top + (a < split ? up : down) * v * v;
+      const x = from.x + (to.x - from.x) * a;
+      const L2 = x + c * bx0, R2 = x + c * bx1, T2 = y + c * ctx.m.box[1], B2 = y + c * feet;
+      if (lines.some((l) => R2 > l.l + 2 && L2 < l.r - 2 && B2 > l.t + 2 && T2 < l.b - 2)) hits++;
+    }
+    if (hits === 0) return L;
+    if (hits < fewest) { fewest = hits; best = L; }
+  }
+  return best;
+}
 
 /** Pictures on the page, in page coordinates, that are on screen or near it. */
 export function pictures(root = document.querySelector("main")) {
@@ -155,11 +199,13 @@ export function run(el, mv, from, to, ctx, onPose) {
     marks = [{ offset: C, kind: "land", speed: (2 * H) / (((C - W) * D) / 1000), ...feet(to.x, to.y) }];
   } else if (mv.kind === "hop") {
     onPose("hop");
-    // crouch, then a true arc (x steady, y a parabola) that lands at C
-    const C = 0.82, go = 0.12, D = 680;
-    const lift = Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), top = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
+    // crouch, then a true arc (x steady, y a parabola) that lands at C. The crouch is 0.15 s (go * 680 ms): it sinks to 0.86
+    // of the height in the first 40% and holds for the rest, so the lift waits for it. Contact (C) is unchanged.
+    const C = 0.82, go = HOP_CROUCH, D = 680;
+    const lift = clearLift(from, to, Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), C, ctx);
+    const top = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
     const up = from.y - top, down = to.y - top, split = Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(down));
-    const frames = [{ transform: sq(from.x, from.y, 1, 1), offset: 0 }, { transform: sq(from.x, from.y, 1.1, 0.84), offset: go }];
+    const frames = [{ transform: sq(from.x, from.y, 1, 1), offset: 0 }, { transform: sq(from.x, from.y, 1.1, 0.86), offset: go * 0.4 }, { transform: sq(from.x, from.y, 1.1, 0.86), offset: go }];
     under(0, from.x, from.y, floorOf(from)); under(go, from.x, from.y, floorOf(from));
     for (let i = 1; i <= 16; i++) {
       const u = i / 16, v = u < split ? 1 - u / split : (u - split) / (1 - split);     // v: how fast, 0 at the top

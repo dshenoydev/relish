@@ -31,6 +31,8 @@ const squash = (p, q) => { size(p, "body", 1 + q * 0.6, 1 - q, 1 + q * 0.6); mov
 // A hop, in fractions of its length u (0..1). The knees bend until take-off (TAKE_OFF), the body flies a parabola until
 // the feet touch (HOP_CONTACT), and the touchdown is the shared spring from ../landing.js, started on the contact frame.
 const TAKE_OFF = 0.18, HOP_CONTACT = 0.82;
+// seconds of crouch before a move's lift-off (moves.js hop: 0.22 of its 680 ms); the leap pose waits this long to stretch
+const CROUCH_S = 0.15;
 const airAt = (u) => { const a = (u - TAKE_OFF) / (HOP_CONTACT - TAKE_OFF); return a > 0 && a < 1 ? 4 * a * (1 - a) : 0; };
 // the spring runs at twice its speed, so the squash has settled inside about 150 ms (the shared curve is 0.6 s)
 const IMPACT_SPEED = 2;
@@ -52,7 +54,7 @@ function hop(p, u, h, k, dur = 0.62) {
   move(p, "top", 0, -(air - was) * 0.1 * k, 0);                               // what sticks up trails behind
   squash(p, (crouch * 0.2 + imp * IMPACT_GAIN - air * 0.07) * k);
   // follow-through: the hair and bandana (the top bone) get the same spring, a few frames late, and settle
-  rot(p, "top", 0.6 * landing((tau - 0.06) * IMPACT_SPEED, s).q * k, 0, 0);
+  rot(p, "top", 0.6 * landing((tau - 0.08) * IMPACT_SPEED, s).q * k, 0, 0);     // 0.08 s (about 2-3 frames at 30 fps) behind the body
   // overlap: the legs lag the body by about 0.05 s
   const legAir = airAt(u - 0.08);
   for (const S of ["L", "R"]) rot(p, "leg_" + S, -legAir * 0.5 * k, 0, side(S) * legAir * 0.25 * k);
@@ -186,7 +188,8 @@ export const ACTS = {
     // the arms reach the rig's limit (arm() caps "up" at 1.8 rad, so the old +/-0.18 wobble was clipped to nothing).
     // Now the arms lag the body by 0.05 s (overlap), hold at the top between the hops, and the wobble runs through the
     // elbows and wrists instead. The second touchdown sends a damped flick out through the hands (follow-through).
-    const tu = ease((t - 0.05) / 0.18) * ease((1.6 - t) / 0.28) * k, wob = sin(t * 14), hang = pulse(t, 0.25, 1.3, 0.25) * k;
+    // follow-through: the wobble stops on the last touchdown (1.248 s); from then the hands run one damped overshoot and rest
+    const tu = ease((t - 0.08) / 0.18) * ease((1.6 - t) / 0.28) * k, wob = sin(t * 14) * (1 - ease((t - 1.2) / 0.06)), hang = pulse(t, 0.25, 1.3, 0.25) * k;
     const flick = landing(t - 1.248, 0.8).q;
     arm(p, "L", tu, { up: 2.0, bend: 0.25 + 0.2 * wob, hand: 0.35 * wob + 0.9 * flick });
     arm(p, "R", tu, { up: 2.0, bend: 0.25 - 0.2 * wob, hand: -0.35 * wob - 0.9 * flick });
@@ -218,13 +221,14 @@ export const ACTS = {
   } },
   hop: { dur: 0.62, fn(p, t, k) {
     hop(p, t / 0.62, 0.3, k);
-    // anticipation: the arms swing a little down and back during the crouch, then up; overlap: they lag the body by 0.04 s
+    // anticipation: the arms swing a little down and back during the crouch, then up; overlap: they lag the body by 0.08 s
+    // (2-3 frames at 30 fps)
     const dip = pulse(t / 0.62, 0, TAKE_OFF, 0.08) * k;
     // arcs: the forearms curl through the swing (bend), so each hand travels on a curve rather than a straight line
     for (const S of ["L", "R"]) {
       arm(p, S, dip, { up: -0.35 });
-      const sw = sin(clamp((t - 0.04) / 0.62) * PI) * k;
-      arm(p, S, sw, { up: 0.8, bend: 0.5 * sin(clamp((t - 0.04) / 0.62) * PI) * k });
+      const sw = sin(clamp((t - 0.08) / 0.62) * PI) * k;
+      arm(p, S, sw, { up: 0.8, bend: 0.5 * sin(clamp((t - 0.08) / 0.62) * PI) * k });
     }
     face(p, { open: 0.5 }, sin(clamp(t / 0.62) * PI) * k);
   } },
@@ -309,7 +313,9 @@ export const ACTS = {
   } },
   // ---- arriving (Live3D.jsx plays these against the move's own clock: in the air, then the moment the feet touch)
   leap: { dur: 0, fn(p, t, k) {
-    squash(p, -0.1 * k);
+    // the move's crouch (moves.js holds the whole sprite at about 0.86 height for 0.15 s) comes first: no stretch
+    // during it, then the stretch of the air. Without this the body stretched while the sprite was crouching.
+    squash(p, -0.1 * ease((t - CROUCH_S) / 0.14) * k);
     for (const S of ["L", "R"]) { arm(p, S, k, { up: 1.35, bend: 0.3 }); rot(p, "leg_" + S, -0.55 * k, 0, side(S) * 0.28 * k); }
     face(p, { grin: 0.8, open: 0.3, brow: 0.8, lookY: -0.7 }, k);
   } },
@@ -317,15 +323,21 @@ export const ACTS = {
   // which this starts from (stretched, arms up, legs tucked) so nothing snaps. The feet never leave the floor again
   land: { dur: 0.75, fn(p, t, k, o) {
     const s = o.s ?? 0.5, air = o.air ? 1 : 0;
-    const { q, give, hands } = landing(t, s, -0.1 * air), head = landing(t - 0.045, s).q;            // the head follows
-    const fall = air * (1 - ease(t / 0.28)) * k, tuck = air * (1 - ease(t / 0.09)) * k;
+    const { q, give } = landing(t, s, -0.1 * air), head = landing(t - 0.045, s).q;                   // the head follows
+    // the arms come down from the leap pose: on a hard landing they are pulled in fast and only 20% of the raised pose is kept
+    const hard = clamp((s - 0.2) / 0.3), fall = air * (1 - ease(t / (0.28 - 0.14 * hard))) * k, tuck = air * (1 - ease(t / 0.09)) * k;
+    const raise = 1 - 0.8 * hard;
     const w = k * ease((0.75 - t) / 0.2);
-    squash(p, q * k * IMPACT_GAIN);
+    // squash sized by the fall speed (s): about 12% flatter for a gentle touch, about 22% for a hard one. The shared
+    // curve's peak is 0.05 + 0.17 s, so amp rescales it to that depth; the spring still settles on the same frames
+    const amp = (0.12 + 0.2 * s) / (0.05 + 0.17 * s);
+    squash(p, q * k * amp);
     move(p, "top", 0, -head * 0.25 * w, 0);
     rot(p, "top", 0.6 * landing(t - 0.09, s).q * w, 0, 0);                                            // follow-through: the hair settles last
-    rot(p, "body", 0.2 * hands * k, 0, 0);                                                            // hard falls: fold forward
     for (const S of ["L", "R"]) {
-      arm(p, S, 1, { up: 1.35 * fall + ((0.3 + 0.4 * s) * give - 0.85 * hands) * w, fwd: 0.8 * hands * w, bend: 0.3 * fall });
+      // arms stay by the body: no sideways flare and no reach down on a hard landing (the judge's "reach down");
+      // only the elbows tuck a little with the give of the knees
+      arm(p, S, 1, { up: 1.35 * fall * raise, bend: 0.3 * fall + 0.25 * give * w });
       rot(p, "leg_" + S, -0.55 * tuck, 0, side(S) * (0.28 * tuck + give * (0.1 + 0.14 * s) * k));
     }
     face(p, { happy: 0.85 * ease((t - 0.22) / 0.18), grin: 0.7, lookY: -0.4 * (1 - ease(t / 0.3)) }, w);

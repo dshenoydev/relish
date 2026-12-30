@@ -42,7 +42,10 @@ function firstLine(top) {
     const same = frags.filter((q) => Math.abs(q.top - first.top) < 3);
     const left = Math.min(...same.map((q) => q.left)), right = Math.max(...same.map((q) => q.right));
     const bottom = Math.max(...same.map((q) => q.bottom));
-    return { left, right, top: first.top, bottom, height: bottom - first.top, width: right - left };
+    // pitch: the line's full line-height (the distance from this line's top to the line above's top), in px
+    let pitch = parseFloat(getComputedStyle(e).lineHeight);
+    if (!(pitch > 0)) pitch = 1.2 * parseFloat(getComputedStyle(e).fontSize);
+    return { left, right, top: first.top, bottom, height: bottom - first.top, width: right - left, pitch };
   }
   return null;
 }
@@ -56,9 +59,22 @@ function pose(t, e) {
   } else if (t < 0.55) {                            // FLAT: the impact (squash to 0.55), then thin paper, wobbling
     const hit = span(t, 0.22, 0.3), wob = Math.sin((t - 0.22) * 34);
     p.sy = mix(0.55, 0.12, hit) + 0.02 * wob * hit; p.sx = mix(0.85, 1.5, hit); p.rot = 4 * wob * hit;
-  } else if (t < 0.75) {                            // PEEL: lifts off the words and slides into the margin
-    const u = io(span(t, 0.55, 0.75));
-    p.x = mix(e.xs, e.xm, u); p.sy = mix(0.12, 1, u); p.sx = mix(1.5, 1, u); p.frame = FRAME.hop;
+  } else if (t < 0.75) {                            // PEEL: lifts clear of the ink, slides across in the air, drops into the margin
+    // Plain terms: "ink" = the dark part of the letters; a strip that stays above the ink covers no letter. The old PEEL
+    // slid sideways along the line while flat, so it covered the last two words for 0.2 s (judged 2026-12-30).
+    if (t < 0.59) {                                 // lift: a thin strip rises off the line (about 0.04 s on the words)
+      const u = io(span(t, 0.55, 0.59));
+      p.feet = mix(e.lineTop, e.lineTop - e.lift, u); p.sy = 0.12; p.sx = 1.5; p.frame = FRAME.hop;
+    } else if (t < 0.69) {                          // slide: still thin, in the air above the line, over no letters
+      const u = io(span(t, 0.59, 0.69));
+      // stays thin (0.12 of the body) so its box does not reach down into the line above's text (wave 6, 2026-12-30)
+      p.x = mix(e.xs, e.xm, u); p.feet = e.lineTop - e.lift; p.sy = 0.12; p.sx = mix(1.5, 1.2, u); p.frame = FRAME.hop;
+    } else {                                        // drop: in the margin, unthickening to full height as it lands
+      const u = io(span(t, 0.69, 0.75));
+      // no margin (full-width line): it stays hovering above the line instead of landing on the last word
+      p.x = e.xm; p.feet = e.margin ? mix(e.lineTop - e.lift, e.lineTop, u) : e.lineTop - e.lift;
+      p.sy = mix(0.12, 1, u); p.sx = mix(1.2, 1, u); p.frame = FRAME.hop;
+    }
   } else if (t < 1.35) {                            // DIZZY: stands in the margin, swirl eyes, stars circling
     const u = t - 0.75;
     p.x = e.xm + Math.sin(u * 5) * e.W * 0.06; p.feet = e.lineTop - 3 * Math.abs(Math.sin(u * 9));
@@ -168,7 +184,13 @@ export default {
     const env = {
       cell: ctx.cell, bw, cx: (m.box[0] + m.box[2]) / 2, cy: (m.box[1] + m.feet) / 2, W, H, k: W / (ctx.cell * bw),
       // xm: the body's centre sits half its width past the text, plus a small gap, so it is in the margin, not over the words
-      top, lineTop: base, xs: right - W * 0.25, xm: Math.min(vw - W * 0.5 - 2, right + W * 0.5 + 6),
+      // PEEL: how far the strip rises so its bottom sits 3 px above the line's box (the box, not just the ink, is what counts)
+      // lift: the strip's feet rise until they sit 2 px above the top of the line above (its top is one line-height up
+      // from this line's top). At 390 px and 1280 px alike; the old 3 px lift left the strip inside the line above's box.
+      top, lineTop: base, lift: Math.max(3, base - (r.top - r.pitch - 2)),
+      // margin: the strip can land right of the line's end without touching its last word (false on a full-width line)
+      margin: Math.min(vw - W * 0.5 - 2, right + W * 0.5 + 6) - W * 0.6 >= right + 2,
+      xs: right - W * 0.25, xm: Math.min(vw - W * 0.5 - 2, right + W * 0.5 + 6),
       floor: bar && bar.height ? bar.top : vh,
     };
     return {

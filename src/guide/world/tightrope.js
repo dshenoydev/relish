@@ -1,5 +1,8 @@
 // Behaviour "tightrope": walk a rule or the top edge of a card or picture, arms out, wobbling; nearly fall, windmill,
 // recover, take a bow. Only along the stretch of the edge with blank paper above it.
+import { warmRig } from "./ledge.js";
+import { solesOf } from "./touch.js";
+import { landing } from "../landing.js";
 import { NO, mix, io, clamp, edgesOf, blank, seen, watchOf, puppet, hop, say } from "./perch-kit.js";
 
 export default {
@@ -10,7 +13,8 @@ export default {
   features(map, ctx, opts = {}) {
     const v = map.view, out = [];
     for (const e of edgesOf(map)) {
-      for (const [side, y, ok] of [["top", e.top, e.over], ["bottom", e.bottom, e.under]]) {
+      // under a picture there is no ledge: standing on its bottom edge reads as standing inside the photo
+      for (const [side, y, ok] of [["top", e.top, e.over], ["bottom", e.bottom, e.under && e.el.tagName !== "IMG"]]) {
         if (!ok || (opts.edge && side !== opts.edge) || (opts.in && !e.el.closest(opts.in))) continue;
         if (y < v.top + 66 || y > v.bottom - 50) continue;
         for (const tall of [48, 40, 32]) {
@@ -39,8 +43,9 @@ export default {
     return { left: Math.min(...xs) - ctx.cell, right: Math.max(...xs) + ctx.cell, top: Math.min(...ys) - ctx.cell, bottom: Math.max(...ys) + ctx.cell / 2 };
   },
 
-  async run(p, { actor, tween, contact }) {
+  async run(p, { actor, tween, contact, look }) {
     const { full } = actor;
+    const study = await warmRig(look, actor.meta);
     const me = puppet(actor, p.tall), { small } = me;
     const dir = Math.sign(p.b - p.a), leg = p.tall * 0.1, half = small.h / 2 + leg;
     const home = p.from || { x: p.a - 100 * dir, y: p.y - 90 };
@@ -63,9 +68,9 @@ export default {
     });
 
     // 1. hop onto the line
-    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, at(p.a, 0), 480, 44);
+    await hop(actor, tween, { x: home.x, y: home.y, w: full.w, h: full.h }, { ...at(p.a, 0), y: p.y - solesOf(study, actor.meta, 3, small.h) }, 480, 44);
     contact("land", p.a, p.y, 0.45);
-    await tween(280, (k) => { const s = at(p.a, 0, 0.14 * Math.sin(Math.PI * k)); me.draw(s, { face: k < 0.5 ? "blink" : "idle", arms: out(s, 0.7 * (1 - io(k))), legs: feet(p.a, 0) }); });
+    await tween(420, (k) => { const s = at(p.a, 0, landing(k * 0.42, 0.45).q); me.draw(s, { face: k < 0.5 ? "blink" : "idle", arms: out(s, 0.7 * (1 - io(k))), legs: feet(p.a, 0) }); });
     // 2. careful steps
     const len = Math.abs(p.b - p.a), mid = p.a + (p.b - p.a) * 0.55;
     const pace = (d) => clamp(d * 14, 700, 1400);
@@ -85,7 +90,7 @@ export default {
       me.draw(s, { face: "blink", arms: out(s, 0.4 * (1 - k), [-0.4 * (1 - k), -0.4 * (1 - k)]), legs: feet(mid, 0, p.tall * 0.2 * (1 - k * k)) });
     });
     contact("land", mid, p.y, 0.4);
-    await tween(420, (k) => { const s = at(mid, -dir * 0.24 * Math.cos(k * 8) * (1 - k), 0.1 * Math.sin(Math.PI * k)); me.draw(s, { face: k < 0.55 ? "blink" : "cheer", arms: out(s, 0.15 * Math.sin(k * 9)), legs: feet(mid, 0), extra: k > 0.35 ? (g, t) => say(g, "phew", s.x, s.y - p.tall * 0.62, t.dark, (k - 0.35) / 0.65) : undefined }); });
+    await tween(420, (k) => { const s = at(mid, -dir * 0.24 * Math.cos(k * 8) * (1 - k), landing(k * 0.42, 0.4).q); me.draw(s, { face: k < 0.55 ? "blink" : "cheer", arms: out(s, 0.15 * Math.sin(k * 9)), legs: feet(mid, 0), extra: k > 0.35 ? (g, t) => say(g, "phew", s.x, s.y - p.tall * 0.62, t.dark, (k - 0.35) / 0.65) : undefined }); });
     // 5. the rest of the way, a bit cocky, and a bow
     await walk(mid, p.b, pace(len * 0.45), "cheer", 0.5);
     await tween(520, (k) => {

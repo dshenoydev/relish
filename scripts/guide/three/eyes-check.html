@@ -1,0 +1,216 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>eyes check</title>
+<body style="margin:0;background:#fbfaf7">
+<script type="module">
+// Page side of eyes-check.mjs. Measures, on the model exactly as rig.js poses it, in the head's own space (the "body"
+// bone, so a squash or a tilt of the whole head cancels out):
+//   out    how far the iris / pupil / glints reach outside the white of their eye (world units, 0 = inside)
+//   slip   how far the face skin round a socket moves against the eye that sits in it
+//   centre 1 if an eye's centre is outside the head's box
+//   leak   pixels of an eye still showing when the lids are asked to be shut
+import { WebGLRenderer, Scene, Vector3, Matrix4, MeshBasicMaterial, Float32BufferAttribute } from "three";
+import { loadGltf, makeCharacter, applyPose, addLights } from "../../../src/guide/three/rig.js";
+import { blank, ACTS, breathe } from "../../../src/guide/three/acts.js";
+import { hideShutEyes } from "../../../src/guide/three/lids.js";
+import { cellCamera } from "../../../src/guide/three/frame.js";
+import { outlineFor } from "../../../src/guide/three/toon.js";
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+
+const renderer = new WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+document.body.appendChild(renderer.domElement);
+const chars = {};
+const v = new Vector3(), inv = new Matrix4();
+
+function weightsOf(mesh, i) {
+  const { skinIndex, skinWeight } = mesh.geometry.attributes, out = {};
+  for (let k = 0; k < 4; k++) { const w = skinWeight.getComponent(i, k); if (w > 0.01) out[mesh.skeleton.bones[skinIndex.getComponent(i, k)].name] = w; }
+  return out;
+}
+/** vertex i of a skinned mesh, in the body bone's space */
+function at(ch, mesh, i, out) {
+  out.fromBufferAttribute(mesh.geometry.attributes.position, i);
+  mesh.applyBoneTransform(i, out);
+  return out.applyMatrix4(mesh.matrixWorld).applyMatrix4(inv);
+}
+function settle(ch) { ch.group.updateMatrixWorld(true); inv.copy(ch.bones.body.matrixWorld).invert(); }
+
+async function get(body) {
+  if (chars[body]) return chars[body];
+  const gltf = await loadGltf(body);
+  const scene = new Scene(); addLights(scene);
+  const ch = makeCharacter({ scene: clone(gltf.scene) });
+  scene.add(ch.group);
+  let eyes = null, skin = null;
+  ch.model.traverse((o) => { if (!o.isMesh || o.userData.outline) return; if (o.material.name === "eye") eyes = o; if (o.name === "skin") skin = o; });
+  applyPose(ch, blank()); settle(ch);
+  const E = { L: { white: [], iris: [] }, R: { white: [], iris: [] } };
+  const count = eyes.geometry.attributes.position.count, mine = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const w = weightsOf(eyes, i);
+    if ((w.pupil_L || 0) > 0.5) E.L.iris.push(i); else if ((w.pupil_R || 0) > 0.5) E.R.iris.push(i);
+  }
+  // the whites are what lies round an iris: the same mesh carries other glossy things (star anise's seeds)
+  const mid = {};
+  for (const S of ["L", "R"]) { const m = new Vector3(); for (const i of E[S].iris) m.add(at(ch, eyes, i, v)); mid[S] = m.divideScalar(E[S].iris.length); }
+  for (let i = 0; i < count; i++) {
+    const w = weightsOf(eyes, i);
+    at(ch, eyes, i, v);
+    const S = v.x < 0 ? "L" : "R";
+    if (Math.hypot(v.x - mid[S].x, v.y - mid[S].y) > 0.3) continue;
+    mine.set([1, 0, 0], i * 3);
+    if ((w.pupil_L || 0) + (w.pupil_R || 0) <= 0.5) E[S].white.push(i);
+  }
+  const marked = eyes.geometry.clone(); marked.setAttribute("color", new Float32BufferAttribute(mine, 3));
+  // the white's ellipse in head space, from its own vertices at rest
+  for (const S of ["L", "R"]) {
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9, z = 0;
+    for (const i of E[S].white) { at(ch, eyes, i, v); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); z += v.z; }
+    Object.assign(E[S], { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, rx: (x1 - x0) / 2, ry: (y1 - y0) / 2, cz: z / E[S].white.length });
+  }
+  // the face round each socket: skin (not lids or brows) just outside the white
+  const socket = [], head = { x: 0, y0: 9, y1: -9 };
+  for (let i = 0; i < skin.geometry.attributes.position.count; i++) {
+    const w = weightsOf(skin, i);
+    at(ch, skin, i, v);
+    if ((w.body || 0) + (w.top || 0) + (w.hips || 0) > 0.9) { head.x = Math.max(head.x, Math.abs(v.x)); head.y0 = Math.min(head.y0, v.y); head.y1 = Math.max(head.y1, v.y); }
+    if (Object.keys(w).some((k) => /^(lid|brow|arm|fore|hand|leg|foot)/.test(k))) continue;
+    for (const S of ["L", "R"]) {
+      const e = E[S], k = Math.hypot((v.x - e.cx) / e.rx, (v.y - e.cy) / e.ry);
+      if (k < 1.35 && v.z > e.cz - 0.12) socket.push({ i, rest: v.clone() });
+    }
+  }
+  return (chars[body] = { scene, ch, eyes, marked, skin, E, socket, head });
+}
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+/** the pose as the page would have it: breathing, the act, then the pointer's gaze added on top (stage.js) */
+function poseOf({ act = "idle", t = 0, k = 1, opts = {}, bt = 0.2, look = [0, 0], face }) {
+  const p = blank();
+  breathe(p, bt); ACTS[act].fn(p, t, k, { ...opts });
+  const f = p.face;
+  for (const n in f) f[n] = clamp(f[n], n === "brow" || n === "browTilt" || n.startsWith("look") ? -1 : 0, 1);
+  f.lookX += look[0]; f.lookY += look[1];
+  Object.assign(f, face || {});
+  return p;
+}
+function put(c, spec) {
+  applyPose(c.ch, poseOf(spec));
+  const [rx, ry, rz] = spec.turn || [0, 0, 0];
+  c.ch.group.rotation.set(rx, ry + (spec.look ? spec.look[0] * 0.28 : 0), rz);
+  settle(c.ch);
+}
+
+const red = new MeshBasicMaterial({ vertexColors: true, side: 2 }), black = new MeshBasicMaterial({ color: 0, side: 2 });
+/** pixels of the eyes (all of them: white, rim, iris) that show through whatever is over them */
+function leak(c) {
+  const was = [];
+  c.ch.model.traverse((o) => { if (!o.isMesh) return; if (o.userData.outline) { was.push([o, null, o.visible]); o.visible = false; return; } was.push([o, o.material, o.visible]); if (o !== c.skin) o.material = o === c.eyes ? (c.red ||= hideShutEyes(red.clone(), c.ch.lids)) : black; });
+  const geo = c.eyes.geometry; c.eyes.geometry = c.marked;
+  c.ch.shadow.visible = false;
+  renderer.setSize(320, 320, false); renderer.setClearColor(0, 1);
+  const cam = cellCamera(); cam.setViewOffset(100, 100, -20, -15, 140, 140);
+  renderer.render(c.scene, cam);
+  const gl = renderer.getContext(), buf = new Uint8Array(320 * 320 * 4);
+  gl.readPixels(0, 0, 320, 320, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+  let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 250 && buf[i + 1] < 4 && buf[i + 2] < 4) n++;
+  c.eyes.geometry = geo;
+  for (const [o, m, vis] of was) { if (m) o.material = m; o.visible = vis; }
+  c.ch.shadow.visible = true; renderer.setClearColor(0, 0);
+  return n;
+}
+
+// Poses whose eyes are deliberately not normal eyes (a later "dizzy" gag draws swirls instead). Named here, skipped, and
+// counted as exempt: an act says so with `eyes: "dizzy"` in ACTS, a pose with `pose.eyes = "dizzy"`, a frame with
+// `eyes: "dizzy"` or `act: "dizzy"`.
+const EXEMPT = ["dizzy"];
+const exemption = (spec) => [spec.eyes, spec.act, ACTS[spec.act]?.eyes, ACTS[spec.act] && poseOf(spec).eyes].find((n) => EXEMPT.includes(n));
+
+window.measure = async (body, specs) => {
+  const c = await get(body);
+  return specs.map((spec) => {
+    const why = exemption(spec);
+    if (why) return why;
+    put(c, spec);
+    let out = 0, centre = 0, slip = 0;
+    for (const S of ["L", "R"]) {
+      const e = c.E[S]; let sx = 0, sy = 0;
+      for (const i of e.iris) {
+        at(c.ch, c.eyes, i, v); sx += v.x; sy += v.y;
+        const dx = v.x - e.cx, dy = v.y - e.cy, k = Math.hypot(dx / e.rx, dy / e.ry);
+        if (k > 1) out = Math.max(out, Math.hypot(dx, dy) * (1 - 1 / k));
+      }
+      sx /= e.iris.length; sy /= e.iris.length;
+      if (Math.abs(sx) > c.head.x || sy < c.head.y0 || sy > c.head.y1) centre = 1;
+    }
+    for (const s of c.socket) { at(c.ch, c.skin, s.i, v); slip = Math.max(slip, v.distanceTo(s.rest)); }
+    return [+out.toFixed(4), +slip.toFixed(4), centre, spec.shut ? leak(c) : 0];
+  });
+};
+
+window.snap = async (body, spec, size = 320, crop = true) => {
+  const c = await get(body);
+  put(c, spec);
+  renderer.setSize(size, size, false); outlineFor(size);
+  const cam = cellCamera(); if (crop) cam.setViewOffset(100, 100, -10, -12, 120, 120);
+  renderer.render(c.scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+/** tiles: [[dataURL, caption]] -> one sheet */
+window.sheetOf = async (tiles, cols = 4, size = 320) => {
+  const c = document.createElement("canvas"); c.width = cols * size; c.height = Math.ceil(tiles.length / cols) * (size + 22);
+  const g = c.getContext("2d"); g.fillStyle = "#fbfaf7"; g.fillRect(0, 0, c.width, c.height);
+  g.font = "15px system-ui"; g.fillStyle = "#222";
+  for (let i = 0; i < tiles.length; i++) {
+    const img = new Image(); img.src = tiles[i][0]; await img.decode();
+    const x = (i % cols) * size, y = Math.floor(i / cols) * (size + 22);
+    g.drawImage(img, x, y, size, size); g.fillText(tiles[i][1], x + 6, y + size + 15);
+  }
+  return c.toDataURL("image/png");
+};
+// ---- the pose sheets (eyes-world.mjs). Where each eye is in each of the five pictures, then what the behaviours' own
+// limb removal does to those pixels, and where bonk.js would draw its dazed eyes.
+const POSES = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.18 }, { act: "cheer", t: 1.36 }];
+async function eyesInCell(body) {
+  const c = await get(body), cam = cellCamera();
+  return POSES.map((p) => {
+    const pose = blank(); ACTS[p.act].fn(pose, p.t ?? 0.5, 1, {}); Object.assign(pose.face, p.face || {}); applyPose(c.ch, pose); c.ch.group.rotation.set(0, 0, 0); c.ch.group.updateMatrixWorld(true); inv.copy(c.ch.bones.body.matrixWorld).invert();
+    return ["L", "R"].map((S) => {
+      const e = c.E[S], to = (x, y) => new Vector3(x, y, e.cz).applyMatrix4(c.ch.bones.body.matrixWorld).project(cam);
+      const m = to(e.cx, e.cy), a = to(e.cx + e.rx, e.cy), b = to(e.cx, e.cy + e.ry);
+      return { x: (m.x + 1) / 2, y: (1 - m.y) / 2, rx: Math.abs(a.x - m.x) / 2, ry: Math.abs(b.y - m.y) / 2 };
+    });
+  });
+}
+window.pixels = async (body, wears) => {
+  const [{ warm }, { torso }, { rig }, { META_OF }] = await Promise.all([import("../../../src/guide/world/actor.js"), import("../../../src/guide/world/limbs.js"), import("../../../src/guide/world/ledge.js"), import("../../../src/guide/Sprite.jsx")]);
+  const eyes = await eyesInCell(body), meta = META_OF(body);
+  const out = { frames: 0, bad: [], worst: 0, dazed: 0, far: 0 };
+  const read = (img, f) => { const c = document.createElement("canvas"); c.width = c.height = 192; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, f * img.height, 0, img.height, img.height, 0, 0, 192, 192); return g.getImageData(0, 0, 192, 192).data; };
+  for (const costume of wears) {
+    const img = await warm({ body, costume });
+    for (let f = 0; f < 5; f++) {
+      const was = read(img, f), now = torso(img, f).art.getContext("2d").getImageData(0, 0, 192, 192).data;
+      const bare = img.held ? read(img.held.bare, f) : null;
+      const differs = (a, i) => Math.abs(a[i] - now[i]) + Math.abs(a[i + 1] - now[i + 1]) + Math.abs(a[i + 2] - now[i + 2]) + Math.abs(a[i + 3] - now[i + 3]) > 40;
+      let n = 0, lost = 0;
+      for (const e of eyes[f]) for (let y = 0; y < 192; y++) for (let x = 0; x < 192; x++) {
+        if (((x + 0.5) / 192 - e.x) ** 2 / e.rx ** 2 + ((y + 0.5) / 192 - e.y) ** 2 / e.ry ** 2 > 1) continue;
+        const i = (y * 192 + x) * 4; n++;
+        if (differs(was, i) && (!bare || differs(bare, i))) lost++;
+      }
+      out.frames++; out.worst = Math.max(out.worst, +(lost / n).toFixed(3));
+      if (lost > n * 0.01) out.bad.push(`${costume}:${f}:${(lost / n * 100).toFixed(1)}%`);
+    }
+    const r = await rig({ meta, draw() {}, sheet: img }, { body, costume }, 100);
+    if (r.eyes.length) {
+      out.dazed++;
+      const mid = { x: (meta.box[0] + meta.box[2]) / 2, y: (meta.box[1] + meta.feet) / 2 };
+      r.eyes.forEach((d, i) => { const dx = d.x + mid.x - eyes[0][i].x, dy = d.y + mid.y - eyes[0][i].y; if (Math.hypot(dx, dy) > 0.025) (out.off ||= []).push([costume, i, +dx.toFixed(3), +dy.toFixed(3)]); out.far = Math.max(out.far, +Math.hypot(d.x + mid.x - eyes[0][i].x, d.y + mid.y - eyes[0][i].y).toFixed(4)); });
+    }
+  }
+  return out;
+};
+window.acts = Object.fromEntries(Object.entries(ACTS).map(([n, a]) => [n, a.dur]));
+window.ready = true;
+</script>

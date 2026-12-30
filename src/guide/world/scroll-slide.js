@@ -1,5 +1,6 @@
 // (a) Scrolling down: it jumps in from the edge, up, and slides down the edge with the page, leaning back, delighted.
 import { FRAME, scrollAct, scrollTrigger, span, mix, io, hump, at } from "./scroll-kit.js";
+import { landingScale } from "../landing.js";
 
 const act = {
   name: "scroll-slide",
@@ -14,7 +15,7 @@ const act = {
     if (t >= 0.85) { y = peak; frame = FRAME.hop; }
     if (down > 0) { y = mix(peak, y1, down * down * (2 - down)); rot = -22 * Math.min(1, down * 6); sy = 1.04; sx = 0.97; frame = FRAME.cheer; x += Math.sin(t * 19) * 1.2; }
     const land = span(t, 2.35, 2.65);
-    if (t >= 2.35) { y = y1; rot = -22 * (1 - land); sx = 1 + 0.22 * hump(land); sy = 1 - 0.2 * hump(land); frame = FRAME.cheer; }
+    if (t >= 2.35) { y = y1; rot = -22 * (1 - land); ({ sx, sy } = landingScale(t - 2.35, 0.8, -0.04)); frame = FRAME.cheer; }
     if (leave > 0) { x = mix(env.X, env.out, leave * leave); y = y1 - hump(leave) * env.W * 0.7; rot = 20 * leave; frame = FRAME.hop; }
     return { x, y, rot, sx, sy, frame };
   },
@@ -34,7 +35,7 @@ const act = {
     });
     g.globalAlpha = 1;
   },
-  contacts: [{ t: 0.88, kind: "grab" }, { t: 2.38, kind: "land" }],
+  contacts: [{ t: 0.88, kind: "grab" }, { t: 2.35, kind: "land" }],
 };
 
 export default scrollAct(act, { setup: scrollTrigger });

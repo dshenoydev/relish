@@ -1,0 +1,121 @@
+// Do the eyes stay in their sockets, and do the lids shut completely? Every act (idle, the walk's moves, the letter
+// tricks' acts) on every body, with the pointer's gaze pushed to its extremes. Run against the dev server:
+//   node scripts/guide/three/eyes-check.mjs [bodies=all] [--save=before|after] [--base=http://localhost:4741]
+// --save writes one sheet of the worst frames to ../shots/eyes/<name>-*.png. Exit 1 if anything is out of tolerance.
+import fs from "node:fs";
+import { open, sleep } from "./chrome.mjs";
+import { MODELS } from "../../../src/guide/three/support.js";
+import { animator, squashed, BLINK_LEN } from "../../../src/guide/three/acts.js";
+
+const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1] ?? d;
+const bodies = (process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2].split(",") : MODELS);
+const base = arg("base", "http://localhost:4741"), save = arg("save", "");
+const SHOTS = "D:/scratch/relish-sprite-world/shots/eyes";
+
+// world units; the guide's square is 3 across, so 0.01 is under half a pixel on a 140 px guide
+export const TOL = { out: 0.008, slip: 0.02, leak: 0 };
+
+const sides = [-1, 1], aim = (ys) => sides.flatMap((x) => ys.map((y) => ({ x, y })));
+const AIMS = { point: aim([-0.9, -0.3, 0.4]), touch: aim([-1]), reach: aim([-0.6, 0.4]), tug: aim([-0.6, 0.4]), dust: aim([0]), fly: [{ dirX: -1 }, { dirX: 1 }] };
+const LOOKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]];
+// stage.turn: the letter tricks tip the whole body (play.js)
+const TURNS = [[0, 0, 0], [0, 0, 0.5], [0, 0, -0.5]];
+
+function specsFor(acts) {
+  const specs = [];
+  for (const [act, dur] of Object.entries(acts))
+    for (const opts of AIMS[act] || [{}]) {
+      const len = dur || 2.4;
+      for (let t = 0; t <= len + 1e-6; t += 0.08) specs.push({ act, t: +t.toFixed(2), opts, bt: +(0.2 + t * 7.3).toFixed(2) });
+      for (const t of [0.1, 0.3, 0.5, 0.8].map((u) => u * len)) {
+        for (const look of LOOKS) specs.push({ act, t: +t.toFixed(2), opts, look, bt: 6.3 });
+        for (const turn of TURNS.slice(1)) specs.push({ act, t: +t.toFixed(2), opts, turn });
+      }
+    }
+  // shut: a blink on top of every act, the gaze anywhere. Nothing of an eye may show.
+  for (const act of Object.keys(acts)) for (const look of LOOKS) specs.push({ act, t: 0.4, look, face: { lid: 1 }, shut: true, opts: (AIMS[act] || [{}])[0] });
+  for (const happy of [0.5, 1]) for (const lookY of [-1, 0, 1]) specs.push({ face: { lid: 1, happy, lookY }, shut: true });
+  return specs;
+}
+
+// Blink timing, on the animator itself (no browser): ten minutes at 30 frames a second with every act played over and over.
+function blinkRun() {
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const a = animator(rand), dt = 1 / 30, acts = ["land", "hop", "cheer", "talk", "wave", "think", "point", "touch", "giggle", "clap", "fly"];
+  const starts = [], full = [], closing = [], opening = [];
+  let on = false, t = 0, began = 0, shutAt = -1, prev = 0, badSquash = 0, startSquash = 0, lastAct = 0, i = 0;
+  for (; t < 600; t += dt) {
+    if (t - lastAct > 4.3) { lastAct = t; a.stop(); a.play(acts[i++ % acts.length]); }
+    const p = a.step(dt);
+    if (a.blinking && !on) { began = t; shutAt = -1; starts.push(t); if (squashed(p)) startSquash++; }
+    if (a.blinking && shutAt < 0 && p.face.lid >= 0.99) shutAt = t;
+    if (on && !a.blinking) { full.push(t - began); if (shutAt >= 0) { closing.push(shutAt - began); opening.push(t - shutAt); } }
+    if (a.blinking && squashed(p) && p.face.lid > prev + 0.01) badSquash++;       // lids coming down on a squashed head
+    on = a.blinking; prev = p.face.lid;
+  }
+  const gaps = starts.slice(1).map((x, j) => x - starts[j]), mean = (l) => +(l.reduce((s, x) => s + x, 0) / l.length).toFixed(3);
+  const r = { blinks: starts.length, meetFully: closing.length, seconds: mean(full), longest: +Math.max(...full).toFixed(3), closeToShut: mean(closing), shutToOpen: mean(opening),
+    gapMin: +Math.min(...gaps).toFixed(2), gapMean: mean(gaps), gapMax: +Math.max(...gaps).toFixed(2), startedSquashed: startSquash, closingSquashed: badSquash, designed: BLINK_LEN };
+  r.bad = startSquash + badSquash + (r.closeToShut >= r.shutToOpen ? 1 : 0) + (r.gapMin < 0.3 ? 1 : 0);
+  return r;
+}
+const blink = blinkRun();
+console.log("BLINK", JSON.stringify(blink));
+
+const c = await open({ w: 500, h: 500 });
+await c.go(`${base}/scripts/guide/three/eyes-check.html`, 1500);
+for (let i = 0; i < 120 && !(await c.ev("window.ready === true")); i++) await sleep(500);
+if (!(await c.ev("window.ready === true"))) { console.log("harness did not load", c.errs.slice(0, 5)); await c.close(); process.exit(2); }
+const specs = specsFor(await c.ev("window.acts"));
+const total = { frames: 0, out: 0, slip: 0, centre: 0, leak: 0 }, exempt = {};
+const worst = { out: null, slip: null, leak: null }, rows = [], perBody = [];
+for (const body of bodies) {
+  const res = [];
+  for (let i = 0; i < specs.length; i += 250) {
+    const r = await c.ev(`measure(${JSON.stringify(body)}, ${JSON.stringify(specs.slice(i, i + 250))})`);
+    if (!Array.isArray(r)) { console.log("failed", body, String(r).slice(0, 600)); process.exit(2); }
+    res.push(...r);
+  }
+  const n = { out: 0, slip: 0, centre: 0, leak: 0 }, max = { out: 0, slip: 0, leak: 0 }, acts = new Set();
+  res.forEach((r, i) => {
+    if (typeof r === "string") { exempt[r] = (exempt[r] || 0) + 1; return; }      // a named exemption, never a silent pass
+    const [out, slip, centre, leak] = r;
+    const bad = { out: out > TOL.out, slip: slip > TOL.slip, centre: !!centre, leak: leak > TOL.leak };
+    for (const k in bad) if (bad[k]) { n[k]++; acts.add(`${k}:${specs[i].act}`); }
+    for (const [k, val] of [["out", out], ["slip", slip], ["leak", leak]]) {
+      max[k] = Math.max(max[k], val);
+      if (bad[k] && val > (worst[k]?.val ?? 0)) worst[k] = { val, body, spec: specs[i] };
+    }
+  });
+  total.frames += res.filter((r) => typeof r !== "string").length; for (const k in n) total[k] += n[k];
+  perBody.push({ body, ...n, max });
+  console.log(body.padEnd(11), `frames ${res.length} (exempt ${res.filter((r) => typeof r === "string").length})  out ${n.out} (max ${max.out})  slip ${n.slip} (max ${max.slip})  centre ${n.centre}  leak ${n.leak} (max ${max.leak}px)`);
+  // the worst frame of each kind on this body, for the sheet
+  if (save) for (const [k, j] of [["out", 0], ["slip", 1], ["leak", 3]]) {
+    let bi = -1; res.forEach((r, i) => { if (typeof r !== "string" && (bi < 0 || r[j] > res[bi][j])) bi = i; });
+    rows.push({ k, body, spec: specs[bi], val: res[bi][j] });
+  }
+}
+console.log("EXEMPT", JSON.stringify(exempt), "(deliberate non-eyes, not checked)");
+console.log("TOTAL", JSON.stringify(total), `acts ${Object.keys(await c.ev("window.acts")).length}, bodies ${bodies.length}`);
+if (save) {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  // the same frames before and after: "before" picks them and remembers them, "after" draws those
+  const list = `${SHOTS}/frames.json`;
+  const pick = save !== "before" && fs.existsSync(list) ? JSON.parse(fs.readFileSync(list, "utf8")) : rows;
+  if (save === "before") fs.writeFileSync(list, JSON.stringify(rows));
+  for (const k of ["out", "slip", "leak"]) {
+    await c.ev("window.tiles = []");
+    for (const r of pick.filter((x) => x.k === k)) {
+      const s = r.spec, cap = `${r.body} ${s.act} t=${s.t ?? 0}${s.look ? " look " + s.look : ""}${s.shut ? " SHUT" : ""}`;
+      await c.ev(`(async () => window.tiles.push([await snap(${JSON.stringify(r.body)}, ${JSON.stringify(s)}), ${JSON.stringify(cap)}]))()`);
+    }
+    const url = await c.ev("sheetOf(window.tiles, 4)");
+    fs.writeFileSync(`${SHOTS}/${save}-${k}.png`, Buffer.from(url.split(",")[1], "base64"));
+  }
+  fs.writeFileSync(`${SHOTS}/${save}.json`, JSON.stringify({ total, blink, exempt, perBody, worst, TOL }, null, 1));
+}
+if (c.errs.length) console.log("browser errors:", c.errs.slice(0, 5));
+await c.close();
+process.exit(total.out + total.slip + total.centre + total.leak + blink.bad ? 1 : 0);

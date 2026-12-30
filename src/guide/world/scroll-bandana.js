@@ -1,5 +1,6 @@
 // (b) It ties a red bandana, sets its brows, and scrapes down the edge of the screen: sparks, a scored line, no fun at all.
 import { FRAME, scrollAct, span, mix, io, hump, outBack, at } from "./scroll-kit.js";
+import { landingScale } from "../landing.js";
 
 const act = {
   name: "scroll-bandana",
@@ -18,7 +19,7 @@ const act = {
       x = env.X + Math.sin(t * 53) * 0.9; rot = 14 + Math.sin(t * 31) * 2.5; sy = 1.05; sx = 0.95; frame = FRAME.idle;
     }
     const stop = span(t, 2.85, 3.2);
-    if (t >= 2.85) { y = y1; rot = 14 * (1 - stop); sx = 1 + 0.16 * hump(stop); sy = 1 - 0.14 * hump(stop); }
+    if (t >= 2.85) { y = y1; rot = 14 * (1 - stop); ({ sx, sy } = landingScale(t - 2.85, 0.4, -0.05)); }
     const leave = span(t, 3.3, 3.7);
     if (leave > 0) { x = mix(env.X, env.out, leave * leave); rot = -12 * leave; frame = FRAME.blink; }
     return { x, y, rot, sx, sy, frame };
@@ -76,7 +77,7 @@ const act = {
     }
     g.globalAlpha = 1;
   },
-  contacts: [{ t: 1.38, kind: "grab" }, { t: 2.88, kind: "land" }],
+  contacts: [{ t: 1.38, kind: "grab" }, { t: 2.85, kind: "land" }],
 };
 
 export default scrollAct(act);

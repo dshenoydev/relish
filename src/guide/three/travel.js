@@ -8,20 +8,21 @@
 
 import { ACTS, TOUCH_AT } from "./acts.js";
 import { contact } from "../contact.js";
+import { fallStrength } from "../landing.js";
 
 const BODY = { crawl: "crawl", swim: "swim", float: "float", peek: "peek", hop: "leap", drop: "leap" };
 
-// seconds into each action (acts.js) at which the body touches: cheer's two hops and hop come down at 0.82 of hop();
-// "land" bounces and comes down again at 0.6 of its 0.85 s
+// seconds into each action (acts.js) at which the body touches: cheer's two hops and hop come down at 0.82 of hop().
+// "land" has no mark: it starts on the move's own contact and never leaves the floor
 const MARKS = {
   cheer: [{ at: 0.05 + 0.82 * 0.68, speed: 500 }, { at: 0.74 + 0.82 * 0.62, speed: 300 }],
   hop: [{ at: 0.82 * 0.62, speed: 400 }],
-  land: [{ at: 0.6 * 0.85, speed: 220 }],
-  touch: [{ at: TOUCH_AT, speed: 250, kind: "grab", hand: true }],
+  touch: [{ at: TOUCH_AT, silent: true }],                     // the words light up: nothing is hit
   tug: [{ at: 0, speed: 250, kind: "grab", hand: true }],
 };
 let shown = null;                 // the stage that is drawing (one shared renderer)
 function acted(o, mark) {
+  if (mark.silent) { o.onContact?.(); return; }
   const s = shown, canvas = s?.canvas;
   if (!canvas?.isConnected) return;
   const c = canvas.getBoundingClientRect(), sprite = canvas.closest(".gd-sprite");
@@ -114,8 +115,10 @@ export function traveller(stage, host, size) {
   const touch = (e) => {
     const d = e.detail;
     if (!anim || d.source !== "move" || !d.final || d.el !== host.closest(".gd-sprite")) return;
+    const air = act === "leap";
+    if (air) { stage.stop(act, true); act = ""; }        // "land" starts from that very pose
     clear();
-    stage.wake(); if (d.effects) stage.play("land", { cut: true });
+    stage.wake(); if (d.effects) stage.play("land", { cut: true, air, s: fallStrength(d.speed) });
   };
   window.addEventListener("relish-contact", touch);
   const follow = (kind) => {

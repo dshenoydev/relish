@@ -52,7 +52,7 @@ export function edgesOf(map) {
     const left = r.left + scrollX, right = r.right + scrollX, top = r.top + scrollY, bottom = r.bottom + scrollY;
     if (r.width < 100 || bottom < v.top + 40 || top > v.bottom - 30 || el.closest(NO)) continue;
     const cs = getComputedStyle(el);
-    if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    if (cs.visibility === "hidden" || +cs.opacity === 0 || (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) continue;
     const pic = el.tagName === "IMG" ? pictureEdges(el) : null;
     const shadow = (cs.boxShadow.match(/(rgba?|color|oklch|oklab)\([^)]*\)/g) || []).some(inked);
     const card = shadow || (!pic && stands(cs.backgroundColor) && parseFloat(cs.borderTopLeftRadius) > 0);

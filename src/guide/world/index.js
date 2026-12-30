@@ -151,8 +151,18 @@ export async function play(name = "through-o", opts = {}) {
 
     // the frame clock: every tween in an act goes through here, so one cancel stops the whole act
     let n = 0;
-    const where = plan.watch || (plan.glyph && (() => { const r = document.createRange(); r.setStart(plan.glyph.node, plan.glyph.i); r.setEnd(plan.glyph.node, plan.glyph.i + 1); const q = r.getBoundingClientRect(); return [q.left + scrollX, q.top + scrollY]; }));
+    const where = plan.watch || (plan.glyph && (() => { if (!plan.glyph.node.isConnected) return [-1e9, -1e9]; const r = document.createRange(); r.setStart(plan.glyph.node, plan.glyph.i); r.setEnd(plan.glyph.node, plan.glyph.i + 1); const q = r.getBoundingClientRect(); return [q.left + scrollX, q.top + scrollY]; }));
     const home = where && where();
+    // the words it is on: gone, rewritten, hidden by a reading mode or pushed elsewhere, and it leaves at once
+    const on_ = plan.spot, text = on_?.textContent, box = on_?.getBoundingClientRect();
+    // (a display:contents wrapper reports itself invisible from the start, so only a change counts)
+    const seenNow = () => !on_?.checkVisibility || on_.checkVisibility({ opacityProperty: true, visibilityProperty: true }), was = seenNow();
+    const moved = () => {
+      if (!on_) return false;
+      if (!on_.isConnected || on_.textContent !== text || seenNow() !== was) return true;
+      const r = on_.getBoundingClientRect();
+      return Math.abs(r.left - box.left) > 1 || Math.abs(r.top - box.top) > 1 || Math.abs(r.width - box.width) > 1;
+    };
     guard = setTimeout(() => run.cancel("timeout"), b.maxMs || 12000);
     const stage = document.getElementsByClassName("gd-stage");
     const tween = (ms, fn) => new Promise((res, rej) => {
@@ -164,7 +174,10 @@ export async function play(name = "through-o", opts = {}) {
         // one show at a time: the guide setting off, or a letter trick starting, ends this one
         if (getCtx()?.moving || stage.length) return run.cancel("guide");
         // the text moved under us (a fold opened, a card loaded): stop rather than crawl through empty paper
-        if (home && ++n % 8 === 0) { const [x, y] = where(); if (Math.abs(x - home[0]) > 1 || Math.abs(y - home[1]) > 1) return run.cancel("reflow"); }
+        if (!b.scrolls && ++n % 4 === 0) {
+          if (moved()) return run.cancel("reflow");
+          if (home) { const [x, y] = where(); if (Math.abs(x - home[0]) > 1 || Math.abs(y - home[1]) > 1) return run.cancel("reflow"); }
+        }
         const k = Math.min(1, (now - t0f) / ms);
         fn(k);
         if (k < 1) raf = requestAnimationFrame(step); else { reject = null; res(); }

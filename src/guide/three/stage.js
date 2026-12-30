@@ -4,7 +4,7 @@
 // only breathes, and not at all when it is off screen or the tab is hidden.
 import { Quaternion, Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer } from "three";
 import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "./rig.js";
-import { animator, touchWeight, TOUCH_END } from "./acts.js";
+import { animator } from "./acts.js";
 import { cellCamera, VIEW } from "./frame.js";
 import { tooSlow } from "./support.js";
 import { span } from "./inside.js";
@@ -38,7 +38,6 @@ function create() {
   let slid = 0, clipped = false;            // how much of that is the canvas itself moved; canvas cut at the page's edge
   let drawnAt = 0;                          // where the canvas was (unslid) when last drawn
   let free = false;                         // true while it is meant to be off screen (flying in)
-  let goal = null;                          // a spot the hand is going to: {S, x, y} canvas pixels, t0
   // (the margin: the notice arrives a frame late, so drawing starts again while the guide is still just off screen)
   const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: "240px" });
   io?.observe(canvas);
@@ -48,7 +47,7 @@ function create() {
   function draw(now) {
     raf = 0;
     if (!owner || !ch || !visible || document.hidden || !canvas.isConnected) return;
-    const busy = anim.busy.length || onFrame || now < look.until;
+    const busy = anim.busy.length || onFrame || now < look.until || anim.blinking;    // a blink is drawn at full rate
     const dozing = anim.busy.includes("doze");
     const gap = busy && !dozing ? 0 : dozing ? 90 : 33;
     raf = requestAnimationFrame(draw);
@@ -65,7 +64,6 @@ function create() {
     applyPose(ch, pose);
     ch.group.rotation.set(turn.x, turn.y + (now < look.until ? look.x * 0.28 : 0), turn.z);
     view();
-    if (goal) reach(now);
     keepIn(dt);
     drawnAt = canvas.getBoundingClientRect().left - slid;
     renderer.render(scene, camera);
@@ -94,34 +92,6 @@ function create() {
     canvas.style.translate = slid ? `${slid}px 0` : "";
     view();
   }
-  // The arm aimed at the goal and stretched to get there: these arms are short and the words are under its feet. The
-  // forearm and hand slide out along the arm, which the soft skin follows.
-  function reach(now) {
-    const t = (now - goal.t0) / 1000;
-    if (t >= TOUCH_END) { goal = null; return; }
-    const w = touchWeight(t), a = ch.bones["arm_" + goal.S], f = ch.bones["fore_" + goal.S], h = ch.bones["hand_" + goal.S];
-    if (!a || !f || !h) return;
-    f.quaternion.slerp(still, w); h.quaternion.slerp(still, w);
-    camera.updateMatrixWorld();
-    const to = api.toWorld(goal.x, goal.y, 0.75, new Vector3());
-    let stretch = 1;
-    for (let pass = 0; pass < 3; pass++) {
-      ch.group.updateMatrixWorld(true);
-      const s = a.getWorldPosition(new Vector3()), hp = h.getWorldPosition(new Vector3()), fp = f.getWorldPosition(new Vector3());
-      const palm = hp.clone().addScaledVector(hp.clone().sub(fp), 0.4);
-      const have = palm.sub(s), want = to.clone().sub(s);
-      stretch = Math.max(0.9, Math.min(2.6, stretch * (want.length() / have.length())));
-      const turnTo = new Quaternion().setFromUnitVectors(have.normalize(), want.normalize());
-      if (w < 0.999) turnTo.slerp(still, 1 - w);
-      const parent = a.parent.getWorldQuaternion(new Quaternion());
-      a.quaternion.premultiply(parent.clone().invert().multiply(turnTo).multiply(parent));
-      const k = 1 + (stretch - 1) * w;
-      f.position.copy(ch.rest["fore_" + goal.S].p).multiplyScalar(k);
-      h.position.copy(ch.rest["hand_" + goal.S].p).multiplyScalar(k);
-      h.scale.copy(ch.rest["hand_" + goal.S].s).multiplyScalar(1 + (ch.costume === "boxing" ? 0 : 0.45) * w);   // a bigger hand, to be seen on a phone (a glove already is)
-    }
-  }
-  const still = new Quaternion();
   function kick() { if (!raf && owner) raf = requestAnimationFrame((t) => { last = t - 16; draw(t); }); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
   const ray = new Raycaster(), ndc = new Vector2(), plane = new Plane(), at = new Vector3(), tmp = new Vector3();
@@ -146,7 +116,7 @@ function create() {
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {
-      owner = who; onFrame = null; goal = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
+      owner = who; onFrame = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
       if (ch) ch.group.visible = true;
       host.appendChild(canvas); visible = true; kick();
       return () => { if (owner !== who) return; owner = null; onFrame = null; anim.clear(); cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
@@ -154,9 +124,6 @@ function create() {
     owns: (who) => owner === who,
     /** true: let the body be off the sides of the screen (the entrance) */
     free(on) { free = on; },
-    /** send the S hand to a canvas pixel; letGo() when the guide is off somewhere else */
-    reachFor(S, x, y) { goal = { S, x, y, t0: performance.now() }; idleSince = performance.now(); kick(); },
-    letGo() { goal = null; },
     /** canvas box (CSS px, relative to its host) and where the cell sits inside it */
     layout(box, c) {
       // never past the right edge of the page: a canvas must not make the page scroll sideways
@@ -178,9 +145,9 @@ function create() {
     moveCell(x, y) { cell.x = x; cell.y = y; },
     frame(fn) { onFrame = fn; kick(); },
     /** look towards a direction (each -1..1), for a while */
-    lookAt(x, y, ms = 1800) { look.tx = Math.max(-1, Math.min(1, x)); look.ty = Math.max(-1, Math.min(1, y)); look.until = performance.now() + ms; idleSince = performance.now(); kick(); },
+    lookAt(x, y, ms = 1800) { if (Math.hypot(Math.max(-1, Math.min(1, x)) - look.x, Math.max(-1, Math.min(1, y)) - look.y) > 0.9) anim.blink(); look.tx = Math.max(-1, Math.min(1, x)); look.ty = Math.max(-1, Math.min(1, y)); look.until = performance.now() + ms; idleSince = performance.now(); kick(); },
     play(name, opts) { idleSince = performance.now(); kick(); return anim.play(name, opts); },
-    stop(name) { anim.stop(name); kick(); },
+    stop(name, now) { anim.stop(name, now); kick(); },
     idleFor: () => performance.now() - idleSince,
     wake() { idleSince = performance.now(); anim.stop("doze"); kick(); },
     /** canvas pixel -> world point on the plane z = depth */

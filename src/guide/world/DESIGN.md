@@ -117,3 +117,9 @@ The map is built in slices of about 5 ms in idle callbacks (`prepare()`), so no 
 `__gdWorld.play("through-o", { letter: "O", in: "h1", stuck: true })`, also `allowKey: true`;
 `__gdWorld.map()` forces a rebuild at once, `__gdWorld.prepare()` a sliced one; both return
 `{ ms, slices, maxSlice, glyphs, lines }`. `__gdWorld.state()`, `.cancel()`.
+
+## Contact (touch.js, checked by scripts/guide/three/touch-check.mjs)
+Feet rest on the highest ink or drawn edge under them (`ground`), by the soles measured off the sheet (`solesOf`), never on a
+line box, a baseline or blank paper; a climbing hand follows the letter's own left face (`leftInk`); a white-edged picture is
+not held (`sideSeen`). The planner cancels when the words move, change or are hidden. The check compares the drawn pixels with
+a screenshot of the real page; run it after changing any act.

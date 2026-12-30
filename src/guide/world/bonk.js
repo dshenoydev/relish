@@ -2,7 +2,9 @@
 // dazed, rub the sore spot, shake it off. The ceiling is the real ink of the letters over the head, the floor the real
 // ink below (or blank paper), and the sprite is only as big as the gap, so no word is covered while it is there.
 import { FRAME } from "./actor.js";
+import { landingScale } from "../landing.js";
 import { mix, clamp, io, charsAt, edges, clear, rig } from "./ledge.js";
+import { ground } from "./touch.js";
 
 const MIN_GAP = 40, RISE = 14;            // px: less room than this and there is nothing to jump in
 
@@ -51,14 +53,11 @@ export default {
     let ceil = -Infinity, hit = null;
     for (const ch of chars) { const e = edges(ch, x - h * 0.14, x + h * 0.14); if (e && e.bottom > ceil) { ceil = e.bottom; hit = ch; } }
     if (!hit) return null;                               // only a space overhead: nothing to hit
-    let floor = ceil + h + RISE + 8;
-    if (floorLine?.el && !floorLine.el.matches("img, figure")) {
-      // stand on the ink of the words below, not on their line box
-      let top = Infinity;
-      for (const ch of charsAt(map, floorLine.el, x - h * 0.3, x + h * 0.3, floorLine.top + floorLine.height / 2)) { const e = edges(ch, x - h * 0.3, x + h * 0.3); if (e) top = Math.min(top, e.top); }
-      floor = Math.min(floor, (top < Infinity ? top : floorLine.top) - 0.5);
-    } else if (floorLine) floor = Math.min(floor, floorLine.top - 1);
-    for (const k of [-0.5, -0.25, 0, 0.25, 0.5]) for (let y = ceil + h * 0.6; y < floor; y += 3) if (!clear(x + k * h, y)) { floor = y - 2; break; }
+    // the floor is what is really there: the highest ink or drawn edge under the feet. Nothing there, no act
+    const below = ground(map, x - h * 0.2, x + h * 0.2, ceil + MIN_GAP, ceil + h + RISE + 8);
+    if (!below) return null;
+    const floor = below.y;
+    for (const k of [-0.5, -0.25, 0, 0.25, 0.5]) for (let y = ceil + h * 0.6; y < floor - 2; y += 3) if (!clear(x + k * h, y)) return null;
     h = Math.min(h, floor - ceil - RISE);
     if (h < 28 || floor - ceil < MIN_GAP) return null;
     // nothing to tap or look at where it will stand
@@ -86,7 +85,7 @@ export default {
     // 1. hop into the gap
     await hop(home.x, homeSoles, x, floor, big, 1, 520, 34);
     contact("land", x, floor, 0.45);
-    await tween(170, (t) => { const s = Math.sin(Math.PI * t); r.pose({ x, soles: floor, sx: 1 + 0.14 * s, sy: 1 - 0.16 * s }); });
+    await tween(420, (t) => r.pose({ x, soles: floor, ...landingScale(t * 0.42, 0.45) }));
     // 2. crouch, looking pleased with itself, and jump
     await tween(230, (t) => r.pose({ x, soles: floor, sx: 1 + 0.2 * io(t), sy: 1 - 0.22 * io(t), frame: FRAME.cheer }));
     const tall = 1.1, hitSoles = ceil + H * tall;                // soles when the stretched head meets the ink
@@ -142,8 +141,8 @@ export default {
     // 4. dazed: it sways, the stars go round
     await tween(1150, (t) => {
       const sway = Math.sin(t * Math.PI * 3.2) * (1 - 0.4 * t);
-      const squash = Math.max(0, 1 - t * 6);                     // settling from the fall
-      r.pose({ x: x + sway * H * 0.05, soles: floor, sx: 1 + 0.26 * squash, sy: 1 - 0.3 * squash, rot: 0.13 * sway, frame: r.eyes.length ? FRAME.idle : FRAME.blink }, null, (g, at) => {
+      const down = landingScale(t * 1.15, 0.6, -0.06);           // settling from the fall, which left it a little tall
+      r.pose({ x: x + sway * H * 0.05, soles: floor, ...down, rot: 0.13 * sway, frame: r.eyes.length ? FRAME.idle : FRAME.blink }, null, (g, at) => {
         daze(g, at, t * 14);
         bump(g, at, Math.min(1, t * 2.5), Math.max(0, Math.sin(t * 24)));
         stars(g, at, t * 9, Math.min(1, t * 5));

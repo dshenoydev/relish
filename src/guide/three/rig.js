@@ -4,6 +4,7 @@ import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh,
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { toon, inkOf, addOutline } from "./toon.js";
+import { addLids, addEyeLids, LID } from "./lids.js";
 
 const cache = new Map();
 /** <body>.glb, or <body>-<costume>.glb (scripts/guide/three/split.mjs). A failed download is asked for again next time. */
@@ -81,13 +82,15 @@ export function makeCharacter(gltf) {
     if (name === "skin") outlined.push(o);
     if (name === "eye" || name === "mouth" || name === "skin") o.material = toon(name);
   });
+  const lids = bones.lidT_L ? addLids(model.getObjectByName("skin"), bones) : null;
+  if (lids) model.traverse((o) => { if (o.isMesh && o.material.name === "eye") addEyeLids(o, bones, lids); });
   const ink = inkOf(model.getObjectByName("skin"));
   for (const o of outlined) addOutline(o, ink);
   for (const n of ["arm_L", "arm_R"]) if (bones[n]) rigidUnderScale(bones[n]);
   const group = new Group(); group.add(model);
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, 0.015, 0.05); group.add(shadow);
-  return { group, model, bones, rest, mouth, shadow, extras, ink };
+  return { group, model, bones, rest, mouth, shadow, extras, ink, lids };
 }
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -115,6 +118,18 @@ function keepLevel(ch) {
   h.rotateZ(flick - (wide?.lean || 0));
 }
 
+// The iris all but fills the white (0.142 across the middle, in a white of 0.19 by 0.2, sitting 0.02 towards the nose:
+// build_body.py), so it can only travel if it draws in a little as it goes. Whatever was added to the gaze (an act and
+// the reader's pointer together), it is a point in a unit circle here, so the iris stays inside its white. As the lid
+// comes down the eye goes back to the middle and sits back, so it cannot show through a shut lid.
+const TRAVEL = 0.036, DRAW_IN = 0.15;
+function gazeAt(bone, rest, x, y, shut) {
+  const far = Math.hypot(x, y), k = (far > 1 ? 1 / far : 1) * clamp((1 - shut) * 2, 0, 1);
+  const gx = x * k, gy = y * k, out = Math.min(1, far) * clamp((1 - shut) * 2, 0, 1);
+  bone.position.set(rest.x + gx * TRAVEL, rest.y + gy * TRAVEL, rest.z + out * 0.006 - clamp((shut - 0.85) / 0.15, 0, 1) * 0.02);
+  bone.scale.set(1 - DRAW_IN * out, 1 - DRAW_IN * out, 1);
+}
+
 /** Put a pose (acts.js) on the bones. */
 export function applyPose(ch, pose) {
   const { bones, rest, mouth } = ch;
@@ -135,16 +150,19 @@ export function applyPose(ch, pose) {
   ch.shadow.material.opacity = 1 - high * 0.9;
   keepLevel(ch);
   const f = pose.face;
+  const lid = clamp(f.lid, 0, 1), happy = clamp(f.happy, 0, 1), wink = clamp(f.wink, 0, 1);
   for (const [S, s] of [["L", -1], ["R", 1]]) {
     // pupils slide over the white; upper lid turns down, lower lid turns up, both about the eye's centre
     const pu = bones["pupil_" + S];
-    if (pu) pu.position.set(rest["pupil_" + S].p.x + f.lookX * 0.042, rest["pupil_" + S].p.y + f.lookY * 0.04, rest["pupil_" + S].p.z + (Math.abs(f.lookX) + Math.abs(f.lookY)) * 0.017);
-    const wink = S === "R" ? f.wink : 0;
+    const shut = Math.max(lid, S === "R" ? wink : 0);
+    if (pu) gazeAt(pu, rest["pupil_" + S].p, f.lookX, f.lookY, shut);
     const top = bones["lidT_" + S], low = bones["lidB_" + S];
-    if (top) top.rotation.x = -0.66 + Math.max(f.lid, wink) * 1.3;
-    if (low) low.rotation.x = 0.98 - f.happy * 0.92 - Math.max(f.lid, wink) * 0.3;
+    // (a lid is out of sight or at its shut shape, never part way: lids.js draws how far it has come)
+    if (top) top.rotation.x = shut > 0.02 ? LID.shutT : LID.openT;
+    if (low) low.rotation.x = happy > 0.02 ? LID.shutB : LID.openB;
     const br = bones["brow_" + S];
     if (br) { br.position.set(rest["brow_" + S].p.x, rest["brow_" + S].p.y + f.brow * 0.055, rest["brow_" + S].p.z); br.rotation.set(0, 0, s * -f.browTilt * 0.32); }
   }
+  ch.lids?.value.set(lid, Math.max(lid, wink), happy, 0);
   if (mouth?.morphTargetDictionary) for (const k of ["open", "grin", "oh", "flat"]) mouth.morphTargetInfluences[mouth.morphTargetDictionary[k]] = f[k];
 }

@@ -1,6 +1,8 @@
 // Behaviour "dangle": catch the tail of a g, y or p (or an underline rule), hang from it, swing higher and higher,
 // let go with one hand to wave, slip, drop onto whatever is below. It only plays where the paper under it is blank.
 import { place } from "./map.js";
+import { ground } from "./touch.js";
+import { landing } from "../landing.js";
 import { NO, mix, io, clamp, edgesOf, blank, seen, watchOf, puppet, hop, say } from "./perch-kit.js";
 
 const TAILS = /[gypqj]/;
@@ -56,7 +58,7 @@ export default {
     let x, y, ch, glyph, watch;
     if (f.kind === "letter") {
       const p = place(f.c);
-      const t = p && tip(p);
+      const t = p && p.size >= 24 && tip(p);        // small print: the mitts would sit on the word for the whole hang
       if (!t || t.y < p.base + p.size * 0.08) return null;      // no tail below the line in this font
       ({ x, y } = t); y -= 1; ch = p.ch; glyph = f.c;
     } else {
@@ -65,11 +67,8 @@ export default {
     const tall = roomUnder(f.map, x, y);
     if (!tall) return null;
     // the next line or card below: somewhere to land
-    let floor = null;
-    for (const q of f.map.lines) {
-      const top = q.top + (q.bottom - q.top) * 0.18;
-      if (q.right > x - 12 && q.left < x + 12 && top > y + tall * 1.3 && top < y + 150) floor = Math.min(floor ?? top, top);
-    }
+    const below = ground(f.map, x - tall * 0.2, x + tall * 0.2, y + tall * 1.3, y + 150);
+    let floor = below?.y ?? null;
     if (floor && (floor > scrollY + innerHeight - 20 || !blank(f.map, x - tall * 0.5, x + tall * 0.5, y + 4, floor - 1, tall - 1))) floor = null;
     return { kind: f.kind, x, y, tall, floor, ch, glyph, watch, area: { left: x - tall, right: x + tall, top: y - 8, bottom: floor ?? y + tall * 1.3 } };
   },
@@ -127,10 +126,11 @@ export default {
       hang(s, { face: "speak", kick: 0.6 * Math.sin(k * 26), arms: flail(s, k) });
     });
     if (p.floor) {
-      contact("land", to.x, p.floor, 0.7);
       const stood = (sq) => ({ x: to.x, y: p.floor - small.h * (1 - sq) * 0.5 - p.tall * 0.08 * (1 - sq), w: small.w * (1 + sq * 0.7), h: small.h * (1 - sq), rot: 0 });
       const feetAt = [{ x: to.x - small.w * 0.2, y: p.floor - 2 }, { x: to.x + small.w * 0.2, y: p.floor - 2 }];
-      await tween(260, (k) => me.draw(stood(0.28 * Math.sin(Math.PI * Math.min(1, k * 1.2)) * (1 - k * 0.5)), { face: "blink", legs: feetAt }));
+      me.draw(stood(-0.14), { face: "blink", legs: feetAt });
+      contact("land", to.x, p.floor, 0.7);
+      await tween(450, (k) => me.draw(stood(landing(k * 0.45, 0.7, -0.14).q), { face: k < 0.55 ? "blink" : "idle", legs: feetAt }));
       await tween(300, (k) => { const s = stood(0.06 * Math.abs(Math.sin(k * 12))); me.draw(s, { face: "cheer", legs: feetAt, extra: (g, t) => say(g, "again!", s.x, s.y - p.tall * 0.62, t.dark, k) }); });
     }
     const last = me.last;

@@ -1,9 +1,11 @@
 // Behaviour "full-stop": hop onto a full stop and sit on it, legs dangling over the line below, kicking idly.
 import { FRAME } from "./actor.js";
+import { landing } from "../landing.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { place } from "./map.js";
 import { free } from "./room.js";
 import { inHands } from "./props.js";
+import { underside } from "./touch.js";
 
 const NO = "[data-gd-key], a, summary, label, button";
 const mix = (a, b, t) => a + (b - a) * t;
@@ -40,7 +42,7 @@ export default {
     return {
       // where it comes from when the real sprite is off screen: the side with room for it
       home: { x: cx + 140 < f.map.view.right - 60 ? cx + 140 : cx - 140, y: p.ink.top - 121 },
-      ch: ".", size: p.size, glyph: f.c, cx, seat: p.ink.top + 1, under: p.ink.bottom, tall, roomy,
+      ch: ".", size: p.size, glyph: f.c, cx, half: (p.ink.right - p.ink.left) / 2, seat: p.ink.top + 1, under: p.ink.bottom, tall, roomy,
       area: { left: cx - tall * 0.5, right: cx + tall * 0.5, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.2 },
     };
   },
@@ -56,9 +58,9 @@ export default {
     const small = { w: full.w * (p.tall / full.h), h: p.tall };
     const size = Math.max(2.6, p.tall * 0.08);
     // how far the bottom of the torso is below the centre of the sprite's box, as drawn at this size
-    const probe = { x: 0, y: 0, ...small };
-    const low = pointOn(actor, probe, t, 0.5, 0.97).y;
-    const rest = { x: p.cx + small.w * (p.roomy ? 0.38 : 0.08), y: p.seat - low };
+    const restX = p.cx + small.w * (p.roomy ? 0.22 : 0.08);
+    const low = underside(actor.meta, t.art, { x: restX, ...small }, p.cx);     // the underside right over the dot
+    const rest = { x: restX, y: p.seat - low };
     const off = rest.x - p.cx - small.w * 0.08;        // the legs go with the body
     const d = p.roomy ? 1 : 0;
     const home = p.from || p.home;
@@ -80,7 +82,7 @@ export default {
           leg(g, 0.7, b, small.w * 0.42);
           if (!hands) return;
           inHands(g, actor, s, [[0.08, -1], [0.92, 1]].map(([fx, side]) => {
-            const sh = pointOn(actor, s, art, fx, 0.6), end = { x: sh.x + side * small.w * 0.16, y: p.seat - 1 };
+            const sh = pointOn(actor, s, art, fx, 0.6), end = { x: p.cx + side * (p.half + size * 0.6), y: p.seat + size * 0.3 };
             limb(g, art, sh, end, size, side * -4);   // hands resting beside the seat
             return { ...end, from: sh };
           }));
@@ -96,8 +98,8 @@ export default {
     });
     contact("land", p.cx, p.seat, 0.45);
     // the bottom stays on the dot while the body squashes and settles
-    const seated = (sq, rot, dy = 0) => ({ x: rest.x, y: p.seat - low * (1 - sq) + dy, w: small.w * (1 + sq * 0.7), h: small.h * (1 - sq), rot });
-    await tween(d ? 380 : 140, (k) => sit(seated(0.16 * Math.sin(k * Math.PI * 2.2) * (1 - k), 0), 0.9 * (1 - k), -0.5 * (1 - k)));
+    const seated = (sq, rot, dy = 0) => { const box = { x: rest.x, w: small.w * (1 + sq * 0.7), h: small.h * (1 - sq), rot }; return { ...box, y: p.seat - underside(actor.meta, t.art, box, p.cx) + dy }; };
+    await tween(d ? 450 : 300, (k) => sit(seated(landing(k * (d ? 0.45 : 0.3), 0.45).q, 0), 0.9 * (1 - k), -0.5 * (1 - k)));
     // 2. sit: kick idly, breathe, look about, blink
     const linger = d ? 2600 : 260;
     await tween(linger, (k) => {

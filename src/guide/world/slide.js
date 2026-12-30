@@ -2,9 +2,11 @@
 // scrape down it, land on its seat on the baseline. The stroke's place and height come from the letter's own ink, and
 // the letter is drawn in front of the sprite's arm (the same masking as through.js), so it holds on to the real print.
 import { FRAME } from "./actor.js";
+import { landingScale } from "../landing.js";
 import { mix, io, clamp, stem, rig } from "./ledge.js";
 import { edged } from "./map.js";
 import { free } from "./room.js";
+import { ground, sideSeen } from "./touch.js";
 
 const PREF = { l: 3, L: 1, b: 2, h: 2, k: 2, d: 2, I: 1.2, t: 0.4, 1: 1 };
 const MIN_STEM = 17;       // px: a shorter stroke is no slide (body text is about 13)
@@ -57,7 +59,7 @@ export default {
       if (b.el.closest("a, summary, label, [data-gd-key]") || (opts.in && !b.el.closest(opts.in)) || !edged(b.el)) continue;
       for (const side of [1, -1]) {
         const margin = side > 0 ? v.right - b.right : b.left - v.left;
-        if (margin >= 8) cards.push({ kind: "card", map, b, side, margin, el: b.el, score: margin * 3 + Math.min(150, b.height) + Math.random() * 60 });
+        if (margin >= 8 && (b.el.tagName !== "IMG" || sideSeen(b.el, side))) cards.push({ kind: "card", map, b, side, margin, el: b.el, score: margin * 3 + Math.min(150, b.height) + Math.random() * 60 });
       }
     }
     cards.sort((a, b) => b.score - a.score);
@@ -75,8 +77,11 @@ export default {
     const side = RIGHT.includes(ink.ch) ? 1 : -1;
     const h = Math.max(30, Math.min(46, tall * 1.15));
     const face = side < 0 ? s.x0 : s.x1;
+    // the words beside the stroke: it comes down onto their tops, not through them
+    const x = face + side * h * 0.27;
+    const below = ground(c.map, x - h * 0.18, x + h * 0.18, s.top + tall * 0.45, ink.base + 2);
     return {
-      ch: ink.ch, size: ink.size, glyph: c.entry, stem: s, base: ink.base, tall, side, h,
+      ch: ink.ch, size: ink.size, glyph: c.entry, stem: s, base: below ? below.y : ink.base, stands: !!below, tall, side, h,
       area: { left: Math.min(face, face + side * h), right: Math.max(face, face + side * h), top: s.top - h, bottom: ink.base },
       mask: { ...ink.mask, splitX: ink.mask.x + ink.mask.w },
     };
@@ -94,20 +99,21 @@ export default {
     const top = s.top, cx = (s.x0 + s.x1) / 2;
     const face = side < 0 ? s.x0 : s.x1;                          // the face of the stroke it slides down
     const hang = face + side * H * (p.lean ?? 0.27);             // body just over that face
-    const slow = clamp(tall / 55, 1, 2.6);                        // a long way down takes longer
+    const slow = clamp(tall / 55, 1, 1.5);                        // a long way down takes longer
     const home = p.from || { x: -full.w, y: top - 80 };
     const homeSoles = home.y + full.h / 2;
     r.pose({ x: home.x, soles: homeSoles, k: big });
     const hop = (ax, ay, bx, by, ak, bk, ms, lift) => tween(ms, (t) => {
       const u = io(t), q = Math.sin(Math.PI * t);
       r.pose({ x: mix(ax, bx, u), soles: mix(ay, by, u) - q * lift, k: mix(ak, bk, u), sx: 1 - 0.08 * q, sy: 1 + 0.12 * q, rot: 0.14 * q * Math.sign(bx - ax), frame: t < 1 ? FRAME.hop : FRAME.idle });
-      if (t === 1 && by === top) contact("land", cx, top, 0.35);  // soles on the tip of the stroke, this frame
+      if (t === 1 && by === top) contact("land", p.mask ? cx : cx - side * 8, top, 0.35);   // (in from a card's rounded corner)  // soles on the tip of the stroke, this frame
     });
 
     // 1. up onto the tip of the letter
-    await hop(home.x, homeSoles, cx, top, big, 1, 480, 30);
+    await hop(home.x, homeSoles, cx, top, big, 1, 420, 30);
+    await tween(90, (t) => r.pose({ x: cx, soles: top, ...landingScale(t * 0.09, 0.35) }));
     // 2. tiptoe, arms going
-    await tween(150, (t) => {
+    await tween(100, (t) => {
       const w = Math.sin(t * Math.PI * 4) * (0.08 + 0.2 * t);
       r.pose({ x: cx + w * H * 0.12, soles: top, rot: w, frame: Math.floor(t * 7) % 2 ? FRAME.cheer : FRAME.hop });
     });
@@ -115,7 +121,7 @@ export default {
     const caught = top + tall * 0.3;
     await tween(110, (t) => {
       r.pose({ x: mix(cx, hang, io(t)), soles: mix(top, caught, t * t), rot: -side * 0.5 * Math.sin(Math.PI * t * 0.8), frame: FRAME.hop }, t > 0.5 ? p.mask : null);
-      if (t === 1) contact("grab", face, caught - H * 0.4, 0.4);
+      if (t === 1) contact("grab", face, Math.max(top + 2, caught - H * 0.2), 0.4);
     });
     // 4. down it: sticks, slips, sticks, goes. Scrape marks where it rubs
     const scrape = (y, amount) => (g) => {
@@ -131,18 +137,16 @@ export default {
     });
     const stuckAt = top + tall * 0.58;
     await leg(caught, stuckAt, 120 * slow, (t) => t * t, 0.9);
-    await tween(60, (t) => r.pose({ x: hang, soles: stuckAt + t * 1.2, sx: 0.96, sy: 1.04, rot: side * 0.07, frame: FRAME.blink }, p.mask));
+    await tween(90, (t) => r.pose({ x: hang, soles: stuckAt + t * 1.2, sx: 0.96, sy: 1.04, rot: side * 0.07, frame: FRAME.blink }, p.mask));
     await tween(130 * slow, (t) => {
       const y = mix(stuckAt + 1.2, base, t * t);
       r.pose({ x: hang, soles: y, sx: 0.92, sy: 1.1, rot: side * 0.05, frame: FRAME.speak }, p.mask, t < 1 ? scrape(y, 1) : null);
-      if (t === 1) contact("land", face + side * 3, base, 0.8);   // on the baseline, this frame
+      // on the words beside it, this frame; with none there it is still holding the stroke
+      if (t === 1) contact(p.stands ? "land" : "grab", p.stands ? face + side * H * 0.27 : face, p.stands ? base : base - 2, 0.8);
     });
     // 5. splat, blink, laugh
-    await tween(110, (t) => {
-      const k = Math.sin(Math.PI * Math.min(1, t * 1.25)) * (1 - t * 0.3);
-      r.pose({ x: hang + side * 2 * t, soles: base, sx: 1 + 0.3 * k, sy: 1 - 0.32 * k, frame: FRAME.blink });
-    });
+    await tween(200, (t) => r.pose({ x: hang + side * 2 * Math.min(1, t * 2), soles: base, ...landingScale(t * 0.2, 0.8, -0.1), frame: FRAME.blink }));
     // 6. leave the words at once
-    await hop(hang + side * 2, base, home.x, homeSoles, 1, big, 320, 44);
+    await hop(hang + side * 2, base, home.x, homeSoles, 1, big, 260, 44);
   },
 };

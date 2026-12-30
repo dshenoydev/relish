@@ -42,6 +42,8 @@
 //
 // The guide's own CSS hops (guide.css: gd-cheer, gd-hop, gd-fly, gd-dropin, gd-rollin) are wired at the bottom.
 
+import { landingScale, fallStrength, LANDING_SECONDS } from "./landing.js";
+
 const isStill = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   || Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined;
 const isQuiet = () => !!document.querySelector(".gd-layer.is-quiet");
@@ -122,23 +124,34 @@ function bodyOf(el) {
 }
 
 const SQUASH = {
-  // [scale x, scale y] per frame; the first is already squashed, so the contact frame shows it
-  land: [[1.18, 0.8], [0.93, 1.09], [1.04, 0.96], [1, 1]],
+  // [scale x, scale y] per frame; the first is already squashed, so the contact frame shows it. Landings: landing.js
   bump: [[1.14, 0.86], [0.94, 1.06], [1.02, 0.98], [1, 1]],
   side: [[0.84, 1.13], [1.07, 0.94], [0.98, 1.02], [1, 1]],
   grab: [[0.92, 1.1], [1.05, 0.95], [0.99, 1.01], [1, 1]],
 };
 const ORIGIN = { up: "50% 14%", down: "50% 88%", left: "20% 60%", right: "80% 60%" };
 
-function squashBody(body, kind, s, dir, x, y) {
+// a canvas is bigger than the body in it: scale about the point of contact itself
+function atPoint(body, x, y) {
+  if (!body.matches("canvas") || x == null) return "";
+  const r = body.getBoundingClientRect();
+  return `${(x - scrollX - r.left).toFixed(0)}px ${(y - scrollY - r.top).toFixed(0)}px`;
+}
+const footOrigin = (body, x, y) => atPoint(body, x, y) || ORIGIN.down;
+
+function squashBody(body, kind, s, dir, x, y, speed) {
   const side = kind === "bump" && (dir === "left" || dir === "right");
   const amp = (body.matches(".gd-model.is-drawn") ? 0.65 : 1) * (0.45 + 0.55 * s);   // the live model has give of its own
-  const shape = SQUASH[side ? "side" : kind] || SQUASH.land;
-  let origin = ORIGIN[kind === "grab" ? "up" : kind === "bump" ? dir : "down"] || ORIGIN.down;
-  if (body.matches("canvas") && x != null) {                                          // a canvas is bigger than the body
-    const r = body.getBoundingClientRect();
-    origin = `${(x - scrollX - r.left).toFixed(0)}px ${(y - scrollY - r.top).toFixed(0)}px`;
+  if (kind === "land") {
+    // the shared curve, from the feet: it starts at the shape the fall left (nothing snaps) and settles
+    body.animate(Array.from({ length: 19 }, (_, i) => {
+      const { sx, sy } = landingScale((i / 18) * LANDING_SECONDS, fallStrength(speed));
+      return { scale: `${sx.toFixed(3)} ${sy.toFixed(3)}`, transformOrigin: footOrigin(body, x, y) };
+    }), { duration: LANDING_SECONDS * 1000, easing: "linear" });
+    return;
   }
+  const shape = SQUASH[side ? "side" : kind];
+  const origin = atPoint(body, x, y) || ORIGIN[kind === "grab" ? "up" : dir] || ORIGIN.down;
   body.animate(shape.map(([sx, sy], i) => ({ scale: `${1 + (sx - 1) * amp} ${1 + (sy - 1) * amp}`, transformOrigin: origin, offset: [0, 0.38, 0.68, 1][i] })),
     { duration: 210 + 110 * s, easing: "ease-out" });
 }
@@ -204,8 +217,10 @@ export function contact({ kind = "land", x, y, speed = 500, el = null, dir = "up
     const body = el?.isConnected ? bodyOf(el) : null;
     const group = dust && at ? puff(kind, x, y, s, dir) : null;
     if (body) {
-      if (squash && kind !== "pop") squashBody(body, kind, s, dir, x, y);
-      if (kind !== "grab" && kind !== "pop") {
+      // a move's landing on the live model is acted by the model itself (three/travel.js): not twice
+      const acted = kind === "land" && source === "move" && final && body.matches(".gd-model.is-drawn");
+      if (squash && kind !== "pop" && !acted) squashBody(body, kind, s, dir, x, y, speed);
+      if (kind === "bump") {   // a landing never shakes: the feet stay where they touched
         const sideways = kind === "bump" && (dir === "left" || dir === "right");
         shake(body, s, sideways);
         if (group) shake(group, s, sideways);

@@ -120,6 +120,8 @@ async function measure(url, meta) {
     if (count > n * n * 0.001 && x1 - x0 < n * 0.17 && y1 - y0 < n * 0.17) eyes.push({ x: (x0 + x1) / 2 / n - mid.x, y: (y0 + y1) / 2 / n - mid.y, r: Math.max(x1 - x0, y1 - y0) / 2 / n });
   }
   if (eyes.length === 1) eyes.pop();
+  // two eyes are level and mirror each other: a pale book or bat caught as one of them draws a dazed eye off the face
+  if (eyes.length === 2 && (Math.abs(eyes[0].y - eyes[1].y) > 0.012 || Math.abs(eyes[0].x + eyes[1].x) > 0.03)) eyes.length = 0;
 
   // the arm that will rub: its colour, and whether it can be lifted off the body without cutting the body
   let r = 0, gg = 0, b = 0, count = 0, tall = 0;

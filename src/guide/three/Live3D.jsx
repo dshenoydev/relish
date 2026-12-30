@@ -6,25 +6,6 @@ import { perform, letters, canPlay, clearOfControls, WANT } from "./play.js";
 import { mayPlayAlone, played } from "./memory.js";
 import { traveller } from "./travel.js";
 
-// the moment of contact, drawn at the fingertip: a flash, a ring going out and a few rays. Decoration only, gone in under
-// a second, and small enough that the words under it stay readable.
-function fingertip(host, x, y) {
-  const el = document.createElement("span");
-  el.className = "gd-tip";
-  el.setAttribute("aria-hidden", "true");
-  const rays = [200, 245, 295, 340, 160, 20].map((a) => { const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180); return `M${32 + c * 12} ${32 + s * 12}L${32 + c * 24} ${32 + s * 24}`; }).join("");
-  el.innerHTML = `<svg width="64" height="64" viewBox="0 0 64 64" focusable="false"><circle class="f" cx="32" cy="32" r="11" fill="#ffd34d"/><circle class="o" cx="32" cy="32" r="14" fill="none" stroke="#e59a0c" stroke-width="2.5"/><path class="y" d="${rays}" stroke="#e59a0c" stroke-width="2.5" stroke-linecap="round"/></svg>`;
-  Object.assign(el.style, { position: "absolute", left: `${x - 32}px`, top: `${y - 32}px`, width: "64px", height: "64px", lineHeight: "0", pointerEvents: "none", zIndex: "1" });
-  host.appendChild(el);
-  const at = (q) => el.querySelector(q);
-  for (const n of el.querySelectorAll(".f, .o, .y")) n.style.transformOrigin = "32px 32px";
-  at(".f").animate([{ transform: "scale(.3)", opacity: 0.85 }, { transform: "scale(1.1)", opacity: 0.55, offset: 0.25 }, { transform: "scale(.5)", opacity: 0 }], { duration: 700, fill: "both" });
-  at(".o").animate([{ transform: "scale(.2)", opacity: 1 }, { transform: "scale(2.1)", opacity: 0 }], { duration: 650, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" });
-  at(".y").animate([{ transform: "scale(.4)", opacity: 1 }, { transform: "scale(1.2)", opacity: 0 }], { duration: 500, easing: "ease-out", fill: "both" });
-  setTimeout(() => el.remove(), 800);
-  return el;
-}
-
 let playedThisPage = "";   // at most one letter game by itself on a page
 
 export default function Live3D({ body, costume = "none", pose, size, onReady }) {
@@ -32,7 +13,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let live = true, release = null, timer = 0, spark = null;
+    let live = true, release = null, timer = 0;
     const wake = () => stage.current?.wake();
     const step = (e) => { if (e.target.closest?.(".gd-bar")) { still.current = Date.now(); trick.current?.stop(); } };
     const clap = () => setTimeout(() => { stage.current?.wake(); stage.current?.play("clap"); }, 1500);
@@ -42,33 +23,25 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
       s.wake(); s.lookAt(dx / 220, -dy / 220, 1400);
     };
-    // the hand on the words (the guide's aura starts where it lands): "gd-touch" says where that was, in the viewport
+    // the words light up (the guide's aura): it has landed, looks down at them and nods (acts.js "touch"), and
+    // "gd-touch" says where the light starts from, in the viewport
     const touch = (s, at) => {
-      const r = host.current.getBoundingClientRect(), c = s.canvas.getBoundingClientRect();
-      // the spot, from the guide (r is the cell's top left corner)
-      // a little up and to the left of the point asked for, so the hand rests beside the first letter and not over it
-      // (further for a boxing glove, which is wider than a hand)
-      const out = s.character?.costume === "boxing" ? 9 : 0;
-      const gx = at ? at.x - r.left - 13 - out : size * 0.4, gy = at ? at.y - r.top - 10 - out : size * 0.98;
-      const x = gx - size / 2, S = x < 0 ? "L" : "R";
-      s.wake(); s.stop("point"); s.stop("touch"); // near the left edge of the screen it bows less and stretches more, so it stays in view
-      // onContact: the action's own clock says the hand has arrived (travel.js marks TOUCH_AT), never a timer
-      const onContact = (p) => {
+      const r = host.current.getBoundingClientRect();
+      const x = (at ? at.x - r.left : size * 0.4) - size / 2;
+      s.wake(); s.stop("point"); s.stop("touch");
+      // onContact: on the action's own clock (travel.js marks TOUCH_AT), never a timer
+      const onContact = () => {
         if (!live || !s.owns(host) || !host.current) return;
-        const cellAt = host.current.getBoundingClientRect();
-        spark = fingertip(host.current, p.x - cellAt.left, p.y - cellAt.top);
-        host.current.dispatchEvent(new CustomEvent("gd-touch", { bubbles: true, detail: { x: p.x, y: p.y } }));
+        host.current.dispatchEvent(new CustomEvent("gd-touch", { bubbles: true, detail: at ? { x: at.x, y: at.y } : {} }));
       };
-      s.play("touch", { x: x / size, lean: Math.max(0.3, Math.min(1, (r.left + size * 0.2) / 34)), fade: 0.12, onContact });
-      s.reachFor(S, gx - (c.left - r.left), gy - (c.top - r.top));
-      spark?.remove();
+      s.play("touch", { x: x / size, lean: Math.max(0.3, Math.min(1, (r.left + size * 0.2) / 34)), fade: 0.16, onContact });
     };
     const travel = (e) => {
       const s = stage.current, kind = e.detail?.kind;
       const mine = host.current && (e.target.contains?.(host.current) || e.target.closest?.(".gd-sprite")?.contains(host.current));
       if (!s?.owns(host) || !mine || !trip.current) return;
       trick.current?.stop();
-      if (kind !== "touch") { s.letGo(); s.stop("touch"); spark?.remove(); }
+      if (kind !== "touch") s.stop("touch");
       if (kind === "touch") touch(s, e.detail.at); else trip.current.start(kind);
     };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
@@ -121,7 +94,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
-      live = false; clearInterval(timer); spark?.remove(); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
+      live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
       document.removeEventListener("click", step, true); document.removeEventListener("gd-move", travel); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);

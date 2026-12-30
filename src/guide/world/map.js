@@ -10,7 +10,7 @@ const BAND = 40;             // px above and below the viewport that are still m
 
 /** A card the eye can see the edge of. */
 export function edged(el) {
-  if (/^(IMG|FIGURE|DETAILS)$/.test(el.tagName)) return true;
+  if (el.tagName === "IMG") return true;           // a figure or details has only the edge its own style gives it
   if (/^H[1-6]$/.test(el.tagName)) return false;
   const cs = getComputedStyle(el);
   return (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0) || cs.boxShadow !== "none" || (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && parseFloat(cs.borderTopLeftRadius) > 0);
@@ -75,6 +75,8 @@ function* builder() {
     const r = el.getBoundingClientRect();
     if (++count % 12 === 0) yield;
     if (!near(r, vh) || r.height <= 8) continue;
+    // not there to the eye (a reading mode holding it back): nothing to stand on
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     // a plain box is a surface only if it is big enough to hold on to and has an edge to hold
     if (!el.matches("img, figure, details, h1, h2, h3, [class*='card']") && (r.width < 140 || r.height < 70 || !shown(el) || !edged(el))) continue;
     blocks.push({ ...doc(r, sx, sy), el });
@@ -176,9 +178,16 @@ export function watch(onMove) {
   const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (first) { first = false; return; } moved(); });
   ro?.observe(document.body);
   document.fonts?.addEventListener?.("loadingdone", moved);
+  // words change, a reading mode turns a page or brings a piece in, a fold opens: none of these need resize anything
+  // (only the finished map is dropped, not a build under way: a page that keeps ticking must still get a map)
+  const stale = () => { cached = null; };
+  const mo = new MutationObserver(stale);
+  const main = document.getElementById("root");
+  if (main) mo.observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "open", "data-rm-now", "data-rm-past", "data-rm-wait", "data-rm-off"] });
+  window.addEventListener("transitionend", stale, opts);
   watching = () => {
     window.removeEventListener("scroll", moved, opts); window.removeEventListener("resize", moved, opts);
-    ro?.disconnect(); document.fonts?.removeEventListener?.("loadingdone", moved);
+    ro?.disconnect(); mo.disconnect(); window.removeEventListener("transitionend", stale, opts); document.fonts?.removeEventListener?.("loadingdone", moved);
     watching = null; invalidate();
   };
   return watching;

@@ -3,6 +3,8 @@
 // Bone values are [rx, ry, rz, px, py, pz, sx, sy, sz]; every bone's axes are the world's (Y up, +Z to the reader).
 // L is the reader's left.
 
+import { landing } from "../landing.js";
+
 const sin = Math.sin, PI = Math.PI;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -35,7 +37,53 @@ function hop(p, u, h, k) {
   for (const S of ["L", "R"]) rot(p, "leg_" + S, -air * 0.5 * k, 0, side(S) * air * 0.25 * k);
 }
 
-/** The base: breathing, weight shifting from foot to foot, looking round, blinking. Always on. */
+// ---- blinking
+// Both eyes at once, shut fast and opened more slowly, at uneven intervals. Read for the timing: spontaneous blinks close
+// 40-47% faster than they open (Sforza et al. 2008, abstract), and in alert people last about 200 ms, 63 ms closing and
+// 138 ms opening (Caffier et al. 2003, as quoted by Nyström et al. 2024). The short hold keeps a shut frame on 30 fps.
+export const BLINK = { close: 0.07, shut: 0.04, open: 0.13 };
+export const BLINK_LEN = BLINK.close + BLINK.shut + BLINK.open;
+/** how far the lids are down u seconds into a blink */
+export function blinkLid(u) {
+  if (u <= 0 || u >= BLINK_LEN) return 0;
+  if (u < BLINK.close) return ease(u / BLINK.close);
+  return 1 - ease((u - BLINK.close - BLINK.shut) / BLINK.open);
+}
+// acts that squash the head: no blink starts while one runs
+const SQUASHY = new Set(["hop", "cheer", "clap", "land", "leap", "skid", "toss", "tug", "touch", "giggle"]);
+export const squashed = (p) => Math.abs((p.bones.body?.[7] ?? 1) - 1) > 0.035;
+
+function blinker(rand) {
+  let u = -1, wait = 1 + rand() * 2.5, since = 9, asked = -1, seen = null;
+  return {
+    /** a blink in `after` seconds (a jump of the eyes, a landing), unless one has only just been */
+    ask(after = 0) { asked = asked < 0 ? after : Math.min(asked, after); },
+    get on() { return u >= 0; },
+    step(dt, p, hold) {
+      const f = p.face;
+      // a big shift of the gaze takes a blink with it (`seen` trails where the eyes were)
+      if (!seen) seen = [f.lookX, f.lookY];
+      if (Math.hypot(f.lookX - seen[0], f.lookY - seen[1]) > 0.5) { seen = [f.lookX, f.lookY]; this.ask(); }
+      else { const k = Math.min(1, dt * 4); seen[0] += (f.lookX - seen[0]) * k; seen[1] += (f.lookY - seen[1]) * k; }
+      since += dt; wait -= dt;
+      if (asked > 0) asked = Math.max(0, asked - dt);
+      if (u >= 0) {
+        // squashed in the middle of one: straight back open from where the lids are, at double speed
+        if (squashed(p)) {
+          if (u < BLINK.close) u = BLINK.close + BLINK.shut + (1 - u / BLINK.close) * BLINK.open;
+          else u = Math.max(u, BLINK.close + BLINK.shut) + dt;
+        }
+        u += dt;
+        if (u >= BLINK_LEN) { u = -1; since = 0; }
+      } else if ((asked === 0 || wait <= 0) && since > 0.3) {
+        if (!hold && !squashed(p) && f.lid < 0.5) { u = 0; asked = -1; wait = rand() < 0.12 ? 0.4 : 2.2 + rand() * 3.8; }
+      } else if (asked === 0) asked = -1;
+      if (u >= 0) f.lid = Math.max(f.lid, blinkLid(u));
+    },
+  };
+}
+
+/** The base: breathing, weight shifting from foot to foot, looking round. Always on. (Blinks: the animator.) */
 export function breathe(p, t) {
   const b = sin(t * 2.1);
   size(p, "body", 1 - b * 0.007, 1 + b * 0.014);
@@ -44,12 +92,10 @@ export function breathe(p, t) {
   rot(p, "arm_L", 0, 0, -b * 0.045); rot(p, "arm_R", 0, 0, b * 0.045);
   // a glance now and then: quick to move, slow to leave
   const g = Math.floor(t / 2.9), r = (n) => (sin(g * 127.1 + n * 311.7) * 43758.5) % 1;
-  const on = ease(((t % 2.9) - 0.2) / 0.16) * (g % 3 === 2 ? 1 : 0);
+  const on = ease(((t % 2.9) - 0.2) / 0.16) * ease((2.9 - (t % 2.9)) / 0.16) * (g % 3 === 2 ? 1 : 0);
   p.face.lookX += r(1) * 0.8 * on; p.face.lookY += r(2) * 0.4 * on;
   // every other glance is a sly one: lids half down, brows level
   if (g % 6 === 5) { p.face.lid += 0.4 * on; p.face.browTilt += 0.35 * on; }
-  const blink = (at) => { const d = Math.abs((t % 3.7) - at); return d < 0.09 ? 1 - d / 0.09 : 0; };
-  p.face.lid += Math.max(blink(1.4), g % 4 === 1 ? blink(1.68) : 0);
 }
 
 /** seconds into "touch" at which the hand arrives */
@@ -101,21 +147,16 @@ export const ACTS = {
     rot(p, "body", 0, 0, -side(S) * 0.06 * k);
     face(p, { open: 0.35, brow: 0.5 }, k);
   } },
-  // a hand laid on the words, below its own feet: it crouches, bows over to that side and reaches down (stage.js aims
-  // and stretches the arm to the exact spot), taps, stays while the light spreads, and comes up. o.x points to the spot
+  // the words light up: once it has landed it looks down at them, nods, and opens the near hand their way. No crouch and
+  // no stretched arm (the old reach-down read as a second, strange landing). o.x points to the words
   touch: { dur: TOUCH_END, fn(p, t, k, o) {
-    const x = o.x ?? -1, S = x < 0 ? "L" : "R", s = side(S), other = S === "L" ? "R" : "L", lean = o.lean ?? 1;
-    const out = touchWeight(t) * k, tap = pulse(t, TOUCH_AT - 0.02, TOUCH_AT + 0.22, 0.09) * k;
-    const wind = pulse(t, 0, 0.24, 0.1) * k;                                                          // a little lift before the dive
-    arm(p, S, out, { up: -0.2, fwd: 0.55 });
-    arm(p, other, out, { up: 1.35, bend: 0.35 });                                                     // the other one up for balance
-    move(p, "root", s * 0.07 * out * lean, 0.07 * wind, 0);
-    move(p, "hips", s * 0.05 * out * lean, -(0.16 * out + 0.05 * tap), 0.04 * out);
-    rot(p, "body", 0.34 * out, s * 0.12 * out, -s * (0.5 * out * lean + 0.05 * tap));
-    rot(p, "leg_" + other, 0, 0, -s * 0.28 * out);
-    squash(p, tap * 0.11 + 0.05 * out - 0.06 * wind);
+    const x = o.x ?? -1, S = x < 0 ? "L" : "R", s = side(S), lean = o.lean ?? 1;
+    const out = touchWeight(t) * k, nod = pulse(t, TOUCH_AT - 0.12, TOUCH_AT + 0.34, 0.2) * k;
+    arm(p, S, out, { up: 0.2, fwd: 0.5, bend: 0.2 });
+    rot(p, "body", 0.05 * out + 0.06 * nod, s * 0.1 * out, -s * 0.07 * out * lean);
+    squash(p, 0.035 * nod);
     p.face.lookX += s * 0.6 * out; p.face.lookY -= out;
-    face(p, { oh: 0.5 * (1 - ease((t - TOUCH_AT) / 0.15)), grin: 0.9 * ease((t - TOUCH_AT) / 0.15), brow: 0.7 }, out);
+    face(p, { grin: 0.8 * ease((t - TOUCH_AT) / 0.3), brow: 0.5 }, out);
   } },
   cheer: { dur: 1.6, fn(p, t, k) {
     const up = ease(t / 0.18) * ease((1.6 - t) / 0.28) * k;
@@ -232,23 +273,32 @@ export const ACTS = {
     for (const S of ["L", "R"]) { arm(p, S, k, { up: 1.35, bend: 0.3 }); rot(p, "leg_" + S, -0.55 * k, 0, side(S) * 0.28 * k); }
     face(p, { grin: 0.8, open: 0.3, brow: 0.8, lookY: -0.7 }, k);
   } },
-  land: { dur: 0.85, fn(p, t, k) {
-    const u = t / 0.85;
-    const hit = pulse(u, -0.08, 0.26, 0.11), again = pulse(u, 0.56, 0.8, 0.1);                         // the weight, then the smaller one
-    const air = u > 0.24 && u < 0.6 ? sin(((u - 0.24) / 0.36) * PI) : 0;                              // the bounce between
-    move(p, "root", 0, air * 0.17 * k, 0);
-    squash(p, (hit * 0.21 + again * 0.1 - air * 0.07) * k);
-    for (const S of ["L", "R"]) { arm(p, S, k * ease((0.85 - t) / 0.25), { up: 0.85 * hit + 0.45 * air + 0.2 * again }); rot(p, "leg_" + S, 0, 0, side(S) * (hit * 0.22) * k); }
-    move(p, "top", 0, -hit * 0.05 * k, 0);
-    face(p, { happy: 0.9 * ease((u - 0.3) / 0.2), grin: 0.7, lid: hit * 0.7, brow: air * 0.6, lookY: -0.3 }, k * ease((0.85 - t) / 0.2));
+  // every touchdown, on the shared curve (../landing.js). o.s: how hard (0..1); o.air: it comes from the "leap" pose,
+  // which this starts from (stretched, arms up, legs tucked) so nothing snaps. The feet never leave the floor again
+  land: { dur: 0.75, fn(p, t, k, o) {
+    const s = o.s ?? 0.5, air = o.air ? 1 : 0;
+    const { q, give, hands } = landing(t, s, -0.1 * air), head = landing(t - 0.045, s).q;            // the head follows
+    const fall = air * (1 - ease(t / 0.28)) * k, tuck = air * (1 - ease(t / 0.09)) * k;
+    const w = k * ease((0.75 - t) / 0.2);
+    squash(p, q * k);
+    move(p, "top", 0, -head * 0.25 * w, 0);
+    rot(p, "body", 0.2 * hands * k, 0, 0);                                                            // hard falls: fold forward
+    for (const S of ["L", "R"]) {
+      arm(p, S, 1, { up: 1.35 * fall + ((0.3 + 0.4 * s) * give - 0.85 * hands) * w, fwd: 0.8 * hands * w, bend: 0.3 * fall });
+      rot(p, "leg_" + S, -0.55 * tuck, 0, side(S) * (0.28 * tuck + give * (0.1 + 0.14 * s) * k));
+    }
+    face(p, { happy: 0.85 * ease((t - 0.22) / 0.18), grin: 0.7, lookY: -0.4 * (1 - ease(t / 0.3)) }, w);
   } },
 };
 
 /** Runs actions over the breathing base, crossfading so nothing snaps. */
-export function animator() {
+export function animator(rand = Math.random) {
   const live = [];   // { name, t, k, want, opts, done }
-  let clock = Math.random() * 7;
+  let clock = rand() * 7;
+  const blinks = blinker(rand);
   return {
+    blink: () => blinks.ask(),
+    get blinking() { return blinks.on; },
     /** start an action; timed ones end by themselves. Looping ones replace other looping ones. */
     play(name, opts = {}) {
       const def = ACTS[name];
@@ -256,7 +306,7 @@ export function animator() {
       if (!def.dur) live.forEach((a) => { if (!ACTS[a.name].dur) a.want = 0; });
       return new Promise((done) => live.push({ name, t: 0, k: opts.cut ? 1 : 0, want: 1, opts, done }));
     },
-    stop(name) { live.forEach((a) => { if (!name || a.name === name) a.want = 0; }); },
+    stop(name, now) { live.forEach((a) => { if (!name || a.name === name) { a.want = 0; if (now) a.k = 0; } }); },
     clear() { live.forEach((a) => a.done()); live.length = 0; },
     step(dt) {
       clock += dt;
@@ -266,11 +316,15 @@ export function animator() {
         const a = live[i], def = ACTS[a.name];
         a.t += dt;
         a.k = clamp(a.k + (a.want ? dt : -dt) / (a.opts.fade || 0.16));
-        if ((def.dur && a.t >= def.dur) || (!a.want && a.k <= 0)) { live.splice(i, 1); a.done(); }
+        if ((def.dur && a.t >= def.dur) || (!a.want && a.k <= 0)) {
+          if (a.name === "land" || a.name === "hop" || a.name === "cheer") blinks.ask(0.05);
+          live.splice(i, 1); a.done();
+        }
       }
       for (const a of live) ACTS[a.name].fn(p, a.t, ease(a.k), a.opts);
       const f = p.face;
       for (const n in f) f[n] = clamp(f[n], n === "brow" || n === "browTilt" || n.startsWith("look") ? -1 : 0, 1);
+      blinks.step(dt, p, live.some((a) => SQUASHY.has(a.name)));
       return p;
     },
     /** a still picture of one action at time t (sheets and the turnaround) */

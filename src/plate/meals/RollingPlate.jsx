@@ -101,7 +101,7 @@ function Nutrients({ items, landed, still, finalT }) {
   );
 }
 
-export default function RollingPlate({ plate, setPlate, onUsed }) {
+export default function RollingPlate({ plate, setPlate, onUsed, onMeal }) {
   const still = useStill();
   const root = useRef(null);
   const onScreen = useOnScreen(root);
@@ -119,6 +119,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const [mi, setMi] = useState(0);
   const dish = list[mi % Math.max(1, list.length)];
   const has = plate.items.length > 0;
+  useEffect(() => { if (dish) onMeal?.({ title: dish.name, src: picOf(dish.id)?.src }); }, [dish]);   // eslint-disable-line react-hooks/exhaustive-deps
   const yours = mine && has && mode === "meal";
   const items = useMemo(() => (yours ? plate.items.filter((it) => food(it.k)).map((it) => ({ id: it.id, k: it.k, q: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y })) : dish ? itemsOf(dish) : []), [dish, yours, plate.items]);
   const before = useRef(plate.items);

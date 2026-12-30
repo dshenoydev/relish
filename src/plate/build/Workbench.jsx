@@ -280,7 +280,7 @@ const weakDevice =() => (navigator.hardwareConcurrency || 4) <= 2 || (navigator.
 const forced3d = () => typeof location !== "undefined" && /[?&]plate3d=1/.test(location.search);
 function webglOk() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
 
-function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd, under, studio }) {
+function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd, under, studio, tools }) {
   const [cat, setCat] = useState(null);             // the opened part of the plate
   const [aside, setAside] = useState(() => new Set());   // sections the reader set aside (a plate without dairy-free fruit, say): the rest can still unlock
   const portion = usePortion();                          // the reader's portion (PortionBar.jsx): how much counts as enough
@@ -437,7 +437,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
     <>
       <div className="bp-duo">
         <div className="bp-duo-studio">{studio}</div>
-        <div className="bp-stage" data-group="plate">{stage}</div>
+        <div className="bp-stage" data-group="plate">{stage}{tools}</div>
       </div>
       <div className="bp-stage-rest" data-group="plate">{rest}</div>
     </>
@@ -600,7 +600,7 @@ function Tally({ t, items, showEnergy, setShowEnergy, ticker, count, mic }) {
 
 // ---------------------------------------------------------------- the workbench
 /** Everything that edits one plate. `children` render under the tally (e.g. Save / Share). `compact` hides the name. */
-export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = () => {}, compact = false, studio = null, under = null, warn = null, children }) {
+export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = () => {}, compact = false, studio = null, under = null, warn = null, tools = null, children }) {
   const [world] = useWorld();
   const reduce = useReducedMotion();
   const [selected, setSelected] = useState(null);
@@ -831,17 +831,18 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
 
   return (
     <>
-    {studio && <Plate under={under} studio={studio} plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
+    {studio && <Plate under={under} studio={studio} tools={tools} plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
           name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
           combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} onAdd={(k, el) => addFood(k, el)} />}
     <div className="bp-grid">
       <div className="bp-left">
-        {warn}
+        <div className="bp-warns">{warn}</div>
         <Composer micApi={micApi} onListening={setListening} onStartDrag={onStartDrag} onAddFood={(k, el) => addFood(k, el)} inputRef={inputRef}
           plateNow={now} replaceItems={replaceItems} addDish={addDish} onSplitAsk={doSplit} />
         {!studio && <Plate under={under} studio={studio} plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
           name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
           combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} onAdd={(k, el) => addFood(k, el)} />}
+        {!plate.items.length && <p className="bp-foods-none">Nothing on the plate yet. Add a food and it is listed here, with its amount.</p>}
         <OnPlate items={plate.items} showEnergy={showEnergy} selected={selected} onSelect={onSelect} onRemove={removeItem}
           onQty={(id, q) => setItems((items) => items.map((i) => (i.id === id ? { ...i, q } : i)))} />
         {note && <p className="bp-undo" role="status">{note}</p>}

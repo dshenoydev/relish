@@ -1,0 +1,102 @@
+/* Undo, redo, clear: right by the plate on every screen */
+.bp-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 4px 0; }
+.bp-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); cursor: pointer; }
+.bp-tool:disabled { color: var(--rl-muted); cursor: default; background: transparent; }
+.bp-cleared { flex-basis: 100%; margin: 0; text-align: center; font-size: 14px; }
+.bp-cleared:empty { position: absolute; }
+.bp-cleared button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--rl-accent); color: #fff; font: 700 14px/1 var(--rl-sans); cursor: pointer; }
+
+/* desktop: the shell and its wrappers leave the page exactly as it was */
+.bp-shell, .bp-spot-body { display: contents; }
+.bp-dock, .bp-mini-open, .bp-foods-none, .bp-plan-go { display: none; }
+
+@media (max-width: 899px), (orientation: landscape) and (max-height: 500px) {
+  html.bp-spot-on, html.bp-spot-on body { overflow: hidden; }
+  .bp-spot-on .bp-page .rl-pagehead, .bp-spot-on .bp-mode { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bp-shell { display: flex; flex-direction: column; position: fixed; z-index: 40; inset: var(--bp-top, 57px) 0 0 0; overflow: hidden; background: var(--rl-paper);
+    --bp-dock: 68px; --bp-mini: 112px; --bp-big: min(100vw - 16px, 42dvh); padding-bottom: env(safe-area-inset-bottom); }
+  /* the scroller is deliberately not positioned: the plate window inside it is placed against the shell, so it never scrolls away */
+  .bp-spot-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    margin: var(--bp-mini) 0 calc(var(--bp-dock) + 54px); padding: 8px 12px 12px; }
+  /* the 54px under the scroller is the lane for the site's floating buttons, so they cover nothing */
+  .bp-spot-body > * { flex: none; min-width: 0; }
+  /* the windows reach the scroller through display:contents wrappers, so they need the same no-shrink rule themselves:
+     without it a long window squeezes the warnings (which scroll inside their own box) to nothing */
+  .bp-shell :is(.bp-warns, .bp-duo-studio, .bp-stage-rest, .bp-compose, .bp-list, .bp-right, .bp-spot-more, .bp-foods-none, .bp-edit, .bp-undo) { flex: none; min-width: 0; }
+  .bp-shell .bp-duo, .bp-shell .bp-grid, .bp-shell .bp-left { display: contents; }
+
+  /* one window at a time; warnings and notices show in every one */
+  .bp-shell :is(.bp-duo-studio, .bp-stage-rest, .bp-compose, .bp-list, .bp-right, .bp-spot-more, .bp-foods-none, .bp-edit) { display: none; }
+  .bp-shell[data-spot="meals"] .bp-duo-studio, .bp-shell[data-spot="plate"] .bp-stage-rest, .bp-shell[data-spot="add"] .bp-compose,
+  .bp-shell[data-spot="numbers"] .bp-right, .bp-shell[data-spot="more"] .bp-spot-more, .bp-shell[data-spot="foods"] :is(.bp-list, .bp-foods-none) { display: block; }
+  .bp-shell:is([data-spot="plate"], [data-spot="foods"]) .bp-edit { display: flex; order: -1; }
+  .bp-shell .bp-ghostwin { display: block !important; z-index: 45; overflow: hidden; pointer-events: none; }
+  .bp-shell .bp-warns { order: -2; position: sticky; top: -8px; z-index: 3; background: var(--rl-paper); max-height: 30dvh; overflow-y: auto; }
+  .bp-shell .bp-warns:empty { display: none; }
+  .bp-shell .bp-warns .bp-banner { margin: 0 0 4px; }
+  .bp-shell .bp-right, .bp-shell .bp-list { margin: 0; }
+  .bp-shell :is(.bp-list, .sm, .rp) { padding-top: 0; padding-bottom: 0; }   /* page-section spacing has no place in a window */
+  .bp-shell .bp-plan-go { display: inline-flex; margin-bottom: 10px; }
+
+  /* the plate window: full size in the spotlight, the same live plate in miniature otherwise */
+  .bp-shell .bp-stage { display: block; position: absolute; top: 0; left: 0; right: 0; height: var(--bp-mini); margin: 0; padding: 0; z-index: 6; background: var(--rl-paper); }
+  .bp-shell .bp-plate { position: absolute; top: 0; left: 0; margin: 0; width: var(--bp-big); min-width: 0; transform-origin: 0 0;
+    transform: translate(8px, 4px) scale(calc((var(--bp-mini) - 8px) / (var(--bp-big) * var(--bp-ratio, 1)))); transition: transform .23s cubic-bezier(.2,.8,.2,1); }
+  .bp-shell .bp-name { display: none; }
+  .bp-shell .bp-empty { font-size: 13px; }
+  .bp-shell .bp-mini-open { display: block; position: absolute; top: 0; left: 0; z-index: 70; width: calc(var(--bp-mini) + 8px); height: var(--bp-mini); border: 0; background: transparent; cursor: zoom-in; }
+  .bp-shell .bp-tools { position: absolute; z-index: 71; left: calc(var(--bp-mini) + 14px); right: 8px; top: 0; height: var(--bp-mini); margin: 0; align-content: center; justify-content: flex-start; }
+  .bp-shell .bp-tool { padding: 0 10px; }
+  .bp-shell .bp-tool-redo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .bp-shell[data-spot="plate"] .bp-stage { height: calc(var(--bp-big) * var(--bp-ratio, 1) + 98px); }
+  .bp-shell[data-spot="plate"] .bp-spot-body { margin-top: calc(var(--bp-big) * var(--bp-ratio, 1) + 98px); }
+  .bp-shell[data-spot="plate"] .bp-name { display: block; position: absolute; top: 2px; left: 12px; right: 12px; height: 38px; margin: 0; }
+  .bp-shell[data-spot="plate"] .bp-plate { transform: translate(calc((100vw - var(--bp-big)) / 2), 42px) scale(1); }
+  .bp-shell[data-spot="plate"] .bp-mini-open { display: none; }
+  .bp-shell[data-spot="plate"] .bp-tools { left: 8px; right: 8px; top: auto; bottom: 0; height: 52px; justify-content: center; }
+
+  /* the dock of tiles */
+  .bp-dock { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; position: absolute; left: 0; right: 0; bottom: env(safe-area-inset-bottom); height: var(--bp-dock);
+    padding: 4px max(4px, env(safe-area-inset-right)) 4px max(4px, env(safe-area-inset-left)); background: var(--rl-card); border-top: 1px solid var(--rl-line); z-index: 8; }
+  .bp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 44px; padding: 2px; border: 1px solid var(--rl-line);
+    border-radius: 14px; background: var(--rl-paper); color: var(--rl-ink); font-family: var(--rl-sans); cursor: pointer; }
+  .bp-tile[aria-pressed="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: #fff; }
+  .bp-tile-mini { display: flex; align-items: center; justify-content: center; gap: 2px; height: 30px; max-width: 100%; overflow: hidden; font-size: 16px; }
+  .bp-tile-mini img { width: 42px; height: 30px; object-fit: cover; border-radius: 8px; }
+  .bp-tile-mini small { font-size: 12px; }
+  .bp-tile-plus { font-size: 26px; line-height: 1; }
+  .bp-tile-e { font-size: 14px; white-space: nowrap; letter-spacing: -.25em; margin-right: 3px; }
+  .bp-tile-bars { display: flex; align-items: flex-end; gap: 3px; height: 24px; }
+  .bp-tile-bars i { width: 6px; border-radius: 3px; background: currentColor; }
+  .bp-tile-name { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .bp-shell[data-spot="foods"] .bp-foods-none { margin: 0; }
+
+  /* floating site buttons sit above the dock, never on it */
+  .bp-spot-on .calm-btn, .bp-spot-on .rm-float { bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
+  .bp-spot-on .bp-listen { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
+/* turned sideways: the plate stays on the left at full size, the open window on the right, the tiles down the edge */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bp-shell, .bp-shell[data-spot] { --bp-dock: 76px; --bp-side: 42vw; --bp-big: min(42vw - 16px, 100dvh - 150px);
+    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .bp-shell .bp-stage, .bp-shell[data-spot] .bp-stage { left: env(safe-area-inset-left); right: auto; width: var(--bp-side); height: 100%; }
+  .bp-shell .bp-spot-body, .bp-shell[data-spot] .bp-spot-body { margin: 0 var(--bp-dock) 54px var(--bp-side); }
+  .bp-shell .bp-name, .bp-shell[data-spot] .bp-name { display: block; position: absolute; top: 2px; left: 8px; right: 8px; height: 34px; margin: 0; }
+  .bp-shell .bp-plate, .bp-shell[data-spot] .bp-plate { transform: translate(calc((var(--bp-side) - var(--bp-big)) / 2), 38px) scale(1); }
+  .bp-shell .bp-mini-open { display: none; }
+  .bp-shell .bp-tools, .bp-shell[data-spot] .bp-tools { left: 4px; right: 4px; top: auto; bottom: 0; height: auto; justify-content: center; }
+  .bp-shell .bp-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bp-dock { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(6, minmax(0, 1fr)); left: auto; right: env(safe-area-inset-right); top: 0; bottom: 0; width: var(--bp-dock); height: auto; border-top: 0; border-left: 1px solid var(--rl-line); }
+  .bp-tile-name { font-size: 12px; }
+  .bp-tile { flex-direction: column; gap: 0; }
+  .bp-tile-mini { height: 22px; }
+  .bp-tile-mini img { height: 22px; width: 34px; }
+  .bp-spot-on .calm-btn, .bp-spot-on .rm-float { bottom: .5rem !important; }
+  .bp-spot-on .calm-btn { right: calc(84px + env(safe-area-inset-right)) !important; }
+  .bp-spot-on .rm-float { left: calc(var(--bp-side, 42vw) + 8px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .bp-shell .bp-plate { transition: none !important; } }
+html[data-calm]:not([data-calm="0"]) .bp-shell .bp-plate { transition: none !important; }

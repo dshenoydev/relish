@@ -18,6 +18,8 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
   await page.reload({ waitUntil: "networkidle2" });
   await sleep(1500);
   const state = () => page.evaluate(() => ({ title: document.querySelector(".rp-title")?.textContent, food: document.querySelectorAll(".rp-food").length, macro: document.querySelector(".rp-macro b")?.textContent }));
+  // on a phone Meals is its own window: open it from its tile
+  if (await page.$eval('[data-tile=meals]', (e) => e.offsetParent !== null).catch(() => false)) { await page.click('[data-tile=meals]'); await sleep(600); }
   const press = async () => { await page.$eval('[aria-label="Next meal"]', (e) => e.scrollIntoView({ block: "center" })); await sleep(300); await page.click('[aria-label="Next meal"]'); await page.$eval(".rp", (e) => e.scrollIntoView({ block: "start" })); };
   const check = (ok, what, s) => { console.log(`${ok ? "PASS" : "FAIL"} ${width}px ${what} ${JSON.stringify(s)}`); if (!ok) bad++; };
   const before = await state();

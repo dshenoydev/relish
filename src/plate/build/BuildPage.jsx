@@ -11,7 +11,7 @@ import { PageHead, Fold } from "../../ui/Fold.jsx";
 import SiteFooter from "../../ui/SiteFooter.jsx";
 import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
-import { totals, shoppingList, recipe, encodePlate, decodePlate, loadStore, saveStore, uid } from "./lib.js";
+import { zoneFill, sideFill, totals, shoppingList, recipe, encodePlate, decodePlate, loadStore, saveStore, uid } from "./lib.js";
 import { Workbench, photoFor } from "./Workbench.jsx";
 import PortionBar from "./PortionBar.jsx";
 import { Nutrition, Recipe, Shopping, Saved, How } from "./Folds.jsx";
@@ -24,6 +24,10 @@ import { food as foodOf, onRegister, registryVersion } from "./lib.js";
 import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 import "./duo.css";
+import { usePlateHistory } from "./history.js";
+import PlateTools from "./PlateTools.jsx";
+import { useSpotlight, usePhone, Dock } from "./Spotlight.jsx";
+import "./spot.css";
 
 const Rotation = lazy(() => import("./Rotation.jsx"));
 const ChooseForMe = lazy(() => import("../meals/ChooseForMe.jsx"));
@@ -43,6 +47,7 @@ export default function BuildPage() {
   const [mode, setModeState] = useState(() => { try { return localStorage.getItem(MODE_KEY) === "plan" ? "plan" : "one"; } catch { return "one"; } });
   const setMode = (m) => { setModeState(m); try { localStorage.setItem(MODE_KEY, m); } catch { /* blocked */ } };
   const [showEnergy, setShowEnergy] = useShowEnergy();
+  const phone = usePhone();   // on a phone the one-plate page carries the footer inside its "More" window
   // a shared plate link always opens the single plate
   useEffect(() => { if (/[#&]s=/.test(location.hash)) setModeState("one"); }, []);
 
@@ -56,7 +61,7 @@ export default function BuildPage() {
           <button type="button" role="tab" aria-selected={mode === "one"} onClick={() => setMode("one")}><W real="One plate" cozy="One plate" /></button>
           <button type="button" role="tab" aria-selected={mode === "plan"} onClick={() => setMode("plan")}><W real="Plan 4 weeks" cozy="Plan my month" /></button>
         </div>
-        {mode === "one" ? <OnePlate showEnergy={showEnergy} setShowEnergy={setShowEnergy} /> : (
+        {mode === "one" ? <OnePlate showEnergy={showEnergy} setShowEnergy={setShowEnergy} openPlan={() => setMode("plan")} /> : (
           <Suspense fallback={<p className="bp-note" aria-busy="true">Opening the planner…</p>}>
             <ChooseForMe onOpenMonth={() => { setMode("one"); setTimeout(() => window.dispatchEvent(new Event("relish-showme")), 350); }} />
             <h2 className="rt-h2 bp-own"><W real="Or design your own" cozy="Or plan it yourself" /></h2>
@@ -64,12 +69,18 @@ export default function BuildPage() {
           </Suspense>
         )}
       </main>
-      <SiteFooter />
+      {!(mode === "one" && phone) && <SiteFooter />}
     </div>
   );
 }
 
-function OnePlate({ showEnergy, setShowEnergy }) {
+// how many parts of the plate have enough, for the plate's tile
+function fullCount(items) {
+  const a = zoneFill(items, 1), b = sideFill(items);
+  return [...Object.values(a.enough), ...Object.values(b.enough)].filter(Boolean).length;
+}
+
+function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
   const [world] = useWorld();
   const [store, setStore] = useState(loadStore);
   const [plate, setPlate] = useState(() => store.draft || emptyPlate());
@@ -78,6 +89,9 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
   const saveRef = useRef(null);
   const [editMsg, setEditMsg] = useState("");
+  const history = usePlateHistory(plate, setPlate);
+  const { root, spot, go, phone } = useSpotlight();
+  const [meal, setMeal] = useState(null);
   // world foods and recipe dishes load after the plate does: check again when they arrive
   const [foodsAt, setFoodsAt] = useState(registryVersion);
   useEffect(() => { setFoodsAt(registryVersion()); return onRegister(setFoodsAt); }, []);
@@ -148,14 +162,16 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const shopText = () => [plate.name || "Relish plate", `Shopping list for ${plate.serves}`, ...shop.flatMap((g) => [`\n${g.title}`, ...g.lines.map((l) => `- ${l.name}: ${l.label}`)])].join("\n");
 
   return (
-    <>
+    <div className="bp-shell" ref={root} data-spot={spot}>
+    <div className="bp-spot-body">
       {banner && <p className="bp-banner" role="status">{banner} <button type="button" className="bp-link" onClick={() => setBanner("")}>OK</button></p>}
       {editing && (
         <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}
           <button type="button" className="bp-link" onClick={() => setEditMsg(saveRef.current?.() || "")}>Save to my month</button>{" "}
           <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}
-        studio={<RollingPlate plate={plate} setPlate={setPlate} />} under={<PortionBar />}
+        studio={<RollingPlate plate={plate} setPlate={setPlate} onMeal={setMeal} />} under={<PortionBar />}
+        tools={<><button type="button" className="bp-mini-open" onClick={() => go("plate")} aria-label="Show your plate" /><PlateTools history={history} count={plate.items.length} /></>}
         /* the allergen warnings sit right above where food is added */
         warn={<>
         {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}
@@ -178,6 +194,8 @@ function OnePlate({ showEnergy, setShowEnergy }) {
           {has && <button type="button" className="rl-btn is-ghost" onClick={clear}>New plate</button>}
         </div>
       </Workbench>
+      <div className="bp-spot-more">
+      <button type="button" className="rl-btn is-ghost bp-plan-go" onClick={openPlan}>Plan 4 weeks</button>
       <ShowMe plate={plate} setPlate={setPlate} editing={editing} setEditing={setEditing} saveRef={saveRef} />
 
       <div className="bp-intro-replay"><TabIntro id="/plate/build" /></div>
@@ -202,6 +220,10 @@ function OnePlate({ showEnergy, setShowEnergy }) {
           <How />
         </Fold>
       </div>
-    </>
+      {phone && <SiteFooter />}
+      </div>
+    </div>
+    <Dock spot={spot} go={go} items={plate.items} totals={t} showEnergy={showEnergy} meal={meal} full={fullCount(plate.items)} />
+    </div>
   );
 }

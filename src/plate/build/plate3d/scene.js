@@ -213,7 +213,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
       wd.lift = (FLOAT - (FLOAT - BOTTOM) * wd.sink) * (1 - wd.away * .9) + wd.hop;
       wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, wd.lift + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
       if (beamAt(wd, t, wd.m.position.x, wd.m.position.y + THICK, wd.m.position.z)) idle = true;
-      if (wd.shaft.visible) { const r = .56 * SLAB_R; wd.shaft.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK, wd.m.position.z - Math.cos(wd.mid) * r); wd.shaft.scale.y = wd.beam.scale.y; wd.shaftM.opacity = .8 * wd.beamM.opacity; }
+      if (wd.shaft.visible) { const r = .56 * SLAB_R; wd.shaft.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK, wd.m.position.z - Math.cos(wd.mid) * r); wd.shaft.scale.y = wd.beam.scale.y; wd.shaftM.opacity = .55 * wd.beamM.opacity; }
     }
     for (const s of stones.values()) { s.rider = null; s.n = 0; }
     for (const [id, f] of foods) {   // the food nearest a stone's middle rides it

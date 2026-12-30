@@ -89,8 +89,9 @@ function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
   const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
   const saveRef = useRef(null);
   const [editMsg, setEditMsg] = useState("");
-  const history = usePlateHistory(plate, setPlate);
-  const { root, spot, go, phone } = useSpotlight();
+  const steps = usePlateHistory(plate, setPlate, emptyPlate);
+  const { root, spot, go, show, phone } = useSpotlight();
+  useEffect(() => { if (editing) show("plate"); }, [editing, show]);
   const [meal, setMeal] = useState(null);
   // world foods and recipe dishes load after the plate does: check again when they arrive
   const [foodsAt, setFoodsAt] = useState(registryVersion);
@@ -120,7 +121,7 @@ function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
         }
         setBanner(p.name ? `Opened “${p.name}”, shared with you. Save it to keep a copy.` : "Opened a shared plate. Save it to keep a copy.");
       }
-      history.replaceState(history.state, "", location.pathname + location.search);
+      window.history.replaceState(window.history.state, "", location.pathname + location.search);
     };
     open();
     window.addEventListener("hashchange", open);   // a shared link opened while already on this page
@@ -153,7 +154,7 @@ function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
     setShareMsg("Card saved as an image.");
   };
   const clear = () => { setPlate(emptyPlate()); setBanner(""); };
-  const openSaved = (p) => { setPlate(p); setBanner(`Opened “${p.name}”.`); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const openSaved = (p) => { setPlate(p); setBanner(`Opened “${p.name}”.`); show("plate"); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const deleteSaved = (id) => setStore((s) => { const n = { ...s, saved: s.saved.filter((x) => x.id !== id) }; saveStore(n); return n; });
 
   const shop = useMemo(() => shoppingList(plate.items, plate.serves), [plate.items, plate.serves]);
@@ -171,7 +172,7 @@ function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
           <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}
         studio={<RollingPlate plate={plate} setPlate={setPlate} onMeal={setMeal} />} under={<PortionBar />}
-        tools={<><button type="button" className="bp-mini-open" onClick={() => go("plate")} aria-label="Show your plate" /><PlateTools history={history} count={plate.items.length} /></>}
+        tools={<><button type="button" className="bp-mini-open" onClick={() => go("plate")} aria-label="Show your plate" /><PlateTools history={steps} count={plate.items.length} /></>}
         /* the allergen warnings sit right above where food is added */
         warn={<>
         {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}

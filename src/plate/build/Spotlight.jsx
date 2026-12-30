@@ -72,7 +72,9 @@ export function useSpotlight() {
     return () => { html.classList.remove("bp-spot-on"); ro.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("relish-showme", month); };
   }, [phone, go]);
 
-  return { root, spot, go, phone };
+  const show = useCallback((key) => { if (at.current !== key) go(key); else { const body = root.current?.querySelector(".bp-spot-body"); if (body) body.scrollTop = 0; } }, [go]);
+
+  return { root, spot, go, show, phone };
 }
 
 // Each tile is its window in miniature, or the one thing you would open it to see.

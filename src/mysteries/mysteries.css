@@ -18,14 +18,14 @@
 .my-guess label { display: block; font: 600 13px var(--rl-sans); margin-bottom: .5rem; }
 .my-guess input { display: block; width: 100%; box-sizing: border-box; margin-top: .25rem; padding: .6rem; min-height: 44px; font: 400 16px var(--rl-sans); border: var(--rl-bw) solid var(--rl-line); border-radius: 8px; background: var(--rl-page-bg); color: var(--rl-ink); }
 .my-cite a, .my-srclist a { color: inherit; }
-.my-cite a { font-size: .75em; margin-left: .15em; }
+.my-cite a { font-size: max(12px, .75em); margin-left: .15em; }
 .my-tl { padding-left: 1.1rem; } .my-tl li { margin-bottom: .75rem; } .my-tl p { margin: .2rem 0; }
 .my-cols { display: grid; grid-template-columns: 1fr; gap: .5rem; } @media (min-width: 700px) { .my-cols { grid-template-columns: 1fr 1fr; } }
 .my-cols h5 { margin: .25rem 0; font: 600 12px var(--rl-sans); text-transform: uppercase; letter-spacing: .05em; }
 .my-chart { margin: 1rem 0; padding: .75rem; border: 1px solid var(--rl-line); border-radius: var(--rl-radius); }
 .my-bar { display: grid; grid-template-columns: 1fr; gap: .15rem; margin-bottom: .6rem; font-size: .85rem; }
 .my-bar-t { display: block; height: 14px; background: var(--rl-line); border-radius: 7px; overflow: hidden; } .my-bar-t i { display: block; height: 100%; background: var(--rl-accent); }
-.my-bar small { color: var(--rl-muted); } .my-chart figcaption { font: var(--rl-caption); color: var(--rl-muted); }
+.my-bar small { color: var(--rl-muted); font-size: 12px; } .my-chart figcaption { font: var(--rl-caption); color: var(--rl-muted); }
 .my-care { border-left: 4px solid var(--rl-accent); padding: .5rem .75rem; color: var(--rl-muted); font: var(--rl-caption); margin-top: 1rem; }
 .my-more { padding-left: 1rem; } .my-more li { margin-bottom: .4rem; }
 .my-tag { display: inline-block; font: 600 10px var(--rl-sans); text-transform: uppercase; padding: 1px 6px; border-radius: 99px; border: 1px solid var(--rl-line); }
@@ -81,3 +81,69 @@ html[data-calm="3"] .my-glyph { display: none; }
 .my-steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:8px 10px;border:1px solid var(--rl-line,#d8d2c4);border-radius:10px;position:relative}
 .my-steps li::before{content:counter(st);grid-row:1/3;font-weight:700;color:var(--rl-accent,#2f6b4f)}
 .my-steps li:not(:last-child)::after{content:"↓";position:absolute;left:12px;bottom:-12px;font-size:.9rem;color:var(--rl-accent,#2f6b4f)}
+
+/* ---- windows: evidence, guess, reveal ---- */
+.my-page > .rl-fold, .my-part { margin-top: 1rem; }
+.my-page [tabindex="-1"]:focus { outline: none; }
+.my-part { padding: 0; scroll-margin-top: 4.25rem; }
+.my-part > h3, .my-relate > h3 { font: 400 1.5rem/1.2 var(--rl-serif); margin: 1.5rem 0 .5rem; }
+.my-door { width: 100%; align-items: center; border-left-width: 6px; border-left-color: #2f7a4f; }
+.my-door .my-glyph { margin-top: 0; }
+.my-door .my-obj-body { flex: 1; }
+.my-door-go { font-size: 26px; line-height: 1; }
+.my-stages { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; margin-top: 1rem; background: var(--rl-paper); }
+.my-stages button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 6px; border: var(--rl-bw) solid var(--rl-line); border-radius: 99px; background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1.1 var(--rl-sans); cursor: pointer; }
+.my-stages b { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--rl-accent); color: var(--rl-accent-ink); font-size: 12px; }
+.my-guess textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .25rem; padding: .6rem; font: 400 16px/1.4 var(--rl-sans); border: var(--rl-bw) solid var(--rl-line); border-radius: 8px; background: var(--rl-paper); color: var(--rl-ink); resize: vertical; }
+.my-signrow { display: flex; align-items: flex-end; gap: .75rem; margin: .75rem 0 .5rem; }
+.my-signrow label { margin: 0; }
+.my-guess input.my-sig { width: 6.5rem; }
+.my-sig { font: 700 24px/1.1 "Caveat", "Segoe Script", cursive !important; color: var(--rl-ink); }
+.my-guess .my-note { margin: 0; }
+.my-signed { margin: 0; padding: 1rem; border: var(--rl-bw) solid var(--rl-line); border-left: 6px solid var(--rl-accent); border-radius: var(--rl-radius); background: var(--rl-card); }
+.my-signed blockquote { margin: 0 0 .75rem; font: 400 1.25rem/1.4 var(--rl-serif); overflow-wrap: anywhere; }
+.my-signed figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; color: var(--rl-muted); font: 400 14px/1.4 var(--rl-sans); }
+.my-signed .my-link { margin-left: auto; }
+.my-locked { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.my-locked li { display: flex; align-items: center; gap: .6rem; padding: .75rem; border: 1px dashed var(--rl-muted); border-radius: var(--rl-radius); font: 600 14px/1.25 var(--rl-sans); color: var(--rl-muted); }
+.my-locked span { font: 400 1.5rem/1 var(--rl-serif); }
+.my-slot { border-style: dashed; }
+.my-cards { display: grid; gap: .5rem; }
+.my-card { border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); padding: .75rem; } .my-card p { margin: .25rem 0 0; }
+.my-relate { margin: 1rem 0; padding: .25rem 1rem 1rem; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); }
+.my-relate > h3 { margin-top: .75rem; }
+.my-relate-two { display: grid; gap: .75rem; margin-bottom: .75rem; }
+.my-relate-two > div { border-left: 4px solid #2f7a4f; padding-left: .75rem; } .my-relate-two > div + div { border-left-color: #b86e00; }
+.my-relate-two p { margin: .4rem 0; }
+@media (min-width: 700px) { .my-relate-two { grid-template-columns: 1fr 1fr; } .my-locked { grid-template-columns: repeat(4, 1fr); } }
+
+/* what is left of a view when it is minimised */
+.my-minis { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.my-mini { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.my-mini > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.my-mini b { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; font-size: 12px; background: #ffd28a; color: #3a2400; }
+.my-mini-t b { background: #cdebd6; color: #0d3a20; }
+.my-mini-no { flex: none; font-weight: 700; white-space: nowrap; }
+@media (min-width: 700px) { .my-minis { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+/* ---- prelude ---- */
+.my-pre { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; margin: 1rem 0 1.5rem; padding: 0; }
+.my-pre svg { grid-column: 1 / -1; display: block; width: 100%; height: 120px; border: 1px solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); }
+.my-pre p { margin: 0; font: 400 1.15rem/1.35 var(--rl-serif); }
+.my-pre-land { fill: var(--rl-accent-soft); }
+.my-pre-known, .my-pre-un { fill: none; stroke: var(--rl-accent); stroke-width: 3; stroke-linecap: round; }
+.my-pre-un { stroke: #b86e00; stroke-dasharray: 1 9; }
+.my-pre-dot { fill: var(--rl-accent); }
+.my-pre-q { font: 400 34px var(--rl-serif); fill: #b86e00; }
+.my-pre.is-playing .my-pre-known { stroke-dasharray: 1; animation: my-draw 1.6s ease-in-out both; }
+.my-pre.is-playing .my-pre-dot { animation: my-in .3s both; } .my-pre.is-playing .my-pre-dot:nth-of-type(2) { animation-delay: .8s; } .my-pre.is-playing .my-pre-dot:nth-of-type(3) { animation-delay: 1.5s; }
+.my-pre.is-playing .my-pre-un { animation: my-in 1s 1.8s both; }
+.my-pre.is-playing .my-pre-q { animation: my-in .5s 2.6s both; }
+.my-pre.is-playing p { animation: my-in .8s 2.8s both; }
+@keyframes my-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes my-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .my-pre * { animation: none !important; } }
+.my-page h5 { margin: .9rem 0 .2rem; font: 700 13px/1.3 var(--rl-sans); }
+.my-page .rl-fold-body p { margin: 0 0 .6rem; }
+.my-fact p { margin: 0 0 .6rem; }
+.my-relate-two h4 { margin: .5rem 0 .2rem; font: 700 15px/1.3 var(--rl-sans); }

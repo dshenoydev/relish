@@ -1,0 +1,21 @@
+/* Zooming windows (Windows.jsx, docs/windows.md) */
+/* on html alone: body as a second scroller would unstick the top bar */
+html.rl-win-on { overflow: hidden; }
+/* the first-visit "how should it look" card would cover the lower half of a window: it waits for the page */
+html.rl-win-on .rl-ask { display: none; }
+html.rl-win-on [data-win-home] { visibility: hidden; }
+/* padding 0: styles.css pads every section */
+.rl-win { padding: 0; position: fixed; z-index: 40; inset: var(--win-top, 60px) 0 0 0; display: flex; flex-direction: column; background: var(--rl-paper); color: var(--rl-ink); }
+.rl-win-strips { flex: none; display: flex; gap: 6px; padding: 6px max(12px, calc((100vw - 56rem) / 2 + 20px)); background: var(--rl-card); border-bottom: 1px solid var(--rl-line); }
+.rl-win-strip { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; min-height: 48px; padding: 4px 10px; text-align: left; cursor: pointer;
+  border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-paper); color: var(--rl-ink); font: 600 13px/1.25 var(--rl-sans); }
+/* the page's own strip gives way once another window is minimised beside it */
+.rl-win-strip:not(:last-child) { flex: 0 1 auto; max-width: 40%; }
+.rl-win-strip:focus-visible, .rl-win [data-win-title]:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.rl-win [data-win-title]:focus:not(:focus-visible) { outline: none; }
+.rl-win-back { font-size: 24px; line-height: 1; }
+.rl-win-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.rl-win-body[hidden] { display: none; }
+/* the space at the end keeps the site's floating buttons off the last line */
+.rl-win-col { max-width: 56rem; margin: 0 auto; padding: 4px 20px calc(96px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+html[data-contrast="high"] .rl-win-strip { border-width: 2px; border-color: currentColor; }

@@ -1,6 +1,6 @@
 // /mysteries: "Nobody knows yet". Unexplained observations in nutrition, each paired with a solved twin. Data: pair1.json (built from
 // the research records in C:\Temp\relish-atlas\unexplained). Guesses stay on this device (localStorage), never sent anywhere.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useOpens from "../opens/useOpens";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
@@ -9,10 +9,12 @@ import D from "./pairs.json";
 import TM from "./topics.json";
 import Deep from "./Deep.jsx";
 import DEEP from "./deep.json";
+import Windows, { useWindows, isStill } from "../ui/Windows.jsx";
+import { Guess, Slot, signed } from "./Guess.jsx";
+import Prelude from "./Prelude.jsx";
+import Prose, { peek } from "./Prose.jsx";
 import "./mysteries.css";
 
-const KEY = "relish.mysteries.guesses";
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
 const cap = (s) => (s || "").replace(/^\w/, (c) => c.toUpperCase());
 
 function Cite({ ids, src }) {
@@ -42,29 +44,12 @@ function Terms({ list }) {
   return (
     <div>
       {list.map((p, i) => (
-        <Fold key={i} title={cap(p.term)} preview={p.plain.split(". ")[0] + "."} level={5}>
-          <p>{p.plain}</p>
-          <p><b>Down to the molecules:</b> {p.deeper}</p>
+        <Fold key={i} title={cap(p.term)} preview={peek(p.term, p.plain)} level={5}>
+          <Prose text={p.plain} />
+          <h5>Down to the molecules</h5><Prose text={p.deeper} />
           {p.nestedTerms?.length > 0 && <p className="my-nest">Related: {p.nestedTerms.join(" · ")}</p>}
         </Fold>
       ))}
-    </div>
-  );
-}
-
-function Guess({ id, chips, onDone }) {
-  const [g, setG] = useState(() => load()[id] || "");
-  const [saved, setSaved] = useState(Boolean(load()[id]));
-  const save = (v) => { const a = load(); a[id] = v; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* private mode */ } setG(v); setSaved(true); onDone(); };
-  return (
-    <div className="my-guess">
-      <h3>What's your guess?</h3>
-      <div className="my-chips">{chips.map((c) => <button key={c} className="my-chip" onClick={() => save(c)} aria-pressed={g === c}>{c}</button>)}</div>
-      <form onSubmit={(e) => { e.preventDefault(); if (g.trim()) save(g.trim()); }}>
-        <label>Or type your own<input value={g} onChange={(e) => { setG(e.target.value); setSaved(false); }} maxLength={200} /></label>
-        <button className="my-go" type="submit">Lock in my guess</button>
-      </form>
-      {saved && <p className="my-note">Saved on this device only: "{g}".</p>}
     </div>
   );
 }
@@ -75,93 +60,141 @@ function Sources({ src, todo }) {
     <>
       <p className="my-note">{src.length} sources: {n("FULL")} read in full, {n("ABSTRACT")} abstract only, {n("SUMMARY")} read as a machine summary, {n("NOT READ")} not read.</p>
       <ul className="my-srclist">{src.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> {s.journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
-      {todo?.length > 0 && <Fold title="Not yet checked" level={5}><ul>{todo.map((t, i) => <li key={i}>{t}</li>)}</ul></Fold>}
+      {todo?.length > 0 && <Fold title="Not yet checked" level={5}><ul>{todo.map((t, i) => <li key={i}><Prose text={t} /></li>)}</ul></Fold>}
     </>
   );
 }
 
+// The other half of the pair, as a door: it opens as a window on top of this one.
+function TwinDoor({ twin, id, onTwin }) {
+  return (
+    <button type="button" className="my-obj my-obj-t my-door" onClick={(e) => onTwin(e.currentTarget)}>
+      <Glyph id={id} /><span className="my-obj-body"><Pill kind="t" /><strong className="my-hook">{hookOf(twin, twin.question)}</strong></span><span className="my-door-go" aria-hidden="true">›</span>
+    </button>
+  );
+}
+
+const cards = (list, s) => list?.map((x) => ({ ...x, cite: <Cite ids={x.src} src={s} /> }));
+
+// Evidence, then your signed guess, then the reveal. `evidenceCards`, `keyPlayers` and `testItYourself`
+// ([{ title, text, src }]) are not in pairs.json yet: their slots say so until they are.
 function Mystery({ m, twin, onTwin }) {
-  const [open, setOpen] = useState(Boolean(load()[m.id]));
-  const s = m.sources;
+  const [mine, setMine] = useState(() => signed(m.id));
+  const parts = useRef({}), s = m.sources;
+  const jump = (k) => { const el = parts.current[k]; el?.scrollIntoView({ behavior: isStill() ? "auto" : "smooth", block: "start" }); el?.querySelector("h3")?.focus({ preventScroll: true }); };
+  const fresh = useRef(false);
+  useEffect(() => { if (mine && fresh.current) { fresh.current = false; jump("reveal"); } }, [mine]);
+  const part = (k) => ({ ref: (el) => { parts.current[k] = el; }, className: "my-part" });
   return (
     <article className="my-page">
       <p className="my-kicker">A mystery · how sure are we it is real? <b>{m.howSure.level}</b></p>
-      <h2>{m.question}</h2>
-      <p className="my-fact">{m.strangeFact}</p>
-      <Guess id={m.id} chips={m.guessChips} onDone={() => setOpen(true)} />
-      {!open && <p className="my-note">Make a guess to open the story.</p>}
-      {open && (
-        <div className="my-steps">
-          <Fold title="1. What was seen, and by whom" preview={m.observation.howMany.split(". ")[0] + "."} level={4} defaultOpen>
-            {m.fullQuestion && <p className="my-note"><b>The full question:</b> {m.fullQuestion}</p>}
-            <p>{m.observation.whoFirst}</p><p>{m.observation.howMany}</p><p>{m.observation.replicated}</p>
-            <Chart data={m.observation.chartData} caption={m.observation.chartCaption} source={m.observation.chartSource} />
-          </Fold>
-          <Fold title="2. Everything you need to know first" preview={`${m.prerequisites.length} ideas`} level={4}><Terms list={m.prerequisites} /></Fold>
-          <Fold title="3. How we got here" level={4}>
-            <ol className="my-tl">{m.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><p><i>Belief:</i> {h.belief}</p><p><i>What changed it:</i> {h.breakingEvidence} <Cite ids={h.src} src={s} /></p></li>)}</ol>
-          </Fold>
-          <Fold title="4. Why it is still unexplained" preview={[].concat(m.whyStillOpen.missing).join(", ") + " are missing"} level={4}><p>{m.whyStillOpen.text}</p></Fold>
-          <Fold title="5. The rival explanations" preview={`${m.rivals.length} ideas`} level={4}>
-            {m.rivals.map((r, i) => (
-              <Fold key={i} title={r.name} preview={r.idea} level={5}>
-                <p>{r.mechanismDown}</p>
-                <div className="my-cols">
-                  <div><h5>Evidence for</h5><ul>{r.evidenceFor.map((e, k) => <li key={k}>{e.text} <Cite ids={e.src} src={s} /></li>)}</ul></div>
-                  <div><h5>Evidence against</h5><ul>{r.evidenceAgainst.map((e, k) => <li key={k}>{e.text} <Cite ids={e.src} src={s} /></li>)}</ul></div>
-                </div>
-                <p><b>If only this were true, we would see:</b> {r.predicts}</p>
-              </Fold>
-            ))}
-          </Fold>
-          <Fold title="6. The twin that got solved" level={4}>
-            <p><b>{twin.question}</b> <button className="my-link" onClick={onTwin}>Read the twin story →</button></p>
-          </Fold>
-          <Fold title="7. What would settle it" preview={m.experiment.roughCost} level={4}>
-            <p>{m.experiment.design}</p>
-            <ul>{m.experiment.predictionsByRival.map((p, i) => <li key={i}><b>{p.rival}:</b> {p.predicts}</li>)}</ul>
-            <p><b>Rough cost (our estimate):</b> {m.experiment.roughCost}</p><p><b>Why it has not been done:</b> {m.experiment.whyNotDone}</p>
-          </Fold>
-          <Fold title="8. How sure are we that it is real?" preview={`${m.howSure.level}: ${m.howSure.reason.split(". ")[0]}.`} level={4}>
-            <p>{m.howSure.reason}</p><p><b>Could it be an artifact?</b> {m.howSure.couldItBeArtifact}</p>
-          </Fold>
-          <Fold title="If someone solved this, what would change?" level={4}><p>{m.ifSolved}</p></Fold>
-          <Fold title="What we searched, and when" preview={`as of ${m.searchedFor.date}`} level={4}><p>{m.searchedFor.result}</p><p className="my-note">Searches: {m.searchedFor.queries.join(" · ")}</p></Fold>
-          <Fold title="Sources and how we read them" preview={`${s.length} sources`} level={4}><Sources src={s} todo={m.todo} /></Fold>
-          <p className="my-care">{m.careLine}</p>
-        </div>
-      )}
+      <h2 tabIndex={-1} data-win-title>{m.question}</h2>
+      <div className="my-fact"><Prose text={m.strangeFact} /></div>
+      <TwinDoor twin={twin} id={m.id} onTwin={onTwin} />
+      <nav className="my-stages" aria-label="Parts of this mystery">
+        {[["evidence", "Evidence"], ["guess", "Guess"], ["reveal", "Reveal"]].map(([k, t], i) => (
+          <button key={k} type="button" onClick={() => jump(k)}><b aria-hidden="true">{k === "guess" && mine ? "\u2713" : i + 1}</b>{t}</button>
+        ))}
+      </nav>
+
+      <section {...part("evidence")}>
+        <h3 tabIndex={-1}>The evidence</h3>
+        <Fold title="What was seen, and by whom" preview={peek("What was seen, and by whom", m.observation.howMany)} level={4} defaultOpen>
+          {m.fullQuestion && <p className="my-note"><b>The full question:</b> {m.fullQuestion}</p>}
+          <Chart data={m.observation.chartData} caption={m.observation.chartCaption} source={m.observation.chartSource} />
+          <h5>Who saw it first</h5><Prose text={m.observation.whoFirst} /><h5>In how many people</h5><Prose text={m.observation.howMany} /><h5>Has it been repeated?</h5><Prose text={m.observation.replicated} />
+        </Fold>
+        <Slot title="Evidence people use to form a hypothesis" items={cards(m.evidenceCards, s)} />
+        <Fold title="Everything you need to know first" preview={`${m.prerequisites.length} ideas`} level={4}><Terms list={m.prerequisites} /></Fold>
+        <Fold title="How we got here" level={4}>
+          <ol className="my-tl">{m.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><h5>Belief</h5><Prose text={h.belief} /><h5>What changed it</h5><Prose text={h.breakingEvidence}><Cite ids={h.src} src={s} /></Prose></li>)}</ol>
+        </Fold>
+        <Fold title="How sure are we that it is real?" preview={peek("How sure are we that it is real?", `${m.howSure.level}: ${m.howSure.reason}`)} level={4}>
+          <Prose text={m.howSure.reason} /><h5>Could it be an artifact?</h5><Prose text={m.howSure.couldItBeArtifact} />
+        </Fold>
+      </section>
+
+      <section {...part("guess")}>
+        <h3 tabIndex={-1}>What's your guess?</h3>
+        <Guess id={m.id} chips={m.guessChips} mine={mine} onSign={(v) => { fresh.current = true; setMine(v); }} />
+      </section>
+
+      <section {...part("reveal")}>
+        <h3 tabIndex={-1}>The reveal</h3>
+        {!mine ? (
+          <ul className="my-locked" aria-label="Opens when you sign your guess">
+            {["All sides", "The deciding experiment", "Key players", "How you could test it"].map((x) => <li key={x}><span aria-hidden="true">?</span>{x}</li>)}
+          </ul>
+        ) : (
+          <div className="my-open">
+            <Fold title="What scientists think, from all sides" preview={`${m.rivals.length} rival explanations`} level={4} defaultOpen>
+              {m.rivals.map((r, i) => (
+                <Fold key={i} title={r.name} preview={peek(r.name, r.idea)} level={5}>
+                  <Prose text={r.idea} /><h5>How it would work</h5><Prose text={r.mechanismDown} />
+                  <div className="my-cols">
+                    <div><h5>Evidence for</h5><ul>{r.evidenceFor.map((e, k) => <li key={k}><Prose text={e.text}><Cite ids={e.src} src={s} /></Prose></li>)}</ul></div>
+                    <div><h5>Evidence against</h5><ul>{r.evidenceAgainst.map((e, k) => <li key={k}><Prose text={e.text}><Cite ids={e.src} src={s} /></Prose></li>)}</ul></div>
+                  </div>
+                  <h5>If only this were true, we would see</h5><Prose text={r.predicts} />
+                </Fold>
+              ))}
+            </Fold>
+            <Fold title="Why it is still unexplained" preview={peek("Why it is still unexplained", [].concat(m.whyStillOpen.missing).join(", ") + " are missing")} level={4}><p><b>Missing:</b> {[].concat(m.whyStillOpen.missing).join(", ")}</p><Prose text={m.whyStillOpen.text} /></Fold>
+            <Fold title="The experiment that would settle it" preview={peek("The experiment that would settle it", m.experiment.roughCost)} level={4}>
+              <Prose text={m.experiment.design} /><h5>What each side predicts</h5>
+              <ul>{m.experiment.predictionsByRival.map((p, i) => <li key={i}><b>{p.rival}</b><Prose text={p.predicts} /></li>)}</ul>
+              <h5>Rough cost (our estimate)</h5><Prose text={m.experiment.roughCost} /><h5>Why it has not been done</h5><Prose text={m.experiment.whyNotDone} />
+            </Fold>
+            <Slot title="Key players" items={cards(m.keyPlayers, s)} />
+            <Slot title="How you could test it" items={cards(m.testItYourself, s)} />
+            <Fold title="If someone solved this, what would change?" level={4}><Prose text={m.ifSolved} /></Fold>
+          </div>
+        )}
+      </section>
+
+      <Fold title="What we searched, and when" preview={`as of ${m.searchedFor.date}`} level={4}><Prose text={m.searchedFor.result} /><h5>Searches</h5><ul className="my-note">{m.searchedFor.queries.map((x, i) => <li key={i}>{x}</li>)}</ul></Fold>
+      <Fold title="Sources and how we read them" preview={`${s.length} sources`} level={4}><Sources src={s} todo={m.todo} /></Fold>
+      <p className="my-care">{m.careLine}</p>
     </article>
   );
 }
 
-function Twin({ t, onMystery }) {
+function Twin({ t, m, inside, onMystery }) {
   const extra = t.chartDataTwist || t.chartDataLeptinResistance;
   const s = t.sources;
+  const relate = (
+    <section className="my-relate" aria-label="How these two relate">
+      <h3>How these two relate</h3>
+      <div className="my-relate-two">
+        <div><Pill kind="t" /><h4>The move that solved it</h4><Prose text={t.theCrack.move} /></div>
+        <div><Pill kind="m" /><h4>{hookOf(m, m.question)}</h4><button type="button" className="my-link" onClick={onMystery}>Back to the mystery</button></div>
+      </div>
+      <Fold title="The matching move for the mystery" preview="Our reasoning, not a published plan" level={4}><Prose text={t.wouldBeHere} /></Fold>
+      <Fold title="Where the comparison breaks" preview={`${t.whereComparisonBreaks.length} ways`} level={4}><ul>{t.whereComparisonBreaks.map((x, i) => <li key={i}><Prose text={x} /></li>)}</ul></Fold>
+    </section>
+  );
   return (
     <article className="my-page my-twin">
-      <p className="my-kicker">A solved one · once a mystery · how sure: <b>{t.howSure.level.split(".")[0].slice(0, 80)}</b></p>
-      <h2>{t.question}</h2>
-      <p className="my-fact">{t.strangeFact}</p>
-      <Fold title="1. What was seen" preview={t.observation.split(". ")[0] + "."} level={4} defaultOpen>
+      <p className="my-kicker">A solved one · once a mystery · how sure: <b>{peek("", t.howSure.level.split(". ")[0]).replace(/\.$/, "")}</b></p>
+      <h2 tabIndex={-1} data-win-title>{t.question}</h2>
+      {/* reached from its mystery: how the two relate comes first */}
+      {inside && relate}
+      <div className="my-fact"><Prose text={t.strangeFact} /></div>
+      {!inside && relate}
+      <Fold title="1. What was seen" preview={peek("1. What was seen", t.observation)} level={4} defaultOpen>
         {t.fullQuestion && <p className="my-note"><b>The full question:</b> {t.fullQuestion}</p>}
-        <p>{t.observation}</p>
         <Chart data={t.chartData} caption={t.chartCaption} source={t.chartSource} />
+        <Prose text={t.observation} />
       </Fold>
       <Fold title="2. Everything you need to know first" preview={`${t.prerequisites.length} ideas`} level={4}><Terms list={t.prerequisites} /></Fold>
       <Fold title="3. How we got here" level={4}>
-        <ol className="my-tl">{t.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><p><i>Belief:</i> {h.belief}</p><p><i>What changed it:</i> {h.breakingEvidence} <Cite ids={h.src} src={s} /></p></li>)}</ol>
+        <ol className="my-tl">{t.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><h5>Belief</h5><Prose text={h.belief} /><h5>What changed it</h5><Prose text={h.breakingEvidence}><Cite ids={h.src} src={s} /></Prose></li>)}</ol>
       </Fold>
       <Fold title="Beliefs that were wrong, and why they were reasonable" preview={`${t.wrongBeliefs.length} of them`} level={4}>
-        {t.wrongBeliefs.map((w, i) => <Fold key={i} title={w.belief} level={5}>{w.fullBelief && <p className="my-note"><b>In full:</b> {w.fullBelief}</p>}<p><b>Why reasonable:</b> {w.whyReasonable}</p><p><b>What broke it:</b> {w.whatBrokeIt}</p></Fold>)}
+        {t.wrongBeliefs.map((w, i) => <Fold key={i} title={w.belief} level={5}>{w.fullBelief && <p className="my-note"><b>In full:</b> {w.fullBelief}</p>}<h5>Why reasonable</h5><Prose text={w.whyReasonable} /><h5>What broke it</h5><Prose text={w.whatBrokeIt} /></Fold>)}
       </Fold>
-      <Fold title="The crack: the move that solved it" preview={t.theCrack.move} level={4} defaultOpen>
-        <p><b>The move:</b> {t.theCrack.move}</p><p><b>Who, and how:</b> {t.theCrack.whoAndHow}</p><p><b>How it was proven:</b> {t.theCrack.proof}</p><p><b>What it opened up:</b> {t.theCrack.whatItOpened}</p>
-      </Fold>
-      <Fold title="The matching move for the mystery" preview="Our reasoning, not a published plan" level={4}>
-        <p>{t.wouldBeHere}</p>
-        <h5>Where the comparison breaks</h5><ul>{t.whereComparisonBreaks.map((x, i) => <li key={i}>{x}</li>)}</ul>
-        <button className="my-link" onClick={onMystery}>← Back to the mystery</button>
+      <Fold title="The crack: the move that solved it" preview={peek("The crack: the move that solved it", t.theCrack.move)} level={4}>
+        <Prose text={t.theCrack.move} /><h5>Who, and how</h5><Prose text={t.theCrack.whoAndHow} /><h5>How it was proven</h5><Prose text={t.theCrack.proof} /><h5>What it opened up</h5><Prose text={t.theCrack.whatItOpened} />
       </Fold>
       <Fold title="Sources and how we read them" preview={`${s.length} sources`} level={4}><Sources src={s} todo={t.todo} /></Fold>
       {t.careLine && <p className="my-care">{t.careLine}</p>}
@@ -190,9 +223,9 @@ function Pill({ kind }) {
     ? <span className="my-pill my-pill-m"><b aria-hidden="true">?</b> Mystery</span>
     : <span className="my-pill my-pill-t"><b aria-hidden="true">{"\u2713"}</b> Solved twin</span>;
 }
-function Card({ kind, id, q, hook, on, selected }) {
+function Card({ kind, id, q, hook, on }) {
   return (
-    <button role="tab" aria-selected={selected} className={"my-obj my-obj-" + kind} onClick={on}>
+    <button type="button" className={"my-obj my-obj-" + kind} onClick={(e) => on(e.currentTarget)}>
       <Glyph id={id} />
       <span className="my-obj-body"><Pill kind={kind} /><strong className="my-hook">{hook}</strong><span className="my-q">{q}</span></span>
     </button>
@@ -206,12 +239,31 @@ const BINS = [
   { k: "dissolved", label: "Dissolved", say: "turned out to be a measurement artefact" },
 ];
 const FIELDS = [...new Set(TM.topics.map((t) => t.field))].sort();
+// A topic's body is drawn the first time it is opened: all of them at once are 100,000 words, and the word cards
+// everywhere else on the page would wait behind them.
+function Topic({ t }) {
+  const [seen, setSeen] = useState(false);
+  return (
+    <Fold title={t.title} preview={`${t.bin} · ${t.field}`} level={4} onToggle={(o) => o && setSeen(true)}>
+      {seen && <>
+        {t.fullTitle && <p className="my-note"><b>The full question:</b> {t.fullTitle}</p>}
+        {DEEP[t.id] ? <Deep d={DEEP[t.id]} /> : null}
+        <p>{t.oneLine}</p>
+        <h5>Who says what</h5><ul>{t.camps.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        <p><b>Why it is unsettled:</b> {t.whyUnsettled}</p>
+        <h5>Where this comes from</h5>
+        <ul className="my-srclist">{t.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a> : s.title} {s.org_or_journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
+        <p className="my-note">Short card from one pass over the sources above. {t.families > 1 ? "Seen independently in more than one kind of source. " : ""}{t.care ? "Touches pregnancy, infants or eating disorders: general information only, talk to a clinician." : ""}</p>
+      </>}
+    </Fold>
+  );
+}
 function TopicMap() {
   const [f, setF] = useState("all"), [b, setB] = useState("all");
   const list = TM.topics.filter((t) => (f === "all" || t.field === f) && (b === "all" || t.bin === b));
   const c = TM.coverage, p = c.pairOverlap;
   return (
-    <section className="my-map" aria-label="Topic map">
+    <section className="my-map" aria-label="Topic map" data-win-home>
       <h2>The map: {TM.topics.length} topics so far</h2>
       <div className="my-note">We do not call this complete. None has had the full-page treatment yet unless marked.{" "}
       <Info about="how the map was built">Found by three unlike searches (recent reviews: {c.perFamily["1"]}; official guideline gaps: {c.perFamily["2"]}; live trials, meetings and public debates: {c.perFamily["3"]}). Only {Object.values(c.freq).slice(1).reduce((a, x) => a + x, 0)} turned up in more than one, which means the true list is much longer than this one. Pairing the searches gives rough estimates of {Math.min(p["13"][1], p["12"][1], p["23"][1])} to {Math.max(p["13"][1], p["12"][1], p["23"][1])}, and a harder-to-fool lower bound is about 760.</Info></div>
@@ -226,51 +278,57 @@ function TopicMap() {
         <label>Status <select value={b} onChange={(e) => setB(e.target.value)}><option value="all">all</option>{["no agreed explanation", "partly explained", "debated", "dissolved"].map((x) => <option key={x}>{x}</option>)}</select></label>
         <span className="my-note">{list.length} shown</span>
       </div>
-      {list.map((t) => (
-        <Fold key={t.id} title={t.title} preview={`${t.bin} · ${t.field}`} level={4}>
-          {t.fullTitle && <p className="my-note"><b>The full question:</b> {t.fullTitle}</p>}
-          {DEEP[t.id] ? <Deep d={DEEP[t.id]} /> : null}
-          <p>{t.oneLine}</p>
-          <h5>Who says what</h5><ul>{t.camps.map((x, i) => <li key={i}>{x}</li>)}</ul>
-          <p><b>Why it is unsettled:</b> {t.whyUnsettled}</p>
-          <h5>Where this comes from</h5>
-          <ul className="my-srclist">{t.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a> : s.title} {s.org_or_journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
-          <p className="my-note">Short card from one pass over the sources above. {t.families > 1 ? "Seen independently in more than one kind of source. " : ""}{t.care ? "Touches pregnancy, infants or eating disorders: general information only, talk to a clinician." : ""}</p>
-        </Fold>
-      ))}
+      {list.map((t) => <Topic key={t.id} t={t} />)}
     </section>
   );
 }
 
+// What the wall and a window leave behind when they shrink to a strip.
+const Mini = ({ kind, children }) => <span className={"my-mini my-mini-" + kind}><b aria-hidden="true">{kind === "m" ? "?" : "\u2713"}</b><span>{children}</span></span>;
+const at = (id) => D.pairs.findIndex((p) => p.mystery.id === id);
+const pairOfTwin = (id) => D.pairs.findIndex((p) => p.twin.id === id);
+
 export default function Mysteries() {
   useOpens(".my-main");
-  const [view, setView] = useState({ i: 0, k: "wall" });
+  // ?open=<mystery>, ?open=<twin>, or one on top of the other: ?open=<mystery>~<its twin>
+  const win = useWindows({ valid: (id, i, ids) => (i === 0 ? at(id) >= 0 || pairOfTwin(id) >= 0 : i === 1 && (D.pairs[at(ids[0])]?.twin.id === id || D.pairs[pairOfTwin(ids[0])]?.mystery.id === id)) });
   useEffect(() => { const p = document.title; document.title = "Nobody knows yet · Relish"; return () => { document.title = p; }; }, []);
-  const pr = D.pairs[view.i] || D.pairs[0], m = pr.mystery, t = pr.twin;
+  const first = win.stack[0], n = first ? Math.max(at(first), pairOfTwin(first)) : -1, pr = D.pairs[n];
+  // from inside a window the other half is either the one underneath (go back to it) or a new one on top
+  const other = (id) => (el) => (win.stack[win.stack.length - 2] === id ? win.closeTo(win.stack.length - 1) : win.open(id, el instanceof Element ? el : undefined));
+  const layers = pr ? [
+    { strip: win.stack.length > 1 ? <span className="my-mini-no">Pair {n + 1}</span>
+      : <><span className="my-mini-no">Pair {n + 1}</span><span className="my-minis"><Mini kind="m">{hookOf(pr.mystery, pr.mystery.question)}</Mini><Mini kind="t">{hookOf(pr.twin, pr.twin.question)}</Mini></span></> },
+    ...win.stack.map((id) => (id === pr.mystery.id
+      ? { id, label: "Mystery", strip: <Mini kind="m">{hookOf(pr.mystery, pr.mystery.question)}</Mini>, body: <Mystery key={id} m={pr.mystery} twin={pr.twin} onTwin={other(pr.twin.id)} /> }
+      : { id, label: "Solved twin", strip: <Mini kind="t">{hookOf(pr.twin, pr.twin.question)}</Mini>, body: <Twin key={id} t={pr.twin} m={pr.mystery} inside={win.stack[0] !== id} onMystery={(e) => other(pr.mystery.id)(e.currentTarget)} /> })),
+  ] : [];
   return (
     <div className="my-root rl-page">
       <TopBar here="/mysteries" />
-      <PageHead title="Questions in nutrition nobody has answered" lede="Real puzzles, each with a solved twin: a mystery that was cracked, and the move that cracked it.">
-        <p className="my-meta"><span className="my-mchip">Updated {new Date(D.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="my-mchip">Not advice</span></p>
+      <div data-win-home>
+        <PageHead title="Questions in nutrition nobody has answered" lede="Real puzzles, each with a solved twin: a mystery that was cracked, and the move that cracked it.">
+          <p className="my-meta"><span className="my-mchip">Updated {new Date(D.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="my-mchip">Not advice</span></p>
         </PageHead>
+      </div>
       <main className="my-main">
-        <div className="my-wall" role="tablist" aria-label="Mysteries and their solved twins">
-          {D.pairs.map((q, n) => (
-            <div className="my-pair" key={q.mystery.id} role="group" aria-label={"Pair " + (n + 1)}>
-              <span className="my-pairno">Pair {String(n + 1).padStart(2, "0")}</span>
-              <Card kind="m" id={q.mystery.id} q={q.mystery.question} hook={hookOf(q.mystery, q.mystery.question)} selected={view.i === n && view.k === "mystery"} on={() => setView({ i: n, k: "mystery" })} />
+        <Prelude />
+        <div className="my-wall" data-win-home>
+          {D.pairs.map((q, i) => (
+            <div className="my-pair" key={q.mystery.id} role="group" aria-label={"Pair " + (i + 1)}>
+              <span className="my-pairno">Pair {String(i + 1).padStart(2, "0")}</span>
+              <Card kind="m" id={q.mystery.id} q={q.mystery.question} hook={hookOf(q.mystery, q.mystery.question)} on={(el) => win.open(q.mystery.id, el)} />
               <span className="my-arrow" aria-hidden="true" />
-              <Card kind="t" id={q.mystery.id} q={q.twin.question} hook={hookOf(q.twin, q.twin.question)} selected={view.i === n && view.k === "twin"} on={() => setView({ i: n, k: "twin" })} />
+              <Card kind="t" id={q.mystery.id} q={q.twin.question} hook={hookOf(q.twin, q.twin.question)} on={(el) => win.open(q.twin.id, el)} />
             </div>
           ))}
         </div>
-        {view.k === "mystery" && <Mystery key={m.id} m={m} twin={t} onTwin={() => { setView({ i: view.i, k: "twin" }); window.scrollTo(0, 0); }} />}
-        {view.k === "twin" && <Twin key={t.id} t={t} onMystery={() => { setView({ i: view.i, k: "mystery" }); window.scrollTo(0, 0); }} />}
         <TopicMap />
-        {D.more.length > 0 && <Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
+        {D.more.length > 0 && <div data-win-home><Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
           <p className="my-note"><Info about="the labels">The label shows what the second reader found when trying to explain each one away.</Info></p>
           <ul className="my-more">{D.more.map((x) => <li key={x.id}><span className={"my-tag " + (x.kind === "breakthrough" ? "b" : "m")}>{x.kind === "breakthrough" ? "solved" : x.status.toLowerCase()}</span> {x.question} <small>(how sure: {x.howSure}{x.fullQuestion ? "; full question: " + x.fullQuestion : ""})</small></li>)}</ul>
-        </Fold>}
+        </Fold></div>}
+        <Windows win={win} layers={layers} />
       </main>
     </div>
   );

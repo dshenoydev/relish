@@ -1,0 +1,23 @@
+# Zooming windows (`src/ui/Windows.jsx`)
+
+Tap something and it opens in place, in view. What you were on shrinks to a strip at the top; the strip, Escape and the
+browser's Back all return to the same spot. First used on `/mysteries`; the idea comes from the phone studio in Build my plate.
+
+```jsx
+import Windows, { useWindows } from "../ui/Windows.jsx";
+
+const win = useWindows({ valid: (id, level, ids) => known(id) });   // open windows, kept in ?open=a~b
+<div data-win-home>…the page…</div>                                 // hidden, not unmounted, while a window is open
+<button onClick={(e) => win.open("a", e.currentTarget)}>…</button>  // pass the element: the window grows out of it
+<Windows win={win} layers={[
+  { strip: "All things" },                                          // the page itself, minimised
+  ...win.stack.map((id) => ({ id, label: "Thing", strip: name(id), body: <Thing id={id} /> })),
+]} />
+```
+
+- `win.open(id)` from inside a window stacks another on top. `win.closeTo(n)` keeps the first `n` (0 = the page).
+- Put `data-win-title` and `tabIndex={-1}` on the window's heading: focus lands there when it opens.
+- `strip` is drawn inside a button, so it holds text and icons only.
+- Render `<Windows>` inside the element the word cards watch (`useOpens(".my-main")`), and outside any `data-win-home`.
+- Windows underneath stay mounted, hidden, with their scroll place kept. A closed window is unmounted.
+- No parent of `<Windows>` may have a `transform`, `filter` or `contain`: the window is `position: fixed`.

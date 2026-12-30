@@ -1,7 +1,7 @@
 // Card-standard layers for a topic (data: deep.json, one entry per topic id, built from C:\Temp\relish-atlas\deep).
 // Closed: one plain sentence + a how-it-works strip. Everything else folds, in the CARD-STANDARD order.
 import { Fold } from "../ui/Fold.jsx";
-import Info from "../ui/Info.jsx";
+import Prose from "./Prose.jsx";
 
 const LAYERS = [
   ["where", "Where it happens"],
@@ -11,16 +11,6 @@ const LAYERS = [
   ["found", "How we found out"],
   ["open", "What is not settled"],
 ];
-
-// Long paragraphs are split at sentence ends into pieces of about 35 words or fewer, so nothing is a wall of text.
-function Paras({ text, children }) {
-  const sent0 = String(text || "").match(/[^.!?;]+(?:[.!?;]+["')\]]*|$)\s*/g) || [text];
-  const sent = sent0.flatMap((x) => { if (x.split(/\s+/).length <= 50) return [x]; const parts = x.split(/(?<=,)\s+/); const o = []; let c = ""; for (const q of parts) { if (c && (c + q).split(/\s+/).length > 35) { o.push(c); c = ""; } c += (c ? " " : "") + q; } if (c) o.push(c); return o; });
-  const out = []; let cur = "";
-  for (const x of sent) { if (cur && (cur + x).split(/\s+/).length > 35) { out.push(cur.trim()); cur = ""; } cur += x; }
-  if (cur.trim()) out.push(cur.trim());
-  return out.map((t, i) => <p key={i}>{t}{i === out.length - 1 ? children : null}</p>);
-}
 
 const brief = (t) => { const w = String(t || "").split(/\s+/); return w.length > 16 ? w.slice(0, 15).join(" ") + "…" : t; };
 
@@ -35,14 +25,14 @@ export default function Deep({ d }) {
     <div className="my-deep">
       {d.care && <p className="my-note"><b>Care:</b> {typeof d.care === "string" ? d.care : "General information only; talk to a clinician about your own situation."}</p>}
       <p className="my-deep-why"><b>Why people argue:</b> {d.why}</p>
-      <div className="my-deep-plain"><strong><Paras text={d.plain} /></strong></div>
+      <div className="my-deep-plain"><strong><Prose most={35} text={d.plain} /></strong></div>
       {d.steps?.length > 0 && (
         <ol className="my-steps" aria-label="How it works, step by step">
-          {d.steps.map((s, i) => <li key={i}><b>{s.t}</b><div><Paras text={s.d}> <Src ids={s.src} src={d.sources} /></Paras></div></li>)}
+          {d.steps.map((s, i) => <li key={i}><b>{s.t}</b><div><Prose most={35} text={s.d}> <Src ids={s.src} src={d.sources} /></Prose></div></li>)}
         </ol>
       )}
       {LAYERS.filter(([k]) => d[k]?.d).map(([k, title]) => (
-        <Fold key={k} title={title} level={5}><Paras text={d[k].d}> <Src ids={d[k].src} src={d.sources} /></Paras></Fold>
+        <Fold key={k} title={title} level={5}><Prose most={35} text={d[k].d}> <Src ids={d[k].src} src={d.sources} /></Prose></Fold>
       ))}
       {d.compare?.length > 0 && (
         <Fold title="Compare the look-alikes" level={5}>

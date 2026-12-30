@@ -168,6 +168,7 @@ for (const f of files) {
   if (!tk.title) err(s, "takeaway.title");
   if (!Array.isArray(tk.checklist) || tk.checklist.length < 4) err(s, "takeaway.checklist needs 4+ items");
   if (tk.shop && !Array.isArray(tk.shop)) err(s, "takeaway.shop must be a list");
+  if (a.arc && !(Array.isArray(a.arc.plan) && a.arc.plan.length >= 2 && a.arc.plan.every((x) => typeof x === "string" && x.trim()))) err(s, "arc has plan (2+ plain-text steps); the build reads arc.plan.map");
   for (const c of tk.calendar || []) {
     if (!c.title || !/^\d{2}:\d{2}$/.test(c.time || "") || !REPEATS.includes(c.repeat)) err(s, `calendar item "${c.title}" needs title, time HH:MM, repeat`);
   }

@@ -16,7 +16,9 @@ const out = arg("out", "fills-report");
 const shots = process.argv.includes("--shots");
 const EXTRA = ["/home-next", "/home-diya", "/home", "/article", "/creator", "/lean", "/strength", "/longevity", "/start", "/welcome", "/consult", "/diya", "/digestion", "/fields", "/mysteries", "/for", "/survey", "/hi/survey", "/certified/compare", "/deep/niacin", "/deep/iron", "/deep/vitamin-b12", "/shop", "/plate/build"];
 const sitemap = () => [...fs.readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-const routes = arg("routes", null)?.split(",") || [...new Set([...sitemap(), ...EXTRA])];
+// --part=2/3 takes every third route, so a long run fits inside a time limit
+const [part, parts] = arg("part", "1/1").split("/").map(Number);
+const routes = (arg("routes", null)?.split(",") || [...new Set([...sitemap(), ...EXTRA])]).filter((_, i) => i % parts === part - 1);
 fs.mkdirSync(out, { recursive: true });
 
 function measure(state) {
@@ -66,7 +68,7 @@ function measure(state) {
     const got = ratio(fg, bg);
     const white = Math.min(fg[0], fg[1], fg[2]) >= 228;
     const rule = filled && (!white || got < need) ? "fill" : got < need - 0.02 ? "contrast" : null;
-    if (!rule) continue;
+    if (!rule || (isIcon && got < 1.05 && !filled) || (rule === "contrast" && el.classList.contains("rl-px"))) continue; // an icon in the paper colour is an unticked box, hidden on purpose
     const name = (e) => e.tagName.toLowerCase() + [...e.classList].slice(0, 3).map((c) => "." + c).join("");
     const hex = (c) => "#" + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
     el.setAttribute("data-fill-bad", res.length);

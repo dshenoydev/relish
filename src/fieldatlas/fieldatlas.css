@@ -3,9 +3,11 @@
 .fa-fields { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem 0 .75rem; position: sticky; top: 0; background: var(--rl-page-bg); z-index: 5; }
 .fa-fields button, .fa-tabs button, .fa-ctl button { border: var(--rl-bw) solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); border-radius: 99px; padding: .55rem 1rem; min-height: 44px; font: 600 14px/1.2 var(--rl-sans); cursor: pointer; white-space: nowrap; }
 .fa-fields button { display: flex; flex-direction: column; align-items: flex-start; border-radius: var(--rl-radius); }
-.fa-fields small { font-weight: 400; color: var(--rl-muted); }
+.fa-fields button, .fa-tabs button { border-color: transparent; background: var(--rl-tab-fill, #556c60); color: #fff; }
+.fa-fields small { font-weight: 400; color: inherit; }
 [aria-selected="true"] { background: var(--rl-accent) !important; color: var(--rl-accent-ink) !important; border-color: var(--rl-accent) !important; }
-[aria-selected="true"] small { color: inherit !important; opacity: .85; }
+.fa-fields button[aria-selected="true"], .fa-tabs button[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--rl-warm); }
+[aria-selected="true"] small { color: inherit !important; }
 .fa-lede { font: 400 1.15rem/1.5 var(--rl-serif); max-width: 46rem; }
 .fa-controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; margin: .5rem 0; }
 .fa-tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -34,3 +36,4 @@ html[data-contrast="high"] .fa-card, html[data-contrast="high"] .fa-fields butto
 .fa-reveal { border: var(--rl-bw) solid var(--rl-accent); background: none; color: var(--rl-accent); border-radius: 99px; min-height: 44px; padding: 0 1rem; font-weight: 600; cursor: pointer; }
 html[data-calm="2"] .fa-map, html[data-calm="3"] .fa-map { display: none; }
 .fa-dl div { flex-wrap: wrap; } .fa-dl dt { min-width: 7rem; } .fa-dl dd { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; } .fa-tabs button { white-space: normal; }
+.fa-fields button small { color: #fff; opacity: 1; }

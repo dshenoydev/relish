@@ -12,6 +12,7 @@
   --rl-muted: #56625b;
   --rl-line: #e4e2db;
   --rl-accent: #1f3d2e;
+  --rl-tab-fill: #556c60;
   --rl-accent-ink: #ffffff;
   --rl-accent-soft: #e8efe9;
   --rl-warm: #c25a38;
@@ -53,7 +54,7 @@
   --rl-muted: #7a645a;
   --rl-line: #f0dcc6;
   --rl-accent: #b23f26;
-  --rl-tab-mix: 92%;
+  --rl-tab-fill: #b84e37;
   --rl-accent-ink: #ffffff;
   --rl-accent-soft: #ffe6d6;
   --rl-warm: #f2a93b;
@@ -245,7 +246,7 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-tabs { display: flex; gap: 4px; padding: 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-card);
   width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .rl-tabs::-webkit-scrollbar { display: none; }
-.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--rl-accent) var(--rl-tab-mix, 76%), #fff); color: #fff;
+.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--rl-tab-fill, #556c60); color: #fff;
   font: 700 14.5px/1 var(--rl-sans); white-space: nowrap; cursor: pointer; }
 /* every tab is a filled control with white text; the chosen one is the deepest and carries a warm bar */
 .rl-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); box-shadow: inset 0 -3px 0 var(--rl-warm); }
@@ -357,3 +358,5 @@ button:disabled, button[disabled] { opacity: 1 !important; border-style: dashed 
 
 /* icons on a filled tab are white like its words */
 .rl-tabs button .rl-px * { fill: #fff; }
+/* tiles, game buttons and text links have no border to dash, so the unusable ones are ringed instead */
+button:disabled:where(.pk-btn, .pk-tile, .fs-animal, .gp-seed, .kr-send, .am-link, .ac-linkbtn) { outline: 2px dashed currentColor; outline-offset: -4px; }

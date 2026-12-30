@@ -1,0 +1,12 @@
+{
+  "slug": "office-party-december",
+  "note": "Situation variants for arc.plan lines. Only arc.plan.0 changes with the food setting: at a dining hall the reader can't make eggs on toast or dal-rice at home, so the line is made conditional on the hall serving them. arc.plan.1 (water or soda and lime between drinks) and arc.plan.2 (last coffee before 2 pm) are not about where the food comes from, so they carry no variant. No variants for shared_kitchen, cooking_for_one_or_two, parent_family, home_kitchen or does_not_cook: each would need an added alternative action, which the rules forbid.",
+  "blocks": {
+    "arc.plan.0": {
+      "default": "Eat dal-rice or eggs on toast an hour before you leave.",
+      "variants": {
+        "dining_hall": "Eat dal-rice or eggs on toast an hour before you leave, if your hall serves it."
+      }
+    }
+  }
+}

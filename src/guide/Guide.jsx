@@ -38,7 +38,8 @@ const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at
 // shows the full sentence (its numbers and caveats) in place of the line.
 const READ = "relish.guide.read";
 const READ_MODES = [["hurry", "In a hurry"], ["curious", "Just curious"], ["learn", "Here to learn"], ["research", "Researcher"]];
-const TITLE_STOP = { id: "title", kind: "title", chunk: "h1", key: "h1", say: null, line: "How do you want to read this?" };
+// the title stop speaks a written line, never the headline itself (Amit, 30 Dec: the narrator read "Eating Well Explained…" aloud)
+const TITLE_STOP = { id: "title", kind: "title", chunk: "h1", key: "h1", say: null, line: "How do you want to read this?", spoken: "Pick how you want to read this." };
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } };
 const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
@@ -254,7 +255,7 @@ function GuideInner() {
     if (stop.safe) chunk.setAttribute("data-gd-safe-on", "");
     const hadTab = key.hasAttribute("tabindex"); if (!hadTab) key.setAttribute("tabindex", "-1");
     const undim = dimAround(chunk);
-    setView({ stop, chunk, key, sentence: sentenceFor(stop, key), line: stop.line || PROMPT[stop.kind] || "" });
+    setView({ stop, chunk, key, sentence: stop.spoken || sentenceFor(stop, key), line: stop.line || PROMPT[stop.kind] || "" });
     return () => {
       undim(); chunk.removeAttribute("data-gd-chunk"); chunk.removeAttribute("data-gd-safe-on"); key.removeAttribute("data-gd-key"); if (!hadTab) key.removeAttribute("tabindex");
       document.documentElement.style.removeProperty("--gd-gap");

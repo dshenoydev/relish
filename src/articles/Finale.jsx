@@ -1,4 +1,4 @@
-// The end of an article, as a finale (Amit, 26 Dec 2026): the moment (the guide arrives, the nourishment counter fills, the
+﻿// The end of an article, as a finale (Amit, 26 Dec 2026): the moment (the guide arrives, the nourishment counter fills, the
 // one takeaway), the doorway (one big next step, with swipe-able others, each a different KIND), and a trail of stepping
 // stones. Quiet articles (eating disorders, crisis, grief) get a calm version: no celebration, one gentle step.
 // The doors are data: src/articles/finale/<slug>.json, built and checked by scripts/articles/{build,check}-finale.mjs.
@@ -101,7 +101,7 @@ export default function Finale({ a, quiet, first }) {
 
   const lead = useMemo(() => {
     if (!ordered) return [];
-    const d = quiet ? ordered.filter((x) => x.kind === "read").slice(0, 1) : shown;
+    const d = quiet ? ordered.filter((x) => x.kind === "read").slice(0, 1) : ordered;
     return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "The rest of the kitchen." }, ...d] : d;
   }, [ordered, quiet, first]);
   const point = a.arc?.point || (a.skim || [])[0] || a.dek;

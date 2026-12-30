@@ -6,7 +6,7 @@
 // the same way (sideFill in lib.js says when). `place` is called after each frame so the buttons sit on the foods they belong to.
 import {
   ACESFilmicToneMapping, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap,
-  PerspectiveCamera, Plane, PlaneGeometry, PMREMGenerator, Raycaster, RingGeometry, Scene, ShadowMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  PerspectiveCamera, Plane, PlaneGeometry, PMREMGenerator, Raycaster, RingGeometry, Scene, ShadowMaterial, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { makeKit, buildFood, buildBits, freeFood } from "./foods.js";
@@ -55,7 +55,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
   { const c = fade.getContext("2d"), g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "#000"); g.addColorStop(.55, "#555"); g.addColorStop(1, "#fff"); c.fillStyle = g; c.fillRect(0, 0, 4, 128); }
   const fadeTex = new CanvasTexture(fade);
 
-  // one slab per section. Text is engraved into each slab's top (its own canvas, same disc layout the cylinder cap uses).
+  // one slab per section, its top painted on its own canvas; its name floats above it as raised lettering.
   // A part the reader sets aside drops flat and dims, so the rest can still unlock the whole plate.
   const wedges = new Map();
   for (const [k, z] of Object.entries(zones)) {
@@ -72,7 +72,11 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
     const shaftM = beamM.clone();
     const shaft = new Mesh(new CylinderGeometry(.07, .12, BEAM_H * 1.7, 24, 1, true).translate(0, BEAM_H * .85, 0), shaftM);
     shaft.visible = false; shaft.renderOrder = 4; turntable.add(shaft);
-    wedges.set(k, { shaft, shaftM, m, beam, beamM,cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
+    // the name: a little sign that always faces the reader and is drawn over the food, so it is never buried
+    const tag = document.createElement("canvas"); tag.width = 512; tag.height = 256; const tagMap = new CanvasTexture(tag); tagMap.colorSpace = SRGBColorSpace; tagMap.anisotropy = 4;
+    const sign = new Sprite(new SpriteMaterial({ map: tagMap, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+    sign.scale.set(.64, .32, 1); sign.renderOrder = 6; turntable.add(sign);
+    wedges.set(k, { tag, tagMap, sign, shaft, shaftM, m, beam, beamM,cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
   }
   // the stones beside the plate stand on the table (they do not turn), each at its side's first spot, the front ones
   // drawn in a little so perspective does not cut them off
@@ -108,26 +112,28 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
     }
     c.lineWidth = name === "cozy" ? 5 : 3; c.strokeStyle = skin.line; c.beginPath(); c.arc(R, R, R * .945, 0, 7); if (name === "cozy") c.setLineDash([16, 14]); c.stroke(); c.setLineDash([]); tex.needsUpdate = true;
   }
-  // a slab's top: its colour, then the label engraved near the outer edge, where food seldom covers it
+  // a slab's top is its colour; its name is raised lettering on the sign above it (stacked copies give the depth)
   function paintSlab(k) {
     const wd = wedges.get(k), c = wd.cv.getContext("2d"), S = 512, col = ZONE[name][k];
     c.clearRect(0, 0, S, S); c.fillStyle = name === "cozy" ? "#fff6e8" : "#fbfaf5"; c.fillRect(0, 0, S, S);
-    c.fillStyle = col; c.globalAlpha = name === "cozy" ? .8 : .72; c.fillRect(0, 0, S, S); c.globalAlpha = 1;
-    // the text lies along the slab's middle line and reads left to right on screen (canvas x is world z, canvas y is minus world x)
-    const sx = Math.sin(wd.mid), cz = -Math.cos(wd.mid), flip = sx < -1e-6 || (Math.abs(sx) < 1e-6 && cz > 0), q = flip ? -1 : 1;
-    const r = .64 * SLAB_R, cx = S * (.5 + .5 * (cz * r) / SLAB_R), cy = S * (.5 - .5 * (sx * r) / SLAB_R);
-    const dir = Math.atan2(-sx * q, cz * q);
-    const words = wd.label.split(" "), font = getComputedStyle(canvas).fontFamily || "sans-serif";
-    c.save(); c.translate(cx, cy); c.rotate(dir); c.textAlign = "center"; c.textBaseline = "middle";
-    const room = 168;
-    let size = 40; c.font = `800 ${size}px ${font}`;
-    const lines = words.length > 1 && c.measureText(wd.label).width > room ? words : [wd.label];
-    while (size > 20 && Math.max(...lines.map((w) => c.measureText(w).width)) > room) { size -= 2; c.font = `800 ${size}px ${font}`; }
-    lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * size * 1.08;
-      c.fillStyle = "rgba(255,255,255,.85)"; c.fillText(ln, 1.6, y + 2.2);
-      c.fillStyle = "rgba(0,0,0,.34)"; c.fillText(ln, -.8, y - .9);
-      c.fillStyle = name === "cozy" ? "#6a2412" : "#1d2a22"; c.globalAlpha = .82; c.fillText(ln, 0, y); c.globalAlpha = 1; });
-    c.restore(); wd.map.needsUpdate = true;
+    c.fillStyle = col; c.globalAlpha = name === "cozy" ? .8 : .72; c.fillRect(0, 0, S, S); c.globalAlpha = 1; wd.map.needsUpdate = true;
+    const t = wd.tag.getContext("2d"), W2 = wd.tag.width, H2 = wd.tag.height, font = getComputedStyle(canvas).fontFamily || "sans-serif";
+    t.clearRect(0, 0, W2, H2); t.textAlign = "center"; t.textBaseline = "middle"; t.lineJoin = "round";
+    const words = wd.label.split(" "), room = W2 - 60;
+    let size = 92; t.font = `800 ${size}px ${font}`;
+    const lines = words.length > 1 && t.measureText(wd.label).width > room * .7 ? words : [wd.label];
+    while (size > 40 && Math.max(...lines.map((w) => t.measureText(w).width)) > room) { size -= 4; t.font = `800 ${size}px ${font}`; }
+    const ink = name === "cozy" ? "#6a2412" : "#1d2a22";
+    lines.forEach((ln, i) => {
+      const y = H2 / 2 + (i - (lines.length - 1) / 2) * size * 1.02 - 5;
+      t.shadowColor = "rgba(0,0,0,.3)"; t.shadowBlur = 14; t.shadowOffsetY = 10;
+      t.fillStyle = ink; t.fillText(ln, W2 / 2, y + 10);
+      t.shadowColor = "transparent"; t.shadowBlur = 0; t.shadowOffsetY = 0;
+      for (let d = 9; d > 0; d--) t.fillText(ln, W2 / 2, y + d);   // the letters' sides
+      t.lineWidth = 9; t.strokeStyle = ink; t.strokeText(ln, W2 / 2, y);
+      t.fillStyle = "#fffdf6"; t.fillText(ln, W2 / 2, y);
+    });
+    wd.tagMap.needsUpdate = true;
     wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col); wd.beamM.color.set(col).offsetHSL(0, .1, .12); wd.shaftM.color.set(col).offsetHSL(0, .3, .03);
   }
   function aim() {   // the closest camera that keeps the whole table square in view
@@ -213,6 +219,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
       wd.lift = (FLOAT - (FLOAT - BOTTOM) * wd.sink) * (1 - wd.away * .9) + wd.hop;
       wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, wd.lift + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
       if (beamAt(wd, t, wd.m.position.x, wd.m.position.y + THICK, wd.m.position.z)) idle = true;
+      { const r = .66 * SLAB_R; wd.sign.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK + .2, wd.m.position.z - Math.cos(wd.mid) * r); wd.sign.material.opacity = 1 - .5 * wd.away; }
       if (wd.shaft.visible) { const r = .56 * SLAB_R; wd.shaft.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK, wd.m.position.z - Math.cos(wd.mid) * r); wd.shaft.scale.y = wd.beam.scale.y; wd.shaftM.opacity = .55 * wd.beamM.opacity; }
     }
     for (const s of stones.values()) { s.rider = null; s.n = 0; }
@@ -346,7 +353,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; if (s) sim.settle(); kick(); },
     stats: () => ({ frames: frames, simFrames: physMs.n, awake: [...sim.items.values()].reduce((a, i) => a + i.bits.filter((b) => b.body.sleepState !== 2).length, 0), foods: foods.size, bodies: sim.count(), physicsMs: physMs.n ? +(physMs.sum / physMs.n).toFixed(2) : 0, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls, slabs: Object.fromEntries([...wedges].map(([k, w]) => [k, +w.sink.toFixed(2)])), stones: Object.fromEntries([...stones].map(([k, s]) => [k, { sink: +s.sink.toFixed(2), light: +s.light.toFixed(2) }])) }),
-    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const [id, f] of foods) drop(f, id); foods.clear(); kit.dispose(); [floor, top, under, mark, ...[...wedges.values(), ...stones.values()].flatMap((w) => [w.m, w.beam])].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) w.map.dispose(); tex.dispose(); fadeTex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const [id, f] of foods) drop(f, id); foods.clear(); kit.dispose(); [floor, top, under, mark, ...[...wedges.values(), ...stones.values()].flatMap((w) => [w.m, w.beam])].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) { w.map.dispose(); w.tagMap.dispose(); w.sign.material.dispose(); } tex.dispose(); fadeTex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   canvas.plateApi = api;            // browser tests read api.stats()
   fit(); api.skin(world); return api;

@@ -54,29 +54,42 @@ function pupilSpecs(acts) {
 const SHEET = [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2]].map(([x, y]) => [`look ${x},${y}`, { face: { lookX: x, lookY: y } }])
   .concat([["look 2,1 yaw .56", { face: { lookX: 2, lookY: 1 }, turn: [0, 0.56, 0] }], ["touch", { act: "touch", t: 0.7, opts: { x: -1 } }], ["cheer", { act: "cheer", t: 0.5 }], ["clap", { act: "clap", t: 0.7 }]]);
 
-// Blink timing, on the animator itself (no browser): ten minutes at 30 frames a second with every act played over and over.
-function blinkRun() {
+// Blink timing, on the animator itself (no browser), at 30 frames a second, ten minutes each. Two runs: `rest` (nothing but
+// breathing, so the gaps are the rest gaps the design sets) and `acts` (every act played over and over, so the gaze and
+// landing blinks mix in and the gaps are not the rest gaps).
+function blinkRun(withActs) {
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const a = animator(rand), dt = 1 / 30, acts = ["land", "hop", "cheer", "talk", "wave", "think", "point", "touch", "giggle", "clap", "fly"];
-  const starts = [], full = [], closing = [], opening = [];
-  let on = false, t = 0, began = 0, shutAt = -1, prev = 0, badSquash = 0, startSquash = 0, lastAct = 0, i = 0;
+  const starts = [], ends = [], full = [], closing = [], opening = [];
+  let on = false, t = 0, began = 0, shutAt = -1, openAt = -1, prev = 0, badSquash = 0, startSquash = 0, lastAct = 0, i = 0;
   for (; t < 600; t += dt) {
-    if (t - lastAct > 4.3) { lastAct = t; a.stop(); a.play(acts[i++ % acts.length]); }
+    if (withActs && t - lastAct > 4.3) { lastAct = t; a.stop(); a.play(acts[i++ % acts.length]); }
     const p = a.step(dt);
     if (a.blinking && !on) { began = t; shutAt = -1; starts.push(t); if (squashed(p)) startSquash++; }
-    if (a.blinking && shutAt < 0 && p.face.lid >= 0.99) shutAt = t;
-    if (on && !a.blinking) { full.push(t - began); if (shutAt >= 0) { closing.push(shutAt - began); opening.push(t - shutAt); } }
+    if (a.blinking && shutAt < 0 && p.face.lid >= 0.999) { shutAt = t; openAt = -1; }   // fully shut: the hold starts here
+    if (a.blinking && shutAt >= 0 && openAt < 0 && p.face.lid < 0.999) openAt = t;      // the lid has begun to open
+    if (on && !a.blinking) { ends.push(t); full.push(t - began); if (shutAt >= 0) { closing.push(shutAt - began); if (openAt >= 0) opening.push(t - openAt); } }
     if (a.blinking && squashed(p) && p.face.lid > prev + 0.01) badSquash++;       // lids coming down on a squashed head
     on = a.blinking; prev = p.face.lid;
   }
-  const gaps = starts.slice(1).map((x, j) => x - starts[j]), mean = (l) => +(l.reduce((s, x) => s + x, 0) / l.length).toFixed(3);
-  const r = { blinks: starts.length, meetFully: closing.length, seconds: mean(full), longest: +Math.max(...full).toFixed(3), closeToShut: mean(closing), shutToOpen: mean(opening),
-    gapMin: +Math.min(...gaps).toFixed(2), gapMean: mean(gaps), gapMax: +Math.max(...gaps).toFixed(2), startedSquashed: startSquash, closingSquashed: badSquash, designed: BLINK_LEN };
-  r.bad = startSquash + badSquash + (r.closeToShut >= r.shutToOpen ? 1 : 0) + (r.gapMin < 0.3 ? 1 : 0);
+  // the interval between blinks: from one blink's end to the next one's start (the rest gap, or the double's short wait)
+  const gaps = starts.slice(1).map((x, j) => x - ends[j]).filter((g) => g > 0), singles = gaps.filter((g) => g > 1), doubles = gaps.filter((g) => g <= 1);
+  const mean = (l) => +(l.reduce((s, x) => s + x, 0) / (l.length || 1)).toFixed(3);
+  const r = { blinks: starts.length, seconds: mean(full), closeToShut: mean(closing), shutToOpen: mean(opening),
+    restGapMin: +Math.min(...singles).toFixed(2), restGapMean: mean(singles), restGapMax: +Math.max(...singles).toFixed(2),
+    doubles: doubles.length, doubleWaitMin: +Math.min(...doubles, 9).toFixed(2), doubleWaitMax: +Math.max(...doubles, 0).toFixed(2),
+    startedSquashed: startSquash, closingSquashed: badSquash, designed: BLINK_LEN };
+  r.bad = startSquash + badSquash;
+  // the timing targets are judged on the rest run. Gaps under 2 s and waits under 0.3 s can be gaze or landing blinks
+  // (they are triggered on purpose), which this run does not separate from the timer's, so only the mean and the top are judged.
+  if (!withActs) {
+    r.bad += (r.closeToShut < 0.06 || r.closeToShut > 0.1 ? 1 : 0) + (r.shutToOpen < 0.1 || r.shutToOpen > 0.14 ? 1 : 0)
+      + (r.restGapMean < 3.5 || r.restGapMean > 6 || r.restGapMax > 8.05 ? 1 : 0);
+  }
   return r;
 }
-const blink = blinkRun();
+const blink = { rest: blinkRun(false), acts: blinkRun(true) };
 console.log("BLINK", JSON.stringify(blink));
 
 const c = await open({ w: 500, h: 500 });
@@ -162,4 +175,4 @@ if (save) {
 }
 if (c.errs.length) console.log("browser errors:", c.errs.slice(0, 5));
 await c.close();
-process.exit(total.out + total.slip + total.centre + total.leak + blink.bad + bitten.bad ? 1 : 0);
+process.exit(total.out + total.slip + total.centre + total.leak + blink.rest.bad + blink.acts.bad + bitten.bad ? 1 : 0);

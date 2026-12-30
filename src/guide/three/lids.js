@@ -43,7 +43,13 @@ export function hideShutEyes(material, shut) {
   return material;
 }
 
-/** The eyes' side of it: mark which eye each vertex belongs to (1 left, 2 right; the mesh may carry other glossy things). */
+// The blink, the way flat cartoon faces do it (the 3D guide, from 30 Dec): the whole eye (white, rim, iris, pupil and glints)
+// is squashed flat about its centre line as the lids close, to about 8% of its height. What is left is one dark lash line
+// as wide as the eye. There is no lid shell: nothing is drawn outside the eye's own outline. The lash colour is the outline.
+const LASH = [0.17, 0.11, 0.08];
+
+/** The eyes' side of it: mark which eye each vertex belongs to (1 left, 2 right; the mesh may carry other glossy things).
+ *  shut: (left, right) shut amounts 0..1, a Vector4 whose x and y the rig sets each frame. */
 export function addEyeLids(eyes, bones, shut) {
   const g = eyes.geometry;
   if (!g.attributes.gdEye) {
@@ -58,10 +64,29 @@ export function addEyeLids(eyes, bones, shut) {
     }
     g.setAttribute("gdEye", new Float32BufferAttribute(out, 1));
   }
+  // the eye centres, in the mesh's own space, at rest: the squash is about these
+  eyes.updateMatrixWorld(true);
+  const ctr = ["L", "R"].map((S) => eyes.worldToLocal(bones["pupil_" + S].getWorldPosition(new Vector3())));
   const base = toon("eye"), m = base.clone();
-  m.onBeforeCompile = base.onBeforeCompile;             // (clone() does not carry the toon shading over)
-  m.customProgramCacheKey = base.customProgramCacheKey;
-  eyes.material = hideShutEyes(m, shut);
+  m.onBeforeCompile = (sh, renderer) => {
+    base.onBeforeCompile(sh, renderer);
+    sh.uniforms.gdShut = shut;
+    sh.uniforms.gdCtrL = { value: ctr[0] };
+    sh.uniforms.gdCtrR = { value: ctr[1] };
+    sh.uniforms.gdLash = { value: new Vector3(...LASH) };
+    sh.vertexShader = "attribute float gdEye;\nuniform vec4 gdShut;\nuniform vec3 gdCtrL;\nuniform vec3 gdCtrR;\nvarying float vSq;\n" +
+      sh.vertexShader.replace("#include <skinning_vertex>", `#include <skinning_vertex>
+      float gdK = gdEye > 0.5 ? (gdEye < 1.5 ? gdShut.x : gdShut.y) : 0.0;
+      float gdS = 1.0 - 0.92 * gdK;                       // 1 open, 0.08 shut
+      vec3 gdC = gdEye > 1.5 ? gdCtrR : gdCtrL;
+      float gdDx = clamp((transformed.x - gdC.x) / 0.19, -1.0, 1.0);
+      transformed.y = gdC.y + (transformed.y - gdC.y) * gdS - 0.05 * (1.0 - gdS) * (1.0 - gdDx * gdDx);   // a lash arc, curved down
+      vSq = gdS;`);
+    sh.fragmentShader = "uniform vec3 gdLash;\nvarying float vSq;\n" + sh.fragmentShader.replace("#include <opaque_fragment>",
+      "if (vSq < 0.15) outgoingLight = gdLash;\n#include <opaque_fragment>");
+  };
+  m.customProgramCacheKey = () => "gd-toon-eye-squash";
+  eyes.material = m;
 }
 
 /** Give a character's skin its own lids. Returns the uniform: (left shut, right shut, happy), each 0..1. */

@@ -1,6 +1,6 @@
 // The guide as a real 3D model: loads a body built by scripts/guide/three/build.mjs, gives it its look and lights, and
 // turns a "pose" (see acts.js) into bone turns, morph weights and lids. Nothing here touches the page.
-import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, Skeleton, Vector3 } from "three";
+import { CanvasTexture, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, Skeleton, Vector3, Vector4 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { toon, inkOf, addOutline } from "./toon.js";
@@ -82,8 +82,10 @@ export function makeCharacter(gltf) {
     if (name === "skin") outlined.push(o);
     if (name === "eye" || name === "mouth" || name === "skin") o.material = toon(name);
   });
+  // the blink squashes the eyes (lids.js); the skin's lid shell is no longer drawn, so only the happy squint uses it
   const lids = bones.lidT_L ? addLids(model.getObjectByName("skin"), bones) : null;
-  if (lids) model.traverse((o) => { if (o.isMesh && o.material.name === "eye") addEyeLids(o, bones, lids); });
+  const eyeShut = { value: new Vector4() };
+  if (lids) model.traverse((o) => { if (o.isMesh && o.material.name === "eye") addEyeLids(o, bones, eyeShut); });
   const ink = inkOf(model.getObjectByName("skin"));
   for (const o of outlined) addOutline(o, ink);
   for (const n of ["arm_L", "arm_R"]) if (bones[n]) rigidUnderScale(bones[n]);
@@ -91,7 +93,7 @@ export function makeCharacter(gltf) {
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, 0.015, 0.05); group.add(shadow);
   const meet = bones.hand_L && bones.fore_L ? meetingPoint(model, bones) : null;
-  return { group, model, bones, rest, mouth, shadow, extras, ink, lids, meet };
+  return { group, model, bones, rest, mouth, shadow, extras, ink, lids, eyeShut, meet };
 }
 
 // Where two hands can clap: these arms are far too short to meet by turning (the hands stay 0.3 to 1.6 units apart,
@@ -202,11 +204,12 @@ export function applyPose(ch, pose) {
     if (pu) gazeAt(pu, rest["pupil_" + S].p, f.lookX, f.lookY, shut);
     const top = bones["lidT_" + S], low = bones["lidB_" + S];
     // (a lid is out of sight or at its shut shape, never part way: lids.js draws how far it has come)
-    if (top) top.rotation.x = shut > 0.02 ? LID.shutT : LID.openT;
+    if (top) top.rotation.x = LID.openT;                                   // the upper lid stays out of sight: the eye squashes instead
     if (low) low.rotation.x = happy > 0.02 ? LID.shutB : LID.openB;
     const br = bones["brow_" + S];
     if (br) { br.position.set(rest["brow_" + S].p.x, rest["brow_" + S].p.y + f.brow * 0.055, rest["brow_" + S].p.z); br.rotation.set(0, 0, s * -f.browTilt * 0.32); }
   }
-  ch.lids?.value.set(lid, Math.max(lid, wink), happy, 0);
+  ch.lids?.value.set(0, 0, happy, 0);
+  ch.eyeShut?.value.set(lid, Math.max(lid, wink), 0, 0);
   if (mouth?.morphTargetDictionary) for (const k of ["open", "grin", "oh", "flat"]) mouth.morphTargetInfluences[mouth.morphTargetDictionary[k]] = f[k];
 }

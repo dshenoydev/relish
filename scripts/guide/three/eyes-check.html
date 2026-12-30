@@ -105,7 +105,7 @@ const red = new MeshBasicMaterial({ vertexColors: true, side: 2 }), black = new 
 /** pixels of the eyes (all of them: white, rim, iris) that show through whatever is over them */
 function leak(c) {
   const was = [];
-  c.ch.model.traverse((o) => { if (!o.isMesh) return; if (o.userData.outline) { was.push([o, null, o.visible]); o.visible = false; return; } was.push([o, o.material, o.visible]); if (o !== c.skin) o.material = o === c.eyes ? (c.red ||= hideShutEyes(red.clone(), c.ch.lids)) : black; });
+  c.ch.model.traverse((o) => { if (!o.isMesh) return; if (o.userData.outline) { was.push([o, null, o.visible]); o.visible = false; return; } was.push([o, o.material, o.visible]); if (o !== c.skin) o.material = o === c.eyes ? (c.red ||= hideShutEyes(red.clone(), c.ch.eyeShut)) : black; });
   const geo = c.eyes.geometry; c.eyes.geometry = c.marked;
   c.ch.shadow.visible = false;
   renderer.setSize(320, 320, false); renderer.setClearColor(0, 1);
@@ -132,7 +132,7 @@ async function irisOnly(c) {
   const ix = g.index, only = [];
   for (let f = 0; f < ix.count; f += 3) { const t = [ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)]; if (t.every((i) => side.has(i))) only.push(...t); }
   c.alone = c.paint.clone(); c.alone.setIndex(only);
-  c.flat = hideShutEyes(red.clone(), c.ch.lids);
+  c.flat = hideShutEyes(red.clone(), c.ch.eyeShut);
 }
 window.bite = async (body, specs) => {
   const c = await get(body); await irisOnly(c);

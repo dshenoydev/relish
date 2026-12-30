@@ -64,20 +64,33 @@ function hop(p, u, h, k, dur = 0.62) {
 // Both eyes at once, shut fast and opened more slowly, at uneven intervals. Read for the timing: spontaneous blinks close
 // 40-47% faster than they open (Sforza et al. 2008, abstract), and in alert people last about 200 ms, 63 ms closing and
 // 138 ms opening (Caffier et al. 2003, as quoted by Nyström et al. 2024). The short hold keeps a shut frame on 30 fps.
-export const BLINK = { close: 0.07, shut: 0.04, open: 0.13 };
+// The cartoon timing of a flat face (master ruling, 30 Dec): a fast close of about 70 ms, a hold of about 40 ms, and a
+// slower open of about 120 ms. The eyes squash flat for it (lids.js). Blink intervals at rest run about 2-8 s, irregular, and roughly
+// one blink in eight is followed by a quick second one (a double blink, 0.3-0.45 s later).
+export const BLINK = { close: 0.07, shut: 0.04, open: 0.12 };
 export const BLINK_LEN = BLINK.close + BLINK.shut + BLINK.open;
-/** how far the lids are down u seconds into a blink */
+/** how far the lids are down u seconds into a blink: a half cosine each way, so the lid moves fastest mid-way and
+ *  eases into shut and into open (a real lid does not stop dead at either end) */
 export function blinkLid(u) {
   if (u <= 0 || u >= BLINK_LEN) return 0;
-  if (u < BLINK.close) return ease(u / BLINK.close);
-  return 1 - ease((u - BLINK.close - BLINK.shut) / BLINK.open);
+  if (u < BLINK.close) return 0.5 - 0.5 * Math.cos(Math.PI * (u / BLINK.close));
+  if (u < BLINK.close + BLINK.shut) return 1;
+  return 0.5 + 0.5 * Math.cos(Math.PI * ((u - BLINK.close - BLINK.shut) / BLINK.open));
 }
+/** seconds at rest until the next blink: triangular between 2 and 8 s (the mean of two uniform draws, so most gaps sit
+ *  mid-range and the extremes are rare); about 1 in 8 is instead a double blink, a short 0.3-0.45 s wait */
+const restGap = (rand) => 2 + 6 * (rand() + rand()) / 2;
+const doubleGap = (rand) => 0.3 + 0.15 * rand();
+/** seconds from one blink's end to the next blink's start: the one rule for the 3D guide and the flat one alike */
+export const blinkWait = (rand) => (rand() < 0.125 ? doubleGap(rand) : restGap(rand));
+/** the flat guide has one shut picture (sheet pose 1): it shows for the close and the hold, about 130 ms */
+export const FLAT_SHUT_MS = 130;
 // acts that squash the head: no blink starts while one runs
 const SQUASHY = new Set(["hop", "cheer", "clap", "land", "leap", "skid", "toss", "tug", "touch", "giggle"]);
 export const squashed = (p) => Math.abs((p.bones.body?.[7] ?? 1) - 1) > 0.035;
 
 function blinker(rand) {
-  let u = -1, wait = 1 + rand() * 2.5, since = 9, asked = -1, seen = null;
+  let u = -1, wait = restGap(rand), since = 9, asked = -1, seen = null;
   return {
     /** a blink in `after` seconds (a jump of the eyes, a landing), unless one has only just been */
     ask(after = 0) { asked = asked < 0 ? after : Math.min(asked, after); },
@@ -97,9 +110,13 @@ function blinker(rand) {
           else u = Math.max(u, BLINK.close + BLINK.shut) + dt;
         }
         u += dt;
-        if (u >= BLINK_LEN) { u = -1; since = 0; }
-      } else if ((asked === 0 || wait <= 0) && since > 0.3) {
-        if (!hold && !squashed(p) && f.lid < 0.5) { u = 0; asked = -1; wait = rand() < 0.12 ? 0.4 : 2.2 + rand() * 3.8; }
+        if (u >= BLINK_LEN) {
+          u = -1; since = 0;
+          // what comes next: about 1 blink in 8 is a double (a quick second one), otherwise an irregular rest gap
+          wait = blinkWait(rand);
+        }
+      } else if ((asked === 0 || wait <= 0) && since > 0.2) {
+        if (!hold && !squashed(p) && f.lid < 0.5) { u = 0; asked = -1; }
       } else if (asked === 0) asked = -1;
       if (u >= 0) f.lid = Math.max(f.lid, blinkLid(u));
     },

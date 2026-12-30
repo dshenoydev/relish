@@ -6,6 +6,7 @@ import { sheet } from "../Sprite.jsx";
 import { burst } from "../moves.js";
 import { contact } from "../contact.js";
 import { CRUMBS } from "./support.js";
+import { blinkWait, FLAT_SHUT_MS } from "./acts.js";
 import { MET, get, set, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
 
 const IDLE = 0, BLINK = 1, HOP = 3, CHEER = 4;
@@ -61,7 +62,9 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
       const h = homeBeside(h1), c = h.size;
       stand(h); setHome(h);
       art.current.style.backgroundImage = `url(${img.src})`;
-      const blink = () => later(() => { if (!busy.current) { pose(BLINK); later(() => pose(IDLE), 160); } blink(); }, 3600);
+      // the same rhythm as the 3D guide (acts.js): an irregular rest gap of 2-8 s, now and then a quick double. The shut
+      // picture is one frame, so it shows for the close and the hold (FLAT_SHUT_MS), and the gap counts from its end.
+      const blink = () => later(() => { if (!busy.current) { pose(BLINK); later(() => pose(IDLE), FLAT_SHUT_MS); } blink(); }, blinkWait(Math.random) * 1000 + FLAT_SHUT_MS);
       const wave = () => {
         [0, 240, 480, 720, 960].forEach((ms, i) => later(() => pose(i % 2 ? IDLE : CHEER), ms));
         later(() => { busy.current = false; pose(IDLE); }, 1250);

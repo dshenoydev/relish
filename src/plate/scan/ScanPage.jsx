@@ -301,8 +301,10 @@ export default function ScanPage() {
         <section className="sc-truth" aria-label="What a photo cannot see">
           <h2>What a photo cannot see</h2>
           <p>Oil, ghee, butter, sugar and salt cooked into food. Anything under the top layer. Allergens inside a dish. How deep a bowl is.</p>
-          <p>So every amount here is a range: from {Math.round(SPREAD_ERR[0] * 100)}% less to {Math.round(SPREAD_ERR[1] * 100)}% more when judged from the photo,
-            about {Math.round(PIECE_ERR[0] * 100)}% either way for counted pieces, {Math.round(HAND_ERR[0] * 100)}% when you set it yourself.</p>
+          <p>So every amount here is a range: from {Math.round(SPREAD_ERR[0] * 100)}% less to {Math.round(SPREAD_ERR[1] * 100)}% more when judged from the photo,{" "}
+            {Math.round(PIECE_ERR[0] * 100)}% less to {Math.round(PIECE_ERR[1] * 100)}% more for counted pieces, {Math.round(HAND_ERR[0] * 100)}% when you set it yourself.</p>
+          <p>Naming is also a guess. In our test on 40 Indian meal photos, when someone marked a food, the first guess was right about
+            7 times in 10, and the right name was among three about 9 times in 10. Foods not on our list are always named wrong.</p>
           <p><Link to="/plate/build">Build your plate</Link> has the same foods without a camera.</p>
         </section>
 
@@ -350,7 +352,7 @@ function Item({ n, it, ring, numbers, choose, patch, resize, remove }) {
         <label className="sc-find">Or find it by name <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="dal, roti, paneer…" /></label>
         {hits.length > 0 && <div className="sc-chips">{hits.map((f) => <button type="button" key={f.k} onClick={() => take(dishFor(f))}>{f.name}</button>)}</div>}
       </>)}
-      {d && !open && <button type="button" className="sc-link" onClick={() => setOpen(true)}>Tap to fix the name</button>}
+      {d && !open && !it.unseen && <button type="button" className="sc-link" onClick={() => setOpen(true)}>Tap to fix the name</button>}
       {d && (d.piece ? (
         <div className="sc-count" role="group" aria-label={`How many ${d.name}`}>
           <button type="button" onClick={() => patch(it.id, (x) => (x.count > 1 ? { count: x.count - 1, grams: d.piece * (x.count - 1), ok: true } : {}))} aria-label="One fewer">−</button>

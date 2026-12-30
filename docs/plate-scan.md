@@ -21,8 +21,9 @@ foods go onto Build your plate, which already has the nutrient view and the sour
 - Counted foods (roti, idli, samosa): count x one piece's weight from the food table.
 - Everything else: circle area on the plate (the reader gives the plate's width) x 0.75 x an assumed depth x the food's
   density (USDA/FNDDS grams per cup). **The depths are our assumptions**, listed in `src/plate/scan/dishes.js`.
-- Ranges: photo estimate -30% / +45%, counted pieces 25% either way, set by hand 20%. These are planning figures taken
-  from published studies (`accuracy.md`), not a measured interval for this page. The page's own test is in `results.md`.
+- Ranges: photo estimate -60% / +40%, counted pieces -35% / +25%, set by hand 20% (a planning figure, not measured). The
+  first two were set from the 8-in-10 spread of the weighed test (`results.md`), so that test cannot also confirm them;
+  published figures are in `accuracy.md`.
 - No macro number comes from the model. All come from the food tables by key.
 
 ## Rules kept

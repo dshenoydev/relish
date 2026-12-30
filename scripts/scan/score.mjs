@@ -137,4 +137,5 @@ say();
 const oil = food("ghee");
 say(`One unseen tablespoon of ghee in a dish adds about ${Math.round((oil.n.fat * (oil.ml || 0.9) * 14.8) / 100)} g of fat that no photo shows.`);
 fs.writeFileSync(outPath, out.join("\n") + "\n");
+fs.writeFileSync(outPath.replace(/\.md$/, ".rows.json"), JSON.stringify(rows));
 console.log("rows", rows.length, "plates", totals.length);

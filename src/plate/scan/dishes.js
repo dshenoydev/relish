@@ -2,12 +2,13 @@
 // Relish tables whose numbers it uses, and how its amount is measured.
 //   piece: counted. g = one piece's weight in grams (USDA's or our recipe's; the reader taps the count).
 //   spread: judged by how much of the plate it covers. depth = how deep it usually sits, in cm. density = g per ml,
-//     taken from the food table when it has one. The depths are OUR ASSUMPTIONS, not measurements: the reader corrects.
+//     taken from the food table when it has one. The depths are OUR ASSUMPTIONS: the reader corrects. Rice, lettuce and
+//     broccoli were lowered on 2026-12-30 after a test on weighed plates (docs/plate-scan/results.md).
 // No nutrient value is typed here; all come from the food tables by key.
 export const DISHES = [
   // id, shown name, picture words, food key, shape
-  ["rice", "White rice", ["plain white rice"], "rice", { depth: 2.2 }],
-  ["brown-rice", "Brown rice", ["brown rice"], "brown-rice", { depth: 2.2 }],
+  ["rice", "White rice", ["plain white rice"], "rice", { depth: 1.4 }],
+  ["brown-rice", "Brown rice", ["brown rice"], "brown-rice", { depth: 1.4 }],
   ["biryani", "Chicken biryani", ["chicken biryani"], "fndds:27243100", { depth: 2.5 }],
   ["veg-biryani", "Vegetable biryani or pulao", ["vegetable pulao", "vegetable biryani"], "fndds:58160000", { depth: 2.5 }],
   ["khichdi", "Khichdi", ["khichdi, rice and lentil porridge"], "rel:khichdi-moong", { depth: 2 }],
@@ -49,7 +50,7 @@ export const DISHES = [
   ["tomato", "Tomato", ["sliced raw tomato"], "tomato", { depth: 1.2 }],
   ["onion", "Onion", ["sliced raw onion rings"], "onion", { depth: 1 }],
   ["carrot", "Carrot", ["raw carrot sticks"], "carrot", { depth: 1.5 }],
-  ["lettuce", "Leafy salad", ["green leaf salad"], "lettuce", { depth: 2.5 }],
+  ["lettuce", "Leafy salad", ["green leaf salad"], "lettuce", { depth: 0.8 }],
   ["gulab-jamun", "Gulab jamun", ["gulab jamun, brown syrup balls"], "rel:gulab-jamun", { piece: 50, max: 6 }],
   ["pav-bhaji", "Pav bhaji", ["pav bhaji"], "rel:pav-bhaji", { depth: 2.5 }],
   ["vada-pav", "Vada pav", ["vada pav, potato fritter in a bun"], "rel:vada-pav", { piece: 164, max: 3 }],
@@ -60,7 +61,7 @@ export const DISHES = [
   ["chicken", "Chicken", ["grilled chicken breast"], "chicken-breast", { depth: 2 }],
   ["salmon", "Fish fillet", ["cooked fish fillet"], "salmon", { depth: 2 }],
   ["tofu", "Tofu", ["tofu cubes"], "tofu", { depth: 2 }],
-  ["broccoli", "Broccoli", ["broccoli florets"], "broccoli", { depth: 3 }],
+  ["broccoli", "Broccoli", ["broccoli florets"], "broccoli", { depth: 1 }],
   ["peas", "Peas", ["green peas"], "peas", { depth: 1.5 }],
   ["fries", "Fries", ["french fries"], "fries", { depth: 2.5 }],
   ["pizza", "Pizza", ["pizza slice"], "pizza", { piece: 107, max: 8 }],
@@ -73,6 +74,6 @@ export const DISHES = [
 ].map(([id, name, words, k, shape]) => ({ id, name, words, k, ...shape }));
 
 // Things that are not food, so a region of bare plate or table can be called that instead of the nearest dish.
-export const NOT_FOOD = ["an empty plate", "a wooden table surface", "a metal spoon", "a person's hand", "a glass of water"];
+export const NOT_FOOD = ["an empty plate", "a wooden table surface", "a metal spoon", "a person's hand", "a glass of water", "a bare white ceramic plate with no food", "a shiny steel plate with no food", "a tablecloth"];
 
 export const byId = new Map(DISHES.map((d) => [d.id, d]));

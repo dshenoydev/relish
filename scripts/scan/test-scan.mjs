@@ -21,11 +21,11 @@ ok("a circle as big as the plate has the plate's area", Math.abs(areaCm2(100, 10
 ok("a circle cannot be bigger than the plate", areaCm2(500, 100, 26) === areaCm2(100, 100, 26));
 const rice = DISHES.find((d) => d.id === "rice"), roti = DISHES.find((d) => d.id === "roti");
 const g = spreadGrams(rice, food("rice"), 40, 100, 26);
-ok("a third of a dinner plate of rice is a believable helping", g > 60 && g < 160, String(g));
+ok("a third of a dinner plate of rice is a believable helping", g > 40 && g < 160, String(g));
 ok("half the radius is a quarter the grams", Math.abs(spreadGrams(rice, food("rice"), 20, 100, 26) - g / 4) < 1e-6);
 ok("a counted food starts at one piece", estimate(roti, food(roti.k), 30, 100, 26).grams === 40);
-ok("the range is wider above than below for a photo estimate", JSON.stringify(rangeOf(100, SPREAD_ERR)) === "[70,145]");
-ok("pieces have their own range", JSON.stringify(rangeOf(80, PIECE_ERR)) === "[60,100]");
+ok("the range is wider below than above for a photo estimate", JSON.stringify(rangeOf(100, SPREAD_ERR)) === "[40,140]");
+ok("pieces have their own range", JSON.stringify(rangeOf(80, PIECE_ERR)) === "[50,100]");
 
 const two = toAmount(roti.k, { grams: 80, count: 2 });
 ok("two rotis reach the plate as two pieces", two.q === 2 && two.unit.startsWith("p:"), JSON.stringify(two));
@@ -33,6 +33,6 @@ ok("...weighing what was shown", Math.abs(gramsOf(food(two.k), two.q, two.unit) 
 ok("a spread food reaches the plate in grams", JSON.stringify(toAmount("rice", { grams: 90.4, count: null })) === '{"k":"rice","q":90,"unit":"g"}');
 
 const m = macroRange([{ k: "rice", grams: 100, err: SPREAD_ERR }]);
-ok("macro ranges scale with the grams", Math.abs(m.protein.low - 2.69 * 0.7) < 1e-9 && Math.abs(m.protein.high - 2.69 * 1.45) < 1e-9);
+ok("macro ranges scale with the grams", Math.abs(m.protein.low - 2.69 * 0.4) < 1e-9 && Math.abs(m.protein.high - 2.69 * 1.4) < 1e-9);
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

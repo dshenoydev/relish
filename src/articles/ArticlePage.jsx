@@ -30,6 +30,7 @@ import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artScene, artReal, ARTICLE_CLIP } from "./art";
 import ArticleArt from "./ArticleArt";
+import { useTailorPick } from "../tailor/useTailor.js";
 import { beatsOf } from "./beats";
 import { halves } from "./halves.js";
 import { Fold } from "../ui/Fold.jsx";
@@ -144,6 +145,8 @@ export default function ArticlePage() {
   const realV = a ? pickedOk || worldVoice("real", a, has) : DEFAULT_VOICE;
   const cozyV = a ? pickedOk || worldVoice("cozy", a, has) : DEFAULT_VOICE;
   const words = useMemo(() => (a ? { real: worldWords(a, ov, realV), cozy: worldWords(a, ov, cozyV) } : null), [a, ov, realV, cozyV]);
+  // the reader's situation picks the opening line (dek) when the article has a variant; no situation = the world words below
+  const tailorPick = useTailorPick(slug);
 
   // glossary: first occurrence per page, counted separately for each set of words (Grounded, Approachable, original)
   const gl = useRef(null);
@@ -197,7 +200,7 @@ export default function ArticlePage() {
       <header className="ar2-head">
         <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
         <h1 className="ar2-title">{a.title}</h1>
-        <p className="ar2-dek"><W real={<Figs text={words.real.dek} />} cozy={<Figs text={words.cozy.dek} />} /></p>
+        <p className="ar2-dek">{tailorPick("dek", null).situation ? <Figs text={tailorPick("dek", null).text} /> : <W real={<Figs text={words.real.dek} />} cozy={<Figs text={words.cozy.dek} />} />}</p>
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}<LaterButton slug={slug} /></p>
         <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>

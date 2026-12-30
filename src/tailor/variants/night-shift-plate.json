@@ -1,11 +1,17 @@
 {
   "slug": "night-shift-plate",
-  "note": "Situation variants for arc.plan lines. Only arc.plan.0 changes with the food setting: the named dishes (dal, sabzi, curd, rice or roti) may not be served in a dining hall, so the dining_hall variant adds the sanctioned condition. arc.plan.1 (pack a banana, roasted chana or curd) and arc.plan.2 (last coffee timing) carry no variant. No does_not_cook variant: the article names no cooking-free alternative, and the line may not be reworded to fit it. Each default equals the article's own arc.plan text.",
+  "note": "Situation variants for arc.plan lines. Only arc.plan.0 changes with the food setting: the named dishes (dal, sabzi, curd, rice or roti) may not be served in a dining hall, so the dining_hall variant adds the sanctioned condition. arc.plan.1 (pack a banana, roasted chana or curd) and arc.plan.2 (last coffee timing) carry no variant. No does_not_cook variant: the article names no cooking-free alternative, and the line may not be reworded to fit it. Each default equals the article's own arc.plan text. The dek block (opening line) is also tailored by situation: dining_hall or shared_kitchen only (no does-not-cook variant).",
   "blocks": {
     "arc.plan.0": {
       "default": "Before your next shift, eat dal, sabzi, curd and rice or roti.",
       "variants": {
         "dining_hall": "Before your next shift, eat dal, sabzi, curd and rice or roti, if your hall serves it."
+      }
+    },
+    "dek": {
+      "default": "What the lab evidence says about eating on nights, what it doesn't, and a plan worth trying.",
+      "variants": {
+        "shared_kitchen": "Night shifts in a shared kitchen: what the lab evidence says about nights, what it doesn't, and a plan worth trying."
       }
     }
   }

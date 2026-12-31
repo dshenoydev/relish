@@ -4,7 +4,7 @@
 
 // never borrow from these: controls, code, numbers in tables, the guide's own parts, safety cards, the sentence being read
 export const OFF = "a,button,input,select,textarea,label,summary,code,pre,kbd,sup,sub,table,nav,footer,header,form,cite,figcaption,"
-  + "gl-t,.gl-term,[data-gd-safe],[data-gd-safe-on],.ar2-care,.sf-card,.help-card,[data-gd-key],[data-no-gloss],"
+  + "gl-t,.gl-term,[class*=-src],[class*=source],[data-gd-safe],[data-gd-safe-on],.ar2-care,.sf-card,.help-card,[data-gd-key],[data-no-gloss],"
   + "[aria-hidden=true],[contenteditable],[role=alert],[role=status],.gd-layer,.gd-bar,.gd-bubble,.gd-hello";
 // words that carry meaning a reader must not lose for a second (amounts, times, warnings)
 export const NEVER = new Set(("mg mcg gram grams kilo kilos litre litres liter liters cup cups spoon spoons teaspoon tablespoon unit units dose doses dosage percent half quarter "
@@ -12,7 +12,9 @@ export const NEVER = new Set(("mg mcg gram grams kilo kilos litre litres liter l
   + "not never stop avoid warning danger allergy allergic emergency urgent doctor call help risk harm toxic poison raw weight calorie calories fat diet lose "
   + "price cost free paid pay buy consent agree source sources study caution").split(" "));
 // a block that mentions any of these is left alone, all of it, and nothing may be drawn over it
-export const CARE = /\b(allerg|anaphyla|emergency|helpline|overdose|poison|suicid|choking|warning|caution|caveat|do not|don't|never\b|call 9|call 1|consent|agree to|terms|privacy|source[sd]?\b|according to|study|studies|trial|evidence|doctor|clinician|pregnan|medicat|interact)/i;
+// (sources are kept out as their own boxes: links, citations, superscripts; a paragraph that cites a study is
+// fine to play near, as long as nothing covers the citation itself)
+export const CARE = /\b(allerg|anaphyla|emergency|helpline|overdose|poison|suicid|choking|warning|caution|caveat|do not|don't|never\b|call 9|call 1|consent|agree to|terms of|privacy|doctor|clinician|pregnan|medicat|medicine|interact|toxin|bacteri|contaminat|unsafe|danger|food poisoning|throw it away)/i;
 export const PRICE = /([$₹€£¥]\s?\d|\d\s?(rs|inr|usd|dollars?|rupees?)\b|\bprice|\bcost)/i;
 
 const BLOCK = "p,li,h1,h2,h3,h4,dd,dt,blockquote,figcaption,div";
@@ -44,9 +46,14 @@ export function keepOut(pad = 8) {
     if (seen.has(el)) return;
     seen.add(el);
     const r = el.getBoundingClientRect();
+    // a screen-wide wrapper (a live region's box, an overlay layer) is not text to protect; its own words are asked
+    // for separately. An empty live region has nothing to cover.
+    if (r.width * r.height > innerWidth * innerHeight * 0.6 && !el.matches("[aria-modal='true'], dialog[open]")) return;
+    if (el.matches("[role=status],[role=alert]") && !el.textContent.trim()) return;
     if (r.width && r.height && r.bottom > -vh * 0.5 && r.top < vh * 1.5) out.push(docRect(r, pad));
   };
-  for (const el of root.querySelectorAll("[role=alert],[role=status],.ar2-care,.sf-card,.help-card,[data-gd-safe],[data-gd-safe-on],cite,figcaption,sup,form,input,select,textarea,button,a[href],summary,label,[class*='source'],[class*='price'],[class*='consent'],[class*='warn'],[class*='caution'],[class*='allerg']")) add(el);
+  // (controls are not here: the overlay never takes a tap, and a stage already keeps off them, room.js free)
+  for (const el of root.querySelectorAll("[role=alert],[role=status],.ar2-care,.sf-card,.help-card,[data-gd-safe],[data-gd-safe-on],cite,figcaption,sup,form,[class*='source'],[class*='-src'],[class*='price'],[class*='consent'],[class*='warn'],[class*='caution'],[class*='allerg']")) add(el);
   for (const el of root.querySelectorAll(BLOCK)) {
     if (el.firstElementChild && el.matches("div") && el.children.length > 3) continue;   // a wrapper: its own blocks are asked
     const r = el.getBoundingClientRect();

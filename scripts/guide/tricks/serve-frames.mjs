@@ -12,7 +12,7 @@ try {
   // warm the article route once so the first measured play is not a cold compile
   await fetch(`http://127.0.0.1:${port}/articles/${slug}`).catch(() => {});
   code = await new Promise((res) => {
-    const p = spawn(process.execPath, ["scripts/guide/tricks/frames.mjs", `http://127.0.0.1:${port}`, out, names, slug], { stdio: "inherit" });
+    const p = spawn(process.execPath, [process.env.TRICKS_SCRIPT || "scripts/guide/tricks/frames.mjs", `http://127.0.0.1:${port}`, out, names, slug], { stdio: "inherit" });
     p.on("exit", (c) => res(c ?? 1));
   });
 } finally {

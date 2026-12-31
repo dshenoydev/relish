@@ -31,7 +31,9 @@ export function cloneLayer() {
   // then let the reader scroll sideways or zoom out)
   const root = document.documentElement;
   host.style.width = `${root.clientWidth}px`;
-  host.style.height = `${Math.max(root.scrollHeight, document.body.scrollHeight)}px`;
+  // (measured against the body's own offset, so the layer ends exactly where the page ends and never grows it)
+  const bodyTop = document.body.getBoundingClientRect().top + scrollY;
+  host.style.height = `${Math.max(0, root.scrollHeight - Math.max(0, bodyTop))}px`;
   document.body.appendChild(host);
   const hidden = [];       // ranges whose printed letter is hidden now
   const all = [];

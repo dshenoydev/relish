@@ -32,7 +32,7 @@ export function mountLab(api, names, library) {
         note.textContent = `playing ${short}…`;
         // let the tap's own cancel pass first, then start
         await new Promise((r) => setTimeout(r, 60));
-        const res = await api.play(n, { allowKey: true });
+        const res = await api.play(n, { allowKey: true, cover: true });
         msg = res?.ok ? `${short}: done` : `${short}: did not start (${res?.reason || "?"})`;
         render();
       });

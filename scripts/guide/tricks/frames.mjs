@@ -25,7 +25,7 @@ ws.addEventListener("message", (e) => {
   const m = JSON.parse(e.data);
   if (m.id) { pend.get(m.id)?.(m); pend.delete(m.id); return; }
   if (m.method === "Runtime.exceptionThrown") errs.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).slice(0, 300));
-  if (m.method === "Runtime.consoleAPICalled" && (m.params.type === "error" || m.params.type === "warning")) errs.push(m.params.type + " " + m.params.args.map((a) => a.value || a.description).join(" ").slice(0, 300));
+  if (m.method === "Runtime.consoleAPICalled" && (m.params.type === "error" || m.params.type === "warning")) errs.push(m.params.type + " " + m.params.args.map((a) => a.value || a.description).join(" ").slice(0, 1200));
 });
 const send = (method, params = {}) => new Promise((res) => { const i = ++id; pend.set(i, (m) => res(m.result || { error: m.error })); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (x) => { const r = await send("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? "EVALERR " + (r.exceptionDetails.exception?.description || "").slice(0, 300) : r.result?.value; };
@@ -37,25 +37,41 @@ try {
   for (const d of ["Page", "Runtime"]) await send(d + ".enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('relish.guide.classic','1')}catch(e){}" });
-  await send("Page.navigate", { url: `${base}/articles/${slug}?tricks=lab&tour=0&intros=0&boot=0&guide=cardamom` });
+  // the article's drifting motif particles (pure CSS) hold still in the test, so before and after can be compared
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: "addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.ar-p{animation-play-state:paused!important}';document.head.appendChild(s)})" });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('relish.guide.classic','1');localStorage.setItem('relish.world','cozy');localStorage.setItem('relish.guide','off')}catch(e){}" });
+  await send("Page.navigate", { url: `${base}/articles/${slug}?tricks=lab&tour=0&intros=0&boot=0&ask=0&guide=cardamom` });
   for (let i = 0; i < 60 && !(await ev("!!window.__gdTricks")); i++) await sleep(500);
   ok("tricks loaded", !!(await ev("!!window.__gdTricks")));
   await sleep(1500);
   await ev("[...document.querySelectorAll('.gd-hello button')].pop()?.click(); 1");
   await ev("document.querySelector('.gd-tricks-lab').style.display='none'; 1");    // out of the frames
   await sleep(4500);
+  // first-visit sheets and asks make the planner say "busy": close each the way a reader would
+  const BUSY = ".gd-stage, .gd-hello, .gd-look, .gd-vc, .rl-ask, [aria-modal='true'], dialog[open]";
+  const seenBusy = `[...document.querySelectorAll(${JSON.stringify(BUSY)})].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); })`;
+  for (let i = 0; i < 4; i++) {
+    const list = await ev(`${seenBusy}.map((e) => e.tagName + '.' + [...e.classList].join('.') + ' ' + (e.getAttribute('aria-label') || '') + ' | ' + [...e.querySelectorAll('button')].map((b) => b.innerText.trim()).filter(Boolean).slice(0, 6).join(' / '))`);
+    if (!list?.length) break;
+    console.log("     busy:", JSON.stringify(list));
+    await ev(`${seenBusy}.forEach((e) => { const b = [...e.querySelectorAll('button')].find((b) => /close|not now|later|skip|no thanks|done|dismiss|got it|maybe|×|✕/i.test(b.innerText + ' ' + (b.getAttribute('aria-label') || ''))); b?.click(); }); 1`);
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await sleep(1200);
+  }
   const names = only ? only.split(",").map((n) => (n === "swim" ? n : "trick-" + n.replace(/^trick-/, ""))) : await ev("window.__gdTricks.names");
   const H = await ev("document.documentElement.scrollHeight");
   const results = [];
   for (const name of names) {
     const short = name.replace(/^trick-/, "");
-    let res = null, frames = [];
-    for (let y = 0; y < Math.min(H - 844, 9000) && !res?.ok; y += 380) {
+    let res = null, frames = [], busyTries = 0, whyCount = 0;
+    for (let y = 0; y < Math.min((await ev("document.documentElement.scrollHeight")) - 844, 9000) && !res?.ok; y += 380) {
       await ev(`scrollTo(0, ${y}); 1`);
       await sleep(700);
+      if (Math.abs((await ev("scrollY")) - y) > 2) { console.log("     page would not stay at", y, "it is at", await ev("scrollY")); }
       const before = await ev("document.querySelector('main').innerText");
       const shot0 = await png();
+      await ev("window.__scrolls = []; window.__sl ||= addEventListener('scroll', (e) => window.__scrolls.push([Math.round(performance.now()), scrollY, e.target === document ? 'doc' : (e.target.tagName + '.' + e.target.className).slice(0, 60)]), { capture: true, passive: true }); 1");
       await ev(`window.__r = null; window.__gdTricks.play(${JSON.stringify(name)}).then((r) => { window.__r = r; }); 1`);
       frames = [];
       const t0 = Date.now();
@@ -65,6 +81,13 @@ try {
         frames.push(await png());
         await sleep(160);
       }
+      if (res?.reason === "busy" && busyTries++ < 6) {
+        // what is in the way (a gd-stage counts even when hidden, as the planner counts it)
+        console.log("     busy at", y, JSON.stringify(await ev(`[...document.querySelectorAll(${JSON.stringify(BUSY)})].map((e) => e.tagName + '.' + [...e.classList].join('.') + (e.dataset.trick ? ' trick=' + e.dataset.trick : '') + ' vis=' + (e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : '?'))`)));
+        await sleep(4000); y -= 380; continue;
+      }
+      if (res?.reason === "scroll") console.log("     scroll events during the act:", JSON.stringify(await ev("window.__scrolls.slice(0, 6)")), "at y", y);
+      if (!res?.ok && (y >= 1100 && y <= 2700) && whyCount++ < 2) console.log("     why at", y, JSON.stringify(await ev(`window.__gdTricks.why(${JSON.stringify(name)})`)));
       if (!res?.ok) { if (res?.reason !== "no candidate") break; continue; }
       await sleep(900);    // the real sprite's landing settles
       const after = await ev("document.querySelector('main').innerText");
@@ -88,7 +111,7 @@ try {
       results.push({ name: short, frames: frames.length, ...res, timing: t });
       await sleep(600);
     }
-    if (!res?.ok) { console.log(`skip ${short}: ${res?.reason || "no place found"}`); results.push({ name: short, ok: false, reason: res?.reason }); }
+    if (!res?.ok) { bad++; console.log(`FAIL ${short}: did not play (${res?.reason || "no place found"})`); results.push({ name: short, ok: false, reason: res?.reason }); }
   }
   fs.writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 1));
   // reduced motion: nothing starts
@@ -100,7 +123,7 @@ try {
   await ev("document.documentElement.dataset.calm = '2'; 1");
   const r2 = await ev(`window.__gdTricks.play(${JSON.stringify(names[0])})`);
   ok("calm level 2: refused", r2 && !r2.ok && r2.reason === "still", JSON.stringify(r2));
-  console.log("console:", errs.length ? errs.slice(0, 12) : "clean");
+  console.log("console:", errs.length ? errs.filter((e) => !/Future Flag|same key/.test(e)).slice(0, 12) : "clean");
 } finally {
   await Promise.race([send("Browser.close"), sleep(3000)]);
   await sleep(500);

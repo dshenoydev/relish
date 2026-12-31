@@ -14,12 +14,18 @@ export const hump = (u) => Math.sin(Math.PI * clamp(u, 0, 1));
 export const wobble = (t, f = 3, d = 5) => Math.exp(-d * t) * Math.cos(2 * Math.PI * f * t);
 
 /**
- * Blank paper to perform on, near the screen: feet on a line's baseline, beside its last word, with nothing above
- * (headings and short lines win). Returns [{ x (centre line), feet, rect, line, score }], best first.
+ * Blank paper to perform on, near the screen. Floors: a line's baseline beside its last word, and the top edge of a
+ * heading, picture or card. Above the floor there must be no words for the body's height and the trick's width
+ * (things thrown higher are only passing). Returns [{ x (centre line), feet, rect, line, score }], best first.
  */
 export function stages(map, tall, width, outs = keepOut()) {
   const v = map.view, found = [];
-  const h = tall * 1.9;
+  const h = tall * 1.45;
+  const mid = (v.top + v.bottom) / 2;
+  const fits = (rect) => rect.left >= v.left + 4 && rect.right <= v.right - 4 && rect.top >= v.top + 12 && rect.bottom <= v.bottom - 36
+    && free(map, rect) && clearOf(rect, outs);
+  const add = (x, feet, line, bonus) => found.push({ x, feet, line, rect: { left: x - width / 2, right: x + width / 2, top: feet - h, bottom: feet - 1 }, score: bonus - Math.abs(feet - mid) * 0.15 + Math.random() * 20 });
+  // beside the last (or first) word of a line, standing on its baseline
   for (const line of map.lines) {
     if (line.el.closest(OFF)) continue;
     const lh = line.bottom - line.top;
@@ -27,11 +33,56 @@ export function stages(map, tall, width, outs = keepOut()) {
     const feet = line.bottom - lh * 0.2;
     for (const side of [1, -1]) {
       const left = side > 0 ? line.right + 6 : line.left - 6 - width;
-      const rect = { left, right: left + width, top: feet - h, bottom: feet + 4 };
-      if (rect.left < v.left + 4 || rect.right > v.right - 4 || rect.top < v.top + 12 || rect.bottom > v.bottom - 36) continue;
-      if (!free(map, rect) || !clearOf(rect, outs)) continue;
-      const mid = (v.top + v.bottom) / 2;
-      found.push({ x: (rect.left + rect.right) / 2, feet, rect, line, side, score: lh * 3 - Math.abs(feet - mid) * 0.15 + Math.random() * 20 });
+      const rect = { left, right: left + width, top: feet - h, bottom: feet + 2 };
+      if (fits(rect)) add(left + width / 2, feet, line, lh * 3);
+    }
+  }
+  // on the top edge of a heading, picture or card: slide along it to the first place with nothing above
+  for (const b of map.blocks) {
+    if (b.el.closest(OFF) || b.right - b.left < width + 8) continue;
+    const feet = b.top;
+    for (let left = Math.max(v.left + 4, b.left + 4); left + width <= Math.min(v.right - 4, b.right - 4); left += 14) {
+      const rect = { left, right: left + width, top: feet - h, bottom: feet - 1 };
+      if (fits(rect)) { add(left + width / 2, feet, { el: b.el, top: b.top, bottom: b.top + 1, left: b.left, right: b.right }, 40); break; }
+    }
+  }
+  return found.sort((a, b) => b.score - a.score);
+}
+
+/** The sprite's own spot: where it stands now is already its place, so a trick there covers nothing new.
+ *  from: its body centre (document px); full: its { w, h }. */
+export function homeStage(from, full, width) {
+  const feet = from.y + full.h / 2;
+  return { x: from.x, feet, home: true, line: null, rect: { left: from.x - Math.max(width, full.w) / 2, right: from.x + Math.max(width, full.w) / 2, top: from.y - full.h / 2, bottom: feet }, score: 0 };
+}
+
+/** Standing on the tops of a line's letters (as the greeter's letter pull does). Only when the reader asked for a
+ *  trick (the lab, the console): the words under it are covered while it plays. Never on careful text or controls. */
+export function coverStages(map, tall, width, outs = keepOut()) {
+  const v = map.view, h = tall * 1.45, found = [];
+  const controls = [...document.querySelectorAll("main :is(button, summary, label, input, select, textarea, a[href])")].map((e) => e.getBoundingClientRect()).filter((r) => r.width)
+    .map((r) => ({ left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY }));
+  const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  // whole visual lines (a line broken by a link or a glossary word is several rects in the map)
+  const rows = [];
+  for (const q of map.lines) {
+    if (q.el.closest(OFF)) continue;
+    const r = rows.find((x) => Math.abs(x.top - q.top) < 3 && x.left < q.right + 12 && q.left < x.right + 12);
+    if (r) { r.left = Math.min(r.left, q.left); r.right = Math.max(r.right, q.right); } else rows.push({ top: q.top, bottom: q.bottom, left: q.left, right: q.right, el: q.el });
+  }
+  for (const line of rows) {
+    if (line.right - line.left < width) continue;
+    const feet = line.top + 2;
+    if (feet - h < v.top + 12 || feet > v.bottom - 36) continue;
+    // along the line, from a random start, the first place clear of careful text and controls
+    const lo = Math.max(v.left + 4, line.left) + width / 2, hi = Math.min(v.right - 4, line.right) - width / 2;
+    const off = Math.random() * Math.max(1, hi - lo);
+    for (let d = 0; d <= hi - lo; d += 20) {
+      const x = lo + ((off + d) % Math.max(1, hi - lo + 1));
+      const rect = { left: x - width / 2, right: x + width / 2, top: feet - h, bottom: feet };
+      if (!clearOf(rect, outs) || controls.some((c) => hit(rect, c))) continue;
+      found.push({ x, feet, line, rect, cover: true, score: -Math.abs(feet - (v.top + v.bottom) / 2) + Math.random() * 30 });
+      break;
     }
   }
   return found.sort((a, b) => b.score - a.score);

@@ -3,7 +3,7 @@
 // The planner's gates hold for all of these: calm, reduced motion, hidden tab, a card up, the sentence being read.
 import { canClone, cloneLayer } from "../tricks/clones.js";
 import { body2d } from "../tricks/body2d.js";
-import { makeKit, stages, borrow, clamp } from "../tricks/kit.js";
+import { makeKit, stages, homeStage, coverStages, borrow, clamp } from "../tricks/kit.js";
 import { keepOut } from "../tricks/safe.js";
 import { swimSpots, swim } from "../tricks/swim.js";
 import { markSeen, seenTricks } from "../tricks/seen.js";
@@ -11,7 +11,7 @@ import { startNudge } from "../tricks/nudge.js";
 import { LIBRARY } from "../tricks/library/index.js";
 import { MIN_BODY } from "./room.js";
 
-const TALL = () => clamp(Math.round(innerWidth < 720 ? 46 : 54), MIN_BODY, 60);
+const TALL = () => clamp(Math.round(innerWidth < 720 ? 54 : 60), MIN_BODY, 64);
 const watchOf = (el) => () => { const r = el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; };
 const unionRect = (rs, pad) => ({
   left: Math.min(...rs.map((r) => r.left)) - pad, right: Math.max(...rs.map((r) => r.right)) + pad,
@@ -46,16 +46,20 @@ function letterAct(t) {
     get weight() { return seenTricks()[t.name] ? 0.3 : 1.1; },
     features(map, ctx, opts = {}) {
       if (!canClone()) return [];
-      const tall = TALL(), outs = keepOut(), found = [];
-      for (const st of stages(map, tall, tall * (t.width || 2), outs).slice(0, 10)) {
-        if (opts.in && !st.line.el.closest(opts.in)) continue;
+      const tall = TALL(), outs = keepOut(), found = [], width = tall * (t.width || 2);
+      // blank paper first; else where the sprite already stands; else, only when the reader asked, on the words
+      let spots = stages(map, tall, width, outs).slice(0, 10);
+      if (!spots.length && ctx.from) spots = [homeStage(ctx.from, { w: ctx.cell * 0.7, h: ctx.cell * 0.7 }, width)];
+      if (!spots.length && opts.cover) spots = coverStages(map, tall, width, outs).slice(0, 10);
+      for (const st of spots) {
+        if (opts.in && st.line && !st.line.el.closest(opts.in)) continue;
         const chars = borrow(map, st, t.want, { pair: t.pair });
-        if (chars) found.push({ el: st.line.el, stage: st, chars, tall });
+        if (chars) found.push({ el: st.line?.el || null, stage: st, chars, tall });
         if (found.length >= 4) break;
       }
       return found;
     },
-    plan(c) { return { stage: c.stage, chars: c.chars, tall: c.tall, area: c.stage.rect, watch: watchOf(c.stage.line.el) }; },
+    plan(c) { return { stage: c.stage, chars: c.chars, tall: c.tall, area: c.stage.rect, watch: c.stage.line ? watchOf(c.stage.line.el) : undefined }; },
     bounds(p, ctx) {
       const rs = [p.stage.rect, ...p.chars.map((c) => c.rect)];
       const f = fromRect(ctx, ctx.cell);
@@ -74,6 +78,9 @@ function letterAct(t) {
         await badge(k, t.name);
         await leave(body, actor, p.from);
         return { silent: !p.from };
+      } catch (e) {
+        if (e.message !== "cut") console.warn("sprite trick", t.name, e.stack);
+        throw e;
       } finally {
         layer.restore();               // cut or done: the printed letters show, the copies go
       }
@@ -90,9 +97,9 @@ const swimAct = {
     if (!canClone()) return [];
     return swimSpots(map).filter((s) => !opts.in || s.el.closest(opts.in)).slice(0, 4).map((spot) => ({ el: spot.el, spot }));
   },
-  plan(c) { return { spot: c.spot, tall: clamp(Math.round(c.spot.lh * 1.7), MIN_BODY, 56), area: c.spot.rect, watch: watchOf(c.spot.el) }; },
+  plan(c) { return { water: c.spot, tall: clamp(Math.round(c.spot.lh * 1.7), MIN_BODY, 56), area: c.spot.rect, watch: watchOf(c.spot.el) }; },
   bounds(p, ctx) {
-    const rs = [p.spot.rect];
+    const rs = [p.water.rect];
     const f = fromRect(ctx, ctx.cell);
     if (f) rs.push(f);
     return unionRect(rs, p.tall * 1.8);
@@ -101,11 +108,14 @@ const swimAct = {
     const layer = cloneLayer();
     try {
       const home = p.from ? { x: p.from.x, y: p.from.y } : null;
-      const body = body2d(actor, tween, p.tall, { x: p.spot.left, feet: p.spot.y });
-      const k = makeKit({ body, layer, tween, stage: { x: p.spot.left, feet: p.spot.y, rect: p.spot.rect } });
-      await swim(k, p.spot, home, actor.full);
+      const body = body2d(actor, tween, p.tall, { x: p.water.left, feet: p.water.y });
+      const k = makeKit({ body, layer, tween, stage: { x: p.water.left, feet: p.water.y, rect: p.water.rect } });
+      await swim(k, p.water, home, actor.full);
       await badge(k, "swim");
       return { silent: !p.from };
+    } catch (e) {
+      if (e.message !== "cut") console.warn("sprite trick swim", e.stack);
+      throw e;
     } finally {
       layer.restore();
     }
@@ -114,10 +124,53 @@ const swimAct = {
   setup(api) {
     const stops = [startNudge()];
     const names = ["swim", ...LIBRARY.map((t) => "trick-" + t.name)];
-    window.__gdTricks = { names, play: (n, o = {}) => api.play(n.startsWith("trick-") || n === "swim" ? n : "trick-" + n, { allowKey: true, ...o }), seen: seenTricks };
+    window.__gdTricks = { names, play: (n, o = {}) => api.play(n.startsWith("trick-") || n === "swim" ? n : "trick-" + n, { allowKey: true, cover: true, ...o }), seen: seenTricks, why };
     if (/[?&]tricks=lab\b/.test(location.search)) import("../tricks/lab.js").then((m) => stops.push(m.mountLab(api, names, LIBRARY))).catch(() => {});
     return () => { stops.forEach((f) => f?.()); delete window.__gdTricks; };
   },
 };
+
+/** Testing: why a trick finds no place on the screen as it is now (counts at each rule). Nothing is drawn. */
+async function why(name = "binoculars") {
+  const { prepare } = await import("./map.js");
+  const { free } = await import("./room.js");
+  const { fair, careful, OFF } = await import("../tricks/safe.js");
+  const map = await prepare();
+  if (!map) return { map: null };
+  const tall = TALL(), outs = keepOut(), v = map.view;
+  const t = LIBRARY.find((x) => x.name === name.replace(/^trick-/, ""));
+  const n = { lines: map.lines.length, keepOut: outs.length, view: v, off: 0, geom: 0, notFree: 0, keptOut: 0, stages: 0 };
+  for (const line of map.lines) {
+    if (line.el.closest(OFF)) { n.off++; continue; }
+    const feet = line.bottom - (line.bottom - line.top) * 0.2;
+    for (const side of [1, -1]) {
+      const width = tall * (t?.width || 2), left = side > 0 ? line.right + 6 : line.left - 6 - width;
+      const rect = { left, right: left + width, top: feet - tall * 1.9, bottom: feet + 4 };
+      if (rect.left < v.left + 4 || rect.right > v.right - 4 || rect.top < v.top + 12 || rect.bottom > v.bottom - 36) { n.geom++; continue; }
+      if (!free(map, rect)) { n.notFree++; continue; }
+      if (outs.some((q) => rect.left < q.right && rect.right > q.left && rect.top < q.bottom && rect.bottom > q.top)) { n.keptOut++; continue; }
+      n.stages++;
+    }
+  }
+  const chars = map.chars(/[a-z]/);
+  n.stagesAll = stages(map, tall, tall * (t?.width || 2), outs).length;
+  const cs = coverStages(map, tall, tall * (t?.width || 2), outs);
+  n.cover = cs.length;
+  n.bigControls = [...document.querySelectorAll("main :is(button, summary, label, input, select, textarea, a[href])")].map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width * r.height > 12000 && r.bottom > 0 && r.top < innerHeight).slice(0, 6).map(([e, r]) => `${e.tagName}.${e.className} ${Math.round(r.width)}x${Math.round(r.height)}@${Math.round(r.top)}`);
+  n.outsList = outs.slice(0, 10).map((q) => [Math.round(q.left), Math.round(q.top - scrollY), Math.round(q.right - q.left), Math.round(q.bottom - q.top)]);
+  n.borrow = t ? cs.slice(0, 5).map((st) => !!borrow(map, st, t.want, { pair: t.pair })) : null;
+  n.chars = chars.length; n.fair = fair(chars).length;
+  n.careBlocks = [...new Set(chars.map((c) => c.el.closest("p,li,h1,h2,h3,div")))].filter((b) => b && careful(b)).length;
+  n.paras = swimSpots(map, outs).length;
+  // per paragraph near the screen: why the swim would or would not take it
+  n.swimWhy = [...document.querySelectorAll("main p, main li")].filter((p) => { const r = p.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }).slice(0, 8).map((p) => {
+    const qs = map.lines.filter((q) => q.el === p || p.contains(q.el));
+    const r = p.getBoundingClientRect();
+    return { t: p.textContent.slice(0, 30), lines: qs.length, top: Math.round(r.top), h: Math.round(r.height), off: !!p.closest(OFF), care: careful(p), key: !!p.querySelector("[data-gd-key]"), size: getComputedStyle(p).fontSize };
+  });
+  n.blocks = map.blocks.length;
+  n.sampleLine = map.lines[0] && { tag: map.lines[0].el.tagName, cls: map.lines[0].el.className, off: !!map.lines[0].el.closest(OFF) };
+  return n;
+}
 
 export default [swimAct, ...LIBRARY.map(letterAct)];

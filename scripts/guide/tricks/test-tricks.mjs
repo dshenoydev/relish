@@ -66,7 +66,7 @@ const ok = (cond, what) => { n++; if (!cond) { fails++; console.log("FAIL", what
 // 3. safe rules
 {
   ok(CARE.test("Contains peanuts. Allergy warning"), "allergy text is careful");
-  ok(CARE.test("Source: Smith 2020"), "source text is careful");
+  ok(!CARE.test("A 2019 study found more fibre"), "citing a study is not careful by itself (the link is kept out on its own)");
   ok(CARE.test("By continuing you consent to cookies"), "consent text is careful");
   ok(PRICE.test("costs $4.50"), "price is careful");
   ok(PRICE.test("₹120 a kilo"), "rupee price is careful");

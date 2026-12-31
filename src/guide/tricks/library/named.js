@@ -57,7 +57,7 @@ export const binoculars = {
     // up to the eyes: each o a lens, sized to the gap between the eyes
     const lens = () => {
       const a = body.eye("L"), b = body.eye("R"), gap = Math.hypot(b.x - a.x, b.y - a.y);
-      return { a, b, s: clamp((gap * 1.08) / Math.max(4, L[0].w * 0.8), 0.8, 6) };
+      return { a, b, s: clamp((gap * 1.5) / Math.max(4, L[0].w * 0.8), 0.8, 6) };
     };
     const f = L.map((x) => ({ x: x.cx, y: x.cy, s: x.sx }));
     k.holding.L = k.holding.R = null;

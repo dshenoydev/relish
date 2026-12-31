@@ -1,9 +1,19 @@
-// Tests Scan's dish list and amount maths. Run (lib.js imports foods.json, so it is bundled):
-//   node_modules/.bin/esbuild scripts/scan/test-scan.mjs --bundle --platform=node --format=esm --outfile=$TMP/ts.mjs && node $TMP/ts.mjs
-import { DISHES, NOT_FOOD } from "../../src/plate/scan/dishes.js";
-import { estimate, areaCm2, spreadGrams, rangeOf, toAmount, macroRange, SPREAD_ERR, PIECE_ERR } from "../../src/plate/scan/estimate.js";
-import { food, registerFoods, gramsOf } from "../../src/plate/build/lib.js";
-import { loadWorld, ensureFoods } from "../../src/plate/build/world.js";
+// Tests Scan's dish list and amount maths.
+//   node scripts/scan/test-scan.mjs
+import { registerHooks } from "node:module";
+import { readFileSync } from "node:fs";
+
+// The app imports JSON the Vite way (no import attribute); plain Node needs it served as a module.
+registerHooks({
+  load(url, context, next) {
+    if (!url.endsWith(".json")) return next(url, context);
+    return { format: "module", shortCircuit: true, source: `export default ${readFileSync(new URL(url), "utf8")};` };
+  },
+});
+const { DISHES, NOT_FOOD } = await import("../../src/plate/scan/dishes.js");
+const { estimate, areaCm2, spreadGrams, rangeOf, toAmount, macroRange, SPREAD_ERR, PIECE_ERR } = await import("../../src/plate/scan/estimate.js");
+const { food, registerFoods, gramsOf } = await import("../../src/plate/build/lib.js");
+const { loadWorld, ensureFoods } = await import("../../src/plate/build/world.js");
 
 let pass = 0, fail = 0;
 const ok = (name, cond, detail = "") => { if (cond) pass++; else fail++; console.log(`${cond ? "PASS" : "FAIL"}  ${name}${cond ? "" : "  " + detail}`); };

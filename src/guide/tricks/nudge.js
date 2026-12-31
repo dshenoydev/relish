@@ -8,6 +8,9 @@
 import { isStill } from "../three/support.js";
 import { markTap, favourite } from "./seen.js";
 import { wobble } from "./kit.js";
+import { sfx } from "./sfx.js";
+
+const SOUND_OF = { head: "squish", feet: "boing", middle: "giggle", left: "boing", right: "boing" };
 
 const POKES = ".gd-poke, .gd-greeter-poke";
 const canAdd = typeof KeyframeEffect !== "undefined" && "composite" in KeyframeEffect.prototype;
@@ -66,7 +69,9 @@ export function startNudge() {
     const poke = e.target?.closest?.(POKES);
     if (!poke || isStill() || e.button > 0) return;
     const holder = poke.closest(".gd-sprite") || poke.parentElement?.querySelector(".gd-greeter") || poke;
-    const r = holder.getBoundingClientRect();
+    // the point is measured across the part that takes taps (the poke button), which can be smaller than the art,
+    // so every zone, head to feet, is reachable; the whole sprite moves
+    const r = poke.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
     const now = performance.now();
@@ -77,6 +82,7 @@ export function startNudge() {
     const fav = favourite() === zone;
     markTap(zone);
     const strength = fav ? 1.25 : 1;
+    sfx(spin ? "spin" : SOUND_OF[zone]);
     try { if (window.__gdNudge3d?.({ fx, fy, zone, strength, spin })) return; } catch { /* fall back to the 2D move */ }
     const { frames, ms } = reaction(zone, fx, fy, strength, spin);
     // what moves: the sprite's own box when animations can add to its transform, else its picture inside

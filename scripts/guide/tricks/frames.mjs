@@ -7,7 +7,7 @@
 // Then a reduced-motion pass: nothing starts. One browser, started and closed here (its own process id only).
 import { spawn } from "node:child_process";
 import fs from "node:fs";
-import crypto from "node:crypto";
+import { samePixels } from "./png-pixels.mjs";
 
 const [, , base = "http://localhost:4791", out = "D:/scratch/relish-sprite-tricks/shots", only = "", slug = "first-time-cook"] = process.argv;
 fs.mkdirSync(out, { recursive: true });
@@ -62,6 +62,19 @@ try {
   const names = only ? only.split(",").map((n) => (n === "swim" ? n : "trick-" + n.replace(/^trick-/, ""))) : await ev("window.__gdTricks.names");
   const H = await ev("document.documentElement.scrollHeight");
   const results = [];
+  // control: the same page with NO trick, two screenshots 8 s apart, to show what the page changes on its own
+  for (const y of [380, 760]) {
+    await ev(`scrollTo(0, ${y}); 1`); await sleep(700);
+    await ev("document.getAnimations().forEach((a) => a.pause()); 1");
+    const c0 = await png(); await sleep(8000); const c1 = await png();
+    let n = 0, at = [];
+    if (!samePixels(c0, c1)) {
+      const { pixels } = await import("./png-pixels.mjs");
+      const A = pixels(c0), B = pixels(c1);
+      for (let i = 0; i < A.data.length; i += A.bpp) if (A.data[i] !== B.data[i] || A.data[i + 1] !== B.data[i + 1] || A.data[i + 2] !== B.data[i + 2]) { n++; if (at.length < 4) { const p = i / A.bpp; at.push(`${p % A.w},${Math.floor(p / A.w)}`); } }
+    }
+    console.log(`     control at y ${y}, no trick, 8 s apart: ${n ? `${n} pixels differ (${at.join(" ")})` : "identical"}`);
+  }
   for (const name of names) {
     const short = name.replace(/^trick-/, "");
     let res = null, frames = [], busyTries = 0, whyCount = 0;
@@ -97,18 +110,21 @@ try {
       const left = await ev("({ copies: document.querySelectorAll('.gd-tricks').length, hl: CSS.highlights?.has('gd-trick') || false, canvas: document.querySelectorAll('canvas.gd-world').length })");
       const shot1 = await png();
       // compare decoded pixels, not PNG bytes: the encoder can write the same picture two ways
-      const same = crypto.createHash("md5").update(shot0).digest("hex") === crypto.createHash("md5").update(shot1).digest("hex")
-        || (await ev(`(async () => {
-          const px = async (b64) => { const im = new Image(); im.src = "data:image/png;base64," + b64; await im.decode();
-            const c = new OffscreenCanvas(im.width, im.height), g = c.getContext("2d"); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
-          const a = await px(${JSON.stringify(shot0.toString("base64"))}), b = await px(${JSON.stringify(shot1.toString("base64"))});
-          if (a.length !== b.length) return false;
-          for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-          return true; })()`)) === true;
+      let same = samePixels(shot0, shot1);
+      if (!same) {
+        // tell a real leftover from a repaint artefact: wait, scroll 1 px away and back (a full repaint), compare again
+        await sleep(2500);
+        await ev("scrollBy(0, 1); 1"); await sleep(300); await ev("scrollBy(0, -1); 1"); await sleep(600);
+        const shot2 = await png();
+        const again = samePixels(shot0, shot2);
+        console.log(`     ${short}: after a repaint the page is ${again ? "identical (it was a repaint artefact)" : "STILL different"}`);
+        fs.mkdirSync(`${out}/${short}`, { recursive: true });
+        fs.writeFileSync(`${out}/${short}/after-repaint.png`, shot2);
+        same = again ? "repaint" : false;
+      }
       ok(`${short}: text unchanged`, before === after);
       ok(`${short}: nothing left behind`, !left.copies && !left.hl && !left.canvas, JSON.stringify(left));
-      ok(`${short}: page pixel-identical after`, same);
-      if (!same) fs.writeFileSync(`${out}/${short}-pixels.txt`, "pixel compare result was not true; compare before.png and after.png by decoded pixels (strip.py prints it)\n");
+      ok(`${short}: page pixel-identical after`, !!same, same === "repaint" ? "(after a repaint)" : "");
       fs.mkdirSync(`${out}/${short}`, { recursive: true });
       if (!same) {
         // where it differs, as a picture, for a person to look at

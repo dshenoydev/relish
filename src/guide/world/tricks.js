@@ -1,6 +1,7 @@
 // relish-sprite-tricks' one file in the world: offers "swim" and one behaviour per letter trick ("trick-<name>") to
 // the planner, and starts the tap nudge. Everything else lives in ../tricks/ (see its README for the contract).
 // The planner's gates hold for all of these: calm, reduced motion, hidden tab, a card up, the sentence being read.
+import { sfx } from "../tricks/sfx.js";
 import { canClone, cloneLayer } from "../tricks/clones.js";
 import { body2d } from "../tricks/body2d.js";
 import { makeKit, stages, homeStage, coverStages, borrow, clamp } from "../tricks/kit.js";
@@ -23,6 +24,7 @@ const fromRect = (ctx, full) => (ctx.from ? { left: ctx.from.x - full, right: ct
 async function badge(k, name) {
   const { first, count } = markSeen(name);
   if (!first) return;
+  sfx("ta");
   await k.act(1100, (u) => { k.body.set({ face: "cheer" }); k.say(`new! ${count} of ${LIBRARY.length + 1}`, u); });
   k.say(null);
 }
@@ -74,6 +76,7 @@ function letterAct(t) {
         const k = makeKit({ body, layer, tween, stage: p.stage });
         await arrive(body, actor, p.from, { x: p.stage.x, feet: p.stage.feet });
         await t.run(k, L);
+        sfx("pop");
         await k.homeAll();             // anything a trick left out goes home
         await badge(k, t.name);
         await leave(body, actor, p.from);

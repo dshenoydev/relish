@@ -62,6 +62,18 @@ A trick is `{ name, title, want: ["o", "o"], pair?, width?, run(k, letters) }`. 
   "new! 4 of 18" floats by the head. `relish.tricks.taps` counts taps per spot; the favourite spot gets a bigger
   reaction. Neither is ever sent.
 
+## Sounds (`sfx.js`)
+Original sounds, made from oscillators and filtered noise in code (no recordings): boing/squish/giggle/spin for the
+nudge, splash and bubbles for the swim, a pop when a trick ends and a two-note "ta" for a new trick. Silent unless the
+reader has turned the site's music on (`<html data-music>`, set by `src/ui/music.js`), so no audio starts uninvited.
+
+## Checks
+- `node scripts/guide/tricks/test-tricks.mjs`: unit checks (water, nudge keyframes, safe rules, library shape).
+- `python -P <global>/heavy.py node scripts/guide/tricks/serve-frames.mjs <outDir> [names]`: every trick in headless
+  Chrome at 390 px, frame strips, text unchanged, nothing left, exact pixel compare (`png-pixels.mjs`), 4x CPU timing,
+  plus a no-trick control that shows what the page changes on its own.
+- `TRICKS_SCRIPT=scripts/guide/tricks/nudge-check.mjs` with the same command: taps every zone of the real sprite.
+
 ## Try it
 - Any article with `?tricks=lab`: a picker at the bottom plays each trick on the page as it is, says why one did
   not start (`no candidate`: no blank paper or no fitting letter on screen; `still`: calm or reduced motion).

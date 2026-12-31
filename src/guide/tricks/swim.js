@@ -2,6 +2,7 @@
 // aside and swirl in its wake (water.js), then drift back to exactly where they were printed. The real text never
 // moves: the swimmers' letters are copies (clones.js) over hidden printed ones, dropped once all are home and still.
 // Body-agnostic: uses only the adapter (body2d.js today). Not a behaviour; world/tricks.js offers it as "swim".
+import { sfx } from "./sfx.js";
 import { makePool, swimPath } from "./water.js";
 import { OFF, careful, keepOut, clearOf } from "./safe.js";
 import { mix, clamp, io } from "./kit.js";
@@ -78,6 +79,7 @@ export async function swim(k, spot, home, full, { dir = Math.random() < 0.7 ? 1 
   const tickBubbles = (dt, at) => {
     for (const b of bubbles) { b.y -= 22 * dt; b.x += Math.sin(b.y * 0.2) * 0.3; b.a -= dt * 0.9; }
     while (bubbles.length && bubbles[0].a <= 0) bubbles.shift();
+    if (at && Math.random() < dt * 1.2) sfx("bubble");
     if (at && Math.random() < dt * 9) bubbles.push({ x: at.x + (Math.random() - 0.5) * r, y: at.y - r * 0.6, r: 1.5 + Math.random() * 2.2, a: 0.8 });
   };
   const show = (L, q) => { L.x = q.x; L.y = q.y; L.rot = q.r; };
@@ -108,6 +110,7 @@ export async function swim(k, spot, home, full, { dir = Math.random() < 0.7 ? 1 
     body.reach(null, null); body.legs(undefined);
   });
   letters.forEach((L) => L.lift());
+  sfx("splash");
   // 2. the swim
   const width = spot.right - spot.left, ms = clamp(width * 7.5, 2400, 3800);
   last = 0;

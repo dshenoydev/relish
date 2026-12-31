@@ -25,11 +25,13 @@ function reachRight(img) {
   } catch { return 0; }
 }
 
-export default function FlatGreeting({ body, costume = "none", onWalk, onRead }) {
+export default function FlatGreeting({ body, costume = "none", onWalk, onRead, stay = false, card = true }) {
   const [home, setHome] = useState(null);
   const [say, setSay] = useState(null);
   const [leaving, setLeaving] = useState(false);
   const host = useRef(null), art = useRef(null), box = useRef(null), h1Ref = useRef(null), busy = useRef(true);
+  const cardRef = useRef(card);   // the bubble opens only when the card was offered (not for a reader who chose already)
+  cardRef.current = card;
   const first = useRef(get(MET) !== "1");
   const wideTo = useRef(0), size = useRef(0), arriveNow = useRef(null), width = useRef(0);
 
@@ -76,7 +78,7 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
         stand(h); setHome(h); pose(IDLE);
         if (skid) bounce([[0, 1.16, 0.84, 8], [-6, 0.95, 1.06, -3], [0, 1, 1]], 360);
         later(wave, skid ? 280 : 0);
-        later(() => setSay(placeBubble(homeBeside(h1), h1)), skid ? 540 : 260);
+        later(() => { if (cardRef.current) setSay(placeBubble(homeBeside(h1), h1)); }, skid ? 540 : 260);
         blink();
       };
       if (!first.current || scrollY > h.y) { pose(HOP); bounce([[c * 0.5, 0.9, 1.1], [-c * 0.18, 0.95, 1.06], [0, 1.1, 0.9], [0, 1, 1]], 480); later(() => arrive(false), 480); return; }
@@ -141,7 +143,18 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
     bounce([[0, 1.12, 0.88], [-18, 0.93, 1.08, -6], [0, 1.08, 0.92, 4], [0, 1, 1]], 620);
     setTimeout(() => pose(IDLE), 620);
   };
+  // presence: a cutesy reader who answers "read myself" keeps the greeter beside the title; it only stops being offered
+  // by the walk-through. Its idle acts run from here (below), never while the card is up.
+  useEffect(() => {
+    if (card || !home || !stay) return undefined;
+    let t = 0;
+    const tick = () => { if (!busy.current && !document.hidden) poke(); t = setTimeout(tick, 7000 + Math.random() * 5000); };
+    t = setTimeout(tick, 2500);
+    return () => clearTimeout(t);
+  }, [card, !!home, stay]);  // eslint-disable-line react-hooks/exhaustive-deps
+
   const answer = (walk) => {
+    if (!walk && stay) { setSay(null); onRead(); return; }
     setLeaving(true);
     if (home) { pose(CHEER); bounce([[0, 1.1, 0.9], [-22, 0.94, 1.08], [0, 1, 1]], 600); }
     setTimeout(walk ? onWalk : onRead, 650);

@@ -26,6 +26,7 @@ import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insigh
 import VoiceChooser from "./VoiceChooser.jsx";
 import { startWorld } from "./world/index.js";
 import { setNarrating } from "../ui/audioBus.js";
+import { useWorld } from "../ui/world.jsx";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 // sprite exit and re-entry on page change (relish-sprite-world; side effect only, no default export)
 import "./world/page-change.js";
@@ -590,7 +591,11 @@ function GuideInner() {
 
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);   // the first-visit questions have the screen to themselves
   // the offer waits for its turn, so it never sits on the first-visit questions or beside another card (src/ui/turns.js)
-  const wantOffer = mode == null && !!list && ready && calm < 3 && !busy;
+  // cutesy visitors keep the greeter after the card (presence): it stays beside the title, with its idle acts, and the
+  // walk-through stays a choice. Grounded visitors ("leave it professional") get no greeter once they have answered.
+  const [worldNow] = useWorld();
+  const presence = worldNow === "cozy" && mode === "off" && pathname.startsWith("/articles/");
+  const wantOffer = (mode == null || presence) && !!list && ready && calm < 3 && !busy;
   // on a first-time reader's article the hello keeps its place in line while the steps load, so a later card
   // cannot slip in ahead of it on a slow phone (given up after 5 s if the page turns out to have no steps)
   const [early, setEarly] = useState(true);
@@ -707,9 +712,9 @@ function GuideInner() {
         </nav>
       )}
       {offer && hello && (
-        <Suspense fallback={null}><Hello key={pathname} body={look.body} costume={look.costume} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
+        <Suspense fallback={null}><Hello key={pathname} body={look.body} costume={look.costume} stay={worldNow === "cozy"} card={mode == null} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
       )}
-            {offer && !hello && idle && (
+            {offer && !hello && idle && !presence && (
         <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss data-gd-entrance={PERSONALITY[look.body]?.entrance || "fly"}>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>

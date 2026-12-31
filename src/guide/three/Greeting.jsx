@@ -14,12 +14,14 @@ import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, Said, FL
 
 const TAPS = ["peek", "tug", "balance", "give"];
 
-export default function Greeting({ body, costume = "none", onWalk, onRead }) {
+export default function Greeting({ body, costume = "none", onWalk, onRead, stay = false, card = true }) {
   const [home, setHome] = useState(null);
   const [say, setSay] = useState(null);                  // bubble placement, once it has waved
   const [leaving, setLeaving] = useState(false);
   const [failed, setFailed] = useState(false);           // the model did not arrive: the pre-drawn guide says hello instead
   const host = useRef(null), bubble = useRef(null), stage = useRef(null), trick = useRef(null), busy = useRef(true), taps = useRef(0);
+  const cardRef = useRef(card);                          // the bubble opens only when the card was offered
+  cardRef.current = card;
   const first = useRef(get(MET) !== "1");
   const h1Ref = useRef(null), release = useRef(null);
   const arriveNow = useRef(null), width = useRef(0), later2 = useRef(0), autoTimer = useRef(0), gone = useRef(false);
@@ -111,7 +113,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
       off = () => { window.removeEventListener("pointerdown", skip, true); window.removeEventListener("keydown", skip, true); };
     })().catch((e) => { console.warn("greeting:", e.message); setFailed(true); });
 
-    function open() { setSay(placeBubble(homeBeside(h1Ref.current), h1Ref.current)); }
+    function open() { if (cardRef.current) setSay(placeBubble(homeBeside(h1Ref.current), h1Ref.current)); }
     function auto() {
       if (busy.current || !canPlay() || !mayPlayAlone() || document.hidden) return;
       const pick = letters(document.querySelector("main"), { want: WANT.tug }).filter((p) => p.el.closest("h1"));
@@ -185,16 +187,31 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
     return () => { delete window.__gdPlay; };
   }, []);
 
+  // presence (cutesy reader, card answered "read myself"): the same guide stays beside the title and does its idle acts,
+  // never over a word, never while the card is up
+  useEffect(() => {
+    if (card || !home || !stay) return undefined;
+    let t = 0;
+    const tick = () => {
+      const s = stage.current;
+      if (s && !busy.current && !document.hidden && canPlay()) { s.wake(); s.play(["hop", "giggle", "cheer"][Math.floor(Math.random() * 3)]); }
+      t = setTimeout(tick, 7000 + Math.random() * 5000);
+    };
+    t = setTimeout(tick, 2500);
+    return () => clearTimeout(t);
+  }, [card, !!home, stay]);  // eslint-disable-line react-hooks/exhaustive-deps
+
   const answer = (walk) => {
     clearTimeout(later2.current); clearTimeout(autoTimer.current); cutTrick();
     const s = stage.current;
+    if (!walk && stay) { setSay(null); s?.play("wave"); onRead(); return; }
     setLeaving(true);
     if (!walk || !s) { s?.play("wave"); setTimeout(onRead, 650); return; }
     s.play("cheer");
     setTimeout(onWalk, 700);
   };
 
-  if (failed) return <FlatGreeting body={body} costume={costume} onWalk={onWalk} onRead={onRead} />;
+  if (failed) return <FlatGreeting body={body} costume={costume} onWalk={onWalk} onRead={onRead} stay={stay} card={card} />;
   return (
     <>
       <div ref={host} className="gd-greeter" data-no-gloss aria-hidden="true" />

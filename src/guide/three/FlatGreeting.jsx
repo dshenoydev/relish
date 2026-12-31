@@ -5,11 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { sheet } from "../Sprite.jsx";
 import { burst } from "../moves.js";
 import { contact } from "../contact.js";
-import { CRUMBS } from "./support.js";
+import { CRUMBS, isStill } from "./support.js";
 import { blinkWait, FLAT_SHUT_MS } from "./acts.js";
-import { MET, get, set, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
+import { MET, get, set, homeBeside, flight, placeBubble, Bubble, Said, FLY, teaseSpot } from "./hello.jsx";
 
 const IDLE = 0, BLINK = 1, HOP = 3, CHEER = 4;
+// presence teasing for the pre-drawn guide: the same poses and bounces, in its cell beside the title, each under 2 s
+// ms: how long the guide is busy (no other act starts); dur: the bounce itself; keys: the bounce's frames
+const TEASE = {
+  peek: { ms: 1500, pose: IDLE, dur: 1500, keys: [[0, 1, 1], [-12, 0.98, 1.03], [-12, 0.98, 1.03], [0, 1, 1]] },   // rises over the edge, then back
+  taunt: { ms: 1000, pose: CHEER, dur: 900, keys: [[0, 1, 1], [-4, 1.02, 0.98, -6], [0, 1, 1, 6], [-3, 1, 1, -5], [0, 1, 1]] },   // a wiggle held in the wave pose
+  stumble: { ms: 1200, pose: HOP, dur: 600, keys: [[0, 1, 1], [0, 1.16, 0.84, 8], [-6, 0.95, 1.06, -3], [0, 1, 1]] },   // a slip sideways, then a catch
+};
 
 /** How far right the drawn body reaches, as a share of its square, over all the poses on the sheet. */
 function reachRight(img) {
@@ -147,10 +154,21 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead, s
   // by the walk-through. Its idle acts run from here (below), never while the card is up.
   useEffect(() => {
     if (card || !home || !stay) return undefined;
-    let t = 0;
-    const tick = () => { if (!busy.current && !document.hidden) poke(); t = setTimeout(tick, 7000 + Math.random() * 5000); };
+    let t = 0, tt = 0;
+    const tick = () => {
+      if (!busy.current && !document.hidden) {
+        const name = Math.random() < 0.4 && !isStill() && teaseSpot(h1Ref.current) ? ["peek", "taunt", "stumble"][Math.floor(Math.random() * 3)] : null;
+        if (name) {
+          const k = TEASE[name];
+          busy.current = true; pose(k.pose);
+          bounce(k.keys, k.dur);
+          tt = setTimeout(() => { busy.current = false; pose(IDLE); }, k.ms);
+        } else poke();
+      }
+      t = setTimeout(tick, 7000 + Math.random() * 5000);
+    };
     t = setTimeout(tick, 2500);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); clearTimeout(tt); busy.current = false; };
   }, [card, !!home, stay]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const answer = (walk) => {

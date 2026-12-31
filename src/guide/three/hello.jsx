@@ -22,6 +22,13 @@ export function homeBeside(h1) {
   return { x: Math.round(x + scrollX), y: Math.round(feet + scrollY - size * 0.875), size, above: hits };
 }
 
+/** May a teasing act play here? Only where the guide stands beside the title (not on top of its first line), and its
+ *  whole box sits under the top banner, so the act never reaches a word or the banner. */
+export function teaseSpot(h1) {
+  const h = homeBeside(h1), banner = document.querySelector(".rl-top")?.getBoundingClientRect().bottom ?? 0;
+  return !h.above && h.y - scrollY >= banner;
+}
+
 /** Across from the right, one loop, round to the title. u 0..1 -> body centre in viewport pixels. */
 export function flight(h, vw, H) {
   const c = h.size, R = Math.min(vw * 0.17, H * 0.11, 130);

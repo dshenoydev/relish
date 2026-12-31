@@ -8,11 +8,17 @@ import { perform, letters, canPlay, WANT } from "./play.js";
 import { mayPlayAlone, played, tapped } from "./memory.js";
 import { burst } from "../moves.js";
 import { contact } from "../contact.js";
-import { CRUMBS } from "./support.js";
+import { CRUMBS, isStill } from "./support.js";
 import FlatGreeting from "./FlatGreeting.jsx";
-import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
+import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, Said, FLY, teaseSpot } from "./hello.jsx";
 
 const TAPS = ["peek", "tug", "balance", "give"];
+// presence teasing: short acts (each under 2 s) played on the stage's own names, in the guide's cell beside the title
+const TEASE = {
+  peek: { ms: 1900, acts: [[0, "peek"]] },                       // paws on the edge, one eye, then over it
+  taunt: { ms: 1800, acts: [[0, "wave"], [0, "giggle"]] },       // a taunt wave with a wiggle at the same time
+  stumble: { ms: 1400, acts: [[0, "skid", { cut: false }], [700, "hop"]] },   // a slip, then a hop back up to catch itself
+};
 
 export default function Greeting({ body, costume = "none", onWalk, onRead, stay = false, card = true }) {
   const [home, setHome] = useState(null);
@@ -23,7 +29,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead, stay 
   const cardRef = useRef(card);                          // the bubble opens only when the card was offered
   cardRef.current = card;
   const first = useRef(get(MET) !== "1");
-  const h1Ref = useRef(null), release = useRef(null);
+  const h1Ref = useRef(null), release = useRef(null), teaseT = useRef([]);
   const arriveNow = useRef(null), width = useRef(0), later2 = useRef(0), autoTimer = useRef(0), gone = useRef(false);
 
   /** the canvas round the guide where it stands */
@@ -194,11 +200,19 @@ export default function Greeting({ body, costume = "none", onWalk, onRead, stay 
     let t = 0;
     const tick = () => {
       const s = stage.current;
-      if (s && !busy.current && !document.hidden && canPlay()) { s.wake(); s.play(["hop", "giggle", "cheer"][Math.floor(Math.random() * 3)]); }
+      if (s && !busy.current && !document.hidden && canPlay()) {
+        const name = Math.random() < 0.4 && !isStill() && teaseSpot(h1Ref.current) ? ["peek", "taunt", "stumble"][Math.floor(Math.random() * 3)] : null;
+        if (name) {
+          const { ms, acts } = TEASE[name];
+          s.wake(); busy.current = true;
+          for (const [at, act, o] of acts) teaseT.current.push(setTimeout(() => { if (stage.current === s) s.play(act, o); }, at));
+          teaseT.current.push(setTimeout(() => { busy.current = false; }, ms));
+        } else { s.wake(); s.play(["hop", "giggle", "cheer"][Math.floor(Math.random() * 3)]); }
+      }
       t = setTimeout(tick, 7000 + Math.random() * 5000);
     };
     t = setTimeout(tick, 2500);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); teaseT.current.forEach(clearTimeout); teaseT.current = []; busy.current = false; };
   }, [card, !!home, stay]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const answer = (walk) => {

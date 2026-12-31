@@ -40,6 +40,16 @@ const standLegs = <>
 </>;
 
 const POSES = {
+  // On the back in water: flat body, head up at one end, arms out, a water line across.
+  float: (c) => <>
+    <rect x={-48} y={-34} width={96} height={34} rx={6} fill="#BFE3F2" />
+    <Limb d="M6 -34 L26 -33 L42 -35" c={PANTS_D} />
+    <Limb d="M-18 -36 L-6 -48 L4 -50" c={c} w={6} /><Hand x={5} y={-50} />
+    <Limb d="M-24 -35 L8 -35" c={c} w={13} />
+    <g transform="translate(-34 -37) rotate(-90)"><Head y={0} /></g>
+    <path d="M-48 -30 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#4E9CC4" strokeWidth="2.5" fill="none" />
+  </>,
+
   stand: (s) => <>
     <Sh rx={20} />
     {standLegs}

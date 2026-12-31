@@ -52,7 +52,7 @@ export const table = {
     const { body, tall } = k, S = { ...body.st };
     await k.pluck(t, "R");
     k.holding.R = null;
-    const tx = S.x + tall * 0.62, s = k.big(t, 0.62);
+    const tx = S.x + tall * 0.66, s = k.big(t, 0.95);
     await k.act(380, (u) => { const e = out(u); t.sx = t.sy = mix(t.sx, s, e); t.rot = 0; stand(t, mix(t.cx, tx, e), S.feet - hump(u) * 20); body.reach(null, { x: t.cx - t.w * 0.2, y: t.cy }); });
     stand(t, tx, S.feet);
     await k.act(180, (u) => body.set({ sy: 1 - 0.1 * hump(u), face: "cheer" }));

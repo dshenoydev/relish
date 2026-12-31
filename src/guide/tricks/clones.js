@@ -14,7 +14,7 @@ function style() {
   // transparent ink and no decoration for the borrowed letters only; the copy is what the eye sees meanwhile
   s.textContent = `::highlight(${NAME}){color:transparent;text-decoration-color:transparent;text-shadow:none}`
     + ".gd-tricks{position:absolute;left:0;top:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:1391;contain:layout style;margin:0;padding:0}"
-    + ".gd-tricks>span{position:absolute;left:0;top:0;white-space:pre;transform-origin:50% 50%;will-change:transform;user-select:none}"
+    + ".gd-tricks>span{position:absolute;left:0;top:0;white-space:pre;transform-origin:50% 50%;user-select:none}"
     + "@media print{.gd-tricks{display:none!important}}";
   document.head.appendChild(s);
 }

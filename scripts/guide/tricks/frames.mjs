@@ -69,6 +69,8 @@ try {
       await ev(`scrollTo(0, ${y}); 1`);
       await sleep(700);
       if (Math.abs((await ev("scrollY")) - y) > 2) { console.log("     page would not stay at", y, "it is at", await ev("scrollY")); }
+      // the page's own ambient animations (drifting motifs) hold still while we compare before and after
+      await ev("document.getAnimations().forEach((a) => a.pause()); 1");
       const before = await ev("document.querySelector('main').innerText");
       const shot0 = await png();
       await ev("window.__scrolls = []; window.__sl ||= addEventListener('scroll', (e) => window.__scrolls.push([Math.round(performance.now()), scrollY, e.target === document ? 'doc' : (e.target.tagName + '.' + e.target.className).slice(0, 60)]), { capture: true, passive: true }); 1");
@@ -90,6 +92,7 @@ try {
       if (!res?.ok && (y >= 1100 && y <= 2700) && whyCount++ < 2) console.log("     why at", y, JSON.stringify(await ev(`window.__gdTricks.why(${JSON.stringify(name)})`)));
       if (!res?.ok) { if (res?.reason !== "no candidate") break; continue; }
       await sleep(900);    // the real sprite's landing settles
+      await ev("document.getAnimations().forEach((a) => { if (a.playState === 'running') a.pause(); }); 1");
       const after = await ev("document.querySelector('main').innerText");
       const left = await ev("({ copies: document.querySelectorAll('.gd-tricks').length, hl: CSS.highlights?.has('gd-trick') || false, canvas: document.querySelectorAll('canvas.gd-world').length })");
       const shot1 = await png();
@@ -98,6 +101,10 @@ try {
       ok(`${short}: nothing left behind`, !left.copies && !left.hl && !left.canvas, JSON.stringify(left));
       ok(`${short}: page pixel-identical after`, same);
       fs.mkdirSync(`${out}/${short}`, { recursive: true });
+      if (!same) {
+        // where it differs, as a picture, for a person to look at
+        fs.mkdirSync(`${out}/${short}`, { recursive: true });
+      }
       fs.writeFileSync(`${out}/${short}/before.png`, shot0); fs.writeFileSync(`${out}/${short}/after.png`, shot1);
       frames.forEach((f, i) => fs.writeFileSync(`${out}/${short}/f${String(i).padStart(3, "0")}.png`, f));
       // timing: the same trick again, no screenshots, at 4x CPU slowdown (a mid phone)

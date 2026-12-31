@@ -38,16 +38,22 @@ export default function Stage3D({ model, parts, explode = false, alt, caption })
 
   useEffect(() => {
     if (!near || !model) return undefined;
-    let dead = false, stage = null;
+    let dead = false, stage = null, t = 0;
     setState("wait");
-    import("./stage.js")
+    // building the model takes a few hundred milliseconds on the page's one thread: wait until the reader's finger has
+    // stopped (no scroll for 220 ms), so it never lands in the middle of a fling as one long dropped frame
+    // (relish-motion-qa, 31 Dec 2026: 183-283 ms frames on /foods/apple, egg, orange, rice during a fast scroll)
+    const build = () => { window.removeEventListener("scroll", later); if (!dead) start(); };
+    const later = () => { clearTimeout(t); t = setTimeout(build, 220); };
+    window.addEventListener("scroll", later, { passive: true }); later();
+    const start = () => import("./stage.js")
       .then((m) => m.createStage(canvas.current, {
         url: asset(food, `${model}.glb`), ids: key ? key.split(",") : [], still: reducedMotion(),
         onPick: (id) => pick.current(id), onFrame: place, onLost: () => { if (!dead) setState("failed"); },
       }))
       .then((s) => { if (dead) s.dispose(); else { stage = s; api.current = s; setState("ready"); } })
       .catch(() => { if (!dead) setState("failed"); });
-    return () => { dead = true; api.current = null; stage?.dispose(); };
+    return () => { dead = true; clearTimeout(t); window.removeEventListener("scroll", later); api.current = null; stage?.dispose(); };
   }, [near, food, model, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { api.current?.apart(apart / 100); }, [apart, state]);
@@ -71,8 +77,10 @@ export default function Stage3D({ model, parts, explode = false, alt, caption })
           </div>
         )}
       </div>
-      {explode && ready && (
-        <div className="lf-apart" data-no-gloss>
+      {/* the bar keeps its room while the model loads (hidden, out of reach), so the list and the page below it do not jump
+          down when the model arrives under a scrolling reader */}
+      {explode && state !== "failed" && (
+        <div className="lf-apart" data-no-gloss style={ready ? undefined : { visibility: "hidden" }} aria-hidden={ready ? undefined : true}>
           <button type="button" className="lf-go" onClick={() => setApart(apart > 50 ? 0 : 100)}>{apart > 50 ? "Put it back" : "Take it apart"}</button>
           <label><span className="rl-sr">How far apart</span><input type="range" min="0" max="100" value={apart} onChange={(e) => setApart(+e.target.value)} /></label>
         </div>

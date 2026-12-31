@@ -96,10 +96,19 @@ try {
       const after = await ev("document.querySelector('main').innerText");
       const left = await ev("({ copies: document.querySelectorAll('.gd-tricks').length, hl: CSS.highlights?.has('gd-trick') || false, canvas: document.querySelectorAll('canvas.gd-world').length })");
       const shot1 = await png();
-      const same = crypto.createHash("md5").update(shot0).digest("hex") === crypto.createHash("md5").update(shot1).digest("hex");
+      // compare decoded pixels, not PNG bytes: the encoder can write the same picture two ways
+      const same = crypto.createHash("md5").update(shot0).digest("hex") === crypto.createHash("md5").update(shot1).digest("hex")
+        || (await ev(`(async () => {
+          const px = async (b64) => { const im = new Image(); im.src = "data:image/png;base64," + b64; await im.decode();
+            const c = new OffscreenCanvas(im.width, im.height), g = c.getContext("2d"); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
+          const a = await px(${JSON.stringify(shot0.toString("base64"))}), b = await px(${JSON.stringify(shot1.toString("base64"))});
+          if (a.length !== b.length) return false;
+          for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+          return true; })()`)) === true;
       ok(`${short}: text unchanged`, before === after);
       ok(`${short}: nothing left behind`, !left.copies && !left.hl && !left.canvas, JSON.stringify(left));
       ok(`${short}: page pixel-identical after`, same);
+      if (!same) fs.writeFileSync(`${out}/${short}-pixels.txt`, "pixel compare result was not true; compare before.png and after.png by decoded pixels (strip.py prints it)\n");
       fs.mkdirSync(`${out}/${short}`, { recursive: true });
       if (!same) {
         // where it differs, as a picture, for a person to look at

@@ -72,30 +72,49 @@ export default function Tour() {
     // a menu open on top of the page (src/ui/TopBar.jsx) covers what the pointer points at: pause the tour until it closes
     const menuOpen = () => asking() || !!document.querySelector("details.rl-menu[open]");
     const sync = () => (menuOpen() ? setBox(null) : place());
+    // page coordinates, not screen ones: the ring and tip are position: absolute and scroll with the page on the phone's own
+    // scroll thread. Placed on screen from a scroll listener they trailed their target on a fast scroll and the ring eased
+    // after it (relish-motion-qa, 31 Dec 2026). The 500 ms check and resize still move them when the page itself shifts.
+    let fit = null;
+    // a target that is itself pinned (the sticky top bar's menu, the fixed Calm button) stays on screen: so do the ring and tip
+    const pinned = (() => { for (let x = el; x && x !== document.body; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed" || p === "sticky") return true; } return false; })();
     const place = () => {
       if (menuOpen()) { setBox(null); return; }
       const r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, w = Math.min(304, W - 19), h = 190;
-      const below = r.bottom + 12 + h < H || r.top < h + 12;
-      setBox({
-        ring: { left: r.left - 5, top: r.top - 5, width: r.width + 10, height: Math.min(r.height + 10, H * 0.7) },
-        tip: { left: Math.max(9, Math.min(W - w - 9, r.left + r.width / 2 - w / 2)), ...(below ? { top: Math.max(70, Math.min(H - h, Math.min(r.bottom, r.top + H * 0.7) + 12)) } : { bottom: H - r.top + 12 }) },
-      });
+      const X = pinned ? 0 : window.scrollX, Y = pinned ? 0 : window.scrollY;
+      // the side and the gap to the target are chosen once per stop, from where it first stood on screen; after that the
+      // tip keeps the same distance from its target, so the re-checks never flip it above or below while the page scrolls
+      if (!fit) {
+        const below = r.bottom + 12 + h < H || r.top < h + 12;
+        fit = below ? { below, gap: Math.max(70, Math.min(H - h, Math.min(r.bottom, r.top + H * 0.7) + 12)) - r.top } : { below, gap: 12 };
+      }
+      const below = fit.below, tipTop = r.top + fit.gap;
+      const next = {
+        pinned,
+        ring: { left: Math.round(r.left - 5 + X), top: Math.round(r.top - 5 + Y), width: Math.round(r.width + 10), height: Math.round(Math.min(r.height + 10, H * 0.7)) },
+        // bottom of an absolute box with no positioned parent counts from the first screen's bottom edge (y = H)
+        tip: { left: Math.round(Math.max(9, Math.min(W - w - 9, r.left + r.width / 2 - w / 2)) + X), ...(below ? { top: Math.round(tipTop + Y) } : { bottom: Math.round(H - (r.top + Y) + fit.gap) }) },
+      };
+      setBox((was) => (was && JSON.stringify(was) === JSON.stringify(next) ? was : next));
     };
     place();
     const watch = setInterval(sync, 500);     // the questions load late, so they can open after the tour has started
-    window.addEventListener("scroll", sync, { passive: true }); window.addEventListener("resize", sync);
+    // a turned phone (new width) chooses the side again; the address bar sliding (height only) does not
+    let wasW = window.innerWidth;
+    const turned = () => { if (window.innerWidth !== wasW) { wasW = window.innerWidth; fit = null; } sync(); };
+    window.addEventListener("resize", turned);
     document.addEventListener("toggle", sync, true); // a menu opening or closing (toggle does not bubble)
     const key = (ev) => { if (ev.key === "Escape") setStops(null); };
     document.addEventListener("keydown", key);
-    return () => { clearInterval(watch); window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); document.removeEventListener("toggle", sync, true); document.removeEventListener("keydown", key); };
+    return () => { clearInterval(watch); window.removeEventListener("resize", turned); document.removeEventListener("toggle", sync, true); document.removeEventListener("keydown", key); };
   }, [stops, at]);
 
   if (!stops || !box) return null;
   const s = stops[at], lastOne = at === stops.length - 1;
   return (
     <>
-      <div className="tt-ring" style={box.ring} aria-hidden="true" />
-      <aside className="tt" style={box.tip} aria-label={`Tour, ${at + 1} of ${stops.length}`} aria-live="polite" data-no-gloss>
+      <div className={`tt-ring${box.pinned ? " is-pinned" : ""}`} style={box.ring} aria-hidden="true" />
+      <aside className={`tt${box.pinned ? " is-pinned" : ""}`} style={box.tip} aria-label={`Tour, ${at + 1} of ${stops.length}`} aria-live="polite" data-no-gloss>
         <b>{s.title}</b>
         <p>{s.text}</p>
         <div className="tt-row">

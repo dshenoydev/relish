@@ -24,8 +24,9 @@
 html:is([data-intro=""], :not([data-intro])) .rl-menu-intro { display: none; }
 
 /* the tour: one pointer at a time, beside the thing it is about */
-.tt-ring { position: fixed; z-index: 1450; border: 2px solid var(--rl-accent, #1f3d2e); border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--rl-accent, #1f3d2e) 22%, transparent); pointer-events: none; transition: all .25s; }
-.tt { position: fixed; z-index: 1451; width: min(19rem, calc(100vw - 1.2rem)); background: var(--rl-paper, #fff); color: var(--rl-ink, #111); border: 1px solid var(--rl-ink, #111); border-radius: 16px; padding: .8rem .9rem .7rem; box-shadow: 0 10px 34px #0004; font: 500 .94rem/1.4 "Manrope", system-ui, sans-serif; animation: ti-fact .25s ease-out both; }
+.tt-ring { position: absolute; z-index: 1450; border: 2px solid var(--rl-accent, #1f3d2e); border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--rl-accent, #1f3d2e) 22%, transparent); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }   /* moves between stops only: it scrolls with the page */
+.tt { position: absolute; z-index: 1451; width: min(19rem, calc(100vw - 1.2rem)); background: var(--rl-paper, #fff); color: var(--rl-ink, #111); border: 1px solid var(--rl-ink, #111); border-radius: 16px; padding: .8rem .9rem .7rem; box-shadow: 0 10px 34px #0004; font: 500 .94rem/1.4 "Manrope", system-ui, sans-serif; animation: ti-fact .25s ease-out both; }
+.tt-ring.is-pinned, .tt.is-pinned { position: fixed; }   /* pointing at something pinned to the screen: stay with it */
 .tt b { display: block; font-size: 1rem; margin-bottom: .15rem; }
 .tt p { margin: 0 0 .6rem; }
 .tt-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }

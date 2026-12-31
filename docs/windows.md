@@ -24,4 +24,7 @@ const win = useWindows({ valid: (id, level, ids) => known(id) });   // open wind
 - A short button that opens a window (under 60 characters) needs `data-no-gloss data-opens-skip`; otherwise the word cards
   put a "?" button inside it that takes the tap.
 
+Also used on `/digestion`: the page keeps its first part, and the other seven open as windows.
+Its own card sheets open on top, and Back closes one layer at a time.
+
 Notes for the next page to use it: `docs/windows-festivities.md`.

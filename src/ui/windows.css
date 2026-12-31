@@ -1,8 +1,9 @@
 /* Zooming windows (Windows.jsx, docs/windows.md) */
 /* on html alone: body as a second scroller would unstick the top bar */
 html.rl-win-on { overflow: hidden; }
-/* the first-visit "how should it look" card would cover the lower half of a window: it waits for the page */
-html.rl-win-on .rl-ask { display: none; }
+/* the first-visit cards ("how should it look", "want a walk through") would cover the lower part of a window: they wait
+   for the page. A walk that is already running is not touched. */
+html.rl-win-on .rl-ask, html.rl-win-on .gd-offer { display: none; }
 html.rl-win-on [data-win-home] { visibility: hidden; }
 /* padding 0: styles.css pads every section */
 .rl-win { padding: 0; position: fixed; z-index: 40; inset: var(--win-top, 60px) 0 0 0; display: flex; flex-direction: column; background: var(--rl-paper); color: var(--rl-ink); }

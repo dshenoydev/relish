@@ -37,15 +37,21 @@ html[data-rm="down"] [data-rm-past]:is(:hover, :focus-within), html[data-rm="dow
 html[data-rm="down"] [data-rm-root] { padding-bottom: 40vh; }
 
 /* sideways: one screen per unit */
+/* a page-turn swipe belongs to the page: without this, Chrome, Edge and Samsung Internet on Android also read it as the
+   browser's own swipe-back, so turning back a page could leave the article (relish-motion-qa, 31 Dec 2026) */
+html[data-rm="side"], html[data-rm="side"] body { overscroll-behavior-x: none; }
 html[data-rm="side"] [data-rm-off] { display: none !important; }
 html[data-rm="side"] [data-rm-path]:not(table, tbody) { display: block !important; margin: 0 !important; padding-block: 0 !important; min-height: 0 !important; max-width: none !important; border: 0 !important; box-shadow: none !important; background: none !important; }
 html[data-rm="side"] summary[data-rm-off] { display: none !important; }
 html[data-rm="side"] thead[data-rm-off] { display: table-header-group !important; }   /* a row keeps its column names */
-html[data-rm="side"] [data-rm-root][data-rm-root] { display: flex !important; flex-direction: column; justify-content: safe center; min-height: 72vh; min-height: 72dvh; touch-action: pan-y pinch-zoom; }
+html[data-rm="side"] [data-rm-root][data-rm-root] { display: flex !important; flex-direction: column; justify-content: safe center; min-height: 72vh; min-height: 72svh; touch-action: pan-y pinch-zoom;
+  overflow-x: clip; }   /* the 42px slide-in must not widen the page: a phone would scroll sideways or zoom out */
 html[data-rm="side"]:not([data-rm-end]) .rl-foot, html[data-rm="side"]:not([data-rm-end]) footer:not(main footer) { display: none; }
 html[data-rm] .fx-next { display: none; }   /* the bar already has Next */
-html[data-rm="side"] [data-rm-now] { animation: rm-in-fwd .28s cubic-bezier(.2, .8, .3, 1) both; }
-html[data-rm="side"][data-rm-go="back"] [data-rm-now] { animation-name: rm-in-back; }
+/* the slide plays only on a turn the reader made (data-rm-turn, set by go()), never when the page is re-cut under them
+   (a phone's address bar hiding, a part loading): re-marking the same piece used to replay it from 42px and invisible */
+html[data-rm="side"][data-rm-turn] [data-rm-now] { animation: rm-in-fwd .28s cubic-bezier(.2, .8, .3, 1) both; }
+html[data-rm="side"][data-rm-turn][data-rm-go="back"] [data-rm-now] { animation-name: rm-in-back; }
 html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 62vh; object-fit: contain; }
 @keyframes rm-in-fwd { from { opacity: 0; translate: 42px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes rm-in-back { from { opacity: 0; translate: -42px 0; } to { opacity: 1; translate: 0 0; } }
@@ -54,7 +60,7 @@ html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 62vh; object-fi
 @media (orientation: landscape) and (max-height: 500px) {
   .rm-bar { max-width: 34rem; padding: .25rem; bottom: .2rem; }
   .rm-mid p { margin-top: .15rem; }
-  html[data-rm="side"] [data-rm-root][data-rm-root] { min-height: 100vh; min-height: 100dvh; padding-bottom: 4.5rem !important; }
+  html[data-rm="side"] [data-rm-root][data-rm-root] { min-height: 100vh; min-height: 100svh; padding-bottom: 4.5rem !important; }
   html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 56vh; }
   html[data-rm="down"] [data-rm-gap] { margin-top: 32vh !important; }
 }

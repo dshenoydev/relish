@@ -37,7 +37,7 @@ export default function Modes() {
   const [at, setAt] = useState(0);
   const [hasGuide, setHasGuide] = useState(false);
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);
-  const atRef = useRef(0), unitsRef = useRef([]), ownScroll = useRef(0), panel = useRef(null), chip = useRef(null);
+  const atRef = useRef(0), unitsRef = useRef([]), ownScroll = useRef(0), panel = useRef(null), chip = useRef(null), turnT = useRef(0);
   // the root chosen when the page was cut: asking again once pieces are hidden would give a different answer
   const rootRef = useRef(null);
   const rootNow = () => (rootRef.current?.isConnected ? rootRef.current : mainOf());
@@ -112,7 +112,15 @@ export default function Modes() {
       if (recs.some((r) => !root?.isConnected || root.contains(r.target) || (r.target !== document.body && r.target.contains(root)))) later(); });
     mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open"] });
     // a phone keyboard resizes the page: do not re-cut under someone who is typing
-    const resized = () => { if (!document.activeElement?.matches("input,textarea,select,[contenteditable]")) later(); };
+    // and a phone's address bar sliding away or back on every scroll changes only the height: nothing to re-cut, and a re-cut
+    // there re-marks the page mid-scroll (relish-motion-qa, 31 Dec 2026). A turn of the phone changes the width and does re-cut.
+    let wasW = innerWidth, wasH = innerHeight;
+    const resized = () => {
+      const bar = innerWidth === wasW && Math.abs(innerHeight - wasH) < 160;
+      wasW = innerWidth; wasH = innerHeight;
+      if (bar) return;
+      if (!document.activeElement?.matches("input,textarea,select,[contenteditable]")) later();
+    };
     const jump = () => {
       const target = document.getElementById(location.hash.slice(1)), i = target ? unitHolding(unitsRef.current, target) : -1;
       if (i >= 0) { atRef.current = i; setAt(i); }
@@ -124,7 +132,7 @@ export default function Modes() {
   useEffect(() => {
     if (!stepping) return undefined;
     document.documentElement.setAttribute("data-rm", dir);
-    return () => { const root = document.documentElement; root.removeAttribute("data-rm"); root.removeAttribute("data-rm-go"); root.removeAttribute("data-rm-end"); };
+    return () => { const root = document.documentElement; root.removeAttribute("data-rm"); root.removeAttribute("data-rm-go"); root.removeAttribute("data-rm-end"); root.removeAttribute("data-rm-turn"); };
   }, [stepping, dir]);
 
   // sideways, a jump button aimed at a hidden piece turns to its page first (scrollIntoView does nothing on a hidden one)
@@ -171,7 +179,11 @@ export default function Modes() {
     const list = unitsRef.current;
     const next = Math.min(Math.max(i, 0), list.length - 1);
     if (next === atRef.current || next < 0) return;
-    document.documentElement.dataset.rmGo = next > atRef.current ? "fwd" : "back";
+    const html = document.documentElement;
+    html.dataset.rmGo = next > atRef.current ? "fwd" : "back";
+    // only a turn the reader made slides in (modes.css): a re-cut that re-marks the same piece must not replay it
+    html.setAttribute("data-rm-turn", ""); clearTimeout(turnT.current);
+    turnT.current = setTimeout(() => html.removeAttribute("data-rm-turn"), 400);
     atRef.current = next; setAt(next);
     if (!move) return;
     requestAnimationFrame(() => {

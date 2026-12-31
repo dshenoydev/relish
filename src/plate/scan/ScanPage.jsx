@@ -348,7 +348,8 @@ export default function ScanPage() {
           <p>So every amount here is a range: from {Math.round(SPREAD_ERR[0] * 100)}% less to {Math.round(SPREAD_ERR[1] * 100)}% more when judged from the photo,{" "}
             {Math.round(PIECE_ERR[0] * 100)}% less to {Math.round(PIECE_ERR[1] * 100)}% more for counted pieces, {Math.round(HAND_ERR[0] * 100)}% when you set it yourself.</p>
           <p>Naming is also a guess. In our test on 40 Indian meal photos, marked by an AI labeller rather than a person, the first guess was right about
-            half the time over every food in the photos, and about 7 times in 10 for foods that are on our list and were easy to tell. The right name was among
+            half the time over every food in the photos, and about 7 times in 10 for foods that are on our list and were easy to tell.</p>
+          <p>The right name was among
             three about 2 times in 3, and 9 in 10 for those easier foods. Foods not on our list, including coconut and mint chutney, are always named wrong.</p>
           <p><Link to="/plate/build">Build your plate</Link> has the same foods without a camera.</p>
         </section>

@@ -20,6 +20,12 @@ const unionRect = (rs, pad) => ({
 });
 const fromRect = (ctx, full) => (ctx.from ? { left: ctx.from.x - full, right: ctx.from.x + full, top: ctx.from.y - full, bottom: ctx.from.y + full } : null);
 
+const HINT = {
+  still: "Reduced motion is on (this device or browser) or a calm level is set; tricks stay off then.",
+  busy: "A card, sheet or dialog is open; close it and try again.",
+  "no candidate": "No safe room on screen; scroll to a paragraph of body text and try again.",
+};
+
 // the first time a trick is seen on this device: a small count by the head ("new! 4 of 17")
 async function badge(k, name) {
   const { first, count } = markSeen(name);
@@ -127,7 +133,12 @@ const swimAct = {
   setup(api) {
     const stops = [startNudge()];
     const names = ["swim", ...LIBRARY.map((t) => "trick-" + t.name)];
-    window.__gdTricks = { names, play: (n, o = {}) => api.play(n.startsWith("trick-") || n === "swim" ? n : "trick-" + n, { allowKey: true, cover: true, ...o }), seen: seenTricks, why };
+    window.__gdTricks = { names, play: (n, o = {}) => api.play(n.startsWith("trick-") || n === "swim" ? n : "trick-" + n, { allowKey: true, cover: true, ...o }).then((r) => {
+      // a refusal is an answer, not an error: say it, so a tester sees "still" (reduced motion or calm), "busy" (a card or
+      // sheet is open) or "no candidate" (no room here: scroll to body text) instead of a trick that silently never came
+      if (r && !r.ok) console.info(`sprite trick ${n}: not now (${r.reason}).`, HINT[r.reason] || "");
+      return r;
+    }), seen: seenTricks, why };
     if (/[?&]tricks=lab\b/.test(location.search)) import("../tricks/lab.js").then((m) => stops.push(m.mountLab(api, names, LIBRARY))).catch(() => {});
     return () => { stops.forEach((f) => f?.()); delete window.__gdTricks; };
   },

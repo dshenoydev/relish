@@ -73,6 +73,10 @@ reader has turned the site's music on (`<html data-music>`, set by `src/ui/music
   Chrome at 390 px, frame strips, text unchanged, nothing left, exact pixel compare (`png-pixels.mjs`), 4x CPU timing,
   plus a no-trick control that shows what the page changes on its own.
 - `TRICKS_SCRIPT=scripts/guide/tricks/nudge-check.mjs` with the same command: taps every zone of the real sprite.
+- `node scripts/guide/tricks/live-probe.mjs <deployed base>`: what `play()` answers for a fresh visitor, and why.
+- Testing in a headless browser on a machine with animations off (Windows Server): it reports prefers-reduced-motion:
+  reduce, so every play answers "still" by design. Emulate `no-preference` first. `play()` answers `busy` while a card
+  or sheet is open (the first-visit hello) and `no candidate` where there is no safe room; console plays log the reason.
 
 ## Try it
 - Any article with `?tricks=lab`: a picker at the bottom plays each trick on the page as it is, says why one did

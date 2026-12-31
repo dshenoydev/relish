@@ -47,7 +47,7 @@ export async function createStage(canvas, { url, ids, still, onPick, onFrame, on
   ctl.enablePan = false; ctl.enableZoom = false; ctl.minPolarAngle = 0.25; ctl.maxPolarAngle = Math.PI - 0.25;
   canvas.style.touchAction = "pan-y"; // a sideways drag turns the model, an up-down swipe still scrolls the page
 
-  let t = 0, goal = 0, zoom = 1, raf = 0, dead = false, seen = true, lit = null, hover = null;
+  let t = 0, goal = 0, zoom = 1, raf = 0, dead = false, seen = true, lit = null, hover = null, compiled = false;
   const tmp = new Box3(), size = new Vector3(), mid = new Vector3(), v = new Vector3();
   const fit = () => {
     tmp.copy(all);
@@ -79,7 +79,7 @@ export async function createStage(canvas, { url, ids, still, onPick, onFrame, on
     }
     if (t !== goal) ask();
   };
-  const ask = () => { if (!raf && !dead && seen) raf = requestAnimationFrame(draw); };
+  const ask = () => { if (!raf && !dead && seen && compiled) raf = requestAnimationFrame(draw); };   // no draw until the shaders are ready
   const paint = () => {
     for (const p of parts) {
       const k = p.id === lit ? 0.42 : p.id === hover ? 0.22 : 0;
@@ -121,6 +121,10 @@ export async function createStage(canvas, { url, ids, still, onPick, onFrame, on
   const lost = (e) => { e.preventDefault(); onLost?.(); };
   canvas.addEventListener("pointerdown", pd); canvas.addEventListener("pointerup", pu); canvas.addEventListener("pointermove", pm);
   canvas.addEventListener("webglcontextlost", lost);
+  // compile the shaders before the first draw, off the page's thread where the browser can (KHR_parallel_shader_compile):
+  // compiled inside the first render they made one long frame that stalled a scrolling page (relish-motion-qa, 31 Dec 2026)
+  try { await renderer.compileAsync(scene, cam); } catch { /* older browsers: the first render compiles them, as before */ }
+  compiled = true;
   size_();
 
   return {

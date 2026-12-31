@@ -107,7 +107,7 @@ try {
     if (b0) { await tap(b0.px + b0.pw * 0.15, b0.py + b0.ph * 0.55); await sleep(140); const m = await box(); ok("reduced motion: no nudge", !m?.tapped && !m?.anims, JSON.stringify(m)); }
     await esc();
   }
-  const real = errs.filter((e) => !/Future Flag|same key|onnx/i.test(e));
+  const real = errs.filter((e) => !/Future Flag|same key|onnx|Reduced Motion enabled/i.test(e));
   ok("no errors in the console", real.length === 0, JSON.stringify(real.slice(0, 4)));
 } finally {
   try { ws.close(); } catch { /* closed */ }

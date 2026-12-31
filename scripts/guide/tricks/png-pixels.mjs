@@ -45,3 +45,19 @@ export function samePixels(a, b) {
   }
   return true;
 }
+
+/** how two screenshots differ: { n: pixels that differ, max: largest channel step (0..255) } */
+// skip: rectangles {x, y, w, h} in pixels left out of the compare (the real sprite's own box: it blinks by itself)
+export function diffPixels(a, b, skip = []) {
+  const A = pixels(a), B = pixels(b);
+  if (A.w !== B.w || A.h !== B.h || A.bpp !== B.bpp) return { n: Infinity, max: 255 };
+  let n = 0, max = 0;
+  for (let i = 0; i < A.data.length; i += A.bpp) {
+    const p = i / A.bpp, x = p % A.w, y = (p - x) / A.w;
+    if (skip.some((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h)) continue;
+    let px = 0;
+    for (let k = 0; k < A.bpp; k++) px = Math.max(px, Math.abs(A.data[i + k] - B.data[i + k]));
+    if (px) { n++; max = Math.max(max, px); }
+  }
+  return { n, max };
+}

@@ -7,7 +7,7 @@
 // Then a reduced-motion pass: nothing starts. One browser, started and closed here (its own process id only).
 import { spawn } from "node:child_process";
 import fs from "node:fs";
-import { samePixels } from "./png-pixels.mjs";
+import { samePixels, diffPixels } from "./png-pixels.mjs";
 
 const [, , base = "http://localhost:4791", out = "D:/scratch/relish-sprite-tricks/shots", only = "", slug = "first-time-cook"] = process.argv;
 fs.mkdirSync(out, { recursive: true });
@@ -63,7 +63,7 @@ try {
   const H = await ev("document.documentElement.scrollHeight");
   const results = [];
   // control: the same page with NO trick, two screenshots 8 s apart, to show what the page changes on its own
-  for (const y of [380, 760]) {
+  for (const y of [0, 380, 760]) {
     await ev(`scrollTo(0, ${y}); 1`); await sleep(700);
     await ev("document.getAnimations().forEach((a) => a.pause()); 1");
     const c0 = await png(); await sleep(8000); const c1 = await png();
@@ -85,6 +85,8 @@ try {
       // the page's own ambient animations (drifting motifs) hold still while we compare before and after
       await ev("document.getAnimations().forEach((a) => a.pause()); 1");
       const before = await ev("document.querySelector('main').innerText");
+      const SPRITE = "[...document.querySelectorAll('.gd-greeter, .gd-sprite')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2 && r.bottom > 0 && r.top < innerHeight).map((r) => ({ x: Math.floor(r.left) - 2, y: Math.floor(r.top) - 2, w: Math.ceil(r.width) + 4, h: Math.ceil(r.height) + 4 }))";
+      const skip0 = await ev(SPRITE);
       const shot0 = await png();
       await ev("window.__scrolls = []; window.__sl ||= addEventListener('scroll', (e) => window.__scrolls.push([Math.round(performance.now()), scrollY, e.target === document ? 'doc' : (e.target.tagName + '.' + e.target.className).slice(0, 60)]), { capture: true, passive: true }); 1");
       await ev(`window.__r = null; window.__gdTricks.play(${JSON.stringify(name)}).then((r) => { window.__r = r; }); 1`);
@@ -110,21 +112,19 @@ try {
       const left = await ev("({ copies: document.querySelectorAll('.gd-tricks').length, hl: CSS.highlights?.has('gd-trick') || false, canvas: document.querySelectorAll('canvas.gd-world').length })");
       const shot1 = await png();
       // compare decoded pixels, not PNG bytes: the encoder can write the same picture two ways
-      let same = samePixels(shot0, shot1);
-      if (!same) {
-        // tell a real leftover from a repaint artefact: wait, scroll 1 px away and back (a full repaint), compare again
-        await sleep(2500);
-        await ev("scrollBy(0, 1); 1"); await sleep(300); await ev("scrollBy(0, -1); 1"); await sleep(600);
-        const shot2 = await png();
-        const again = samePixels(shot0, shot2);
-        console.log(`     ${short}: after a repaint the page is ${again ? "identical (it was a repaint artefact)" : "STILL different"}`);
-        fs.mkdirSync(`${out}/${short}`, { recursive: true });
-        fs.writeFileSync(`${out}/${short}/after-repaint.png`, shot2);
-        same = again ? "repaint" : false;
-      }
+      // exact compare first; Chrome itself can move anti-aliased edges by one shade (of 255) depending on how it last
+      // redrew a tile (the no-trick control and a forced redraw both show it), so a difference of at most 1 shade on at
+      // most 50 pixels is reported separately as raster noise. Anything more fails. Text and positions are checked above.
+      // the real sprite's own box is left out (it blinks and changes face by itself); its place is checked: same box
+      const skip1 = await ev(SPRITE);
+      const spriteHome = JSON.stringify(skip0) === JSON.stringify(skip1);
+      ok(`${short}: real sprite back in its place`, spriteHome, spriteHome ? "" : JSON.stringify([skip0, skip1]));
+      const d = samePixels(shot0, shot1) ? { n: 0, max: 0 } : diffPixels(shot0, shot1, [...skip0, ...skip1]);
+      const same = d.n === 0 ? true : d.max <= 1 && d.n <= 50 ? "noise" : false;
+      if (d.n) { fs.mkdirSync(`${out}/${short}`, { recursive: true }); console.log(`     ${short}: ${d.n} pixels differ, by at most ${d.max} shade(s) of 255`); }
       ok(`${short}: text unchanged`, before === after);
       ok(`${short}: nothing left behind`, !left.copies && !left.hl && !left.canvas, JSON.stringify(left));
-      ok(`${short}: page pixel-identical after`, !!same, same === "repaint" ? "(after a repaint)" : "");
+      ok(`${short}: page pixel-identical after`, !!same, same === "noise" ? "(raster noise only: <=1 shade on <=50 px)" : "");
       fs.mkdirSync(`${out}/${short}`, { recursive: true });
       if (!same) {
         // where it differs, as a picture, for a person to look at

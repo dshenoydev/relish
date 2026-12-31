@@ -58,12 +58,17 @@ function ThreadView({ thread, playing, run }) {
   return (
     <div className="cd-thread" role="group" aria-label={`${thread.title}, example conversation`}>
       <div className="cd-thread-head"><span className="cd-avatar" aria-hidden="true">D</span><span><b>Diya</b><small>Example conversation</small></span></div>
+      {/* every message is laid out from the start and the ones not yet sent wait hidden (visibility keeps their room), so
+          the thread never grows or collapses under a reader scrolling past: it used to push the rest of /diya down with each
+          message and pull it back up on every loop (relish-motion-qa, 31 Dec 2026) */}
       <ol className="cd-msgs">
-        {msgs.slice(0, n).map((m, i) => {
+        {msgs.map((m, i) => {
+          const wait = i >= n;
           // a client message shows double ticks once Diya has replied after it
           const read = m.from === "client" && msgs.slice(i + 1, n).some((x) => x.from === "diya");
           return (
-            <li key={i} className={`cd-msg is-${m.from}${m.type === "forward" ? " is-forward" : ""}`}>
+            <li key={i} className={`cd-msg is-${m.from}${m.type === "forward" ? " is-forward" : ""}${wait ? " is-wait" : ""}`} aria-hidden={wait || undefined}>
+              {wait && typing && i === n && <span className="cd-dots cd-typing-dots" aria-hidden="true"><i /><i /><i /></span>}
               {m.type === "photo" && <Photo src={m.src || thread.photo?.src} alt={m.alt || thread.photo?.alt || ""} caption={m.caption || thread.photo?.caption || "Photo"} />}
               {m.type === "forward" && <span className="cd-fwd-label">Forwarded</span>}
               {m.text && <p>{m.text}</p>}
@@ -71,7 +76,6 @@ function ThreadView({ thread, playing, run }) {
             </li>
           );
         })}
-        {typing && <li className="cd-msg is-diya cd-typing" aria-hidden="true"><span className="cd-dots"><i /><i /><i /></span></li>}
       </ol>
     </div>
   );
@@ -131,7 +135,8 @@ function CallScene() {
         </div>
         <div className="cd-call-bar"><span className="cd-ctl" /><span className="cd-ctl" /><span className="cd-ctl is-end" /></div>
       </div>
-      <p className="cd-caption" aria-live="off">{beats[i].caption}</p>
+      {/* all captions share one cell and only the current one shows, so the box is always the longest one's height */}
+      <p className="cd-caption" aria-live="off">{beats.map((b, k) => <span key={k} className={k === i ? "is-now" : undefined} aria-hidden={k === i ? undefined : true}>{b.caption}</span>)}</p>
       <Controls playing={pb.playing} onToggle={pb.toggle} onRestart={pb.restart} label="call" />
       <details className="cd-text">
         <summary>Read as text</summary>
@@ -154,8 +159,8 @@ function CommunityScene() {
       <div className="cd-channel" role="group" aria-label={`Channel ${C.channel}, example`}>
         <div className="cd-channel-head"># {C.channel}</div>
         <ul className="cd-posts">
-          {items.slice(0, n).map((m, k) => (
-            <li key={k} className={`cd-post${m.kind === "post" ? " is-main" : ""}${m.diya ? " is-diya" : ""}`}>
+          {items.map((m, k) => (
+            <li key={k} className={`cd-post${m.kind === "post" ? " is-main" : ""}${m.diya ? " is-diya" : ""}${k >= n ? " is-wait" : ""}`} aria-hidden={k >= n || undefined}>
               <span className="cd-avatar" aria-hidden="true">{m.author[0]}</span>
               <div>
                 <b>{m.author}</b> <small>{m.time}</small>

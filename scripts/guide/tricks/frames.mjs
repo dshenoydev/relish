@@ -1,0 +1,111 @@
+// Frame strips and checks for the sprite tricks in headless Chrome at 390 px:
+//   node scripts/guide/tricks/frames.mjs <base> <outDir> [names,comma,separated] [slug]
+// For each trick: plays it on an article (scrolling until it finds a place), saves a frame every ~220 ms, then checks
+//   1 the page's text (main innerText) is identical before and after, no highlight and no copies are left behind
+//   2 the screenshot of the page after the trick is pixel-identical to the one before (sprite back home)
+//   3 frame timing of a second, unrecorded run at 4x CPU slowdown (median and 95th percentile frame time)
+// Then a reduced-motion pass: nothing starts. One browser, started and closed here (its own process id only).
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import crypto from "node:crypto";
+
+const [, , base = "http://localhost:4791", out = "D:/scratch/relish-sprite-tricks/shots", only = "", slug = "first-time-cook"] = process.argv;
+fs.mkdirSync(out, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const port = 9500 + Math.floor(Math.random() * 200);
+const prof = fs.mkdtempSync("D:/scratch/relish-sprite-tricks/tmp-prof-");
+// no --use-angle=swiftshader (machine rule): the 2D sprite needs no WebGL
+const proc = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+let url;
+for (let i = 0; i < 60 && !url; i++) { await sleep(400); try { url = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl; } catch { /* starting */ } }
+const ws = new WebSocket(url);
+await new Promise((r) => ws.addEventListener("open", r));
+let id = 0; const pend = new Map(), errs = [];
+ws.addEventListener("message", (e) => {
+  const m = JSON.parse(e.data);
+  if (m.id) { pend.get(m.id)?.(m); pend.delete(m.id); return; }
+  if (m.method === "Runtime.exceptionThrown") errs.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).slice(0, 300));
+  if (m.method === "Runtime.consoleAPICalled" && (m.params.type === "error" || m.params.type === "warning")) errs.push(m.params.type + " " + m.params.args.map((a) => a.value || a.description).join(" ").slice(0, 300));
+});
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pend.set(i, (m) => res(m.result || { error: m.error })); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (x) => { const r = await send("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? "EVALERR " + (r.exceptionDetails.exception?.description || "").slice(0, 300) : r.result?.value; };
+const png = async () => Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64");
+let bad = 0;
+const ok = (name, pass, extra = "") => { if (!pass) bad++; console.log(`${pass ? "ok  " : "FAIL"} ${name} ${extra}`); };
+
+try {
+  for (const d of ["Page", "Runtime"]) await send(d + ".enable");
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('relish.guide.classic','1')}catch(e){}" });
+  await send("Page.navigate", { url: `${base}/articles/${slug}?tricks=lab&tour=0&intros=0&boot=0&guide=cardamom` });
+  for (let i = 0; i < 60 && !(await ev("!!window.__gdTricks")); i++) await sleep(500);
+  ok("tricks loaded", !!(await ev("!!window.__gdTricks")));
+  await sleep(1500);
+  await ev("[...document.querySelectorAll('.gd-hello button')].pop()?.click(); 1");
+  await ev("document.querySelector('.gd-tricks-lab').style.display='none'; 1");    // out of the frames
+  await sleep(4500);
+  const names = only ? only.split(",").map((n) => (n === "swim" ? n : "trick-" + n.replace(/^trick-/, ""))) : await ev("window.__gdTricks.names");
+  const H = await ev("document.documentElement.scrollHeight");
+  const results = [];
+  for (const name of names) {
+    const short = name.replace(/^trick-/, "");
+    let res = null, frames = [];
+    for (let y = 0; y < Math.min(H - 844, 9000) && !res?.ok; y += 380) {
+      await ev(`scrollTo(0, ${y}); 1`);
+      await sleep(700);
+      const before = await ev("document.querySelector('main').innerText");
+      const shot0 = await png();
+      await ev(`window.__r = null; window.__gdTricks.play(${JSON.stringify(name)}).then((r) => { window.__r = r; }); 1`);
+      frames = [];
+      const t0 = Date.now();
+      while (Date.now() - t0 < 17000) {
+        const r = await ev("window.__r");
+        if (r) { res = r; break; }
+        frames.push(await png());
+        await sleep(160);
+      }
+      if (!res?.ok) { if (res?.reason !== "no candidate") break; continue; }
+      await sleep(900);    // the real sprite's landing settles
+      const after = await ev("document.querySelector('main').innerText");
+      const left = await ev("({ copies: document.querySelectorAll('.gd-tricks').length, hl: CSS.highlights?.has('gd-trick') || false, canvas: document.querySelectorAll('canvas.gd-world').length })");
+      const shot1 = await png();
+      const same = crypto.createHash("md5").update(shot0).digest("hex") === crypto.createHash("md5").update(shot1).digest("hex");
+      ok(`${short}: text unchanged`, before === after);
+      ok(`${short}: nothing left behind`, !left.copies && !left.hl && !left.canvas, JSON.stringify(left));
+      ok(`${short}: page pixel-identical after`, same);
+      fs.mkdirSync(`${out}/${short}`, { recursive: true });
+      fs.writeFileSync(`${out}/${short}/before.png`, shot0); fs.writeFileSync(`${out}/${short}/after.png`, shot1);
+      frames.forEach((f, i) => fs.writeFileSync(`${out}/${short}/f${String(i).padStart(3, "0")}.png`, f));
+      // timing: the same trick again, no screenshots, at 4x CPU slowdown (a mid phone)
+      await send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await ev("window.__ft = []; window.__r2 = null; (function tick(t){ window.__ft.push(t); if (!window.__r2) requestAnimationFrame(tick); })(performance.now()); 1");
+      await ev(`window.__gdTricks.play(${JSON.stringify(name)}).then((r) => { window.__r2 = r; }); 1`);
+      for (let i = 0; i < 120 && !(await ev("window.__r2")); i++) await sleep(200);
+      const t = await ev("(() => { const f = window.__ft, d = []; for (let i = 1; i < f.length; i++) d.push(f[i] - f[i-1]); d.sort((a,b)=>a-b); return { n: d.length, med: d[d.length>>1], p95: d[Math.floor(d.length*0.95)], ok: window.__r2 && window.__r2.ok }; })()");
+      await send("Emulation.setCPUThrottlingRate", { rate: 1 });
+      console.log(`     ${short}: ${frames.length} frames; timing at 4x CPU: median ${t.med?.toFixed(1)} ms, p95 ${t.p95?.toFixed(1)} ms over ${t.n} frames (second run ${t.ok ? "played" : "did not play"})`);
+      results.push({ name: short, frames: frames.length, ...res, timing: t });
+      await sleep(600);
+    }
+    if (!res?.ok) { console.log(`skip ${short}: ${res?.reason || "no place found"}`); results.push({ name: short, ok: false, reason: res?.reason }); }
+  }
+  fs.writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 1));
+  // reduced motion: nothing starts
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await sleep(300);
+  const r = await ev(`window.__gdTricks.play(${JSON.stringify(names[0])})`);
+  ok("reduced motion: refused", r && !r.ok && r.reason === "still", JSON.stringify(r));
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  await ev("document.documentElement.dataset.calm = '2'; 1");
+  const r2 = await ev(`window.__gdTricks.play(${JSON.stringify(names[0])})`);
+  ok("calm level 2: refused", r2 && !r2.ok && r2.reason === "still", JSON.stringify(r2));
+  console.log("console:", errs.length ? errs.slice(0, 12) : "clean");
+} finally {
+  await Promise.race([send("Browser.close"), sleep(3000)]);
+  await sleep(500);
+  try { proc.kill(); } catch { /* gone */ }
+  try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* locked */ }
+}
+console.log(bad ? `${bad} FAILED` : "all checks pass");
+process.exit(bad ? 1 : 0);

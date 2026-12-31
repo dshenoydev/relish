@@ -14,8 +14,8 @@ export const PLATES = [
 // How far the true weight may sit from the estimate: [below, above] as fractions. docs/plate-scan.md says what each
 // rests on. The spread and counted figures were set from the middle 8 in 10 of our test on weighed US cafeteria plates;
 // they are not measured for home or South Asian plates.
-export const SPREAD_ERR = [0.6, 0.4];    // judged from area on the plate (it guesses high more often than low)
-export const PIECE_ERR = [0.35, 0.25];   // counted pieces: pieces differ in size from the table's usual one
+export const SPREAD_ERR = [0.55, 0.75];  // judged from area on the plate
+export const PIECE_ERR = [0.4, 0.25];    // counted pieces: pieces differ in size from the table's usual one
 export const HAND_ERR = [0.2, 0.2];      // the reader gave the amount
 // A circle drawn round a heap holds some bare plate, and heaps thin out at the edges.
 const FILL = 0.75;

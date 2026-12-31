@@ -21,7 +21,7 @@ foods go onto Build your plate, which already has the nutrient view and the sour
 - Counted foods (roti, idli, samosa): count x one piece's weight from the food table.
 - Everything else: circle area on the plate (the reader gives the plate's width) x 0.75 x an assumed depth x the food's
   density (USDA/FNDDS grams per cup). **The depths are our assumptions**, listed in `src/plate/scan/dishes.js`.
-- Ranges: photo estimate -60% / +40%, counted pieces -35% / +25%, set by hand 20% (a planning figure, not measured). The
+- Ranges: photo estimate -55% / +75%, counted pieces -40% / +25%, set by hand 20% (a planning figure, not measured). The
   first two were set from the 8-in-10 spread of the weighed test (`results.md`), so that test cannot also confirm them;
   published figures are in `accuracy.md`.
 - No macro number comes from the model. All come from the food tables by key.
@@ -34,6 +34,8 @@ reader told us to leave out are flagged on the scan and again on Build your plat
 says yes to it.
 
 ## Turning B on (Amit's decision: money, and users' photos go to a third party)
+0. First add a bot check (the site's Turnstile) and a hard monthly spend limit on the API workspace: the per-visitor
+rate limit alone does not stop a script, which can forge the origin and consent fields, from running up the bill.
 1. Set `ANTHROPIC_API_KEY` and `SCAN_SERVER=on` on the Pages project, and bind a rate limiter named `RL` (without it the
    endpoint refuses, because each call costs money). 2. Build with `VITE_SCAN_SERVER=1`. 3. Add the line to the privacy
 page. Consent words shown before the first photo are in `src/plate/scan/server.js`.
@@ -54,3 +56,6 @@ million) about **$0.03 a scan**, $32 per 1,000. At Claude Haiku 5.5 ($0.10 / $0.
 - Runs on the processor (single thread). A graphics-chip (WebGPU) build of the runtime is 28 MB, over Cloudflare Pages'
   25 MB file limit.
 - Not yet tried on a real phone.
+- The model runs on the page's own thread, so a tap can wait a second or so while it guesses (a worker would fix this).
+- No coconut or mint chutney in the food tables, and several vegetables and beans are numbered plain (no cooking oil).
+- "Hide numbers" switches energy off on Build your plate, which still shows weights.

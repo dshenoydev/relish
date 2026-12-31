@@ -74,6 +74,9 @@ export default function PrivacyPage() {
             <li><b>The atlas experiment tracker</b>, and anything you type into Ask Relish or the article finder.</li>
           </ul>
           <p>Relish has no calorie log and no food diary, so there is none to store. Meal photos are not part of accounts.</p>
+          <p><Link to="/plate/scan">Scan your plate</Link> reads your photo on your device; the photo is not sent or stored. The first time, your
+            browser fetches the picture model from Hugging Face, a model library, which sees the usual request details (such as
+            your internet address), never your photo.</p>
 
           <h2>Active mode</h2>
           <p>Signed out, <Link to="/active">active mode</Link> lives only in this browser. Signed in, it is kept on Relish's

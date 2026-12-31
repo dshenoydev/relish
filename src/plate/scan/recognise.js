@@ -102,6 +102,7 @@ export async function suggest(photo, ring, onStep) {
   const found = [];
   let i = 0;
   for (const [dx, dy] of REGIONS) {
+    await new Promise((r) => setTimeout(r, 30));   // let the page paint and take taps between looks
     const at = { x: ring.x + dx * ring.r, y: ring.y + dy * ring.r, r: REGION_R * ring.r };
     const all = rank(await embed(cropCanvas(photo, at.x, at.y, at.r)));
     onStep?.(++i, REGIONS.length);

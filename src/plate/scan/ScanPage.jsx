@@ -13,11 +13,12 @@ import { loadPrefs } from "../meals/store.js";
 import { barred, unchecked } from "../meals/rules.js";
 import { DISHES, byId } from "./dishes.js";
 import { PLATES, MACROS, HAND_ERR, SPREAD_ERR, PIECE_ERR, estimate, spreadGrams, rangeOf, round5, macroRange, toAmount } from "./estimate.js";
-import { loadRecogniser, guess, suggest, cropCanvas, MODEL_MB } from "./recognise.js";
+import { loadRecogniser, guess, suggest, cropCanvas, MODEL_MB, REGIONS } from "./recognise.js";
 import { SERVER_ON, SERVER_CONSENT, askServer } from "./server.js";
 import "./scan.css";
 
 const NUMBERS_KEY = "relish-scan-numbers";
+const RUNTIME_MB = 15;   // the program that runs the model
 const GROUPS = { grain: "Grains and starches", pulse: "Beans and lentils", protein: "Eggs, meat and fish", dairy: "Dairy", veg: "Vegetables", fruit: "Fruit", nut: "Nuts and seeds", fat: "Fats", extra: "Mixed dishes and extras" };
 const MAX_SIDE = 1280;
 // what a photo cannot see, one spoon at a time (spoon weights from the food table)
@@ -58,6 +59,9 @@ export default function ScanPage() {
   const setNumbers = (v) => { setNumbersState(v); try { localStorage.setItem(NUMBERS_KEY, v ? "on" : "off"); } catch { /* blocked */ } };
   const svg = useRef(null);
   const drag = useRef(null);
+  const shot = useRef(0);            // which photo we are on: late answers about an earlier one are dropped
+  const looking = useRef(-1);        // the photo a whole-plate guess is running on
+  const added = useRef(0);
   const nav = useNavigate();
   const plateCm = PLATES.find((p) => p.id === plateType).cm;
 
@@ -87,6 +91,7 @@ export default function ScanPage() {
       setPhoto({ canvas, url, w: canvas.width, h: canvas.height });
       setRing({ x: canvas.width / 2, y: canvas.height / 2, r: Math.min(canvas.width, canvas.height) * 0.46 });
       setItems([]);
+      shot.current += 1; added.current = 0; setBusy("");
       if (method === "device" && model.state === "off") ready();
     } catch { setMsg("That picture could not be opened. Try a JPEG or PNG photo."); }
   };
@@ -97,46 +102,61 @@ export default function ScanPage() {
     return { id: uid(), dish, k: dish.k, ...at, ...est, guesses, ok: false, hand: false, from: by };
   };
 
-  // add a food at a point of the photo, and ask the model what it might be
-  const addAt = async (x, y) => {
+  // ask the model what one marked spot might be
+  const lookAt = async (id, at) => {
+    const mine = shot.current;
+    if (looking.current !== mine) setBusy("Looking…");
+    try {
+      if (model.state !== "ready" && !(await ready())) return;
+      const hits = await guess(cropCanvas(photo.canvas, at.x, at.y, at.r));
+      await ensureFoods(hits.map((h) => byId.get(h.id)?.k).filter(Boolean));
+      if (mine === shot.current) setItems((list) => list.map((it) => (it.id === id && !it.dish ? { ...it, guesses: hits } : it)));
+    } catch (e) { console.warn("scan: guess failed", e); if (mine === shot.current) setMsg("The model could not look at that spot. Pick the name yourself."); }
+    finally { if (mine === shot.current && looking.current !== mine) setBusy(""); }
+  };
+
+  // add a food at a point of the photo
+  const addAt = (x, y) => {
     const at = { x, y, r: ring.r * 0.33 };
     const blank = { ...makeItem(byId.get("rice"), at, [], "tap"), dish: null, k: null };
     setItems((list) => [...list, blank]);
-    if (method !== "device" || model.state === "failed") return;
-    setBusy("Looking…");
-    try {
-      if (model.state !== "ready" && !(await ready())) return;
-      const hits = await guess(cropCanvas(photo.canvas, x, y, at.r));
-      await ensureFoods(hits.map((h) => byId.get(h.id)?.k).filter(Boolean));
-      setItems((list) => list.map((it) => (it.id === blank.id && !it.dish ? { ...it, guesses: hits } : it)));
-    } catch (e) { console.warn("scan: guess failed", e); setMsg("The model could not look at that spot. Pick the name yourself."); }
-    finally { setBusy(""); }
+    if (method === "device" && model.state !== "failed") lookAt(blank.id, at);
+  };
+  // the button has no tap point, so each new food starts at a different place on the plate
+  const addButton = () => {
+    const [dx, dy] = REGIONS[added.current++ % REGIONS.length];
+    addAt(ring.x + dx * ring.r, ring.y + dy * ring.r);
   };
 
   const addHidden = (k, label, grams) => setItems((list) => [...list, { id: uid(), dish: { id: "k:" + k, name: label.replace("1 tsp ", "") + " (added by you)", k, depth: 1 }, k, grams, count: null, err: HAND_ERR, ok: true, hand: true, guesses: [], unseen: true }]);
 
   const runSuggest = async () => {
+    const mine = shot.current;
+    looking.current = mine;
     setBusy("Looking over the plate…");
     setMsg("");
     try {
       if (model.state !== "ready" && !(await ready())) return;
-      const found = await suggest(photo.canvas, ring, (done, of) => setBusy(`Looking over the plate: ${done} of ${of}`));
+      const found = await suggest(photo.canvas, ring, (done, of) => { if (mine === shot.current) setBusy(`Looking over the plate: ${done} of ${of}`); });
       await ensureFoods(found.flatMap((s) => s.guesses.map((h) => byId.get(h.id)?.k)).filter(Boolean));
+      if (mine !== shot.current) return;
       setItems((list) => [...list, ...found.filter((s) => !list.some((it) => !it.unseen && Math.hypot(it.x - s.x, it.y - s.y) < it.r))
         .map((s) => ({ ...makeItem(byId.get("rice"), s, s.guesses, "suggest"), dish: null, k: null }))]);
       if (!found.length) setMsg("Nothing stood out. Tap each food on the photo instead.");
-    } catch (e) { console.warn("scan: suggest failed", e); setMsg("The model could not look at the photo. Tap each food instead."); }
-    finally { setBusy(""); }
+    } catch (e) { console.warn("scan: suggest failed", e); if (mine === shot.current) setMsg("The model could not look at the photo. Tap each food instead."); }
+    finally { if (looking.current === mine) looking.current = -1; if (mine === shot.current) setBusy(""); }
   };
 
   const runServer = async () => {
+    const mine = shot.current;
     setBusy("Asking the online model…");
     try {
       const found = await askServer(photo.canvas);
       await ensureFoods(found.map((s) => byId.get(s.id)?.k).filter(Boolean));
+      if (mine !== shot.current) return;
       setItems(found.filter((s) => byId.get(s.id)).map((s) => makeItem(byId.get(s.id), { x: s.x * photo.w, y: s.y * photo.h, r: s.r * photo.w }, [], "server")));
-    } catch { setMsg("The online model did not answer. Use the on-device way or type the foods."); }
-    finally { setBusy(""); }
+    } catch { if (mine === shot.current) setMsg("The online model did not answer. Use the on-device way or type the foods."); }
+    finally { if (mine === shot.current) setBusy(""); }
   };
 
   const patch = (id, fn) => setItems((list) => list.map((it) => (it.id === id ? { ...it, ...fn(it) } : it)));
@@ -150,6 +170,22 @@ export default function ScanPage() {
     if (!ring) return;
     setItems((list) => list.map((it) => (it.dish && !it.dish.piece && !it.hand ? { ...it, grams: round5(spreadGrams(it.dish, foodOf(it.k), it.r, ring.r, plateCm)) } : it)));
   }, [plateCm, ring?.r]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  const bindSvg = useCallback((node) => {
+    svg.current = node;
+    node?.addEventListener("touchstart", (e) => { if (e.target.getAttribute("data-id")) e.preventDefault(); }, { passive: false });
+  }, []);
+
+  // keyboard: arrow keys move the focused ring
+  const keys = (e) => {
+    const id = e.target.getAttribute("data-id");
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!id || !step) return;
+    e.preventDefault();
+    const dx = (step[0] * photo.w) / 40, dy = (step[1] * photo.w) / 40;
+    if (id === "plate") setRing((c) => ({ ...c, x: c.x + dx, y: c.y + dy }));
+    else patch(id, (it) => ({ x: it.x + dx, y: it.y + dy }));
+  };
 
   const point = (e) => {
     const box = svg.current.getBoundingClientRect();
@@ -196,11 +232,15 @@ export default function ScanPage() {
       list.push({ id: uid(), ...amount, ...spotFor(list, foodOf(it.k)) });
     }
     saveStore({ ...store, draft: { ...draft, items: list } });
-    try { localStorage.setItem("relish-plate-mode", "one"); } catch { /* blocked */ }
+    try {
+      localStorage.setItem("relish-plate-mode", "one");
+      if (!numbers) localStorage.setItem("relish-plate-energy", "off");
+    } catch { /* blocked */ }
     nav("/plate/build");
   };
 
   const eds = safety.ed;
+  const already = photo ? loadStore().draft?.items?.length || 0 : 0;
   return (
     <div className="rl-page sc-page">
       <TopBar here="/plate" />
@@ -211,7 +251,7 @@ export default function ScanPage() {
         <fieldset className="sc-ways">
           <legend>How do you want to do it?</legend>
           <label className={method === "device" ? "is-on" : ""}><input type="radio" name="sc-way" checked={method === "device"} onChange={() => setMethod("device")} />
-            <span><b>On this phone</b> Your photo never leaves it. About {MODEL_MB} MB to fetch the first time.</span></label>
+            <span><b>On this phone</b> Your photo never leaves it. About {MODEL_MB + RUNTIME_MB} MB to fetch the first time; the model comes from Hugging Face, a model library, which sees that your device asked for it.</span></label>
           <label className={method === "server" ? "is-on" : ""}><input type="radio" name="sc-way" checked={method === "server"} disabled={!SERVER_ON} onChange={() => setMethod("server")} />
             <span><b>Online model</b> {SERVER_ON ? "Sends your photo to a model company." : "Not switched on. It would send your photo to a model company."}</span></label>
           <label><input type="radio" name="sc-way" checked={false} onChange={() => nav("/plate/build")} />
@@ -244,23 +284,24 @@ export default function ScanPage() {
             <label>Fit the dashed ring to your plate <input type="range" min={Math.round(photo.w * 0.1)} max={Math.round(Math.max(photo.w, photo.h) * 0.75)}
               value={Math.round(ring.r)} onChange={(e) => setRing((c) => ({ ...c, r: +e.target.value }))} /></label>
           </div>
-          <svg ref={svg} className="sc-photo" viewBox={`0 0 ${photo.w} ${photo.h}`} role="img" aria-label="Your plate photo with a ring round the plate and one round each food"
+          <svg ref={bindSvg} className="sc-photo" viewBox={`0 0 ${photo.w} ${photo.h}`} role="group" aria-label="Your plate photo with a ring round the plate and one round each food" onKeyDown={keys}
             onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null; }}>
             <image href={photo.url} width={photo.w} height={photo.h} />
-            <circle className="sc-plate" data-id="plate" cx={ring.x} cy={ring.y} r={ring.r} strokeWidth={photo.w / 150} />
+            <circle className="sc-plate" cx={ring.x} cy={ring.y} r={ring.r} strokeWidth={photo.w / 150} />
+            <circle className="sc-grab" data-id="plate" tabIndex={0} aria-label="Plate ring. Arrow keys move it." cx={ring.x} cy={ring.y} r={ring.r} strokeWidth={photo.w / 14} />
             {items.map((it, i) => !it.unseen && (
               <g key={it.id} className={it.ok ? "sc-spot is-ok" : "sc-spot"}>
-                <circle data-id={it.id} cx={it.x} cy={it.y} r={it.r} strokeWidth={photo.w / 150} />
+                <circle data-id={it.id} tabIndex={0} aria-label={`Ring ${i + 1}. Arrow keys move it.`} cx={it.x} cy={it.y} r={it.r} strokeWidth={photo.w / 150} />
                 <text data-id={it.id} x={it.x} y={it.y} fontSize={photo.w / 18}>{i + 1}</text>
               </g>
             ))}
           </svg>
-          <p className="sc-small">Tap each food on the photo. Drag a ring to move it.</p>
+          <p className="sc-small">Tap each food on the photo. Drag a ring to move it, or select it and use the arrow keys.</p>
           <div className="sc-btns">
             {method === "device"
-              ? <button type="button" className="rl-btn" onClick={runSuggest} disabled={!!busy || model.state === "failed"}>Guess the foods for me</button>
+              ? <button type="button" className="rl-btn" onClick={runSuggest} disabled={!!busy}>{model.state === "failed" ? "Try the guess again" : "Guess the foods for me"}</button>
               : <button type="button" className="rl-btn" onClick={runServer} disabled={!!busy}>Ask the online model</button>}
-            <button type="button" className="rl-btn is-ghost" onClick={() => addAt(ring.x, ring.y)}>Add a food</button>
+            <button type="button" className="rl-btn is-ghost" onClick={addButton}>Add a food</button>
           </div>
           <div className="sc-chips" role="group" aria-label="Add what the photo cannot see">
             <span className="sc-small">The photo cannot see cooking fat or sugar. Add what you know went in:</span>
@@ -271,6 +312,7 @@ export default function ScanPage() {
           <ol className="sc-items">
             {items.map((it, i) => (
               <Item key={it.id} n={i + 1} it={it} ring={ring} numbers={numbers} choose={choose} patch={patch} resize={resize}
+                again={method === "device" && !busy ? () => lookAt(it.id, it) : null}
                 remove={() => setItems((list) => list.filter((x) => x.id !== it.id))} />
             ))}
           </ol>
@@ -291,6 +333,8 @@ export default function ScanPage() {
               </>)}
               {leftOut.length > 0 && <p className="sc-warn" role="alert">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this photo.</p>}
               {notChecked.length > 0 && <p className="sc-warn">Not checked for allergens: {[...new Set(notChecked)].join(", ")}.</p>}
+              {already > 0 && <p className="sc-small">Your plate already has {already} food{already === 1 ? "" : "s"}; these are added to {already === 1 ? "it" : "them"}.</p>}
+              {!numbers && <p className="sc-small">Energy is also switched off on Build your plate. It still shows each food's weight.</p>}
               <button type="button" className="rl-btn" onClick={fill} disabled={!sure.length}>Put {sure.length || "these"} on my plate</button>
               {items.length > sure.length && <p className="sc-small">{items.length - sure.length} not confirmed yet, so not counted.</p>}
               <p className="sc-small">Build your plate then shows fibre, iron, calcium and the other nutrients, each with its source.</p>
@@ -303,8 +347,9 @@ export default function ScanPage() {
           <p>Oil, ghee, butter, sugar and salt cooked into food. Anything under the top layer. Allergens inside a dish. How deep a bowl is.</p>
           <p>So every amount here is a range: from {Math.round(SPREAD_ERR[0] * 100)}% less to {Math.round(SPREAD_ERR[1] * 100)}% more when judged from the photo,{" "}
             {Math.round(PIECE_ERR[0] * 100)}% less to {Math.round(PIECE_ERR[1] * 100)}% more for counted pieces, {Math.round(HAND_ERR[0] * 100)}% when you set it yourself.</p>
-          <p>Naming is also a guess. In our test on 40 Indian meal photos, when someone marked a food, the first guess was right about
-            7 times in 10, and the right name was among three about 9 times in 10. Foods not on our list are always named wrong.</p>
+          <p>Naming is also a guess. In our test on 40 Indian meal photos, marked by an AI labeller rather than a person, the first guess was right about
+            half the time over every food in the photos, and about 7 times in 10 for foods that are on our list and were easy to tell. The right name was among
+            three about 2 times in 3, and 9 in 10 for those easier foods. Foods not on our list, including coconut and mint chutney, are always named wrong.</p>
           <p><Link to="/plate/build">Build your plate</Link> has the same foods without a camera.</p>
         </section>
 
@@ -320,7 +365,7 @@ export default function ScanPage() {
   );
 }
 
-function Item({ n, it, ring, numbers, choose, patch, resize, remove }) {
+function Item({ n, it, ring, numbers, choose, patch, resize, remove, again }) {
   const [q, setQ] = useState("");
   const [hits, setHits] = useState([]);
   const [open, setOpen] = useState(false);
@@ -349,10 +394,12 @@ function Item({ n, it, ring, numbers, choose, patch, resize, remove }) {
             {guesses.map((g) => <button type="button" key={g.id} onClick={() => take(g)}>{g.name}</button>)}
           </div>
         )}
+        {!d && again && <button type="button" className="sc-link" onClick={again}>Guess this spot again</button>}
         <label className="sc-find">Or find it by name <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="dal, roti, paneer…" /></label>
         {hits.length > 0 && <div className="sc-chips">{hits.map((f) => <button type="button" key={f.k} onClick={() => take(dishFor(f))}>{f.name}</button>)}</div>}
       </>)}
       {d && !open && !it.unseen && <button type="button" className="sc-link" onClick={() => setOpen(true)}>Tap to fix the name</button>}
+      {d?.plain && <p className="sc-small">These numbers are for it plain. Add the oil or ghee it was cooked in.</p>}
       {d && (d.piece ? (
         <div className="sc-count" role="group" aria-label={`How many ${d.name}`}>
           <button type="button" onClick={() => patch(it.id, (x) => (x.count > 1 ? { count: x.count - 1, grams: d.piece * (x.count - 1), ok: true } : {}))} aria-label="One fewer">−</button>
@@ -361,9 +408,9 @@ function Item({ n, it, ring, numbers, choose, patch, resize, remove }) {
           {numbers && <span className="sc-range">about {lo}–{hi} g</span>}
         </div>
       ) : (<>
-        {!it.unseen && <label className="sc-find">Ring size <input type="range" min={Math.round(ring.r * 0.08)} max={Math.round(ring.r)} value={Math.round(it.r)} onChange={(e) => resize(it.id, +e.target.value)} disabled={it.hand} /></label>}
+        {!it.unseen && <label className="sc-find">Ring size <input type="range" min={Math.round(ring.r * 0.08)} max={Math.round(ring.r)} value={Math.round(it.r)} aria-valuetext={`Ring ${Math.round((100 * it.r) / ring.r)}% of the plate`} onChange={(e) => resize(it.id, +e.target.value)} disabled={it.hand} /></label>}
         <label className="sc-find">{numbers ? <>Amount: <span className="sc-range">about {lo}–{hi} g</span> (tap to fix)</> : "Amount (tap to fix)"}
-          <input type="range" min={it.unseen ? 1 : 5} max={it.unseen ? 60 : 600} step={it.unseen ? 1 : 5} value={it.grams} onChange={(e) => byHand(+e.target.value)} aria-label={`Grams of ${d.name}`} /></label>
+          <input type="range" min={1} max={it.unseen ? 60 : 1500} step={1} value={it.grams} onChange={(e) => byHand(+e.target.value)} aria-label={`Amount of ${d.name}`} aria-valuetext={numbers ? `about ${lo} to ${hi} grams` : "amount hidden"} /></label>
       </>))}
     </li>
   );

@@ -17,7 +17,9 @@
 .sc-row select, .sc-find input[type="search"] { min-height: 44px; font: inherit; padding: 6px 10px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); }
 .sc-photo { width: 100%; height: auto; border-radius: var(--rl-radius); touch-action: pan-y; user-select: none; }
 .sc-photo circle { fill: transparent; cursor: move; touch-action: none; }
-.sc-photo .sc-plate { stroke: #fff; stroke-dasharray: 3% 2%; pointer-events: stroke; }
+.sc-photo .sc-plate { stroke: #fff; stroke-dasharray: 3% 2%; pointer-events: none; }
+.sc-photo .sc-grab { fill: none; stroke: transparent; pointer-events: stroke; }
+.sc-photo circle:focus-visible { outline: none; stroke: #66d9ff; stroke-dasharray: none; }
 .sc-spot circle { stroke: #ffd34d; fill: rgba(0, 0, 0, .08); }
 .sc-spot.is-ok circle { stroke: #5fe08f; }
 .sc-spot text { fill: #fff; stroke: #000; stroke-width: .08em; paint-order: stroke; text-anchor: middle; dominant-baseline: central; font-weight: 800; }

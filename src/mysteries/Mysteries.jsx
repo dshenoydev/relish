@@ -35,7 +35,7 @@ function Chart({ data, caption, source }) {
           {String(d.unit).length >= 4 && <small>{d.unit}</small>}
         </div>
       ))}
-      <figcaption>{caption} {source && <i>Source: {source}</i>}</figcaption>
+      <figcaption><Prose size={60} text={caption} />{source && <p><i>Source: {source}</i></p>}</figcaption>
     </figure>
   );
 }
@@ -55,14 +55,22 @@ function Terms({ list }) {
 }
 
 function Sources({ src, todo }) {
-  const n = (m) => src.filter((s) => s.readMethod === m).length;
+  // readMethod starts with FULL, PARTIAL, ABSTRACT, SUMMARY or NOT READ, often with a note after it; "FULL (parts)" is part
+  const how = (s) => (/^FULL \(parts/.test(s.readMethod) ? "PARTIAL" : String(s.readMethod).match(/^(FULL|PARTIAL|ABSTRACT|SUMMARY|NOT READ)/)?.[0]);
+  const n = (m) => src.filter((s) => how(s) === m).length;
   return (
     <>
-      <p className="my-note">{src.length} sources: {n("FULL")} read in full, {n("ABSTRACT")} abstract only, {n("SUMMARY")} read as a machine summary, {n("NOT READ")} not read.</p>
+      <p className="my-note">{src.length} sources: {n("FULL")} read in full, {n("PARTIAL")} read in part, {n("ABSTRACT")} abstract only, {n("SUMMARY")} read as a machine summary, {n("NOT READ")} not read.</p>
       <ul className="my-srclist">{src.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> {s.journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
       {todo?.length > 0 && <Fold title="Not yet checked" level={5}><ul>{todo.map((t, i) => <li key={i}><Prose text={t} /></li>)}</ul></Fold>}
     </>
   );
+}
+
+// A question too long for a heading goes under its hook, in full.
+function Head({ p }) {
+  const long = p.hook && p.question.split(/\s+/).length > 18;
+  return <><h2 tabIndex={-1} data-win-title>{long ? p.hook : p.question}</h2>{long && <p className="my-ask">{p.question}</p>}</>;
 }
 
 // The other half of the pair, as a door: it opens as a window on top of this one.
@@ -88,7 +96,7 @@ function Mystery({ m, twin, onTwin }) {
   return (
     <article className="my-page">
       <p className="my-kicker">A mystery · how sure are we it is real? <b>{m.howSure.level}</b></p>
-      <h2 tabIndex={-1} data-win-title>{m.question}</h2>
+      <Head p={m} />
       <div className="my-fact"><Prose text={m.strangeFact} /></div>
       <TwinDoor twin={twin} id={m.id} onTwin={onTwin} />
       <nav className="my-stages" aria-label="Parts of this mystery">
@@ -154,7 +162,7 @@ function Mystery({ m, twin, onTwin }) {
 
       <Fold title="What we searched, and when" preview={`as of ${m.searchedFor.date}`} level={4}><Prose text={m.searchedFor.result} /><h5>Searches</h5><ul className="my-note">{m.searchedFor.queries.map((x, i) => <li key={i}>{x}</li>)}</ul></Fold>
       <Fold title="Sources and how we read them" preview={`${s.length} sources`} level={4}><Sources src={s} todo={m.todo} /></Fold>
-      <p className="my-care">{m.careLine}</p>
+      <div className="my-care"><Prose whole text={m.careLine} /></div>
     </article>
   );
 }
@@ -176,7 +184,7 @@ function Twin({ t, m, inside, onMystery }) {
   return (
     <article className="my-page my-twin">
       <p className="my-kicker">A solved one · once a mystery · how sure: <b>{peek("", t.howSure.level.split(". ")[0]).replace(/\.$/, "")}</b></p>
-      <h2 tabIndex={-1} data-win-title>{t.question}</h2>
+      <Head p={t} />
       {/* reached from its mystery: how the two relate comes first */}
       {inside && relate}
       <div className="my-fact"><Prose text={t.strangeFact} /></div>
@@ -184,7 +192,7 @@ function Twin({ t, m, inside, onMystery }) {
       <Fold title="1. What was seen" preview={peek("1. What was seen", t.observation)} level={4} defaultOpen>
         {t.fullQuestion && <p className="my-note"><b>The full question:</b> {t.fullQuestion}</p>}
         <Chart data={t.chartData} caption={t.chartCaption} source={t.chartSource} />
-        <Prose text={t.observation} />
+        {t.chartData?.length > 0 && <h5>What they saw</h5>}<Prose text={t.observation} />
       </Fold>
       <Fold title="2. Everything you need to know first" preview={`${t.prerequisites.length} ideas`} level={4}><Terms list={t.prerequisites} /></Fold>
       <Fold title="3. How we got here" level={4}>
@@ -197,7 +205,7 @@ function Twin({ t, m, inside, onMystery }) {
         <Prose text={t.theCrack.move} /><h5>Who, and how</h5><Prose text={t.theCrack.whoAndHow} /><h5>How it was proven</h5><Prose text={t.theCrack.proof} /><h5>What it opened up</h5><Prose text={t.theCrack.whatItOpened} />
       </Fold>
       <Fold title="Sources and how we read them" preview={`${s.length} sources`} level={4}><Sources src={s} todo={t.todo} /></Fold>
-      {t.careLine && <p className="my-care">{t.careLine}</p>}
+      {t.careLine && <div className="my-care"><Prose whole text={t.careLine} /></div>}
     </article>
   );
 }

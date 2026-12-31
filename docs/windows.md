@@ -27,4 +27,10 @@ const win = useWindows({ valid: (id, level, ids) => known(id) });   // open wind
 Also used on `/digestion`: the page keeps its first part, and the other seven open as windows.
 Its own card sheets open on top, and Back closes one layer at a time.
 
-Notes for the next page to use it: `docs/windows-festivities.md`.
+And on `/festivities`: a plain tap on a festival opens it over the list; its own address still loads a full page
+(`docs/windows-festivities.md`).
+
+The site's first-visit cards (look, walk-through offer, short tour) wait while a window is open: see `src/ui/windows.css`.
+
+Look out for grid or flex on an element that holds plain text: the word cards split that text into pieces, and each piece
+becomes its own column. Use block layout for the text itself.

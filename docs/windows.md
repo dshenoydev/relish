@@ -21,3 +21,7 @@ const win = useWindows({ valid: (id, level, ids) => known(id) });   // open wind
 - Render `<Windows>` inside the element the word cards watch (`useOpens(".my-main")`), and outside any `data-win-home`.
 - Windows underneath stay mounted, hidden, with their scroll place kept. A closed window is unmounted.
 - No parent of `<Windows>` may have a `transform`, `filter` or `contain`: the window is `position: fixed`.
+- A short button that opens a window (under 60 characters) needs `data-no-gloss data-opens-skip`; otherwise the word cards
+  put a "?" button inside it that takes the tap.
+
+Notes for the next page to use it: `docs/windows-festivities.md`.

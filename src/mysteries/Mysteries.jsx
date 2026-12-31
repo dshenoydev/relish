@@ -68,7 +68,7 @@ function Sources({ src, todo }) {
 // The other half of the pair, as a door: it opens as a window on top of this one.
 function TwinDoor({ twin, id, onTwin }) {
   return (
-    <button type="button" className="my-obj my-obj-t my-door" onClick={(e) => onTwin(e.currentTarget)}>
+    <button type="button" className="my-obj my-obj-t my-door" data-no-gloss data-opens-skip onClick={(e) => onTwin(e.currentTarget)}>
       <Glyph id={id} /><span className="my-obj-body"><Pill kind="t" /><strong className="my-hook">{hookOf(twin, twin.question)}</strong></span><span className="my-door-go" aria-hidden="true">›</span>
     </button>
   );

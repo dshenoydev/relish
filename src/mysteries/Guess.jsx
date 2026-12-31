@@ -44,12 +44,12 @@ export function Guess({ id, chips, mine, onSign }) {
   );
 }
 
-// A place in the design whose words are not written yet. Give it `items` ([{ title, text, cite }]) and it fills itself.
+// A list of short cards ([{ title, text, cite }]). With no items it says its words are still to come.
 export function Slot({ title, items }) {
   const has = items?.length > 0;
   return (
     <Fold title={title} level={4} className={has ? "" : "my-slot"} preview={has ? undefined : "Content to come"}>
-      {has ? <div className="my-cards">{items.map((x, i) => <div className="my-card" key={i}>{x.title && <b>{x.title}</b>}<p>{x.text} {x.cite}</p></div>)}</div>
+      {has ? <div className="my-cards">{items.map((x, i) => <div className="my-card" key={i}>{x.title && <h5>{x.title}</h5>}<p>{x.text} {x.cite}</p></div>)}</div>
         : <p className="my-note">Content to come. This part has not been written yet.</p>}
     </Fold>
   );

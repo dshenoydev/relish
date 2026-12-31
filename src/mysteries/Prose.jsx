@@ -49,6 +49,7 @@ export default function Prose({ text, most, size, whole = false, children }) {
 
 // A closed fold's preview: what fits beside its title in 18 words. The full text is always inside the fold.
 export const peek = (title, text) => {
-  const w = String(text || "").split(/\s+/), room = Math.max(5, 17 - count(title));
+  const w = String(text || "").split(/\s+/), room = 17 - count(title);
+  if (room < 3) return undefined; // the title fills the row; the text is inside
   return w.length > room ? w.slice(0, room).join(" ").replace(/[,;:(]$/, "") + "…" : text;
 };

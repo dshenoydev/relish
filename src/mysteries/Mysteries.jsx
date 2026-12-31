@@ -35,7 +35,7 @@ function Chart({ data, caption, source }) {
           {String(d.unit).length >= 4 && <small>{d.unit}</small>}
         </div>
       ))}
-      <figcaption><Prose size={60} text={caption} />{source && <p><i>Source: {source}</i></p>}</figcaption>
+      <figcaption><h5>How to read this chart</h5><Prose size={60} text={caption} />{source && <p><i>Source: {source}</i></p>}</figcaption>
     </figure>
   );
 }
@@ -85,7 +85,7 @@ function TwinDoor({ twin, id, onTwin }) {
 const cards = (list, s) => list?.map((x) => ({ ...x, cite: <Cite ids={x.src} src={s} /> }));
 
 // Evidence, then your signed guess, then the reveal. `evidenceCards`, `keyPlayers` and `testItYourself`
-// ([{ title, text, src }]) are not in pairs.json yet: their slots say so until they are.
+// are [{ title, text, src }] in pairs.json; a slot with no cards says its words are still to come.
 function Mystery({ m, twin, onTwin }) {
   const [mine, setMine] = useState(() => signed(m.id));
   const parts = useRef({}), s = m.sources;

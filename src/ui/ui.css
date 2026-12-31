@@ -318,6 +318,11 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-ver-pop a { display: block; padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; }
 .rl-ver-pop a:hover, .rl-ver-pop a[aria-current="true"] { background: #e8efe9; }
 .rl-ver-pop small { display: block; margin-top: 3px; font-weight: 400; color: #56625b; }
+/* the reading switch (src/modes) owns the same corner and sat on top of this on every page: stand above whichever is there */
+body:has(.rm-float) .rl-ver { bottom: calc(4.3rem + env(safe-area-inset-bottom, 0px)); }
+body[data-gd-on]:has(.rm-float) .rl-ver { bottom: calc(9.1rem + env(safe-area-inset-bottom, 0px)); }
+body:has(.rm-bar) .rl-ver { bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
+/* a card at the bottom (the look question, the sprite's offer) is answered first: the preview-only switch waits under it, as before */
 
 /* both worlds cross-fade colours when switched (not layout) */
 :root.rl-world-anim, :root.rl-world-anim * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }

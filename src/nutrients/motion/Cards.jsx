@@ -1,5 +1,6 @@
 // Primer cards (shapes, amino acids, trends, claim checks) that open in place under the movie.
 import { useEffect, useRef, useState } from "react";
+import SourceButton from "../../sources/SourceButton.jsx";
 
 const GROUPS = [["structure", "Protein shapes"], ["amino-acid", "The amino acids"], ["noncanonical", "Unusual amino acids"], ["modification", "Added tags"], ["complex", "Complexes"], ["trend", "Patterns"], ["debate", "Live debates"], ["check", "Common beliefs, checked"]];
 
@@ -44,7 +45,7 @@ function Card({ card, cards, onOpen }) {
   const order = new Map(card.sources.map((s, i) => [s.id, i + 1]));
   const Status = ({ s, q }) => (s === "open" ? <span className="mv-status is-open">Actively unknown</span> : s === "not-found" ? <span className="mv-status">Not found{q ? ` by: ${q}` : ""}</span> : null);
   const Refs = ({ refs }) => (refs || []).map((r) => { const [sid, k] = r.split(":"); return order.has(sid) ? <button key={r} type="button" className="dc-cite" aria-expanded={src === r} aria-label={`Source ${order.get(sid)}`} onClick={() => setSrc(src === r ? null : r)}>{order.get(sid)}</button> : null; });
-  const Quote = ({ refs }) => { if (!src || !refs?.includes(src)) return null; const [sid, k] = src.split(":"), s = card.sources.find((x) => x.id === sid); return <span className="dc-pop">“{s.passages?.[+k]}” <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> ({s.year})</span>; };
+  const Quote = ({ refs }) => { if (!src || !refs?.includes(src)) return null; const [sid, k] = src.split(":"), s = card.sources.find((x) => x.id === sid); return <span className="dc-pop">“{s.passages?.[+k]}” <SourceButton className="src-link" src={{ url: s.url, title: s.title }}>{s.title}</SourceButton> ({s.year})</span>; };
   const P = ({ text, refs, b }) => <p>{b && <b>{b} </b>}<Terms text={text} terms={card.terms} /><Refs refs={refs} /><Quote refs={refs} /></p>;
   return (
     <article className="dc-note mv-card">
@@ -53,7 +54,7 @@ function Card({ card, cards, onOpen }) {
       {card.sections?.map((s) => <details key={s.h} className="dc-item"><summary>{s.h} <Status s={s.status} q={s.searched} /></summary><P text={s.text} refs={s.refs} /></details>)}
       {card.sides?.map((d) => <details key={d.position} className="dc-item"><summary>One side: {d.position}</summary><P text={d.text} refs={d.refs} /></details>)}
       {card.settle && <P b="What would settle it:" text={card.settle} />}
-      {[["textbook", "Textbook example"], ["recent", "Recent example"]].map(([k, t]) => card[k]?.text && <details key={k} className="dc-item"><summary>{t}: {card[k].name}</summary><P text={card[k].text} refs={card[k].refs} />{card[k].pdb && <p className="dc-meta"><a href={`https://www.rcsb.org/structure/${card[k].pdb}`} target="_blank" rel="noreferrer">Structure {card[k].pdb}</a></p>}</details>)}
+      {[["textbook", "Textbook example"], ["recent", "Recent example"]].map(([k, t]) => card[k]?.text && <details key={k} className="dc-item"><summary>{t}: {card[k].name}</summary><P text={card[k].text} refs={card[k].refs} />{card[k].pdb && <p className="dc-meta"><SourceButton className="src-link" src={{ url: `https://www.rcsb.org/structure/${card[k].pdb}`, title: `PDB structure ${card[k].pdb}` }}>Structure {card[k].pdb}</SourceButton></p>}</details>)}
       {card.seen_in?.length > 0 && <details className="dc-item"><summary>Where it appears in our nutrients ({card.seen_in.length})</summary><ul className="dc-list">{card.seen_in.map((x, i) => <li key={i}>{typeof x === "string" ? x : <><a href={`/nutrients/${x.nutrient}`}>{x.nutrient}</a>: {x.protein}{x.pdb ? ` (${x.pdb})` : ""}</>}</li>)}</ul></details>}
       {card.claims?.map((c, i) => (
         <details key={i} className="dc-item"><summary>Test it: {c.claim} <Status s={c.status} q={c.searched} /></summary>
@@ -61,7 +62,7 @@ function Card({ card, cards, onOpen }) {
           {[["baseline", "Untouched control"], ["negative", "Should show nothing"], ["positive", "Should show the effect"]].map(([k, t]) => c.controls?.[k] && <P key={k} b={t + ":"} text={`${c.controls[k].what} ${c.controls[k].why}`} />)}
           <P b="If right:" text={c.right} /><P b="If wrong:" text={c.wrong} /><P b="Cost:" text={c.cost} />
         </details>))}
-      <details className="dc-item"><summary>Sources ({card.sources.length})</summary><ol className="dc-src">{card.sources.map((s) => <li key={s.id}>{s.authors} ({s.year}). <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>. <i>{s.venue}</i> <small>· {s.read === "FULL" ? "read in full" : s.read.toLowerCase()}</small></li>)}</ol></details>
+      <details className="dc-item"><summary>Sources ({card.sources.length})</summary><ol className="dc-src">{card.sources.map((s) => <li key={s.id}>{s.authors} ({s.year}). <SourceButton className="src-link" src={{ url: s.url, title: s.title }}>{s.title}</SourceButton>. <i>{s.venue}</i> <small>· {s.read === "FULL" ? "read in full" : s.read.toLowerCase()}</small></li>)}</ol></details>
     </article>
   );
 }

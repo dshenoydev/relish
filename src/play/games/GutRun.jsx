@@ -11,6 +11,7 @@ import { useReducedMotion } from "../../story/motion";
 import { useWorld } from "../../ui/world.jsx";
 import { burst, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import { BY_SLUG } from "../../articles/meta";
 import STOPS from "./gut-stops.json";
 import "./GutRun.css";
@@ -908,7 +909,7 @@ export default function GutRun({ onFinish }) {
               <h3 id="gr-card-t">{card.title}</h3>
               <p className="gr-card-short">{card.short}</p>
               <blockquote className="gr-card-claim">{card.fact}</blockquote>
-              <p className="gr-card-src">Source: <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">{card.sourceLabel}</a></p>
+              <p className="gr-card-src">Source: <SourceButton className="src-link" src={{ url: card.sourceUrl, title: card.sourceLabel }}>{card.sourceLabel}</SourceButton></p>
               <p className="gr-card-art">From the article <Link to={`/articles/${card.articleSlug}`}>{BY_SLUG[card.articleSlug]?.title ?? card.articleSlug}</Link></p>
               <button type="button" className="pk-btn" onClick={closeCard} autoFocus>Keep going ↵</button>
             </motion.div>

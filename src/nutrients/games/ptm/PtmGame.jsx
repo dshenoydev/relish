@@ -12,6 +12,7 @@ import { useRef, useState } from "react";
 import data from "./data.json";
 import { Fold } from "../../../ui/Fold.jsx";
 import Icon from "../../../ui/Icon.jsx";
+import SourceButton from "../../../sources/SourceButton.jsx";
 import "./PtmGame.css";
 
 const THRESHOLD = 3;
@@ -219,8 +220,8 @@ export default function PtmGame({ onFinish } = {}) {
                 <dd>{STATUS_WORDS[round.status] || round.status}</dd>
 
                 <dt>Record</dt>
-                <dd><a href={round.reveal.uniprot || round.protein.uniprot || round.uniprot} target="_blank" rel="noopener noreferrer">
-                  UniProt entry {round.protein.acc} <Icon name="external" size={14} /></a></dd>
+                <dd><SourceButton className="src-link" src={{ url: round.reveal.uniprot || round.protein.uniprot || round.uniprot, title: `UniProt entry ${round.protein.acc}` }}>
+                  UniProt entry {round.protein.acc} <Icon name="external" size={14} /></SourceButton></dd>
               </dl>
 
               {round.ambiguous && (

@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "../../story/motion";
 import { burstAt } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import { W } from "../../ui/world.jsx";
 import Sources, { fromRef, photoCredits } from "../kit/Sources";
 import MYTHS from "../data/atlas-myths.json";
@@ -119,7 +120,7 @@ export default function MythBusters({ onFinish }) {
             </p>
             <p className="mb-truth">{m.truth}</p>
             {m.kernel && <p className="mb-kernel"><b>The useful part:</b> {m.kernel}</p>}
-            <ul className="mb-refs">{m.refs.map((id) => REF[id] && <li key={id}><a href={REF[id].url} target="_blank" rel="noopener noreferrer">{REF[id].title}</a> <small>{REF[id].publisher}{REF[id].year ? `, ${REF[id].year}` : ""}</small></li>)}</ul>
+            <ul className="mb-refs">{m.refs.map((id) => REF[id] && <li key={id}><SourceButton className="src-link" src={{ url: REF[id].url, title: REF[id].title }}>{REF[id].title}</SourceButton> <small>{REF[id].publisher}{REF[id].year ? `, ${REF[id].year}` : ""}</small></li>)}</ul>
             <button type="button" className="pk-btn" onClick={next}>{n + 1 >= cases.length ? "Close the last case" : "Next case"}</button>
           </div>
         )}

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { W } from "../../../ui/world.jsx";
 import { sfx } from "../../kit/sfx";
+import SourceButton from "../../../sources/SourceButton.jsx";
 import { D, E, RDA, LABEL, UNIT, GROUP_BG, GROUP_FLAT, r1, info, isFood, shortName, quoteOf } from "./data.js";
 
 export function Tok({ id, dishes, size = 30 }) {
@@ -41,7 +42,7 @@ export function Card({ id, dishes }) {
             <td className="n">{ref[n] ? <span className="fs-pct"><i style={{ width: `${Math.min(100, (t[n] / ref[n]) * 100)}%` }} />{Math.round((t[n] / ref[n]) * 100)}%</span> : "—"}</td></tr>
         ))}</tbody>
       </table>
-      <p className="fs-hint">*Against the reference intake for a woman of 19 to 50 (NIH ODS, via the atlas planner). {rec?.rec ? <>USDA record: <a href={D.source.food.replace("{fdc}", rec.rec.fdc)} target="_blank" rel="noopener noreferrer">{rec.rec.usda}</a>.</> : "Sum of its ingredients' USDA records."}</p>
+      <p className="fs-hint">*Against the reference intake for a woman of 19 to 50 (NIH ODS, via the atlas planner). {rec?.rec ? <>USDA record: <SourceButton className="src-link" src={{ url: D.source.food.replace("{fdc}", rec.rec.fdc), title: rec.rec.usda }}>{rec.rec.usda}</SourceButton>.</> : "Sum of its ingredients' USDA records."}</p>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { FOOD, value, fmt, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } 
 import FoodSprite from "../kit/FoodSprite";
 import { burst, burstAt, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import { useWorld } from "../../ui/world.jsx";
 import "./GardenPlot.css";
 
@@ -635,12 +636,12 @@ export default function GardenPlot({ onFinish }) {
         seeds in today's tray hold for that nutrient, added up, × {FACTOR}. A crop next to a legume blooms (✨) and adds a quarter of its harvest again as bonus points.
         Each new food group lights a lantern.</Info>
         <p>In real fields, legumes partner with bacteria that live in small growths on their roots called nodules and
-        fix nitrogen from the air (<a href={LEGUME_SOURCE.url} target="_blank" rel="noreferrer">{LEGUME_SOURCE.label}</a>).</p>
+        fix nitrogen from the air (<SourceButton className="src-link" src={{ url: LEGUME_SOURCE.url, title: LEGUME_SOURCE.label }}>{LEGUME_SOURCE.label}</SourceButton>).</p>
       </div>
       <p className="gp-source">
         {DECK_SOURCE.text} Values are per 100 g; dry dals and millets are weighed uncooked.{" "}
         {DECK_SOURCE.links.map((l, i) => (
-          <span key={l.url}>{i > 0 ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>
+          <span key={l.url}>{i > 0 ? " · " : ""}<SourceButton className="src-link" src={{ url: l.url, title: l.label }}>{l.label}</SourceButton></span>
         ))}
       </p>
       <p className="gp-sr" aria-live="polite">{say}</p>

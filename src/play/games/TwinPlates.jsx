@@ -7,6 +7,7 @@ import { FOODS, value, fmt, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } from "
 import FoodSprite from "../kit/FoodSprite";
 import { burstAt, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import { useReducedMotion } from "../../story/motion";
 import "./TwinPlates.css";
 
@@ -292,7 +293,7 @@ export default function TwinPlates({ onFinish }) {
       <p className="tp-source">
         Per 100 g; dry dals and grains weighed uncooked. {DECK_SOURCE.text}{" "}
         {DECK_SOURCE.links.map((l, k) => (
-          <span key={l.url}>{k ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>
+          <span key={l.url}>{k ? " · " : ""}<SourceButton className="src-link" src={{ url: l.url, title: l.label }}>{l.label}</SourceButton></span>
         ))}
       </p>
     </section>

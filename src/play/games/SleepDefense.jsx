@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../../story/motion";
 import { burst, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import { BY_SLUG } from "../../articles/meta";
 import FACTS from "./sleep-facts.json";
 import "./SleepDefense.css";
@@ -608,7 +609,7 @@ export default function SleepDefense({ onFinish, relaxed }) {
               {card.facts.map((f) => (
                 <div key={f.id} className="sd-fact">
                   <p>{f.text}</p>
-                  <p className="sd-src">Source: <a href={f.sourceUrl} target="_blank" rel="noreferrer">{f.sourceLabel}</a> · From <Link to={`/articles/${f.articleSlug}`}>{articleTitle(f.articleSlug)}</Link></p>
+                  <p className="sd-src">Source: <SourceButton className="src-link" src={{ url: f.sourceUrl, title: f.sourceLabel }}>{f.sourceLabel}</SourceButton> · From <Link to={`/articles/${f.articleSlug}`}>{articleTitle(f.articleSlug)}</Link></p>
                 </div>
               ))}
               <button ref={closeRef} type="button" className="pk-btn" onClick={closeCard}>Back to the night</button>
@@ -657,8 +658,8 @@ export default function SleepDefense({ onFinish, relaxed }) {
       {ended && (
         <div className="sd-endnote" role="status">
           <b>Lights out, {clockText(START_HOUR + WAVES)}. Sleep meter {meter}%.</b>
-          {NOTE_GP && <p>{NOTE_GP.text} <a href={NOTE_GP.sourceUrl} target="_blank" rel="noreferrer">{NOTE_GP.sourceLabel}</a></p>}
-          {NOTE_APNOEA && <p>{NOTE_APNOEA.text} <a href={NOTE_APNOEA.sourceUrl} target="_blank" rel="noreferrer">{NOTE_APNOEA.sourceLabel}</a></p>}
+          {NOTE_GP && <p>{NOTE_GP.text} <SourceButton className="src-link" src={{ url: NOTE_GP.sourceUrl, title: NOTE_GP.sourceLabel }}>{NOTE_GP.sourceLabel}</SourceButton></p>}
+          {NOTE_APNOEA && <p>{NOTE_APNOEA.text} <SourceButton className="src-link" src={{ url: NOTE_APNOEA.sourceUrl, title: NOTE_APNOEA.sourceLabel }}>{NOTE_APNOEA.sourceLabel}</SourceButton></p>}
         </div>
       )}
 
@@ -666,7 +667,7 @@ export default function SleepDefense({ onFinish, relaxed }) {
         Facts from the articles{" "}
         {ARTICLES.map((s, i) => <span key={s}>{i ? ", " : ""}<Link to={`/articles/${s}`}>{articleTitle(s)}</Link></span>)}.
         {" "}Sources:{" "}
-        {SOURCES.map(([label, url], i) => <span key={label}>{i ? "; " : ""}<a href={url} target="_blank" rel="noreferrer">{label}</a></span>)}.
+        {SOURCES.map(([label, url], i) => <span key={label}>{i ? "; " : ""}<SourceButton className="src-link" src={{ url, title: label }}>{label}</SourceButton></span>)}.
         {" "}Energy, damage and the sleep meter are game scoring, not measurements.
       </p>
     </section>

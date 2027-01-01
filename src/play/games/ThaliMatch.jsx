@@ -9,6 +9,7 @@ import { FOODS, value, fmt, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE }
 import FoodSprite from "../kit/FoodSprite";
 import { burstAt, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import "./ThaliMatch.css";
 
 const NUTS = ["protein", "fiber", "iron", "calcium", "vitaminC"];
@@ -495,7 +496,7 @@ export default function ThaliMatch({ onFinish }) {
       <p className="tm-source">
         {DECK_SOURCE.text} Values are per 100 g; dry dals and grains are weighed uncooked.{" "}
         {DECK_SOURCE.links.map((l, i) => (
-          <span key={l.url}>{i > 0 ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>
+          <span key={l.url}>{i > 0 ? " · " : ""}<SourceButton className="src-link" src={{ url: l.url, title: l.label }}>{l.label}</SourceButton></span>
         ))}
       </p>
       <p className="tm-sr" aria-live="polite">{say}</p>

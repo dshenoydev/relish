@@ -10,6 +10,7 @@ import { FOOD, value, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } from 
 import FoodSprite from "../kit/FoodSprite";
 import { burst, burstAt, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import "./KitchenRush.css";
 
 // Game parameters (not food facts).
@@ -552,7 +553,7 @@ export default function KitchenRush({ onFinish, relaxed = false }) {
       </div>
       <p className="kr-src">
         {DECK_SOURCE.text} Values are per 100 g, raw weight for fruit and veg; cooked weight where the name says cooked. Each tap is a 50 g scoop. {" "}
-        {DECK_SOURCE.links.map((l, i) => <span key={l.url}>{i ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>)}
+        {DECK_SOURCE.links.map((l, i) => <span key={l.url}>{i ? " · " : ""}<SourceButton className="src-link" src={{ url: l.url, title: l.label }}>{l.label}</SourceButton></span>)}
       </p>
     </section>
   );

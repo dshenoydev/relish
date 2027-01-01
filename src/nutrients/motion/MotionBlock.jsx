@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Fold } from "../../ui/Fold.jsx";
 import MotionViewer from "./MotionViewer.jsx";
+import SourceButton from "../../sources/SourceButton.jsx";
 import Cards from "./Cards.jsx";
 import "./motion.css";
 
@@ -31,7 +32,7 @@ function Inside({ id }) {
       <p className="dc-cap">{v.caption}</p>
       <MotionViewer key={v.id} url={base + v.file} onCard={setCard} />
       <details className="dc-item"><summary>How this movie was made, and what it cannot show</summary>
-        <dl className="dc-dl">{v.how.map((h) => <div key={h.k}><dt>{h.k}</dt><dd>{h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.v}</a> : h.v}</dd></div>)}</dl>
+        <dl className="dc-dl">{v.how.map((h) => <div key={h.k}><dt>{h.k}</dt><dd>{h.url ? <SourceButton className="src-link" src={{ url: h.url, title: h.v }}>{h.v}</SourceButton> : h.v}</dd></div>)}</dl>
       </details>
       <Cards url={base + "cards.json"} open={card} onOpen={setCard} />
     </>

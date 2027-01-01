@@ -20,7 +20,14 @@ export async function getStage(body, costume = "none") {
   return shared;
 }
 
-function create() {
+let alone = null;
+/** A stage of its own for bodies placed anywhere on the page (sprite3d's body3d). The guide's shared stage is untouched. */
+export function getSoloStage() {
+  if (!alone) alone = create(true);
+  return alone;
+}
+
+function create(solo = false) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   const canvas = renderer.domElement;
   canvas.className = "gd-canvas";
@@ -44,10 +51,15 @@ function create() {
   const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: "240px" });
   io?.observe(canvas);
 
-  const view = () => camera.setViewOffset(cell.size, cell.size, -cell.x - (shift - slid), -cell.y, rect.w, rect.h);
+  const view = () => {
+    if (solo) { camera.aspect = rect.w / rect.h; camera.clearViewOffset(); camera.updateProjectionMatrix(); return; }
+    camera.setViewOffset(cell.size, cell.size, -cell.x - (shift - slid), -cell.y, rect.w, rect.h);
+  };
+  const bodies = new Set();                 // solo stage only: the 3D bodies drawn here (each has tick(dt) and busy())
 
   function draw(now) {
     raf = 0;
+    if (solo) return drawSolo(now);
     if (!owner || !ch || !visible || document.hidden || !canvas.isConnected) return;
     const busy = anim.busy.length || onFrame || now < look.until || gaze > 0 || anim.blinking;    // a blink is drawn at full rate
     const dozing = anim.busy.includes("doze");
@@ -117,12 +129,25 @@ function create() {
     canvas.style.translate = slid ? `${slid}px 0` : "";
     view();
   }
-  function kick() { if (!raf && owner) raf = requestAnimationFrame((t) => { last = t - 16; draw(t); }); }
+  // solo: each body moves itself (tick), the canvas is sized and placed by the body, and idle bodies draw at ~11 fps
+  function drawSolo(now) {
+    if (!visible || document.hidden || !canvas.isConnected || !bodies.size) return;
+    let busy = false;
+    for (const b of bodies) busy = busy || b.busy();
+    raf = requestAnimationFrame(draw);
+    if (!busy && now - last < 90) return;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    for (const b of bodies) b.tick(dt);
+    view();
+    renderer.render(scene, camera);
+  }
+  function kick() { if (!raf && (owner || solo)) raf = requestAnimationFrame((t) => { last = t - 16; draw(t); }); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
   const ray = new Raycaster(), ndc = new Vector2(), plane = new Plane(), at = new Vector3(), tmp = new Vector3();
 
   const api = {
-    canvas, scene, camera, anim, turn,
+    canvas, scene, camera, anim, turn, renderer,
     get character() { return ch; },
     get cell() { return cell; },
     get rect() { return rect; },
@@ -195,6 +220,24 @@ function create() {
       return { x: ((p.x + 1) / 2) * rect.w, y: ((1 - p.y) / 2) * rect.h, world: w };
     },
     render: kick,
+    // ---- solo stage only (see getSoloStage)
+    /** put the canvas at (x, y) in document px, w x h css px; the renderer follows its size */
+    place(x, y, w, h) {
+      const nw = Math.max(1, Math.round(w)), nh = Math.max(1, Math.round(h));
+      if (nw !== rect.w || nh !== rect.h) {
+        rect = { w: nw, h: nh };
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, nw * nh > 180000 ? 1.5 : 2));
+        renderer.setSize(nw, nh, false);
+      }
+      if (!canvas.isConnected) document.body.appendChild(canvas);
+      Object.assign(canvas.style, { position: "absolute", left: `${Math.round(x)}px`, top: `${Math.round(y)}px`, width: `${nw}px`, height: `${nh}px`, pointerEvents: "none", zIndex: 1390 });
+      view();
+    },
+    /** world point -> canvas px (after the solo view is set) */
+    project(p) { view(); camera.updateMatrixWorld(); const q = p.clone().project(camera); return { x: ((q.x + 1) / 2) * rect.w, y: ((1 - q.y) / 2) * rect.h }; },
+    addBody(b) { bodies.add(b); kick(); },
+    removeBody(b) { bodies.delete(b); if (!bodies.size) canvas.remove(); },
+    get alone() { return solo; },
   };
   void VIEW;
   // test hook for scripts/guide/three/drift-check.mjs only: visible when the page is opened with ?drift=1

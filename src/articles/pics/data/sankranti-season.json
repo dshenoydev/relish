@@ -1,151 +1,215 @@
 {
- "slug": "sankranti-season",
- "strips": {
-  "plan.0": {
-   "title": "Two, slowly",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Sit down; **enjoy two til ladoos** slowly.",
-     "items": [
-      {
-       "o": "person",
-       "pose": "sit"
-      },
-      {
-       "o": "sweet",
-       "name": "2 til ladoos"
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Make til chutney",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**One jar of til chutney** this week",
-     "items": [
-      {
-       "o": "jar",
-       "name": "til chutney",
-       "label": "Til",
-       "color": "#C49A57"
-      },
-      {
-       "o": "roti",
-       "name": "roti"
-      },
-      {
-       "o": "rice",
-       "name": "rice"
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "Curd every day",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**A katori of curd** with one meal a day",
-     "items": [
-      {
-       "o": "bowl",
-       "name": "curd",
-       "fill": "curd",
-       "heap": false
-      },
-      {
-       "o": "c_plate",
-       "parts": [
+  "slug": "sankranti-season",
+  "strips": {
+    "plan.0": {
+      "title": "Two, slowly",
+      "frames": [
         {
-         "food": "rice",
-         "frac": 0.4
-        },
-        {
-         "food": "dal",
-         "frac": 0.3
-        },
-        {
-         "food": "veg",
-         "frac": 0.3
+          "k": "scene",
+          "cap": "Sit down; **enjoy two til ladoos** slowly.",
+          "items": [
+            {
+              "o": "person",
+              "pose": "sit"
+            },
+            {
+              "o": "sweet",
+              "name": "2 til ladoos"
+            }
+          ],
+          "done": true
         }
-       ]
-      }
-     ],
-     "join": "+",
-     "done": true
+      ]
+    },
+    "plan.1": {
+      "title": "Make til chutney",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**One jar of til chutney** this week",
+          "items": [
+            {
+              "o": "jar",
+              "name": "til chutney",
+              "label": "Til",
+              "color": "#C49A57"
+            },
+            {
+              "o": "roti",
+              "name": "roti"
+            },
+            {
+              "o": "rice",
+              "name": "rice"
+            }
+          ],
+          "done": true
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "Curd every day",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**A katori of curd** with one meal a day",
+          "items": [
+            {
+              "o": "bowl",
+              "name": "curd",
+              "fill": "curd",
+              "heap": false
+            },
+            {
+              "o": "c_plate",
+              "parts": [
+                {
+                  "food": "rice",
+                  "frac": 0.4
+                },
+                {
+                  "food": "dal",
+                  "frac": 0.3
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.3
+                }
+              ]
+            }
+          ],
+          "join": "+",
+          "done": true
+        }
+      ]
+    },
+    "s0.0": {
+      "title": "Mid-winter harvest",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Usually 14 January**, a harvest party.",
+          "items": [
+            {
+              "o": "c_calendar",
+              "name": "usually",
+              "label": "Jan",
+              "mark": "14"
+            },
+            {
+              "o": "sun"
+            }
+          ]
+        }
+      ]
+    },
+    "s1.2": {
+      "title": "What's in the ladoo",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Gur** sweetens the ladoo.",
+          "items": [
+            {
+              "o": "jar",
+              "name": "gur|sweetener",
+              "label": "Gur",
+              "color": "#9C6230"
+            },
+            {
+              "o": "sweet",
+              "name": "no reason to|eat more ladoos"
+            }
+          ]
+        }
+      ]
+    },
+    "s2.2": {
+      "title": "Ask about vitamin D",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Ask about a vitamin D test**.",
+          "items": [
+            {
+              "o": "sun",
+              "name": "January sun"
+            },
+            {
+              "o": "person",
+              "pose": "stand"
+            },
+            {
+              "o": "doctor",
+              "name": "vitamin D test?"
+            }
+          ]
+        }
+      ]
+    },
+    "s1.0": {
+      "title": "Til calcium",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "til"
+            }
+          ],
+          "cap": "Til: **whole seeds** and white ones.",
+          "done": true
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "Locked calcium",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Calcium in the hull?",
+          "reply": "Only partly absorbed",
+          "to": {
+            "o": "bubble",
+            "name": "bubble"
+          },
+          "cap": "Half of whole til's calcium is locked as oxalate.",
+          "done": true
+        }
+      ]
+    },
+    "s1.3": {
+      "title": "Chikki with chai",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Chikki or biscuit?",
+          "reply": "Both with chai",
+          "to": {
+            "o": "bubble",
+            "name": "bubble"
+          },
+          "cap": "Chikki or biscuit with chai? **Your pick.**",
+          "done": true
+        }
+      ]
+    },
+    "s2.1": {
+      "title": "Ragi calcium",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "ragi dosa"
+            }
+          ],
+          "cap": "Ragi dosa, **a change of grain**.",
+          "done": true
+        }
+      ]
     }
-   ]
-  },
-  "s0.0": {
-   "title": "Mid-winter harvest",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Usually 14 January**, a harvest party.",
-     "items": [
-      {
-       "o": "c_calendar",
-       "name": "usually",
-       "label": "Jan",
-       "mark": "14"
-      },
-      {
-       "o": "sun"
-      }
-     ]
-    }
-   ]
-  },
-  "s1.2": {
-   "title": "What's in the ladoo",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Gur is still sugar**: about 85 g carbs per 100 g.",
-     "items": [
-      {
-       "o": "jar",
-       "name": "gur ≈ 85 g|carbs per 100 g",
-       "label": "Gur",
-       "color": "#9C6230"
-      },
-      {
-       "o": "sweet",
-       "name": "no reason to|eat more ladoos"
-      }
-     ]
-    }
-   ]
-  },
-  "s2.2": {
-   "title": "Ask about vitamin D",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Ask about a vitamin D test**.",
-     "items": [
-      {
-       "o": "sun",
-       "name": "January sun"
-      },
-      {
-       "o": "person",
-       "pose": "stand"
-      },
-      {
-       "o": "doctor",
-       "name": "vitamin D test?"
-      }
-     ]
-    }
-   ]
   }
- }
 }

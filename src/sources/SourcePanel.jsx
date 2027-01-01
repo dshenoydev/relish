@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import Icon from "../ui/Icon.jsx";
 import { glossify } from "../glossary/glossify.jsx";
 import { closeSource, hostOf, loadRecord } from "./store.js";
+import { paperHost } from "./intercept.js";
 
 const READ = {
   FULL: ["We read the whole paper", "Methods, results and tables."],
@@ -68,8 +69,6 @@ const READ_ALIAS = { "full text": "FULL", full: "FULL", abstract: "ABSTRACT", "a
 export default function SourcePanel({ src, rest, quotes = [], figure }) {
   const [state, setState] = useState({ r: undefined, failed: false });
   const box = useRef(null);
-  const seen = useMemo(() => new Map(), [src.url]);
-  const g = (text, k) => glossify(text, { seen, key: k, budget: { left: 6 } });
 
   useEffect(() => {
     let on = true;
@@ -94,7 +93,41 @@ export default function SourcePanel({ src, rest, quotes = [], figure }) {
     return () => document.removeEventListener("keydown", key);
   }, []);
 
-  const r = state.r;
+  return createPortal(
+    <div className="src-back" onPointerDown={(ev) => { if (ev.target === ev.currentTarget) closeSource(); }}>
+      <SourceCard src={src} rest={rest} quotes={quotes} figure={figure} r={state.r} failed={state.failed} boxRef={box} />
+    </div>,
+    document.body,
+  );
+}
+
+/** "Family I, Family I. Title. Journal. Year. Link": one line a reader can paste. Only what is known goes in. */
+export function citationText(src, r) {
+  const by = r?.authors?.length ? people(r.authors) : typeof src.authors === "string" ? src.authors : "";
+  const title = r?.title || src.title || r?.ourTitle || "";
+  const venue = r?.journalFull || r?.journal || src.venue || src.publisher || "", year = r?.year || src.year || "";
+  const end = (x) => (/[.?!]$/.test(x) ? x : x + ".");
+  return [by, title, venue, year].filter(Boolean).map((x) => end(String(x).trim())).concat(src.url).join(" ");
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* older browsers: the textarea route */ }
+  try {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  } catch { return false; }
+}
+
+/**
+ * The card itself, with no portal and no fetching, so it also renders on a server (scripts/sources/test-source-card.mjs).
+ * r: undefined = still fetching, null = no record, object = the built record. It always ends with the external link.
+ */
+export function SourceCard({ src, rest = [], quotes = [], figure, r, failed = false, boxRef }) {
+  const seen = useMemo(() => new Map(), [src.url]);
+  const g = (text, k) => glossify(text, { seen, key: k, budget: { left: 6 } });
+  const [copied, setCopied] = useState("");
   const title = r?.title || src.title || r?.ourTitle || "Source";
   const scholarly = r ? !!r.scholarly : !!(src.authors && src.venue);
   const host = hostOf(src.url);
@@ -107,11 +140,11 @@ export default function SourcePanel({ src, rest, quotes = [], figure }) {
   const who = s?.who || whoLine(r?.who);
   const kind = s?.kindPlain || r?.studyKind;
   // a PubMed link is the catalogue page (abstract and links onward), so the button says that and not "full article"
-  const leave = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(host) ? "Open its PubMed page" : scholarly ? "Show me the full article" : "Open the original page";
+  const leave = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(host) ? "Open its PubMed page" : scholarly || paperHost(src.url) ? "Open at the publisher" : "Open the original page";
+  const copy = () => copyText(citationText(src, r)).then((ok) => setCopied(ok ? "Citation copied." : "Copy did not work here. The citation is the title, authors and link above."));
 
-  return createPortal(
-    <div className="src-back" onPointerDown={(ev) => { if (ev.target === ev.currentTarget) closeSource(); }}>
-      <div ref={box} className="src-panel" role="dialog" aria-modal="true" aria-labelledby="src-title" tabIndex={-1}>
+  return (
+      <div ref={boxRef} className="src-panel" role="dialog" aria-modal="true" aria-labelledby="src-title" tabIndex={-1}>
         <div className="src-head">
           <span className="src-chip"><Icon name="source" size={14} /> {scholarly ? "Study" : "Source"}</span>
           <button type="button" className="src-close" aria-label="Close and go back to the page" onClick={closeSource}><Icon name="close" size={20} /></button>
@@ -138,8 +171,8 @@ export default function SourcePanel({ src, rest, quotes = [], figure }) {
           </section>
         )}
         {r && !s?.found && <p className="src-pending">Our summary is still being checked, so you see only the record.</p>}
-        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">No fuller record yet. The title is the one this page gives it.</p>}
-        {state.failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
+        {r === null && !failed && !byline && !quotes.length && <p className="src-pending">No fuller record yet. The title is the one this page gives it.</p>}
+        {failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
 
         {rest.length > 0 && (
           <section className="src-rest" aria-label="What on this page rests on it">
@@ -155,8 +188,9 @@ export default function SourcePanel({ src, rest, quotes = [], figure }) {
           </section>
         )}
 
-        {(kind || who || read) && (
+        {(kind || who || read || src.usedFor) && (
           <dl className="src-facts">
+            {src.usedFor && <div><dt>What Relish uses it for</dt><dd>{g(src.usedFor, "used")}</dd></div>}
             {kind && <div><dt>Kind of study</dt><dd>{g(kind, "kind")}</dd></div>}
             {who && <div><dt>Who was in it</dt><dd>{g(who, "who")}{!s?.who && <small> (from the index tags on PubMed, the public catalogue of medical papers)</small>}</dd></div>}
             {read && <div><dt>How we read it</dt><dd><b>{read[0]}.</b> {read[1]}</dd></div>}
@@ -176,10 +210,12 @@ export default function SourcePanel({ src, rest, quotes = [], figure }) {
             {leave} <Icon name="external" size={16} />
           </a>
           <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.</p>
-          <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
+          <div className="src-row">
+            <button type="button" className="src-copy" onClick={copy}><Icon name="copy" size={16} /> Copy citation</button>
+            <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
+          </div>
+          <p className="src-copied" role="status" aria-live="polite">{copied}</p>
         </div>
       </div>
-    </div>,
-    document.body,
   );
 }

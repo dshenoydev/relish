@@ -1,5 +1,5 @@
 // A source button: opens the source panel in place (src/sources/SourcePanel.jsx). It never leaves the site; the panel
-// carries the one labelled way out. `rest` = the sentence(s) on this page that rest on the source.
+// carries the one labelled way out. Plain <a href> paper links elsewhere open the same panel (intercept.js). `rest` = the sentence(s) on this page that rest on the source.
 //   <SourceButton src={{ url, title }} rest="…" n={2} />      a numbered chip
 //   <SourceButton src={…} rest="…" className="ar2-src">…</SourceButton>   any look, own children
 //   className="src-link" looks like a link in running text. `quotes` = passages from the source itself ([{quote, loc}]).
@@ -7,6 +7,7 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { openSource, closeSource, subscribe, getOpen } from "./store.js";
+import { installIntercept } from "./intercept.js";
 import { closeAll } from "../glossary/stack.js"; // a source opened from inside a word card: the card closes, the panel takes over
 import "./sources.css";
 
@@ -28,6 +29,7 @@ export default function SourceButton({ src, rest, quotes, figure, n, className =
 export function SourceHost() {
   const cur = useSyncExternalStore(subscribe, getOpen, () => null);
   const { pathname } = useLocation();
+  useEffect(() => installIntercept(), []); // plain paper links on any page open this card first (intercept.js)
   useEffect(() => () => { if (getOpen()) closeSource(); }, [pathname]); // a new page starts with no panel
   if (!cur) return null;
   return <Suspense fallback={null}><Panel key={cur.src.url + (cur.figure?.id || "")} {...cur} /></Suspense>;

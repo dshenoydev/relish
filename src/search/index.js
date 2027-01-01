@@ -4,6 +4,9 @@ import { search as searchArticles, KIND_LABEL } from "../articles/recommend.js";
 import { ENTRIES } from "../glossary/data.js";
 import nutrients from "../nutrients/data/index.json";
 import { canSee } from "../nutrients/lib.js";
+// the public recipes only (never src/recipes/bank or the git-ignored cards.json): "Closest recipe we have"
+import recipeData from "../articles/go/data/recipes.json";
+import { closestRecipe } from "./closest.js";
 
 const FOODS = ["egg", "wheat", "apple", "orange", "potato", "rice", "avocado"].map((id) => ({ id, name: id[0].toUpperCase() + id.slice(1) }));
 const norm = (s) => String(s || "").toLowerCase();
@@ -23,5 +26,6 @@ export function find(raw) {
   const nuts = nutrients.nutrients.map((n) => ({ n, s: Math.max(rank(norm(n.name), q), rank(norm(n.symbol), q), rank(norm(n.line?.real), q) ? 0.5 : 0) }))
     .filter((x) => x.s > 0 && canSee(x.n.id)).sort((a, b) => b.s - a.s).slice(0, 8).map((x) => x.n);
   const foods = FOODS.filter((f) => f.name.toLowerCase().includes(q));
-  return { articles, terms, nuts, foods, kind: KIND_LABEL };
+  const recipe = q.length >= 3 ? closestRecipe(q, recipeData.recipes) : null;
+  return { articles, terms, nuts, foods, recipe, kind: KIND_LABEL };
 }

@@ -32,6 +32,9 @@ const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const FieldAtlas = lazy(() => import('./fieldatlas/FieldAtlas'));
 const SmallStudy = lazy(() => import('./simulate/SmallStudy.jsx'));
+const SimIndex = lazy(() => import('./simulate/SimIndex.jsx'));
+const Confounding = lazy(() => import('./simulate/Confounding.jsx'));
+const RegressionToMean = lazy(() => import('./simulate/RegressionToMean.jsx'));
 const GraphPage = lazy(() => import('./graph/GraphPage.jsx'));
 const ResearchPage = lazy(() => import('./research/ResearchPage.jsx'));
 const Mysteries = lazy(() => import('./mysteries/Mysteries'));
@@ -119,7 +122,10 @@ export default function App() {
       <Route path="/foods/:id" element={L(<FoodPage />)} />
       <Route path="/digestion" element={L(<DigestionPage />)} />
       <Route path="/fields" element={L(<FieldAtlas />)} />
+      <Route path="/simulate" element={L(<SimIndex />)} />
       <Route path="/simulate/small-study" element={L(<SmallStudy />)} />
+      <Route path="/simulate/confounding" element={L(<Confounding />)} />
+      <Route path="/simulate/regression-to-the-mean" element={L(<RegressionToMean />)} />
       <Route path="/graph" element={L(<GraphPage />)} />
       <Route path="/research" element={L(<ResearchPage />)} />
       <Route path="/mysteries" element={L(<Mysteries />)} />

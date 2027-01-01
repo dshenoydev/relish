@@ -32,6 +32,7 @@ const CHECKS = [
   ["cookalong", "node scripts/articles/test-cookalong.mjs"],
   ["looks", "node scripts/looks/check-looks.mjs"],
   ["simulate", "node scripts/simulate/test-sim.mjs"],
+  ["simulate2", "node scripts/simulate/test-sims2.mjs"],
   ["graph", "node scripts/graph/check-graph.mjs"],
   ["research", "node scripts/research/check-index.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),

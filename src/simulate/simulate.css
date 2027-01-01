@@ -78,3 +78,20 @@
 .ss-found { background: var(--rl-accent-soft); border-radius: var(--rl-radius-sm); padding: 8px 10px; }
 .ss-cite { font: var(--rl-caption); color: var(--rl-muted); }
 .ss-cite a, .ss-real a { color: var(--rl-accent); display: inline-flex; align-items: center; min-height: 44px; }
+
+/* /simulate/confounding, /simulate/regression-to-the-mean, /simulate (additive; same token rules) */
+.cf-toggle span { min-height: 44px; }
+.cf-toggle input:checked + span::before { content: "✓ "; }
+.cf-all { fill: var(--rl-accent-soft); stroke: var(--rl-accent); stroke-width: 1; }
+.cf-non { fill: var(--rl-card); stroke: var(--rl-accent); stroke-width: 1.3; }
+.cf-smk { fill: var(--rl-warm); stroke: var(--rl-ink); stroke-width: .7; }
+.cf-fit-all { stroke: var(--rl-ink); stroke-width: 2.4; }
+.cf-faded { stroke-dasharray: 5 4; opacity: .55; }
+.cf-fit-non { stroke: var(--rl-accent); stroke-width: 2.6; }
+.cf-fit-smk { stroke: var(--rl-warm); stroke-width: 2.6; }
+.rm-line { stroke: var(--rl-accent); stroke-width: .8; opacity: .35; }
+.rm-line-pill { stroke: var(--rl-warm); }
+.rm-mean-line { stroke: var(--rl-ink); stroke-width: 3; }
+.rm-mean { stroke-width: 1.6; }
+.si-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+.si-link { display: inline-flex; align-items: center; min-height: 44px; font: var(--rl-head-weight) 22px/1.2 var(--rl-serif); color: var(--rl-accent); }

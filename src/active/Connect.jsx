@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 import { authedFetch, getState, batchMissions, today } from "./store.js";
+import { SITE } from "../config/site.js";
 
 export function CopyBtn({ text, label = "Copy" }) {
   const [ok, setOk] = useState(false);
@@ -102,7 +103,7 @@ export default function Connect({ signedIn }) {
   const [cal, setCal] = useState(null);
   const [calMsg, setCalMsg] = useState(null);
   const [token, setToken] = useState("");
-  const origin = typeof location !== "undefined" ? location.origin : "https://relish.org.uk";
+  const origin = typeof location !== "undefined" ? location.origin : SITE;
   const mcp = `${origin}/api/mcp`;
   const key = token || "rlsh_YOUR_KEY";
   const makeCal = async () => {

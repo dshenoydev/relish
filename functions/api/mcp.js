@@ -14,10 +14,10 @@ import { getState, recordEvent, newBatch, setPrefs, setMode, status, talk, missi
   MISSION, MISSIONS, clipText, safetyCard, SrvError } from "../_lib/activeSrv.js";
 import { validatePrefs, tally } from "../../src/active/core/schema.js";
 import INDEX from "../_data/articles-index.json";
+import { SITE, SITE_HOST } from "../../src/config/site.js";
 
 const VERSION = "1.0.0";
 const SUPPORTED = ["2025-06-18", "2025-03-26"];
-const SITE = "https://relish.org.uk";
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,47}$/;
 const ART = Object.fromEntries((INDEX.articles || []).map((a) => [a.slug, a]));
 
@@ -135,7 +135,7 @@ async function callTool(name, args, who, env) {
     case "get_meal_plan": {
       const { state } = await getState(db, uid);
       const meals = state.snap?.meals || [];
-      return ok({ meals, updated: state.snap?.at || null, ...(meals.length ? {} : { hint: "No meal plan yet: the person plans meals on relish.org.uk/plate/build." }) });
+      return ok({ meals, updated: state.snap?.at || null, ...(meals.length ? {} : { hint: `No meal plan yet: the person plans meals on ${SITE_HOST}/plate/build.` }) });
     }
     case "recommend_articles":
     case "search_articles": {
@@ -188,7 +188,7 @@ export async function onRequestPost({ request, env }) {
   if (method === "ping") return rpc(id, {});
 
   const who = await verifyAgent(request, env);
-  if (!who) return rpcErr(id, -32000, "Unauthorized: send Authorization: Bearer rlsh_… (make a token on relish.org.uk/active).", 401, { "www-authenticate": 'Bearer realm="relish"' });
+  if (!who) return rpcErr(id, -32000, `Unauthorized: send Authorization: Bearer rlsh_… (make a token on ${SITE_HOST}/active).`, 401, { "www-authenticate": 'Bearer realm="relish"' });
 
   if (method === "tools/list") return rpc(id, { tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
   if (method !== "tools/call") return rpcErr(id, -32601, "Method not found");

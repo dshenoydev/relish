@@ -6,7 +6,8 @@
 // The address the share link opens. relish.org.uk does not resolve yet (checked 1 Jan 2027: no DNS answer), so the
 // link points at the live v2 address, which serves these pages. Change to https://relish.org.uk when that domain
 // is live. Not location.origin: a link copied on a preview or localhost would break for whoever receives it.
-export const SITE = "https://v2.relish-nutrient-atlas.pages.dev";
+import { SITE } from "../config/site.js";
+export { SITE };
 
 /** Site path of the page an insight came from (same routes as the basket's "Read it again" link). */
 export function insightPath(x) {

@@ -12,7 +12,7 @@
 //  - Any adult with no flag: the lowest portion is 0.75 of the reference plate. That is the lose-fat floor. It stops a
 //    cut from going deeper than that, whatever the slider is moved to.
 //  - "Eat a little less" is only offered where the rules above allow a cut. It starts at 0.9, never below the floor.
-//  - "Eat a little more, to build muscle" (ask B073, bulk or cut) is not offered with any health flag. It starts at 1.15,
+//  - "Eat a little more, to build muscle" (ask B073, bulk or cut) is not offered with any health flag, nor to anyone under 18. It starts at 1.15,
 //    or 1.35 with hard exercise, never above 1.5.
 // The starting values (1.25 for hard exercise, 0.9 for eat-less, 1.15 and 1.35 for eat-more) are our own starting points, not published amounts. The
 // slider overrides them, and the page says so.
@@ -21,6 +21,9 @@ export const PORTION_KEY = "relish-portion-v1";
 export const SCALE_MIN = 0.75;     // the lose-fat floor for an adult with no health flag
 export const SCALE_MAX = 1.5;
 export const SCALE_STEP = 0.05;
+// Changelog 1 Jan 2027: "Eat a little more, to build muscle" is not offered to anyone who says they are under 18.
+// To offer it again, set this to true (one line). The clinician note shows instead.
+export const OFFER_MORE_UNDER_18 = false;
 
 export const AGE = { child: "Under 18", adult: "18 to 64", older: "65 or over" };
 export const ACTIVITY = { low: "Mostly sitting", mid: "Some walking or exercise most days", high: "Hard exercise or physical work most days" };
@@ -62,7 +65,8 @@ export function boundsFor(answers) {
   if (!cut && a.goal === "ease") notes.push("\"Eat a little less\" is not offered with these answers.");
   // "Eat a little more" is not offered with any health flag: the flag means the clinician decides the amount (a bigger
   // plate means more protein and more grains, which matters with kidney disease, diabetes medicine or pregnancy).
-  const more = a.flags.length === 0;
+  // Under 18 is treated the same way (decision 1 Jan 2027, reversible: set OFFER_MORE_UNDER_18 = true to offer it again).
+  const more = a.flags.length === 0 && (a.age !== "child" || OFFER_MORE_UNDER_18);
   if (!more && a.goal === "more") notes.push("\"Eat a little more\" is not offered with these answers. Ask the clinician who looks after you.");
   if (more && a.goal === "more") notes.push("A starting point for weeks you train. If food or your body starts to take over your days, see a doctor you trust.");
   if (cut && a.goal === "ease") notes.push("A slip is not a failure: one bigger plate is one plate, and the next one can be the usual size. If weight is a worry, see a doctor you trust.");

@@ -1,6 +1,7 @@
 // "This week I: …" share card: a small PNG drawn on a canvas (mission titles + the Relish mark; nothing about bodies,
 // no numbers). Shared with navigator.share when the browser can share files, else downloaded.
 import logoSrc from "../assets/relish-mark.svg";
+import { SITE_HOST } from "../config/site.js";
 
 const tok = (name, fallback) => {
   try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback; } catch { return fallback; }
@@ -43,7 +44,7 @@ export async function drawCard(titles) {
   const logo = await loadImg(logoSrc);
   if (logo) { const h = 90, w = (logo.width / logo.height) * h; ctx.drawImage(logo, pad, S - pad - h, w, h); }
   ctx.fillStyle = muted; ctx.font = `500 34px ${sans}`; ctx.textAlign = "right";
-  ctx.fillText("relish.org.uk", S - pad, S - pad - 60);
+  ctx.fillText(SITE_HOST, S - pad, S - pad - 60);
   return new Promise((res) => c.toBlob((b) => res(b), "image/png"));
 }
 

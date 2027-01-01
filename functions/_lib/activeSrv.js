@@ -3,6 +3,7 @@
 // Every function takes the D1 handle first and throws SrvError(status, code) for anything the caller should see.
 // Rules kept here, not in the endpoints: optimistic concurrency on state, jar/crew counting (only NEW done entries
 // from the current UTC week, at most 10 a person a UTC day), no ranks, generated crew names, tokens stored as hashes.
+import { SITE } from "../../src/config/site.js";
 
 import { validateState, validatePrefs, defaultState, defaultPrefs, weekKey, tally, modeOn, BAND_LABEL,
   BANDS, KITCHENS, EQUIPMENT, MINUTES, BUDGETS, MOVES, MOBILITY, FOCUS } from "../../src/active/core/schema.js";
@@ -171,7 +172,7 @@ async function safetyMatcher() {
 export function safetyCard(id) {
   const c = SAFETY_CARDS[id];
   if (!c || typeof c !== "object") return null;
-  return { id, title: c.title, body: c.body, lines: (c.lines || []).map((l) => ({ label: l.label, href: /^\//.test(l.href || "") ? `https://relish.org.uk${l.href}` : l.href })) };
+  return { id, title: c.title, body: c.body, lines: (c.lines || []).map((l) => ({ label: l.label, href: /^\//.test(l.href || "") ? `${SITE}${l.href}` : l.href })) };
 }
 
 const SLOTS = ["band", "kitchen", "equipment", "minutes", "budget", "likes", "avoid", "mobility", "focus"];

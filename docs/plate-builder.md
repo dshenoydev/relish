@@ -189,3 +189,8 @@ milk + Rolled oats · Combine") works by tap/keyboard. The amount editor has "Sp
 - Vegan and vegetarian marks are given only where the ingredients can be checked; no mark means "not checked".
 - Coverage: `scripts/plate/pantry-coverage.json`, shown on the dev dashboard. Checks: `test-pantry.mjs`, `test-dish.mjs`,
   `scripts/ui/regress/pantry.mjs`.
+
+## Changelog
+
+- 2027-01-01: "Eat a little more, to build muscle" is not offered to anyone who says they are under 18. They see the clinician note instead. To offer it again: set OFFER_MORE_UNDER_18 to true in src/plate/build/portion.js (one line).
+- 2027-01-01: every link and printed address on the live site now uses one constant, src/config/site.js (SITE, SITE_HOST). relish.org.uk did not resolve; to switch back when the domain is live, change that one file. Internal calendar ids are unchanged.

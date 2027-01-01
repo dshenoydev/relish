@@ -1,6 +1,7 @@
 // The shareable card image (1080 x 1350 PNG) for a plate, drawn on a canvas in the reader's world: colours and fonts
 // are read from the page's --rl-* tokens, Grounded photos (same-origin files) or Approachable emoji for the foods.
 import { food, gramsOf, describe, SOURCE } from "./lib.js";
+import { SITE_HOST } from "../../config/site.js";
 
 const W = 1080, H = 1350;
 const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -23,7 +24,7 @@ export async function drawCard({ plate, t, world, showEnergy, photoFor }) {
   x.fillStyle = paper; x.fillRect(0, 0, W, H);
   // title
   x.fillStyle = accent; x.font = `600 30px ${sans}`; x.fillText(cozy ? "my relish plate" : "BUILD YOUR PLATE", 72, 100);
-  x.textAlign = "right"; x.font = `700 30px ${sans}`; x.fillText("relish.org.uk", W - 72, 100); x.textAlign = "left";
+  x.textAlign = "right"; x.font = `700 30px ${sans}`; x.fillText(SITE_HOST, W - 72, 100); x.textAlign = "left";
   x.fillStyle = ink; x.font = `600 64px ${serif}`;
   x.fillText((plate.name || "My plate").slice(0, 30), 72, 178);
 

@@ -14,6 +14,7 @@ import { W, w, useWords } from "../ui/world.jsx";
 import { FOODS, getFood, fmt, dataRows, highlights, placePills } from "./lib.js";
 import { Life, hasLife } from "./life/index.js";
 import { Word } from "./life/Text.jsx";
+import WhyColour from "../colour/WhyColour.jsx";
 import "./foods.css";
 
 const STATUS = {
@@ -205,6 +206,7 @@ function FoodView({ id }) {
           <div className="fd-folds">
             {/* the title only: the part names are the first thing in the body, so they are not repeated in the summary */}
             <Fold id="parts" icon="leaf" title={{ real: "The parts", cozy: "Meet the parts" }}>
+              <WhyColour id={food.id} />
               <PartList food={food} />
             </Fold>
             <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}>

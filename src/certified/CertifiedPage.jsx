@@ -12,6 +12,14 @@ import { load, save, merge, clean, routeState } from "./store.js";
 import "./certified.css";
 import { nextHour } from "./hour.js";
 
+// A fold's preview is read as part of its heading (page gate: 18 words or fewer), and the full
+// time line is inside the fold, so the preview keeps only the first sentence, at most 10 words.
+function peek(t = "") {
+  const first = t.split(/(?<=\.)\s/)[0];
+  const w = first.split(/\s+/);
+  return w.length > 10 ? w.slice(0, 10).join(" ").replace(/[,;:]$/, "") + "…" : first;
+}
+
 const nice = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const ofCountry = (c) => ROUTES.filter((r) => r.country === c);
@@ -195,7 +203,7 @@ export default function CertifiedPage() {
           </ol>
 
           <div className="ct-folds">
-            <Fold icon="clock" title="How long, and what it lets you do" preview={r.time} level={3}>
+            <Fold icon="clock" title="How long, and what it lets you do" preview={peek(r.time)} level={3}>
               <p><b>You can:</b> {r.can}</p>
               <p><b>You can't:</b> {r.cannot}</p>
               <p><b>Time:</b> {r.time}</p>

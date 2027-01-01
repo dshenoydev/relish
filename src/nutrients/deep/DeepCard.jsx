@@ -146,13 +146,13 @@ export default function DeepCard({ card }) {
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (
-              <div key={i} className="dc-item"><h4 className="dc-h4">{u.title} {EVL[plain(u.evidence)] && <small className="dc-ev">{EVL[plain(u.evidence)]}</small>}</h4>
+              <div key={i} className="dc-item"><h4 className="dc-h4">{u.title}</h4>{EVL[plain(u.evidence)] && <p className="dc-ev-line"><small className="dc-ev">{EVL[plain(u.evidence)]}</small></p>}
                 <p><T v={u.observation} refs={u.refs} /><Cite refs={u.refs} /></p><More v={u} /><p className="dc-meta">Who was studied: <T v={u.who} refs={u.refs} /></p>
                 {u.hypotheses?.map((h, k) => <p key={k}><b>Idea:</b> <T v={h.idea} refs={h.refs} /> <small>({plain(h.proposedBy)})</small><Cite refs={h.refs} /></p>)}
                 {u.wouldSettle && <p><b>What would settle it:</b> <T v={u.wouldSettle} refs={u.refs} /></p>}
               </div>))}
             {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
-              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /> <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><More v={a} /><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
+              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /></p><p className="dc-meta"><small>Joins sources {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")}</small></p><More v={a} /><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
             <p className="dc-meta">Where we looked:</p>{un.searched.map((s, i) => <p key={i} className="dc-meta">{s}</p>)}
           </Fold>
           <Fold title="Chemistry" level={3}>

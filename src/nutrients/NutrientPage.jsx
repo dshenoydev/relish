@@ -22,6 +22,7 @@ import Icon from "../ui/Icon.jsx";
 import Info from "../ui/Info.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
 import "./nutrients.css";
+import { splitLong, READ } from "./splitLong.js";
 import Pcts, { PctRecords } from "./Pcts.jsx";
 import SourceButton from "../sources/SourceButton.jsx";
 
@@ -114,7 +115,10 @@ function Layers({ n, focus }) {
       <section className="np-sec np-does" aria-labelledby="np-does">
         <div className="np-does-text">
           <h2 className="np-h2" id="np-does">{w(SECTION.does)}</h2>
-          {n.does.real && <p className="np-lead"><W real={<Pcts text={n.does.real} refs={refs} />} cozy={<Pcts text={n.does.cozy || n.does.real} refs={refs} />} /></p>}
+          {/* one <p> per look (both stay in the page, the hidden one display:none), so each paragraph holds one version */}
+          {n.does.real && (n.does.cozy && n.does.cozy !== n.does.real
+            ? <><div className="rl-w-real"><p className="np-lead"><Pcts text={n.does.real} refs={refs} /></p></div><div className="rl-w-cozy"><p className="np-lead"><Pcts text={n.does.cozy} refs={refs} /></p></div></>
+            : <p className="np-lead"><Pcts text={n.does.real} refs={refs} /></p>)}
         </div>
         {(img.real || img.cozy) && (
           <WorldImage className={`np-fig np-fig-${img.real?.kind || "art"}`} loading="eager"
@@ -181,7 +185,9 @@ function Deep({ n }) {
   const d = n.deep, refs = n.refs;
   const T = (text, ids) => <Pcts text={text} refs={cited(ids, refs)} />;
   // a blank line in the text starts a new paragraph (keeps long bodies under the 80-word paragraph rule)
-  const P = ({ text, ids }) => (text ? <>{String(text).split("\n\n").map((t, i, a) => <p key={i}>{T(t, ids)}{i === a.length - 1 && <> <Sup ids={ids} refs={refs} /></>}</p>)}</> : null);
+  // a paragraph over 72 words is split at sentence ends into visible paragraphs (splitLong: every word kept, in order);
+  // the citation marks stay at the end of the last one, as before
+  const P = ({ text, ids }) => (text ? <>{String(text).split("\n\n").flatMap((t) => splitLong(t, READ)).map((t, i, a) => <p key={i}>{T(t, ids)}{i === a.length - 1 && <> <Sup ids={ids} refs={refs} /></>}</p>)}</> : null);
   return (
     <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}>
       <div className="np-deep">

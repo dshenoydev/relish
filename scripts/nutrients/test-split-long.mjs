@@ -1,4 +1,4 @@
-// Tests splitLong (src/nutrients/deep/DeepCard.jsx): the helper that splits a deep-card text over 80 words into a short
+// Tests splitLong (src/nutrients/splitLong.js): the helper that splits a deep-card text over 80 words into a short
 // first paragraph and "Read on" paragraphs. The .jsx file cannot be imported by plain Node, so this cuts the marked,
 // self-contained splitLong block out of it and evaluates that.
 // Run: node scripts/nutrients/test-split-long.mjs   (exit 1 on any failure)
@@ -7,11 +7,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+import { splitLong, READ } from "../../src/nutrients/splitLong.js";
 const src = fs.readFileSync(path.join(root, "src/nutrients/deep/DeepCard.jsx"), "utf8");
-const block = src.match(/\/\/ ---- splitLong:start[^\n]*\n([\s\S]*?)\/\/ ---- splitLong:end/);
-if (!block) { console.error("FAIL splitLong block markers not found in DeepCard.jsx"); process.exit(1); }
-const splitLong = new Function(block[1].replace(/^export /m, "") + "\nreturn splitLong;")();
-const READ = (() => { const m = src.match(/const READ = \{ keep: (\d+), max: (\d+) \}/); return m ? { keep: +m[1], max: +m[2] } : null; })();
 
 const wc = (s) => (s.match(/\S+/g) || []).length;
 let fails = 0, passes = 0;

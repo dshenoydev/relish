@@ -58,6 +58,7 @@ const FoodPage = lazy(() => import('./foods/FoodPage'));
 const DigestionPage = lazy(() => import('./digestion/DigestionPage.jsx'));
 const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
+const HowWeGrade = lazy(() => import('./method/HowWeGrade.jsx'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
 const ActivePage = lazy(() => import('./active/ActivePage'));
 const FestivitiesPage = lazy(() => import('./festivities/FestivitiesPage.jsx'));   // the Festivities tab (src/festivities)
@@ -137,6 +138,7 @@ export default function App() {
       <Route path="/deep/:id" element={L(<RefRoute />)} />
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />
+      <Route path="/how-we-grade" element={L(<HowWeGrade />)} />
       {/* shelved (docs/shelf.md): old links land on the home page; the page code stays in src/body */}
       <Route path="/body" element={<Navigate to="/" replace />} />
       <Route path="/active" element={L(<ActivePage />)} />

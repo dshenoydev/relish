@@ -585,6 +585,17 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
   ], { type: "DefinedTermSet" });
 }
 
+// how we grade evidence (src/method/HowWeGrade.jsx): the four badges, in plain HTML for readers without JavaScript
+{
+  const h = headOf("src/method/HowWeGrade.jsx", { title: "How we grade evidence", lede: "What the evidence badges on Relish mean." });
+  const src = rd("src/method/HowWeGrade.jsx");
+  const levels = [...src.matchAll(/\["(strong|moderate|weak|none)", "([^"]+)", "[^"]+",\s*"([^"]+)"\]/g)].map((m) => [m[2], m[3]]);
+  simplePage("/how-we-grade", "How we grade evidence", h, [
+    `  <h2>The four badges</h2>\n  <dl>\n${levels.map(([l, d]) => `    <dt><strong>${esc(l)}</strong></dt>\n    <dd>${esc(d)}</dd>`).join("\n")}\n  </dl>`,
+    `  <p>Sources: <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14">Cochrane Handbook, chapter 14</a> · <a href="https://uspstf.ahrq.gov/uspstf/about-uspstf/methods-and-processes/grade-definitions">USPSTF grade definitions</a> · <a href="/glossary">Glossary</a></p>`,
+  ]);
+}
+
 // home: "/" is index.html itself. Cloudflare Pages also serves index.html as the SPA fallback for any route without a
 // file, so it gets the home title, description and a static body but NO canonical/og:url (a fallback route must not
 // claim to be "/"). The markers let a re-run strip it again (see TEMPLATE above).

@@ -61,3 +61,17 @@
 @keyframes fv-in-right { from { opacity: 0; transform: translateX(60%) rotate(25deg); } }
 @media (prefers-reduced-motion: reduce) { .fv-peek, .fv-peek span { animation: none; } }
 :root:is([data-calm="1"], [data-calm="2"], [data-calm="3"], [data-calm="4"]) .fv-peek span { display: none; }
+/* ask C108: each question's own backdrop (Backdrop.jsx, backdrop.js). A soft tint of one --rl-* token mixed into the
+   paper colour, lighter at the centre, with a faint existing picture in a corner. Fades in over the old one in 400 ms;
+   no fade with reduced motion or Keep things still; no picture in calm mode; no backdrop in high contrast. */
+.fv-bd { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fv-bd-l { position: absolute; inset: 0; --fv-bd-c: color-mix(in srgb, var(--fv-bd-tone) var(--fv-bd-pct), var(--rl-paper));
+  background: radial-gradient(circle at 50% 40%, var(--rl-card) 0, var(--fv-bd-c) 70%); animation: fv-bd-in .4s ease-out both; }
+.fv-bd-l::after { content: ""; position: absolute; left: -6%; bottom: -5%; width: clamp(200px, 40vw, 380px); aspect-ratio: 1; background: var(--fv-bd-img) center / contain no-repeat; opacity: .07; rotate: -8deg; }
+@keyframes fv-bd-in { from { opacity: 0; } }
+/* muted text sits on the tint: deepen it toward ink so it keeps >= 4.5:1 over tint, picture and Peek tint together */
+.fv-bd ~ * { --rl-muted: color-mix(in srgb, var(--rl-muted) 60%, var(--rl-ink)); }
+@media (prefers-reduced-motion: reduce) { .fv-bd-l { animation: none; } }
+html[data-still="1"] .fv-bd-l { animation: none; }
+:root:is([data-calm="1"], [data-calm="2"], [data-calm="3"], [data-calm="4"]) .fv-bd-l::after { display: none; }
+html[data-contrast="high"] .fv-bd { display: none; }

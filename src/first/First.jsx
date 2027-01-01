@@ -21,6 +21,8 @@ import { save, setArrival } from "../start/want.js";
 import { SHOW, SUGGEST, MORE_LABEL, SHORT, CENTRE } from "./plan.js";
 import { stage } from "./pieces.js";
 import Peek from "./Peek.jsx";
+import Backdrop from "./Backdrop.jsx";
+import { questionKey } from "./backdrop.js";
 import "./first.css";
 
 const all = flow.reasons;
@@ -177,6 +179,7 @@ export default function First({ mode = "overlay", onClose }) {
   const ui = (
     <div className={"fv fv-" + mode + " is-" + phase} ref={box} role={mode === "overlay" ? "dialog" : "main"} aria-modal={mode === "overlay" ? "true" : undefined}
       aria-label="Welcome to Relish" data-no-gloss onClick={phase === "open" ? () => st.current?.skip() : undefined}>
+      {phase === "ask" && <Backdrop k={questionKey(at, rid)} />}
       <canvas ref={canvas} className="fv-cv" aria-hidden="true" />
       {phase === "ask" && <Peek key={trail.length} n={trail.length} />}
       {phase === "open" && <p className="fv-sr" role="status">Eat like you mean it. Know why.</p>}

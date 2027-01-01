@@ -2,6 +2,7 @@
 // (scripts/nutrients/build-food-list.mjs; recomputed by a second reader). Closed until asked for.
 import { useEffect, useRef, useState } from "react";
 import Pct from "../sources/Pct.jsx";
+import { FIBER_OPENED, whoFor, fiberNote } from "../alive/checked.js";
 
 const LISTS = import.meta.glob("./foodlist/*.json", { import: "default" });
 
@@ -13,12 +14,13 @@ export default function FoodList({ id, name, show }) {
   useEffect(() => { if (show && list) { box.current.open = true; box.current.scrollIntoView({ block: "start" }); } }, [show, list]);
   if (!list) return null;
   const low = name.charAt(0).toLowerCase() + name.slice(1);
-  const who = id === "magnesium" ? "31 to 50" : "19 to 50";
+  const who = whoFor(id);
   const rec = (x) => ({
-    id: `list-${id}-${x.fdc}`, fig: `${x.pct}%`, status: id === "fiber" ? "unverified" : "verified",
+    id: `list-${id}-${x.fdc}`, fig: `${x.pct}%`, status: id === "fiber" && !FIBER_OPENED.has(x.fdc) ? "unverified" : "verified",
     url: `https://fdc.nal.usda.gov/food-details/${x.fdc}/nutrients`, title: "USDA FoodData Central, SR Legacy", read: "DATABASE",
     means: `${x.food}, ${x.serving} (${x.g} g), has ${x.pct}% of the ${low} a woman aged ${who} is advised to eat in a day.`,
     sum: `${x.amount} ${list.unit} in ${x.g} g, divided by ${list.need} a day = ${x.pct}%`,
+    note: id === "fiber" ? fiberNote : undefined,
   });
   return (
     <details ref={box} className="np-all">

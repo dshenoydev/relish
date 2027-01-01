@@ -90,7 +90,6 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
   );
 }
 
-// "In the next hour" panel; the rule is in hour.js.
 // "In the next hour" (Amit's ask A247, 2026-12-13: "a checklist that pops up with all the things they need to do, and
 // they should just be able to do it right there within 30 minutes to an hour"). From the next unticked step onward, in
 // order, the steps that fit in one sitting (no `real` wait) and add up to an hour at most. It stops at the first step

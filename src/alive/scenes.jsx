@@ -6,6 +6,7 @@ import { Obj3D, useClock, useReducedMotion } from "./kit.jsx";
 import DATA from "./data.json";
 import NF from "./nutrient-foods.json";
 import Pct from "../sources/Pct.jsx";
+import { FIBER_OPENED, whoFor, fiberNote } from "./checked.js";
 import { Link } from "react-router-dom";
 import PCT from "../sources/percentages.json";
 
@@ -112,17 +113,14 @@ export const MINERALS = {
 
 // A food's share of a day: computed from USDA figures and recomputed by a second reader (2026-12-29).
 // Two caveats it found: 320 mg magnesium is the figure from age 31; the 25 g fibre target could not be confirmed.
-// Fibre, checked 2027-01-01: 25 g is the goal for women 31 to 50 in the Dietary Guidelines for Americans 2020-2025,
-// Appendix 1, Table A1-2 (28 g at 19 to 30). Chickpeas (173799: 7.6 g per 100 g, cup 164 g) and rajma (175194: 7.4 g,
-// cup 177 g) were opened at FoodData Central and match. Dal (172421) could not be opened that day, so it keeps the label.
-const FIBER_OPENED = new Set([173799, 175194]);
+// Fibre was checked on 2027-01-01: see ./checked.js.
 const foodRec = (n, need, x) => ({
   id: `food-${n.id}-${x.fdc}`, fig: `${x.pct}%`, status: n.id === "fiber" && !FIBER_OPENED.has(x.fdc) ? "unverified" : "verified",
   url: `https://fdc.nal.usda.gov/food-details/${x.fdc}/nutrients`, title: "USDA FoodData Central, SR Legacy", read: "DATABASE",
-  means: `${x.food[0].toUpperCase()}${x.food.slice(1)} (${x.g} g) has ${x.pct}% of the ${n.name.toLowerCase()} a woman aged ${n.id === "magnesium" || n.id === "fiber" ? "31 to 50" : "19 to 50"} is advised to eat in a day.`,
+  means: `${x.food[0].toUpperCase()}${x.food.slice(1)} (${x.g} g) has ${x.pct}% of the ${n.name.toLowerCase()} a woman aged ${whoFor(n.id)} is advised to eat in a day.`,
   sum: `The amount in ${x.g} g of the food, from a USDA laboratory analysis, divided by ${need} a day = ${x.pct}%`,
   note: n.id === "magnesium" ? "At ages 19 to 30 the figure is 310 mg, so the share is a little higher." :
-    n.id === "fiber" ? "The 25 g goal is for women 31 to 50 (Dietary Guidelines for Americans 2020-2025, Appendix 1, Table A1-2). At 19 to 30 it is 28 g, so the share is a little lower." : n.id === "calcium" && /tofu/.test(x.food) ? "Holds for firm tofu set with calcium sulfate; other tofu has far less." : undefined,
+    n.id === "fiber" ? fiberNote : n.id === "calcium" && /tofu/.test(x.food) ? "Holds for firm tofu set with calcium sulfate; other tofu has far less." : undefined,
 });
 
 // ---- One nutrient: foods fill a day's need ----

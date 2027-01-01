@@ -10,6 +10,7 @@ import { W } from "../ui/world.jsx";
 import { useSeen, IntroCtx, useReducedMotion } from "./kit.jsx";
 import { PlateScene, BowlScene, BallScene, VITAMINS, MINERALS, FillScene, fillData, ReadScene, DiyaScene, TrioScene, ClipTrioScene, FACTS } from "./scenes.jsx";
 import DATA from "./data.json";
+import { whoFor } from "./checked.js";
 
 const C = DATA.counts;
 const FDA = ["FDA label guide: 5% of the Daily Value or less is low, 20% or more is high", "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels"];
@@ -60,7 +61,7 @@ const first = (id) => {
 
 export default function TabIntro({ id, n }) {
   const key = n ? "n-" + n.id : id;
-  const it = n ? (fillData(n) ? { Scene: FillScene, props: { n }, src: [["The day's need: US figure for women 19 to 50, from this page. Other ages and men are under \u201cHow much\u201d below.", null], USDA, ...fillData(n).foods.map((f) => [`${f.food}: ${f.g} g, ${f.pct}%`, `https://fdc.nal.usda.gov/food-details/${f.fdc}/nutrients`])] } : null) : INTROS[id];
+  const it = n ? (fillData(n) ? { Scene: FillScene, props: { n }, src: [[`The day's need: US figure for women ${whoFor(n.id)}, from this page. Other ages and men are under \u201cHow much\u201d below.`, null], USDA, ...fillData(n).foods.map((f) => [`${f.food}: ${f.g} g, ${f.pct}%`, `https://fdc.nal.usda.gov/food-details/${f.fdc}/nutrients`])] } : null) : INTROS[id];
   const [open, setOpen] = useState(() => first(key));
   const [run, setRun] = useState(0);
   const [ref, seen] = useSeen();

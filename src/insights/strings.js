@@ -17,6 +17,11 @@ export const T = {
     read: "Read it again",
     whyLabel: "Why",
     nextStep: "Next step",
+    share: "Share",
+    shareCozy: "Pass it on",
+    copied: "Copied. Paste it anywhere.",
+    noCopy: "Could not copy. The text is selected below; copy it from there.",
+    shareBox: "Text to share",
   },
   hi: {
     basket: "आपकी जानकारी",
@@ -35,5 +40,10 @@ export const T = {
     read: "फिर से पढ़ें",
     whyLabel: "क्यों",
     nextStep: "अगला कदम",
+    share: "साझा करें",
+    shareCozy: "आगे भेजें",
+    copied: "कॉपी हो गया। कहीं भी चिपकाएँ।",
+    noCopy: "कॉपी नहीं हो सका। नीचे का टेक्स्ट चुना हुआ है, वहाँ से कॉपी करें।",
+    shareBox: "साझा करने का टेक्स्ट",
   },
 };

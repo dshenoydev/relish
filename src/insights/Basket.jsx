@@ -9,6 +9,9 @@ import { T } from "./strings.js";
 import QUESTIONS from "./questions.json";
 import { problems } from "./format.js";
 import { langOf } from "../i18n/lang.js";
+import { copyText } from "../lib/clip";
+import { W } from "../ui/world.jsx";
+import { shareParts, insightSlug } from "./share.js";
 import UnlockSprite from "../unlock/UnlockSprite.jsx";
 import "./insights.css";
 
@@ -47,6 +50,27 @@ export default function Basket() {
     return () => { window.removeEventListener("resize", fit); window.visualViewport?.removeEventListener("resize", fit); };
   }, [open]);
   const doneUnlock = useCallback(() => setUnlock(false), []);
+
+  // Share one insight (C164): navigator.share, else copy with a "Copied" line, else the text selected in a box.
+  // Article titles load when the panel opens, so the share call itself stays inside the tap (Safari needs that).
+  const titles = useRef(null);
+  const [shared, setShared] = useState(null);  // { id, state: "copied" | "box", text }
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open || titles.current) return;
+    import("../articles/catalog-lite.json").then((m) => { titles.current = new Map((m.default || m).map((a) => [a.slug, a.title])); }).catch(() => {});
+  }, [open]);
+  useEffect(() => { if (shared?.state === "box") { box.current?.focus(); box.current?.select(); } }, [shared]);
+  const share = async (x) => {
+    const slug = insightSlug(x);
+    const p = shareParts(x, slug ? titles.current?.get(slug) || "" : "Glossary");
+    setShared(null);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try { await navigator.share({ title: p.title, text: p.text, url: p.url }); return; }
+      catch (e) { if (e?.name === "AbortError") return; }     // the reader closed the share sheet
+    }
+    setShared({ id: x.id, state: (await copyText(p.full)) ? "copied" : "box", text: p.full });
+  };
 
   useEffect(() => {
     const sync = () => setItems(load());
@@ -104,7 +128,12 @@ export default function Basket() {
                   <li key={x.id} className="ib-card">
                     <span className="ib-title"><G text={x.title} term={x.kind === "term" ? x.ref : undefined} /></span>
                     <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : x.kind === "line" ? `/articles/${x.ref.split("#")[0]}#${x.ref.split("#")[1]}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
+                    <button type="button" className="ib-share" onClick={() => share(x)}><W real={t.share} cozy={t.shareCozy} /><span className="rl-sr">: {x.title}</span></button>
                     <button type="button" className="ib-rm" onClick={() => remove(x.id)}>{t.remove}<span className="rl-sr"> {x.title}</span></button>
+                    <span className="ib-note" role="status">{shared?.id === x.id ? (shared.state === "copied" ? t.copied : t.noCopy) : ""}</span>
+                    {shared?.id === x.id && shared.state === "box" && (
+                      <textarea ref={box} className="ib-box" readOnly rows={5} aria-label={t.shareBox} value={shared.text} />
+                    )}
                   </li>
                 ))}
               </ul>

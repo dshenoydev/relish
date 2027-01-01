@@ -9,4 +9,4 @@ export const FIBER_OPENED = new Set([173799, 175194, 172421]);
 // Magnesium's 320 mg and fibre's 25 g are the figures for women 31 to 50; the rest hold from 19 to 50.
 export const whoFor = (id) => (id === "magnesium" || id === "fiber" ? "31 to 50" : "19 to 50");
 
-export const fiberNote = "The 25 g goal is for women 31 to 50 (Dietary Guidelines for Americans 2020-2025, Appendix 1, Table A1-2). At 19 to 30 it is 28 g, so the share is a little lower.";
+export const fiberNote = "25 g is the figure for women 31 to 50 in the Dietary Guidelines for Americans 2020-2025 (Appendix 1, Table A1-2), and the US Adequate Intake under How much. For women 19 to 30 the Adequate Intake is also 25 g, but the Dietary Guidelines set 28 g (14 g per 1,000 calories), so by that goal the share is a little lower.";

@@ -4,9 +4,16 @@
 // ("not yet sourced") rather than filling the gap. Dates: src/festivities/calendar.json (festivals.json, with sources).
 // Recipe cards: none yet. The relish-recipes folder (D:/scratch/relish-recipes) was not found on this machine.
 
-export const PAGED = ["diwali", "christmas", "lunar-new-year"];   // festivals with a page so far; the rest are listed, not yet written
+import { lohri } from "./entries/lohri.js";
+import { pongal } from "./entries/pongal.js";
+import { makarSankranti } from "./entries/makar-sankranti.js";
+
+export const PAGED = ["diwali", "christmas", "lunar-new-year", "lohri", "pongal", "makar-sankranti"];   // festivals with a page so far; the rest are listed, not yet written
 
 export const EVENTS = {
+  lohri,
+  pongal,
+  "makar-sankranti": makarSankranti,
   diwali: {
     name: "Diwali",
     alsoCalled: "Deepavali, Lakshmi Puja day, Bandi Chhor Divas (Sikh), Tihar (Nepal)",

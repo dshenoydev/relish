@@ -84,6 +84,14 @@ if (edSafe < 12) err("coverage", `${edSafe} edSafe missions (need ≥ 12)`);
 if (noKitchenFood < 10) err("coverage", `${noKitchenFood} no-kitchen food missions (need ≥ 10)`);
 if (seatedMove < 6) err("coverage", `${seatedMove} seated-friendly move missions (need ≥ 6)`);
 
+// weekly check-in: the rough-week script must say exactly what the sourced back-on-track article says
+{
+  const ci = await import(new URL("../../src/active/checkin.js", import.meta.url).href);
+  const art = JSON.parse(fs.readFileSync(new URL("../../src/articles/content/" + ci.RESCUE + ".json", import.meta.url), "utf8"));
+  if (JSON.stringify(ci.ROUGH_STEPS) !== JSON.stringify(art.skim)) err("checkin", "ROUGH_STEPS differ from back-on-track skim");
+  if (ci.CARE_LINE !== art.careLine) err("checkin", "CARE_LINE differs from back-on-track careLine");
+}
+
 if (errors.length) {
   for (const e of errors) console.error("  " + e);
   console.error(`active: ${errors.length} error(s)`);

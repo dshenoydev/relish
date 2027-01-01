@@ -18,6 +18,7 @@ import { TalkThrough, Heard } from "./Talk.jsx";
 import Crews, { CommunityJar } from "./Crews.jsx";
 import Connect from "./Connect.jsx";
 import { KIND_WORDS, KIND_ICON, niceDate } from "./labels.js";
+import { feelFor, setFeel, ROUGH_STEPS, CARE_LINE, RESCUE } from "./checkin.js";
 import "./active.css";
 import Info from "../ui/Info.jsx";
 
@@ -99,6 +100,68 @@ function PastWeeks({ s }) {
   );
 }
 
+// Weekly check-in (A093): one tap on how the week went, then one next step. Rough weeks get the back-on-track script,
+// word for word from that article (src/active/checkin.js), with its care line. Nothing is judged, nothing is lost.
+// Sunday of next week, local time, as YYYY-MM-DD: "keep these" turns this week's batch into a two-week step.
+function nextSunday(now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (7 - (now.getDay() || 7)) + 7);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function CheckIn({ s }) {
+  const [feel, setF] = useState(() => feelFor());
+  const choose = (f) => { setFeel(f); setF(f); };
+  const t = counts(s);
+  return (
+    <section className="am-weekly" aria-labelledby="am-weekly-h" data-group="checkin">
+      <h2 id="am-weekly-h" className="am-weekly-h"><W real="Weekly check-in" cozy="How was your week?" /></h2>
+      {!feel ? (
+        <>
+          <p className="am-soft">{t.week ? `${t.week} done so far this week.` : "Nothing ticked yet this week, and that's fine."} How did it go?</p>
+          <div className="am-row" role="group" aria-label="How did this week go?">
+            <button type="button" className="am-chip" onClick={() => choose("good")}><W real="Good week" cozy="Good week" /></button>
+            <button type="button" className="am-chip" onClick={() => choose("mixed")}><W real="Mixed" cozy="Bit of both" /></button>
+            <button type="button" className="am-chip" onClick={() => choose("rough")}><W real="Rough week" cozy="Rough week" /></button>
+          </div>
+        </>
+      ) : feel === "good" ? (
+        <div role="status">
+          <p><b>Glad it worked.</b> Keep this batch for one more week, so the same small things get easier, or try a new batch.</p>
+          {s.mode.until && <p className="am-soft">Active mode is on until {niceDate(s.mode.until)}.</p>}
+          <div className="am-row">
+            <button type="button" className="rl-btn" onClick={() => setMode(true, nextSunday())}>Keep these for next week</button>
+            <button type="button" className="rl-btn is-ghost" onClick={() => newBatch(Date.now())}>New batch</button>
+          </div>
+        </div>
+      ) : feel === "mixed" ? (
+        <div role="status">
+          <p><b>Some fit, some didn't.</b> Tap "Not today" on the ones that didn't, then get a new batch. Or make your enough one smaller for now.</p>
+          <div className="am-row">
+            <button type="button" className="rl-btn is-ghost" onClick={() => newBatch(Date.now())}>New batch</button>
+            <button type="button" className="rl-btn is-ghost" onClick={() => setGoal(Math.max(2, s.goal.perWeek - 1))} disabled={s.goal.perWeek <= 2}>
+              Make my enough {Math.max(2, s.goal.perWeek - 1)}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div role="status" className="am-rough">
+          <p><b>A rough week happens to everyone. A lapse is not a relapse.</b> Nothing here resets, and you don't need a fresh-start date. Three small steps:</p>
+          <ol className="am-rough-steps">{ROUGH_STEPS.map((x) => <li key={x}>{x}</li>)}</ol>
+          <div className="am-row">
+            <Link className="rl-btn" to={`/articles/${RESCUE}`}>Off the rails? Start here</Link>
+            <button type="button" className="rl-btn is-ghost" onClick={() => setGoal(Math.max(2, s.goal.perWeek - 1))} disabled={s.goal.perWeek <= 2}>
+              Make my enough {Math.max(2, s.goal.perWeek - 1)}
+            </button>
+          </div>
+          <p className="am-care">{CARE_LINE}</p>
+        </div>
+      )}
+      {feel && <button type="button" className="am-link" onClick={() => choose(null)}>Change my answer</button>}
+      <p className="am-soft am-weekly-note">Saved in this browser only.</p>
+    </section>
+  );
+}
+
 function MissionCard({ m, s }) {
   const e = entryFor(m.id, s);
   return (
@@ -170,6 +233,7 @@ function Missions({ s, onChange }) {
         )}
       </div>
       <Meter s={s} />
+      <CheckIn s={s} />
       {list.length ? (
         <div className="am-list">{list.map((m) => <MissionCard key={m.id} m={m} s={s} />)}</div>
       ) : (

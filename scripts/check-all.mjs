@@ -26,6 +26,8 @@ const CHECKS = [
   ["unlearn", "node scripts/articles/test-unlearn.mjs"],
   ["insight-share", "node scripts/insights/test-share.mjs"],
   ["deep-split", "node scripts/nutrients/test-split-long.mjs"],
+  ["cert-practice", "node scripts/certified/test-practice.mjs"],
+  ["dishes", "node scripts/articles/test-dishes.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),
 ];
 

@@ -4,7 +4,7 @@ import {
   regionsData, minimumData, minimumSolved, timingData, tableData, treatsData, modelsData, costData, groceriesData,
   foodTable, nutrientById, nutrientName, has,
 } from "./data";
-import { Refs, Evidence, Snapshot, Chip, Fold, Sub, MoreGrid } from "./ui";
+import { Refs, Evidence, Snapshot, Chip, Fold, Sub, MoreGrid, Paras } from "./ui";
 
 const n0 = (x) => (Number.isFinite(x) ? x : 0);
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d }) : "—");
@@ -30,7 +30,7 @@ export function SectionCard({ s }) {
         </ul>
       )}
       {has(s.tryThis) && <p className="q-do"><span>Try this on yourself</span>{s.tryThis}</p>}
-      <Fold title="The longer answer" level={2} when={has(s.body)}><p className="prose small">{s.body}</p></Fold>
+      <Fold title="The longer answer" level={2} when={has(s.body)}><Paras text={s.body} /></Fold>
       <Fold title="Sources" level={2} when={has(s.refs)}><Refs ids={s.refs} /></Fold>
     </article>
   );
@@ -107,7 +107,7 @@ export function ModelsPlate() {
   if (!m) return <p className="empty-note">This plate is being written.</p>;
   return (
     <div className="models">
-      {has(m.intro) && <p className="models-intro">{m.intro}</p>}
+      {has(m.intro) && <Paras text={m.intro} className="models-intro" />}
       <Sections list={m.sections} />
       <Fold title="Case files: bodies that taught everyone else" meta={`${(m.cases || []).length}`} level={1} when={has(m.cases)}>
         <div className="case-grid">
@@ -279,7 +279,7 @@ export function TimingPlate() {
       <Sections list={t.sections} />
       {has(t.ayurveda) && (
         <Sub title="Ayurveda, claim by claim">
-          {has(t.ayurvedaIntro) && <p className="prose">{t.ayurvedaIntro}</p>}
+          {has(t.ayurvedaIntro) && <Paras text={t.ayurvedaIntro} className="prose" />}
           <div className="table-wrap">
             <table className="lbl ayur">
               <thead><tr><th>What Ayurveda says</th><th>What the evidence says</th><th>Verdict</th></tr></thead>

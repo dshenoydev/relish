@@ -3,7 +3,7 @@ import {
   species, KINGDOMS, nutrientName, nutrientById, thoughtExperiments, civilizations, hiddenHunger, indiaStates, zones, ancestry,
   labels, nextProtein, has, speciesById, behavior,
 } from "./data";
-import { Refs, Evidence, Verdict, Snapshot, Chip, Fold, MoreGrid } from "./ui";
+import { Refs, Evidence, Verdict, Snapshot, Chip, Fold, MoreGrid, Paras } from "./ui";
 import { KINGDOM_COLOR } from "./WorldMap";
 
 /* ---------------- Hidden hunger ---------------- */
@@ -180,7 +180,7 @@ export function ThoughtExperiments() {
               {sp && <Snapshot wiki={sp.wiki} size={84} alt={sp.name} />}
               <div>
                 {(has(t.from) || has(t.to)) && <p className="tx-route"><span>{t.from}</span><span className="tx-arrow" aria-hidden="true" /><span>{t.to}</span></p>}
-                <p className="prose">{t.prediction}</p>
+                <Paras text={t.prediction} className="prose" />
                 <Refs ids={t.refs} />
               </div>
             </div>

@@ -434,9 +434,13 @@ export default function AtlasPage({ embedded = false }) {
               A lead researcher set the questions; fifteen research teams each took a territory (vitamins, minerals, fats and amino acids,
               beneficial compounds, geography, living things, the body, the psychology of eating, practical questions, what fails
               when each nutrient runs out, the chemistry, the cell atlas, and illness) and every claim was tied to a source that was opened and read.
+            </p>
+            <p className="prose">
               A second pass re-checked every link and every number, and removed anything that could not be verified. Country shading comes
               from the World Bank's World Development Indicators (WHO and UNICEF source data), latest year per country. Structures are drawn
               by PubChem. Photographs come from Wikipedia and Wikimedia Commons; each links to its file page and licence.
+            </p>
+            <p className="prose">
               The painted illustrations were generated with Google Gemini from our own briefs, then trimmed and set by hand; they decorate and
               claim nothing. The fruit friends and the grass are drawn in code.
             </p>

@@ -3,7 +3,7 @@ import {
   cascadeByNutrient, pathways, pathwayById, pathwayName, cells, cellById, cellName, questions, rotation, cases,
   nutrientById, nutrientName, has, imageFor,
 } from "./data";
-import { Refs, Evidence, Snapshot, Chip, Fold, MoreGrid } from "./ui";
+import { Refs, Evidence, Snapshot, Chip, Fold, MoreGrid, Paras } from "./ui";
 import CellDiagram from "./CellDiagram";
 
 const go = (id) => {
@@ -77,6 +77,7 @@ function QuestionCard({ q, onOpenNutrient }) {
   return (
     <article className="qcard" id={`q-${q.id}`}>
       <h3 className="q-q">{q.question}</h3>
+      {has(q.fullQuestion) && <Fold title="The full question" level={2}><Paras text={q.fullQuestion} /></Fold>}
       <p className="q-short">{q.short}</p>
       {has(q.numbers) && (
         <dl className="q-nums">
@@ -87,7 +88,7 @@ function QuestionCard({ q, onOpenNutrient }) {
       )}
       {has(q.doThis) && <p className="q-do"><span>Rule of thumb</span>{q.doThis}</p>}
       <div className="q-meta"><Evidence level={q.evidence} /></div>
-      <Fold title="The longer answer" level={2} when={has(q.answer)}><p className="prose small">{q.answer}</p></Fold>
+      <Fold title="The longer answer" level={2} when={has(q.answer)}><Paras text={q.answer} /></Fold>
       <Fold title="What this doesn't cover" level={2} when={has(q.caveats)}><p className="prose small">{q.caveats}</p></Fold>
       <Fold title="Nutrients involved" level={2} when={has(q.nutrients)}><NutrientButtons ids={q.nutrients} onOpenNutrient={onOpenNutrient} /></Fold>
       <Fold title="Sources" level={2} when={has(q.refs)}><Refs ids={q.refs} /></Fold>
@@ -113,7 +114,7 @@ export function Rotation({ onOpenNutrient }) {
   const w = weeks[wk] || weeks[0];
   return (
     <div className="rotation">
-      {has(rotation.intro) && <p className="prose">{rotation.intro}</p>}
+      {has(rotation.intro) && <Paras text={rotation.intro} className="prose" />}
       <div className="seg rot-seg">
         {weeks.map((x, i) => (<button key={i} type="button" className={i === wk ? "is-active" : ""} onClick={() => setWk(i)}>Week {x.week}</button>))}
       </div>

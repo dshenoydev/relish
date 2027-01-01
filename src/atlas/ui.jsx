@@ -21,6 +21,14 @@ export function Fold({ title, meta, children, open = false, level = 1, when = tr
   );
 }
 
+/** Text with blank lines in it becomes one <p> per paragraph (same words, same order). `tail` sits at the end of the last one. */
+export function Paras({ text, className = "prose small", tail = null }) {
+  const parts = String(text || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  return parts.map((s, i) => (
+    <p key={i} className={className}>{s}{i === parts.length - 1 && tail ? <> {tail}</> : null}</p>
+  ));
+}
+
 export function Refs({ ids, local, inline = false }) {
   const refs = resolveRefs(ids, local);
   if (!refs.length) return null;

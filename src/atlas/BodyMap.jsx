@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { bodySites, archetypes, journey, nutrientById, nutrientName, has } from "./data";
-import { Refs, Evidence, Snapshot, Chip, Fold } from "./ui";
+import { Refs, Evidence, Snapshot, Chip, Fold, Paras } from "./ui";
 import { SITE_LABEL } from "./NutrientIndex";
 
 // Hotspot coordinates on a 300 x 640 figure.
@@ -122,7 +122,7 @@ export default function BodyMap({ focusNutrient, setFocusNutrient, focusSite, on
             <li key={j.step}>
               <div className="j-no">{j.step}</div>
               <div className="j-place">{j.place}</div>
-              <p className="prose small">{j.text} <Refs ids={j.refs} inline /></p>
+              <Paras text={j.text} tail={<Refs ids={j.refs} inline />} />
               {has(j.nutrients) && <div className="j-n">{j.nutrients.map((id) => <span key={id} className="chip">{nutrientName(id)}</span>)}</div>}
             </li>
           ))}

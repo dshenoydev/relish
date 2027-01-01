@@ -365,3 +365,15 @@ button:disabled, button[disabled] { opacity: 1 !important; border-style: dashed 
 .rl-tabs button .rl-px * { fill: #fff; }
 /* tiles, game buttons and text links have no border to dash, so the unusable ones are ringed instead */
 button:disabled:where(.pk-btn, .pk-tile, .fs-animal, .gp-seed, .kr-send, .am-link, .ac-linkbtn) { outline: 2px dashed currentColor; outline-offset: -4px; }
+
+/* Sliders on touch screens: only the thumb takes a finger. A touch on the track made the browser jump the slider to
+   that spot before it knew the finger meant to scroll, so a fast scroll that started on a slider changed it under the
+   reader (on /foods/egg the grow section's day jumped, its stage card vanished and the page below moved up 152px).
+   A scroll that starts on the track now scrolls the page; dragging the thumb, the keyboard and a mouse work as before.
+   The cost: on a phone, tapping a spot on the track no longer jumps there. Sideways drags on the thumb still work:
+   touch-action pan-y leaves them to the slider. (relish-motion-qa, 1 Jan 2027) */
+@media (pointer: coarse) {
+  :where(input[type="range"]) { pointer-events: none; touch-action: pan-y; }
+  :where(input[type="range"])::-webkit-slider-thumb { pointer-events: auto; }
+  :where(input[type="range"])::-moz-range-thumb { pointer-events: auto; }
+}

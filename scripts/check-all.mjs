@@ -28,6 +28,8 @@ const CHECKS = [
   ["deep-split", "node scripts/nutrients/test-split-long.mjs"],
   ["cert-practice", "node scripts/certified/test-practice.mjs"],
   ["dishes", "node scripts/articles/test-dishes.mjs"],
+  ["cert-counts", "node scripts/certified/check-counts.mjs"],
+  ["cookalong", "node scripts/articles/test-cookalong.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),
 ];
 

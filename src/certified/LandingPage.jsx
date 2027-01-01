@@ -7,6 +7,7 @@ import { TRACKS, PEOPLE } from "./tracks.js";
 import { ROUTES, COUNTRIES } from "./routes.js";
 import Scene from "./Scene.jsx";
 import Field from "./Field.jsx";
+import FirstStep from "./FirstStep.jsx";
 import { unlockState } from "./unlock.js";
 import { WordsProvider, Words } from "./Words.jsx";
 import "./certified.css";
@@ -41,6 +42,7 @@ export default function LandingPage() {
                     <p><Words text={t.degree} /></p>
                     <p className="tk-who">Meet: {t.people.map((p) => PEOPLE[p].name).join(", ")}</p>
                   </div>
+                  <FirstStep track={t} />
                   <span className="tk-enter" aria-hidden="true">Step inside →</span>
                 </div>
               </li>

@@ -2,7 +2,7 @@
 // Content and its rules: routes.js. Ticks and notes: store.js (this device only). No streaks, no scores, no reminders.
 // First viewport: top bar, title, country tabs, route tabs, the route's line, the first step (≤6 entities).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import Icon from "../ui/Icon.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
@@ -170,6 +170,14 @@ export default function CertifiedPage() {
   const set = (f) => setState((s) => ({ ...s, routes: { ...s.routes, [r.id]: f(routeState(s, r.id)) } }));
   const isOpen = (s) => opened[`${r.id}/${s.id}`] ?? s.id === next?.id;
   const onOpen = (id, v) => setOpened((o) => ({ ...o, [`${r.id}/${id}`]: v }));
+  // "Start with this step" on a /certified track card links here with #ct-step-<id>: open that step and go to it.
+  const { hash } = useLocation();
+  useEffect(() => {
+    const id = hash.startsWith("#ct-step-") ? hash.slice(9) : "";
+    if (!id || !r.steps.some((s) => s.id === id)) return;
+    onOpen(id, true);
+    requestAnimationFrame(() => document.getElementById(`ct-step-${id}`)?.scrollIntoView({ block: "start" }));
+  }, [hash, r.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const toCountry = (c) => go(`/certified/${routeById(state.last[c])?.id || ofCountry(c)[0].id}`, { preventScrollReset: true });
 
   return (

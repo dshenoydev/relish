@@ -115,3 +115,16 @@
 .tk-review { display: grid; gap: 12px; margin: 0; padding-left: 1.2em; }
 .tk-review p { margin: 4px 0; }
 @media (prefers-reduced-motion: reduce) { .tk-bar span { transition: none; } }
+
+/* each track card's first step (FirstStep.jsx): the box lifts, then the step line slides in, once */
+.tk-first { margin-top: 12px; padding: 10px 12px 12px; border-radius: 14px; background: color-mix(in srgb, var(--tk-a) 72%, transparent); text-shadow: none; pointer-events: auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+.tk-first p { margin: 0; }
+.tk-first-k { font-size: 13px; font-weight: 700; letter-spacing: .02em; opacity: .85; }
+.tk-first-t { margin-top: 2px !important; font-weight: 600; line-height: 1.3; transition: opacity .45s .25s, transform .45s .25s cubic-bezier(.2, .8, .2, 1), clip-path .7s .25s steps(24, end); }
+.tk-first-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 14px; border: var(--rl-bw) solid currentColor; border-radius: var(--rl-key-radius); color: inherit; font-weight: 700; text-decoration: none; }
+.tk-first-go:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.tk-first-go:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.tk-first[data-anim="wait"] .tk-first-t { opacity: 0; transform: translateX(-10px); clip-path: inset(0 100% 0 0); }
+.tk-first[data-anim="in"] { transform: translateY(-4px); box-shadow: 0 10px 24px color-mix(in srgb, var(--tk-a) 60%, transparent); }
+.tk-first[data-anim="in"] .tk-first-t { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .tk-first, .tk-first-t { transition: none !important; } .tk-first .tk-first-t { opacity: 1 !important; transform: none !important; clip-path: none !important; } }

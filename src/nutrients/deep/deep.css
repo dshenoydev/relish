@@ -32,3 +32,12 @@
 .dc-rel p { margin: 0.25rem 0; }
 
 .dc-ev-line { margin: 0 0 6px; }
+
+/* a long paragraph split for reading (splitLong in DeepCard.jsx): the first part stays, the rest opens under "Read on" */
+.dc-readon { margin: 2px 0 10px; }
+.dc-table td > .dc-tdp, .dc-dl dd > p:first-child { margin-top: 0; }
+.dc-table td .dc-readon { min-width: 220px; }
+/* a pathway step is a list entry of two short paragraphs (reaction, then what happens if it fails); the gate counts a list item as one paragraph */
+.dc-li-p { margin: 0 0 4px; } .dc-small { font-size: 0.875em; }
+/* a binder's role sits under its name, not in the heading */
+.dc-role { margin: 0 0 4px; font-size: 14px; color: var(--rl-muted); }

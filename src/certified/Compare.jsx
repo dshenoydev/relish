@@ -10,6 +10,7 @@ import { ROUTES, COUNTRIES, SOURCES } from "./routes.js";
 import { DATA_STATUS, ACTIVITIES, POPULARITY, POPULARITY_METRICS, MATRIX } from "./atlas/data.js";
 import { COUNT_BY_ID, SAME_REGISTER } from "./atlas/counts.js";
 import HolderChart from "./atlas/HolderChart.jsx";
+import { EXPLAIN } from "./atlas/explain.js";
 import "./certified.css";
 import "./compare.css";
 
@@ -20,6 +21,34 @@ const hasFigure = (id, m) => m === "holders"
   ? !!(COUNT_BY_ID[id] || (POPULARITY[id]?.holders?.v != null && SOURCES[POPULARITY[id].holders.src]))
   : POPULARITY[id]?.[m]?.v != null && !!SOURCES[POPULARITY[id][m].src];
 const MAX_PICK = 4;
+
+// "What each one is": plain words from atlas/explain.js, each with one source link; or the "Not explained yet" line.
+function WhatEach() {
+  return (
+    <section className="cp-sec" aria-labelledby="cp-what">
+      <h2 id="cp-what">What each one is</h2>
+      <ul className="cp-cards">
+        {ROUTES.map((r) => {
+          const e = EXPLAIN[r.id];
+          const s = e?.src && SOURCES[e.src];
+          return (
+            <li key={r.id} className="cp-card">
+              <h3>{r.name}</h3>
+              {e?.text ? (
+                <>
+                  <p>{e.text}</p>
+                  {s && <p className="cp-links"><a href={s[2]} target="_blank" rel="noopener noreferrer">Source: {s[0]}, {s[1]} (opens in a new tab)</a></p>}
+                </>
+              ) : (
+                <p className="cp-np">{e?.note || "Not explained yet: needs a source"}</p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 // a sourced figure: { v, src, year }. Anything without a known source reads "Not published".
 function Figure({ entry }) {
@@ -134,6 +163,8 @@ export default function Compare() {
             ))}
           </ul>
         </section>
+
+        <WhatEach />
 
         <section className="cp-sec" aria-labelledby="cp-pop">
           <h2 id="cp-pop">Popularity</h2>

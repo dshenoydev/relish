@@ -6,6 +6,7 @@ import { PageHead } from "../ui/Fold.jsx";
 import { TRACKS, PEOPLE } from "./tracks.js";
 import { ROUTES, COUNTRIES } from "./routes.js";
 import Scene from "./Scene.jsx";
+import Field from "./Field.jsx";
 import { unlockState } from "./unlock.js";
 import { WordsProvider, Words } from "./Words.jsx";
 import "./certified.css";
@@ -45,6 +46,7 @@ export default function LandingPage() {
               </li>
             ))}
           </ul>
+          <Field />
           <section className="tk-straight" aria-labelledby="tk-straight">
             <h2 id="tk-straight">Already decided? Go straight to a checklist</h2>
             {COUNTRIES.map(([c, l]) => (

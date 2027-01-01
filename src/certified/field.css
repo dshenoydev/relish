@@ -1,0 +1,17 @@
+/* /certified landing: "Why the field needs people" and the past-mistakes fold. --rl-* tokens only. */
+.fd { margin-top: 36px; max-width: 48rem; }
+.fd h2 { margin: 0 0 10px; font: var(--rl-head-weight) 24px/1.15 var(--rl-serif); letter-spacing: var(--rl-track); color: var(--rl-ink); }
+.fd-facts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: fd; }
+.fd-facts li { position: relative; padding: 12px 16px 12px 52px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); counter-increment: fd; }
+.fd-facts li::before { content: counter(fd); position: absolute; left: 14px; top: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--rl-accent-soft); color: var(--rl-ink); font: 700 14px/1 var(--rl-sans); }
+.fd-facts p { margin: 0 0 4px; text-wrap: pretty; }
+.fd-src { color: var(--rl-accent); font-size: 14px; text-underline-offset: .2em; }
+.fd-src:focus-visible { outline: none; box-shadow: var(--rl-focus); border-radius: var(--rl-radius-sm); }
+.fd-how { color: var(--rl-muted); }
+.fd-note { margin: 10px 0 16px; color: var(--rl-muted); font-size: 15px; }
+.fd-eps { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.fd-eps h3 { margin: 0 0 4px; font: var(--rl-head-weight) 19px/1.25 var(--rl-serif); color: var(--rl-ink); }
+.fd-years { color: var(--rl-muted); font: 600 14px/1 var(--rl-sans); white-space: nowrap; }
+.fd-eps p { margin: 0 0 6px; text-wrap: pretty; }
+.fd-srcs { font-size: 14px; }
+.fd-take { margin: 18px 0 0; padding: 12px 14px; border-radius: var(--rl-radius-sm); background: var(--rl-accent-soft); color: var(--rl-ink); font-weight: 600; }

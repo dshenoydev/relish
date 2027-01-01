@@ -241,7 +241,7 @@ export default function DeepCard({ card }) {
                 {u.wouldSettle && <Long v={u.wouldSettle} refs={u.refs} cite={false} more={[]} lead={<><b>What would settle it:</b> </>} />}
               </div>))}
             {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
-              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><Long v={a.synthesis} fold={false} more={[]} lead={<><i>How it was put together:</i> </>} /><p className="dc-meta"><small>Joins sources {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")}</small></p><More v={a} /><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
+              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><Long v={a.synthesis} fold={false} more={[]} lead={<><i>How it was put together:</i> </>} /><p className="dc-meta"><small>Joins sources {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")}</small></p>{a.more?.map((m, k) => <p key={`m${k}`}>{m.text}<Cite refs={m.refs} /></p>)}<p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
             <p className="dc-meta">Where we looked:</p>{un.searched.map((s, i) => <Fragment key={i}>{splitLong(s, READ).map((t, k) => <p key={k} className="dc-meta">{t}</p>)}</Fragment>)}
           </Fold>
           <Fold title="Chemistry" level={3}>

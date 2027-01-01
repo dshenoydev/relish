@@ -54,11 +54,12 @@ export default function Basket() {
   // Share one insight (C164): navigator.share, else copy with a "Copied" line, else the text selected in a box.
   // Article titles load when the panel opens, so the share call itself stays inside the tap (Safari needs that).
   const titles = useRef(null);
+  const [titlesReady, setTitlesReady] = useState(false); // Share waits for titles, so a card never goes out without its page
   const [shared, setShared] = useState(null);  // { id, state: "copied" | "box", text }
   const box = useRef(null);
   useEffect(() => {
     if (!open || titles.current) return;
-    import("../articles/catalog-lite.json").then((m) => { titles.current = new Map((m.default || m).map((a) => [a.slug, a.title])); }).catch(() => {});
+    import("../articles/catalog-lite.json").then((m) => { titles.current = new Map((m.default || m).map((a) => [a.slug, a.title])); setTitlesReady(true); }).catch(() => setTitlesReady(true));
   }, [open]);
   useEffect(() => { if (shared?.state === "box") { box.current?.focus(); box.current?.select(); } }, [shared]);
   const share = async (x) => {
@@ -128,7 +129,7 @@ export default function Basket() {
                   <li key={x.id} className="ib-card">
                     <span className="ib-title"><G text={x.title} term={x.kind === "term" ? x.ref : undefined} /></span>
                     <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : x.kind === "line" ? `/articles/${x.ref.split("#")[0]}#${x.ref.split("#")[1]}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
-                    <button type="button" className="ib-share" onClick={() => share(x)}><W real={t.share} cozy={t.shareCozy} /><span className="rl-sr">: {x.title}</span></button>
+                    <button type="button" className="ib-share" disabled={!!insightSlug(x) && !titlesReady} onClick={() => share(x)}><W real={t.share} cozy={t.shareCozy} /><span className="rl-sr">: {x.title}</span></button>
                     <button type="button" className="ib-rm" onClick={() => remove(x.id)}>{t.remove}<span className="rl-sr"> {x.title}</span></button>
                     <span className="ib-note" role="status">{shared?.id === x.id ? (shared.state === "copied" ? t.copied : t.noCopy) : ""}</span>
                     {shared?.id === x.id && shared.state === "box" && (

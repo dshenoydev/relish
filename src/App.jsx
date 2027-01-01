@@ -33,6 +33,7 @@ const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const FieldAtlas = lazy(() => import('./fieldatlas/FieldAtlas'));
 const SmallStudy = lazy(() => import('./simulate/SmallStudy.jsx'));
 const GraphPage = lazy(() => import('./graph/GraphPage.jsx'));
+const ResearchPage = lazy(() => import('./research/ResearchPage.jsx'));
 const Mysteries = lazy(() => import('./mysteries/Mysteries'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
@@ -120,6 +121,7 @@ export default function App() {
       <Route path="/fields" element={L(<FieldAtlas />)} />
       <Route path="/simulate/small-study" element={L(<SmallStudy />)} />
       <Route path="/graph" element={L(<GraphPage />)} />
+      <Route path="/research" element={L(<ResearchPage />)} />
       <Route path="/mysteries" element={L(<Mysteries />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />
       <Route path="/articles" element={L(<LibraryPage />)} />

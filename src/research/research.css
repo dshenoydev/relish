@@ -1,0 +1,63 @@
+/* /research. Colours and type come only from --rl-* tokens (src/ui/ui.css), so both looks (Grounded, Approachable)
+   restyle it. Every tap target is at least 44 px tall. Nothing scrolls sideways at 390 px: rows wrap. */
+.rs-main { max-width: 52rem; margin: 0 auto; padding: 0 1rem 5rem; }
+.rs-stats { font: 400 1.05rem/1.5 var(--rl-serif); color: var(--rl-ink); margin: .25rem 0 .75rem; }
+.rs-count, .rs-hint, .rs-note { color: var(--rl-muted); font: var(--rl-caption); }
+.rs-note { margin-top: 1rem; }
+.rs-h2 { font: var(--rl-head-weight, 600) 1.2rem/1.3 var(--rl-serif); margin: 1.5rem 0 .5rem; color: var(--rl-ink); }
+
+.rs-tabs { display: flex; gap: .5rem; margin: .5rem 0 1rem; position: sticky; top: 0; z-index: 5; background: var(--rl-page-bg); padding: .35rem 0; }
+.rs-tabs button { flex: 1 1 0; min-height: 44px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); color: var(--rl-ink); font: 600 15px/1.2 var(--rl-sans); cursor: pointer; }
+.rs-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); border-color: var(--rl-accent); }
+
+.rs-filters, .rs-years { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .6rem; }
+.rs-chip { min-height: 44px; padding: 0 .85rem; border: var(--rl-bw) solid var(--rl-line); border-radius: 99px; background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1.2 var(--rl-sans); cursor: pointer; }
+.rs-chip small { font-weight: 400; color: var(--rl-muted); margin-left: .2rem; }
+.rs-chip[aria-pressed="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); border-color: var(--rl-accent); }
+.rs-chip[aria-pressed="true"] small { color: inherit; }
+
+.rs-search { display: flex; flex-direction: column; gap: .25rem; margin: .25rem 0 .5rem; font: 600 14px/1.3 var(--rl-sans); color: var(--rl-ink); }
+.rs-search input { min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 .75rem; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); font: 400 16px/1.2 var(--rl-sans); }
+
+.rs-decades, .rs-papers, .rs-country ul, .rs-topics { list-style: none; margin: 0; padding: 0; }
+.rs-decade { border-left: 3px solid var(--rl-line); padding-left: .6rem; margin: 0 0 .35rem; }
+.rs-decade-btn { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: center; gap: .6rem; width: 100%; min-height: 44px; padding: .25rem .5rem; border: 0; border-radius: var(--rl-radius-sm); background: transparent; color: var(--rl-ink); font: 600 15px/1.2 var(--rl-sans); text-align: left; cursor: pointer; }
+.rs-decade-btn[aria-expanded="true"] { background: var(--rl-accent-soft); }
+.rs-decade-name { overflow-wrap: anywhere; }
+.rs-bar { display: block; height: 10px; border-radius: 99px; background: var(--rl-track); overflow: hidden; }
+.rs-bar i { display: block; height: 100%; background: var(--rl-chart-2); border-radius: inherit; }
+.rs-decade-n { font-variant-numeric: tabular-nums; color: var(--rl-muted); font-weight: 400; }
+.rs-decade-body { padding: .4rem 0 .6rem; }
+
+.rs-papers li { border-bottom: 1px solid var(--rl-line); }
+.rs-paper { display: flex; flex-direction: column; gap: .15rem; width: 100%; min-height: 44px; padding: .55rem .25rem; border: 0; background: transparent; color: var(--rl-ink); font: 400 15px/1.35 var(--rl-sans); text-align: left; cursor: pointer; }
+.rs-paper[aria-expanded="true"] { color: var(--rl-accent); }
+.rs-paper-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.rs-paper[aria-expanded="true"] .rs-paper-title { -webkit-line-clamp: unset; display: block; }
+.rs-paper-by { font: var(--rl-caption); color: var(--rl-muted); }
+.rs-more { min-height: 44px; margin-top: .5rem; padding: 0 1rem; border: var(--rl-bw) solid var(--rl-accent); border-radius: 99px; background: transparent; color: var(--rl-accent); font: 600 14px/1.2 var(--rl-sans); cursor: pointer; }
+
+.rs-card { background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow, none); padding: .75rem .9rem; margin: .25rem 0 .75rem; overflow-wrap: anywhere; }
+.rs-card p { margin: 0 0 .4rem; }
+.rs-card-title { font: 400 1.05rem/1.35 var(--rl-serif); color: var(--rl-ink); }
+.rs-card-meta { font: var(--rl-caption); color: var(--rl-muted); }
+.rs-card-links { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.rs-card-links a, .rs-card-cited a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rl-accent); font-weight: 600; }
+.rs-card-cited { font-size: .95rem; color: var(--rl-ink); }
+.rs-topics li { font-size: .9rem; color: var(--rl-ink); padding: .15rem 0; }
+
+.rs-map { display: block; width: 100%; height: auto; margin: .5rem 0; }
+.rs-land { fill: var(--rl-accent-soft); stroke: var(--rl-line); }
+.rs-hit { fill: transparent; cursor: pointer; }
+.rs-pin { fill: var(--rl-warm); stroke: var(--rl-card); stroke-width: 1.5; pointer-events: none; }
+.rs-dot.is-on .rs-pin { fill: var(--rl-accent); }
+.rs-sel { min-height: 3rem; }
+
+.rs-country h3 { font: 600 1rem/1.3 var(--rl-sans); color: var(--rl-ink); margin: 1rem 0 .3rem; }
+.rs-country h3 small { font-weight: 400; color: var(--rl-muted); }
+.rs-inst { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; width: 100%; min-height: 44px; padding: .45rem .5rem; border: 0; border-bottom: 1px solid var(--rl-line); background: transparent; color: var(--rl-ink); font: 400 15px/1.3 var(--rl-sans); text-align: left; cursor: pointer; }
+.rs-inst small { font: var(--rl-caption); color: var(--rl-muted); }
+.rs-inst[aria-pressed="true"] { background: var(--rl-accent-soft); }
+
+.rs-page button:focus-visible, .rs-page a:focus-visible, .rs-page input:focus-visible { outline: 3px solid var(--rl-focus); outline-offset: 2px; }
+@media (max-width: 420px) { .rs-decade-btn { grid-template-columns: 5.5rem 1fr auto; } }

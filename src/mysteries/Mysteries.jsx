@@ -8,7 +8,8 @@ import Info from "../ui/Info.jsx";
 import D from "./pairs.json";
 import TM from "./topics.json";
 import Deep from "./Deep.jsx";
-import DEEP from "./deep.json";
+// One file per topic (deep/<id>.json, made from deep.json): a topic's card layers download only when it is opened.
+const DEEP_FILES = import.meta.glob("./deep/*.json");
 import Windows, { useWindows, isStill } from "../ui/Windows.jsx";
 import { Guess, Slot, signed } from "./Guess.jsx";
 import Prelude from "./Prelude.jsx";
@@ -251,11 +252,19 @@ const FIELDS = [...new Set(TM.topics.map((t) => t.field))].sort();
 // everywhere else on the page would wait behind them.
 function Topic({ t }) {
   const [seen, setSeen] = useState(false);
+  const [deep, setDeep] = useState(null);
+  useEffect(() => {
+    const load = DEEP_FILES[`./deep/${t.id}.json`];
+    if (!seen || !load) return undefined;
+    let on = true;
+    load().then((m) => { if (on) setDeep(m.default); });
+    return () => { on = false; };
+  }, [seen, t.id]);
   return (
     <Fold title={t.title} preview={`${t.bin} · ${t.field}`} level={4} onToggle={(o) => o && setSeen(true)}>
       {seen && <>
         {t.fullTitle && <p className="my-note"><b>The full question:</b> {t.fullTitle}</p>}
-        {DEEP[t.id] ? <Deep d={DEEP[t.id]} /> : null}
+        {deep ? <Deep d={deep} /> : null}
         <p>{t.oneLine}</p>
         <h5>Who says what</h5><ul>{t.camps.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <p><b>Why it is unsettled:</b> {t.whyUnsettled}</p>

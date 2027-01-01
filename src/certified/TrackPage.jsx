@@ -1,12 +1,14 @@
 // /certified/track/:track. Order on purpose: the people, then whether the work sounds fun (a taste of it, a video, a
 // quiz, what the exam is like), then time, a plan, and only then the checklists. Data and its rules: tracks.js.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import Icon from "../ui/Icon.jsx";
 import { Fold } from "../ui/Fold.jsx";
 import groups from "../plate/build/groups.json";
-import { trackById, PEOPLE, VIDEOS, QUIZ, METHOD, PAPERS } from "./tracks.js";
+import { trackById, TRACKS, PEOPLE, VIDEOS, QUIZ, METHOD, PAPERS } from "./tracks.js";
+import { ladder, ruledOut, assembleMock, shuffle, score, announce, SECONDS } from "./practice.js";
+import { W } from "../ui/world.jsx";
 import { ROUTES, SOURCES, COUNTRIES, CHECKED, readOn } from "./routes.js";
 import Scene from "./Scene.jsx";
 import { WordsProvider, Words, split } from "./Words.jsx";
@@ -77,25 +79,123 @@ function Video({ id }) {
   );
 }
 
+// The source behind one answer, from the plate's checked claims.
+function Source({ claim }) {
+  if (!claim) return null;
+  return <details className="ct-src"><summary>The source</summary><ul>{groups.claims[claim].quotes.map(([k, words]) => <li key={words}><q>{words}</q> <Out href={groups.sources[k].url}>{groups.sources[k].cite}</Out></li>)}</ul></details>;
+}
+
+// Up to three hints, opened one at a time (practice.js decides which answers each one rules out). Before a pick only.
+function Hints({ item, open, onOpen }) {
+  const { steps, skipped } = ladder(item), choices = item[1];
+  return (
+    <div className="tk-hints">
+      {steps.slice(0, open).map((s, n) => (
+        <p key={n}><b>Hint {n + 1}.</b> {s.kind === "text" ? <Words text={s.text} />
+          : <W real={`Not ${s.ks.map((k) => `“${choices[k]}”`).join(" or ")}.`} cozy={`You can cross off ${s.ks.map((k) => `“${choices[k]}”`).join(" and ")}.`} />}</p>
+      ))}
+      {open < steps.length && <button type="button" onClick={onOpen}><W real={`${open ? "Next hint" : "A hint"} (${open + 1} of ${steps.length})`} cozy={`${open ? "One more nudge" : "A nudge"} (${open + 1} of ${steps.length})`} /></button>}
+      {open > 0 && open === steps.length && skipped && <p className="ct-why"><W real="No further hint: ruling out another answer would give it away." cozy="That is every hint: one more would give the answer away." /></p>}
+    </div>
+  );
+}
+
 function Quiz({ items }) {
-  const [pick, setPick] = useState({});
+  const [pick, setPick] = useState({}), [open, setOpen] = useState({});
   return (
     <>
       <p className="ct-why">Our own questions, not from any real exam. Nothing is saved.</p>
       <ol className="tk-quiz">
-        {items.map(([q, choices, right, why, claim, hint], i) => (
-          <li key={q}>
-            <p><Words text={q} /></p>
-            <div role="group" aria-label={`Answers to question ${i + 1}`}>
-              {choices.map((c, k) => <button key={c} type="button" aria-pressed={pick[i] === k} className={pick[i] === k ? (k === right ? "is-right" : "is-not") : ""} onClick={() => setPick((p) => ({ ...p, [i]: k }))}>{c}</button>)}
-            </div>
-            {hint && pick[i] === undefined && <details className="ct-src"><summary>A hint</summary><p><Words text={hint} /></p></details>}
-            <p className="tk-answer" aria-live="polite">{pick[i] === undefined ? "" : <><b>{pick[i] === right ? "Yes." : `Not quite. It is “${choices[right]}”.`}</b> <Words text={why} /></>}</p>
-            {pick[i] !== undefined && claim && <details className="ct-src"><summary>The source</summary><ul>{groups.claims[claim].quotes.map(([k, words]) => <li key={words}><q>{words}</q> <Out href={groups.sources[k].url}>{groups.sources[k].cite}</Out></li>)}</ul></details>}
-          </li>
-        ))}
+        {items.map((item, i) => {
+          const [q, choices, right, why, claim] = item, out = pick[i] === undefined ? ruledOut(item, open[i] || 0) : [];
+          return (
+            <li key={q}>
+              <p><Words text={q} /></p>
+              <div role="group" aria-label={`Answers to question ${i + 1}`}>
+                {choices.map((c, k) => <button key={c} type="button" aria-pressed={pick[i] === k} disabled={out.includes(k)} className={out.includes(k) ? "is-out" : pick[i] === k ? (k === right ? "is-right" : "is-not") : ""} onClick={() => setPick((p) => ({ ...p, [i]: k }))}>{c}</button>)}
+              </div>
+              {pick[i] === undefined && <Hints item={item} open={open[i] || 0} onOpen={() => setOpen((o) => ({ ...o, [i]: (o[i] || 0) + 1 }))} />}
+              <p className="tk-answer" aria-live="polite">{pick[i] === undefined ? "" : <><b>{pick[i] === right ? "Yes." : `Not quite. It is “${choices[right]}”.`}</b> <Words text={why} /></>}</p>
+              {pick[i] !== undefined && <Source claim={claim} />}
+            </li>
+          );
+        })}
       </ol>
     </>
+  );
+}
+
+// Practice mock: every track's questions, one at a time, a timer only if the reader asks for it. Nothing is kept.
+const trackName = (id) => TRACKS.find((x) => x.id === id).name;
+function Mock({ first }) {
+  const base = useMemo(() => assembleMock(QUIZ, first), [first]);
+  const [seed, setSeed] = useState(0), list = useMemo(() => (seed ? shuffle(base, seed) : base), [base, seed]);
+  const [at, setAt] = useState(-1), [picks, setPicks] = useState({}); // at: -1 = not started, list.length = finished
+  const [timed, setTimed] = useState(false), [paused, setPaused] = useState(false), [left, setLeft] = useState(SECONDS), [said, setSaid] = useState("");
+  const head = useRef(null);
+  const asking = at >= 0 && at < list.length, running = timed && !paused && asking && left > 0;
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+  useEffect(() => { if (timed && asking && announce(left)) setSaid(left ? `${left} seconds left.` : "Time is up for this question."); }, [left, timed, asking]);
+  useEffect(() => { if (at >= 0) head.current?.focus(); }, [at]);
+  const go = (to) => { setAt(to); setLeft(SECONDS); setPaused(false); setSaid(""); };
+  const toggleTime = () => { setTimed((v) => !v); setLeft(SECONDS); setPaused(false); setSaid(""); };
+  const again = () => { setSeed((s) => s + 1); setPicks({}); go(0); };
+  const timer = (
+    <div className="tk-timer">
+      <button type="button" aria-pressed={timed} onClick={toggleTime}>Time me: {SECONDS} seconds a question</button>
+      {timed && asking && <>
+        <button type="button" aria-pressed={paused} onClick={() => setPaused((v) => !v)} disabled={!left}>{paused ? "Carry on" : "Pause"}</button>
+        <span className="tk-clock" aria-hidden="true">{left} s</span>
+        <span className="tk-bar" aria-hidden="true"><span style={{ width: `${(100 * left) / SECONDS}%` }} /></span>
+      </>}
+      <span className="rl-sr" aria-live="polite">{said}</span>
+    </div>
+  );
+
+  if (at < 0) return (
+    <div className="tk-mock">
+      <p className="ct-why">All {list.length} are our own questions, not from any real exam. <W real="Questions from the other three tracks are mixed in." cozy="The other three jobs' questions are in here too." /></p>
+      {timer}
+      <button type="button" className="tk-go-mock" onClick={() => go(0)}><W real="Start the mock" cozy="Let's go" /></button>
+    </div>
+  );
+
+  if (at >= list.length) {
+    const n = score(list, picks);
+    return (
+      <div className="tk-mock">
+        <h4 ref={head} tabIndex={-1}>You got {n} of {list.length}.</h4>
+        <ol className="tk-review">
+          {list.map(({ track, item: [q, choices, right, why, claim] }, i) => (
+            <li key={q}>
+              <p className="tk-from">{trackName(track)}</p>
+              <p><Words text={q} /></p>
+              <p><b>{picks[i] === undefined ? "Skipped." : picks[i] === right ? "Yours, and right." : `You picked “${choices[picks[i]]}”.`}</b> The answer: “{choices[right]}”. <Words text={why} /></p>
+              <Source claim={claim} />
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="tk-go-mock" onClick={again}><W real="Try again, in a new order" cozy="Another go, shuffled" /></button>
+      </div>
+    );
+  }
+
+  const { track, item: [q, choices] } = list[at], last = at === list.length - 1;
+  return (
+    <div className="tk-mock">
+      <p className="tk-from" ref={head} tabIndex={-1}>Question {at + 1} of {list.length} · <W real={`${trackName(track)} track`} cozy={`from the ${trackName(track)} page`} /></p>
+      <p><Words text={q} /></p>
+      <div className="tk-quiz" role="group" aria-label={`Answers to question ${at + 1}`}>
+        {choices.map((c, k) => <button key={c} type="button" aria-pressed={picks[at] === k} className={picks[at] === k ? "is-picked" : ""} onClick={() => setPicks((p) => ({ ...p, [at]: k }))}>{c}</button>)}
+      </div>
+      {timed && left === 0 && <p className="ct-why">Time is up. Pick an answer, or go on.</p>}
+      {timer}
+      <button type="button" className="tk-go-mock" onClick={() => go(at + 1)}>{last ? "See how you did" : picks[at] === undefined ? "Skip" : "Next"}</button>
+    </div>
   );
 }
 
@@ -192,6 +292,8 @@ export default function TrackPage() {
             <ul className="tk-lessons">{t.lessons.map((id) => <Lesson key={id} id={id} />)}</ul>
             <h3>Now try two questions</h3>
             <Quiz items={QUIZ[t.id]} />
+            <h3><W real="Practice mock" cozy="A practice round" /></h3>
+            <Mock first={t.id} />
             {cards.length > 0 && <><h3>Flashcards: the words of this job</h3><Cards ids={cards} /></>}
             <h3>Watch</h3>
             <p className="ct-why">YouTube loads only when you press play. Picked by title; we have not watched them.</p>

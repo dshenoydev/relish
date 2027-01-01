@@ -92,3 +92,26 @@
 .tk-lock { max-width: 26rem; margin: 24px auto; padding: 24px; text-align: center; border: 2px solid var(--rl-accent); border-radius: 20px; }
 .tk-lock h2 { margin: 0 0 12px; font: var(--rl-head-weight) 26px/1.15 var(--rl-serif); }
 .tk-lock progress { width: 100%; height: 12px; accent-color: var(--rl-accent); }
+
+/* practice: the hint ladder under each question, and the practice mock (TrackPage.jsx, logic in practice.js) */
+.tk-hints { display: grid; gap: 6px; margin: 8px 0 0; }
+.tk-hints p { margin: 0; }
+.tk-hints button, .tk-timer button, .tk-go-mock { justify-self: start; min-height: 44px; padding: 8px 14px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-key-radius); background: var(--rl-card); color: var(--rl-ink); font: 600 15px/1.3 var(--rl-sans); cursor: pointer; }
+.tk-quiz button.is-out { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+.tk-quiz button.is-picked { border-color: var(--rl-accent); background: var(--rl-accent-soft); }
+.tk-quiz button:focus-visible, .tk-hints button:focus-visible, .tk-timer button:focus-visible, .tk-go-mock:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.tk-mock { display: grid; gap: 10px; padding: 14px 16px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); }
+.tk-mock > p, .tk-mock h4 { margin: 0; }
+.tk-mock h4 { font: var(--rl-head-weight) 24px/1.2 var(--rl-serif); }
+.tk-mock > .tk-quiz { display: grid; gap: 8px; padding: 0; }
+.tk-go-mock { border-color: var(--rl-accent); background: var(--rl-accent); color: var(--rl-accent-ink); }
+.tk-from { color: var(--rl-muted); font-size: 14px; font-weight: 700; }
+.tk-timer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tk-timer button[aria-pressed="true"] { border-color: var(--rl-accent); color: var(--rl-accent); }
+.tk-timer button:disabled { opacity: .5; cursor: default; }
+.tk-clock { min-width: 3.5em; font: 700 18px/1 var(--rl-sans); font-variant-numeric: tabular-nums; }
+.tk-bar { flex: 1 1 8rem; height: 8px; border-radius: 99px; background: var(--rl-line); overflow: hidden; }
+.tk-bar span { display: block; height: 100%; background: var(--rl-accent); transition: width 1s linear; }
+.tk-review { display: grid; gap: 12px; margin: 0; padding-left: 1.2em; }
+.tk-review p { margin: 4px 0; }
+@media (prefers-reduced-motion: reduce) { .tk-bar span { transition: none; } }

@@ -11,6 +11,7 @@ import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
+import SouthAsianWeek from "../basket/SouthAsianWeek.jsx";
 import "./home.css";
 
 // [path, title pair, one-line pair]
@@ -66,6 +67,7 @@ export default function Home() {
         </header>
 
         <BasketStory />
+        <SouthAsianWeek />
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
             {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}

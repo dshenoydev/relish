@@ -21,7 +21,8 @@ import RollingPlate from "../meals/RollingPlate.jsx";
 import ShowMe from "../meals/ShowMe.jsx";
 import { loadPrefs } from "../meals/store.js";
 import { barred, unchecked } from "../meals/rules.js";
-import { food as foodOf, onRegister, registryVersion } from "./lib.js";
+import { food as foodOf, onRegister, registryVersion, zoneOf } from "./lib.js";
+import Servings from "./Servings.jsx";
 import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 import "./duo.css";
@@ -218,6 +219,9 @@ function OnePlate({ showEnergy, setShowEnergy, openPlan }) {
         <Fold id="saved" icon="heart" title={{ real: "Saved plates", cozy: "My plates" }}
           preview={store.saved.length ? `${store.saved.length} saved on this device.` : undefined}>
           <Saved list={store.saved} onOpen={openSaved} onDelete={deleteSaved} />
+        </Fold>
+        <Fold id="servings" icon="bowl" title={{ real: "How much is a serving?", cozy: "What does one serving look like?" }}>
+          <Servings onPlate={[...new Set(plate.items.map((it) => zoneOf(foodOf(it.k))))]} />
         </Fold>
         <Fold id="how" icon="info" title={{ real: "Where the numbers come from", cozy: "Where the numbers come from" }}>
           <How />

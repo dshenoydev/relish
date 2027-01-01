@@ -1,0 +1,15 @@
+/* "How much is a serving?" panel (Servings.jsx). --rl-* tokens only; wraps at 390 px, 44 px tap targets. */
+.sv-lede { margin-top: 0; }
+.sv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.sv-tabs button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: var(--rl-bw) solid var(--rl-line);
+  background: var(--rl-card); color: var(--rl-ink); font: 700 14px/1.2 var(--rl-sans); cursor: pointer; }
+.sv-tabs button:hover { border-color: var(--rl-accent); }
+.sv-tabs button[aria-selected="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.sv-tabs button:focus-visible { outline: 3px solid var(--rl-focus); outline-offset: 2px; }
+.sv-dot { font-weight: 400; }
+.sv-guide { margin: 0 0 14px; padding: 12px 14px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); }
+.sv-country { margin: 0 0 6px; font: 700 15px/1.2 var(--rl-sans); color: var(--rl-ink); }
+.sv-lines { margin: 0; padding-left: 18px; color: var(--rl-ink); }
+.sv-lines li { margin: 4px 0; overflow-wrap: anywhere; }
+.sv-src { margin: 8px 0 0; font: var(--rl-caption); color: var(--rl-muted); overflow-wrap: anywhere; }
+.sv-src a { color: var(--rl-accent); }

@@ -39,6 +39,7 @@ const CHECKS = [
   ["page-style", "node scripts/articles/check-page-style.mjs"],
   ["source-card", "node scripts/sources/test-source-card.mjs"],
   ["backdrop", "node scripts/first/check-backdrop.mjs"],
+  ["servings", "node scripts/plate/test-servings.mjs"],
   ["graph", "node scripts/graph/check-graph.mjs"],
   ["research", "node scripts/research/check-index.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),

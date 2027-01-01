@@ -15,6 +15,7 @@ import ReadCount from "../read/ReadCount.jsx";
 import ContinueStrip from "../read/ContinueStrip.jsx";
 import LaterStrip from "../read/LaterStrip.jsx";
 import LITE from "./catalog-lite.json";
+import { unlearnShelf } from "./unlearn.js";
 import "./library.css";
 
 // five groups mapped from article kinds; `core` leads each tab (none of them marked sensitive)
@@ -41,6 +42,8 @@ function itemsOf(g) {
   return [...core, ...LITE.filter((a) => g.kinds.includes(a.kind) && !seen.has(a.slug))];
 }
 const card = (a) => <ArticleCard key={a.slug} a={a} />;
+// "Unlearn it": the myth checks, picked by rule (unlearn.js; checked by scripts/articles/test-unlearn.mjs)
+const UNLEARN = unlearnShelf(LITE);
 
 export default function LibraryPage() {
   const [params, setParams] = useSearchParams();
@@ -105,6 +108,15 @@ export default function LibraryPage() {
               <MoreList key={tab} items={items} initial={3} render={card} className="lib-grid"
                 label={<W real="Show more" cozy="Show me more" />} />
             </div>
+            <section className="lib-unlearn" aria-labelledby="lib-unlearn-h">
+              <h2 id="lib-unlearn-h" className="rl-h2 lib-unlearn-h"><W real="Unlearn it" cozy="Things to unlearn" /></h2>
+              <p className="lib-unlearn-lede">
+                <W real="The food rules we picked up from running jokes, forwards and the dinner table, each checked against the studies. Some hold up, some don't, and some are half right."
+                  cozy="The food lines we all grew up laughing about, checked one by one. The joke can stay; the rule might not. Some hold up, some are half right." />
+              </p>
+              <MoreList items={UNLEARN} initial={3} render={card} className="lib-grid"
+                label={<W real="Show more" cozy="Show me more" />} />
+            </section>
           </section>
         )}
       </main>

@@ -62,3 +62,10 @@ Nothing pushed by this branch. No preview deploy from this branch (see Decisions
 - Handwriting recognition is not built; the typed line is what is matched.
 - Choose steps with no option list show only the typed box (no cards).
 - Safety steps have no tool, on purpose.
+
+## In-place recipes (branch inplace/recipes, speed-up slice)
+- Commit f3d12164: recipe names in articles open as a window on the article (ui/Windows.jsx), address ?open=<recipe id>;
+  Back and Escape close it; deep links work; the allergen, safety, source and not-kitchen-tested lines are unchanged.
+- The recipe bank (src/recipes/bank) is private and git-ignored, so a build without it shows no recipe links at all.
+  Links list: C:/Temp/relish-inplace/article-recipe-links.tsv (109 links, 83 articles).
+- Checked at 390 and 1280 px with a fixture recipe (removed afterwards): 14 of 14 window checks pass; page gate 10 of 10.

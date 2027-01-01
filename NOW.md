@@ -36,3 +36,7 @@
 - Still to check in a browser: focus restoration when the sheet closes; the Google link parameters.
 
 ## Wave 3\n- Google Calendar link: parameters action, text, dates, details, location, stz, etz are in Google's invite-attendees guide (read through a page digest, so checked to that level). ctz is not documented; the code uses stz and etz. Source: D:\scratch\relish-plan\work\gcal\RESULT.md.\n- Small fixes: recipe ingredient keys (duplicate names), calendar blocks cannot run past 22:00, day labels refresh on the next interaction after midnight. Tests pass, build passes, 390 px walk passes.\n- Still open: Devanagari matching (needs a decision), Finish button intent (needs a decision), focus after the sheet closes (needs a browser check).
+
+## In-place recipes (inplace/recipes)
+- Recipe links in articles open as a window on the page, with Back, Escape and a deep link (?open=<recipe id>). Commit f3d12164.
+- Not deployed. Real recipe bank not present in this tree, so links only appear where the private bank is present.

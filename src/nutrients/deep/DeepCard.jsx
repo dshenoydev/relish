@@ -11,6 +11,7 @@ import SourceButton from "../../sources/SourceButton.jsx";
 import Pct from "../../sources/Pct.jsx";
 import { PCT_RE } from "../Pcts.jsx";
 import { checked } from "../../sources/checked.js";
+import PubchemTable from "../../chem/PubchemTable.jsx";
 const Viewer = lazy(() => import("./Viewer.jsx"));
 import moving from "../motion/have.json";
 import { splitLong, READ } from "../splitLong.js";
@@ -186,7 +187,7 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <div className="dc-rels">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <div key={i} className="dc-rel"><p><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}</p><Long v={r.differs} refs={r.refs} cite={false} more={[]} /><Long v={r.changes} refs={r.refs} wrap={(x) => <i>{x}</i>} more={[]} />{page && page.id !== card.id && canSee(page.id) && <p><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></p>}</div>; })}</div>
+            <div className="dc-rels">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <div key={i} className="dc-rel"><p><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}</p>{r.pubchemCid && <PubchemTable cid={r.pubchemCid} name={r.name} />}<Long v={r.differs} refs={r.refs} cite={false} more={[]} /><Long v={r.changes} refs={r.refs} wrap={(x) => <i>{x}</i>} more={[]} />{page && page.id !== card.id && canSee(page.id) && <p><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></p>}</div>; })}</div>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (

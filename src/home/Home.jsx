@@ -10,6 +10,7 @@ import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
+import TrackStrip from "./TrackStrip.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
 import SouthAsianWeek from "../basket/SouthAsianWeek.jsx";
 import "./home.css";
@@ -73,6 +74,8 @@ export default function Home() {
             {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}
           </div>
         </section>
+
+        <TrackStrip />
 
         <section className="rl-wrap home-how" aria-labelledby="home-how-t">
           <details className="home-how-more">

@@ -35,7 +35,7 @@ export const makarSankranti = {
     {
       t: "Uttarayan and the kites",
       w: "In several northern states the festival is called Uttarayan: uttara means north and ayana means movement. People fly kites on it. The source says that as one soars and leaps through life, one can remain grounded by a connection to a higher power.",
-      v: "The source names the several northern states where the festival is called Uttarayan; it does not list them.",
+      v: "The source says several northern states use the name Uttarayan; it does not list them.",
       src: "Hindu American Foundation, harvest article (within tradition)",
     },
   ],
@@ -74,7 +74,7 @@ export const makarSankranti = {
   veg: "The source describes the cattle being decorated and given a feast, and does not say what the feast is. The festival’s food is not set out on this page, so check any dish you make against your family’s own practice.",
   hard: "Outdoor days can be long. Take water, keep to the shade, and rest when you need to. Nothing here is a rule.",
   sources: [
-    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
+    { n: "Hindu American Foundation, Lohri, Makar Sankranti, and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
     { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; weekday confirmed" },
   ],
 };

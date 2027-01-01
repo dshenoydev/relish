@@ -95,7 +95,7 @@ export const lohri = {
   hard: "A festival bonfire can be long and smoky. Sit upwind, eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule. (This advice is the writer's own, not from the sources.)",
   sources: [
     { n: "Art of Living, “All you wanted to know about the Lohri festival, celebrations & traditions”", k: "within tradition", read: "read in full" },
-    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
+    { n: "Hindu American Foundation, Lohri, Makar Sankranti, and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
     { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; Lohri is not on the list" },
   ],
 };

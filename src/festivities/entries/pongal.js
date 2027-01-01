@@ -1,5 +1,5 @@
 // Pongal: the Festivities page entry. Same field shape as the Diwali entry in ../events.js.
-// Sources: utsav.gov.in (Government of India cultural portal), Hindu American Foundation Pongal page,
+// Sources: Events & Festivals in India (Ministry of Tourism), Hindu American Foundation Pongal page,
 // and the Government of India 2027 holiday list.
 // Makar Sankranti and Lohri have their own pages; the Pongal page does not repeat them.
 
@@ -13,19 +13,19 @@ export const pongal = {
       t: "Pongal, the pot that boils over",
       w: "Fresh rice is cooked with milk in a clay pot and left to boil until it spills. The food is offered to the Sun God, and the festival thanks the Sun, Mother Earth and the farm animals.",
       v: "Primarily in Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry, and also in Sri Lanka and among the diaspora.",
-      src: "Government of India cultural portal, utsav.gov.in (institutional); Hindu American Foundation, Pongal page (within tradition)",
+      src: "Events & Festivals in India, Ministry of Tourism (institutional); Hindu American Foundation, Pongal page (within tradition)",
     },
     {
       t: "Bhogi, the clearing fire",
       w: "Old household items are burned, and a puja is performed on the harvested paddy. It clears the house before the new season.",
-      v: "Sources disagree on which day Bhogi falls. utsav.gov.in counts it as the first of a four-day festival, with the rice cooked on the second day; another Hindu American Foundation article places Bhogi the day before Makar Sankranti.",
-      src: "utsav.gov.in (institutional); Hindu American Foundation, harvest article (within tradition)",
+      v: "Sources disagree on which day Bhogi falls. Events & Festivals in India counts it as the first of a four-day festival, with the rice cooked on the second day; another Hindu American Foundation article places Bhogi the day before Makar Sankranti.",
+      src: "Events & Festivals in India (institutional); Hindu American Foundation, harvest article (within tradition)",
     },
     {
       t: "Maatu Pongal, honouring the cattle",
       w: "On the third day the cows are washed and decorated. The day includes jallikattu, the bull-taming sport.",
       v: "Many Hindus abstain from beef. The sources do not tie the cattle custom to a rule of Pongal.",
-      src: "utsav.gov.in (institutional); Hindu American Foundation (within tradition)",
+      src: "Events & Festivals in India (institutional); Hindu American Foundation (within tradition)",
     },
   ],
   menu: {
@@ -65,13 +65,13 @@ export const pongal = {
   ],
   timeline: [
     "On the day, at the auspicious time your family uses: cook the rice and milk in the clay pot. Stay with it, because the boil-over is the point.",
-    "As it boils, the family shouts “Pongalo Pongal!”, as utsav.gov.in describes.",
+    "As it boils, the family shouts “Pongalo Pongal!”, as the Events & Festivals in India page describes.",
     "When it spills, offer it to the Sun God first. Then share it with the family.",
   ],
   veg: "The sources describe the pot of rice and milk. They do not say whether every family’s table is vegetarian. Many Hindus abstain from beef (Hindu American Foundation, within tradition).",
   hard: "Festival days can be hard. Eat a smaller plate first, and step away when you need to. Nothing here is a rule.",
   sources: [
-    { n: "Government of India cultural portal, utsav.gov.in, Pongal", k: "institutional", read: "read in full" },
+    { n: "Events & Festivals in India, Ministry of Tourism, Pongal", k: "institutional", read: "read in full" },
     { n: "Hindu American Foundation, Pongal", k: "within tradition", read: "read in full" },
     { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; weekday confirmed" },
   ],

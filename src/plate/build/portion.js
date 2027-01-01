@@ -12,8 +12,8 @@
 //  - Any adult with no flag: the lowest portion is 0.75 of the reference plate. That is the lose-fat floor. It stops a
 //    cut from going deeper than that, whatever the slider is moved to.
 //  - "Eat a little less" is only offered where the rules above allow a cut. It starts at 0.9, never below the floor.
-//  - "Eat a little more, to build muscle" (ask B073, bulk or cut) is not offered with an eating-disorder or appetite-
-//    medicine flag. It starts at 1.15, or 1.35 with hard exercise, never above 1.5.
+//  - "Eat a little more, to build muscle" (ask B073, bulk or cut) is not offered with any health flag. It starts at 1.15,
+//    or 1.35 with hard exercise, never above 1.5.
 // The starting values (1.25 for hard exercise, 0.9 for eat-less, 1.15 and 1.35 for eat-more) are our own starting points, not published amounts. The
 // slider overrides them, and the page says so.
 
@@ -60,9 +60,9 @@ export function boundsFor(answers) {
     if (a.flags.includes("eating")) notes.push("If food rules feel hard to follow, talk to a doctor you trust. This page is not the place for a plan.");
   }
   if (!cut && a.goal === "ease") notes.push("\"Eat a little less\" is not offered with these answers.");
-  // "Eat a little more" is not offered with an eating-disorder or appetite-medicine flag: a push to eat more for muscle
-  // can feed the same worries, so that is for the person's clinician, not this page.
-  const more = !a.flags.includes("eating") && !a.flags.includes("appetite");
+  // "Eat a little more" is not offered with any health flag: the flag means the clinician decides the amount (a bigger
+  // plate means more protein and more grains, which matters with kidney disease, diabetes medicine or pregnancy).
+  const more = a.flags.length === 0;
   if (!more && a.goal === "more") notes.push("\"Eat a little more\" is not offered with these answers. Ask the clinician who looks after you.");
   if (more && a.goal === "more") notes.push("A starting point for weeks you train. If food or your body starts to take over your days, see a doctor you trust.");
   if (cut && a.goal === "ease") notes.push("A slip is not a failure: one bigger plate is one plate, and the next one can be the usual size. If weight is a worry, see a doctor you trust.");

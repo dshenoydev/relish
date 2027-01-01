@@ -60,6 +60,7 @@ ok("more starts at 1.15 for an adult", startFor(more) === 1.15, String(startFor(
 ok("more with hard exercise starts at 1.35", startFor({ ...more, activity: "high" }) === 1.35, String(startFor({ ...more, activity: "high" })));
 ok("more is not offered with an eating-disorder flag: start 1", startFor({ ...more, flags: ["eating"] }) === 1);
 ok("more is not offered with an appetite-medicine flag: start 1", startFor({ ...more, flags: ["appetite"] }) === 1);
+for (const f of ["pregnant", "diabetes", "kidney", "other"]) ok(`more is not offered with the ${f} flag: start 1`, startFor({ ...more, flags: [f] }) === 1);
 ok("more with an eating flag says it is not offered", boundsFor({ ...more, flags: ["eating"] }).notes.some((n) => /not offered/.test(n)));
 ok("more carries the see-a-doctor line", boundsFor(more).notes.some((n) => /see a doctor you trust/.test(n)));
 ok("more for under 18 still starts above 1 (growing bodies are never cut)", startFor({ ...more, age: "child" }) === 1.15);

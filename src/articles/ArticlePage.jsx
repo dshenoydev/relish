@@ -10,7 +10,7 @@
 // worldVoice). A voice the reader picks in the "Aa" menu overrides both worlds.
 // Nothing is lost by trimming: a step whose original carries a safety line, a helpline, a doctor referral, the
 // lapse-not-relapse script, or a number the trimmed text dropped is always shown in its original words.
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { GAMES, gameFor } from "./games";
 import { DEFAULT_VOICE, useVoice, voiceOk, applyVoice, worldVoice } from "./voices";
@@ -44,7 +44,10 @@ import { TalkEnd } from "./go/Talk.jsx";
 import { isQuiet } from "../guide/quiet.js";
 import { usePics } from "./pics/index.js";
 import { glossWithRecipes } from "../recipes/glossWithRecipes.jsx";
-import { RecipeWinContext, RecipeWindow, hasRecipe } from "../recipes/RecipeLink.jsx";
+import { RecipeWinContext, RecipeWindow, hasRecipe, recipeIdFor } from "../recipes/RecipeLink.jsx";
+import { RECIPE_SOURCE, RECIPE_FLAGS } from "../recipes/aliases.js";
+import { DishLink, DishWindow, useDishIndex } from "./DishCard.jsx";
+import { findDishes, splitDishes, isDishWin, dishOfWin } from "./dishes.js";
 import Windows, { useWindows } from "../ui/Windows.jsx";
 import "./reader.css";
 
@@ -56,6 +59,11 @@ const STEP_SAFE_RE = /\b(988|911|14416|helpline|crisis|ANAD|NEDA|Tele-MANAS|eati
 const NUM_RE = /\d+(?:[.,]\d+)*/g;
 const keepsNumbers = (orig, short) => (String(orig).match(NUM_RE) || []).every((n) => String(short).includes(n));
 const mustKeep = (orig, short) => STEP_SAFE_RE.test(orig) || !keepsNumbers(orig, short);
+// names the private recipe bank links (src/recipes/aliases.js, only when its file is present): a dish link never takes those
+const BANK_RE = new RegExp(RECIPE_SOURCE, RECIPE_FLAGS);
+const bankSpans = (text) => [...text.matchAll(BANK_RE)].filter((m) => hasRecipe(recipeIdFor(m[0]))).map((m) => [m.index, m.index + m[0].length]);
+// the section a piece of text belongs to, from its key ("real:s2.1-0" -> "real:s2", "arc-p1" -> "arc-p"): one dish link per section
+const sectionOf = (key) => { const k = String(key || ""); return k.startsWith("arc-") ? k.slice(0, 5) : k.split(".")[0]; };
 
 const BODIES = import.meta.glob("./content/*.json", { import: "default" });
 const VOICE_BODIES = import.meta.glob("./voices/*.json", { import: "default" });
@@ -137,7 +145,9 @@ export default function ArticlePage() {
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
   // recipes open as zooming windows on this page (ui/Windows.jsx): ?open=<recipe id>, Back closes them
-  const win = useWindows({ valid: (id) => hasRecipe(id) });
+  const win = useWindows({ valid: (id) => hasRecipe(id) || isDishWin(id) });
+  // dish names in the text open their recipe card from go/data/recipes.json (dishes.js); plain words until it loads
+  const dishIx = useDishIndex();
   const meta = BY_SLUG[slug];
   // picture strips: never on quiet pages (eating disorders, crisis)
   const pics = usePics(slug, !raw || isQuiet(raw));
@@ -155,8 +165,18 @@ export default function ArticlePage() {
   // glossary: first occurrence per page, counted separately for each set of words (Grounded, Approachable, original)
   const gl = useRef(null);
   const glKey = `${slug}:${realV}:${cozyV}`;
-  if (!gl.current || gl.current.key !== glKey) gl.current = { key: glKey, real: new Map(), cozy: new Map(), full: new Map() };
-  const gloss = (variant, text, key) => glossWithRecipes(text, { seen: gl.current[variant], key });
+  if (!gl.current || gl.current.key !== glKey) gl.current = { key: glKey, real: new Map(), cozy: new Map(), full: new Map(), dish: new Map() };
+  const gloss = (variant, text, key) => {
+    const seen = gl.current[variant];
+    if (!dishIx || typeof text !== "string" || !text) return glossWithRecipes(text, { seen, key });
+    const sec = `${variant}|${sectionOf(key)}`;
+    if (!gl.current.dish.has(sec)) gl.current.dish.set(sec, new Map());
+    const hits = findDishes(text, dishIx, { first: gl.current.dish.get(sec), where: String(key), blocked: bankSpans(text) });
+    if (!hits.length) return glossWithRecipes(text, { seen, key });
+    return splitDishes(text, hits).map((p, i) => (typeof p === "string"
+      ? <Fragment key={`g${i}`}>{glossWithRecipes(p, { seen, key: `${key}-g${i}` })}</Fragment>
+      : <DishLink key={`d${i}`} id={p.id}>{p.text}</DishLink>));
+  };
 
   useEffect(() => {
     const prev = document.title;
@@ -177,7 +197,8 @@ export default function ArticlePage() {
         <SiteFooter />
         <Windows win={win} layers={[{ strip: "the article" }, ...win.stack.map((id) => ({
           id, label: "Recipe", strip: "the recipe",
-          body: <RecipeWindow id={id} onClose={() => win.closeTo(win.stack.length - 1)} />,
+          body: isDishWin(id) ? <DishWindow id={dishOfWin(id)} onClose={() => win.closeTo(win.stack.length - 1)} />
+            : <RecipeWindow id={id} onClose={() => win.closeTo(win.stack.length - 1)} />,
         }))]} />
       </div>
     </RecipeWinContext.Provider>

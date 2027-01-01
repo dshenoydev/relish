@@ -17,11 +17,18 @@ const SORTED = [...ENTRIES].sort((a, b) => a.term.localeCompare(b.term));
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 const FIRST = 2;   // terms shown before "Show all" (top bar + search + filter + 2 terms + "Show all" = 6 entities)
 
+// The term is the heading; its short meaning is a plain paragraph beside it, never inside a heading or summary.
+// Everything longer sits in one "Read more" fold, whose id is the deep-link target (/glossary#g-<id>).
 function Entry({ e }) {
   return (
-    <Fold id={`g-${e.id}`} className="gl-entry" icon={KIND[e.kind]?.icon} title={e.term} preview={e.short} level={2}>
+    <article className="gl-entry">
+      <h2 className="gl-entry-term">
+        {KIND[e.kind]?.icon && <span className="gl-entry-icon" aria-hidden="true"><WorldIcon name={KIND[e.kind].icon} size={18} /></span>}
+        {e.term}
+      </h2>
+      <p className="gl-entry-short">{e.short}</p>
+      <Fold id={`g-${e.id}`} className="gl-entry-more" title="Read more" level={3}>
       {e.say && <p className="gl-entry-say">Say it: “{e.say}”</p>}
-      <p className="gl-pop-short">{e.short}</p>
       {e.figure && <Figure name={e.figure} />}
       {e.how && <p className="gl-pop-short">{e.how}</p>}
       {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {e.connotation}</p>}
@@ -38,7 +45,8 @@ function Entry({ e }) {
           ))}
         </ul>
       )}
-    </Fold>
+      </Fold>
+    </article>
   );
 }
 

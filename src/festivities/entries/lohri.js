@@ -5,8 +5,8 @@
 export const lohri = {
   name: "Lohri",
   alsoCalled: "Tilrorhi (the pairing of sesame and jaggery, which one guide says gave the festival its name), Punjab",
-  oneLine: "Lohri is the Punjabi winter-harvest night: a bonfire lit after sunset, sugarcane and sweets thrown into the fire, then shared as prasad, the blessed food. The guide calls it “a tribute to the farmers for their hard toil and labor”.",
-  dateNote: "Not on the Government of India holiday list for 2027. One community guide gives 13 January every year, and also a rule from the regional calendar (the last day of the month of Paush). Drik Panchang gives 14 January for 2027. Treat the date as plus or minus one day.",
+  oneLine: "Lohri is the Punjabi winter-harvest night: a bonfire lit after sunset, sugarcane and sweets thrown into the fire, then shared out as prasad, which the guide calls a special gift or offering. The guide calls it “a tribute to the farmers for their hard toil and labor”.",
+  dateNote: "Not on the Government of India holiday list for 2027. One community guide gives 13 January every year, and also a rule from the regional calendar (the last day of the month of Paush). Drik Panchang gives 14 January for 2027.",
   meanings: [
     {
       t: "The harvest of the Rabi wheat, and thanks to the sun",
@@ -91,8 +91,8 @@ export const lohri = {
     "The day before: cook the saag and keep it covered in the fridge; make the makki roti just before eating.",
     "On the evening: light the fire after sunset. Throw the offerings in, then share the sweets and snacks as prasad.",
   ],
-  veg: "The foods the guide names (saag, makki roti, popcorn, peanuts, sugarcane, gajak and kheer) contain no meat. The guide does not set out a full menu, so check the ingredients of any sweet you buy.",
-  hard: "A festival bonfire can be long and smoky. Sit upwind, eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule.",
+  veg: "The guide names these foods: saag, makki roti, popcorn, peanuts, sugarcane, gajak and kheer. It does not set out a full menu, so check the ingredients of any sweet you buy.",
+  hard: "Step away from the fire if you need to. Eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule.",
   sources: [
     { n: "Art of Living, “All you wanted to know about the Lohri festival, celebrations & traditions”", k: "within tradition", read: "read in full" },
     { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },

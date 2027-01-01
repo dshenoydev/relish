@@ -6,7 +6,7 @@ export const makarSankranti = {
   name: "Makar Sankranti",
   alsoCalled: "Uttarayan (several northern states), Maghi or Maagha (the day after Lohri, in Punjab, per the source)",
   oneLine: "Makar Sankranti marks the sun’s move north into the sign of Makar (Capricorn). It is a solar festival, kept in mid-January in the same season as Pongal and Lohri, and it marks the start of a new year for many Hindus.",
-  dateNote: "Government of India 2027 holiday list: Thursday 14 January 2027 (restricted holiday). Drik Panchang (New Delhi) gives 15 January for 2027. The sun’s entry barely moves, so treat the date as plus or minus one day.",
+  dateNote: "Government of India 2027 holiday list: Thursday 14 January 2027 (restricted holiday). Drik Panchang (New Delhi) gives 15 January for 2027.",
   meanings: [
     {
       t: "The sun turns north",
@@ -34,7 +34,7 @@ export const makarSankranti = {
     },
     {
       t: "Uttarayan and the kites",
-      w: "In several northern states the festival is called Uttarayan: uttara means north and ayana means movement. People fly kites on it. The source reads the kite as a picture of the soul soaring while staying connected to a higher power.",
+      w: "In several northern states the festival is called Uttarayan: uttara means north and ayana means movement. People fly kites on it. The source says that as one soars and leaps through life, one can remain grounded by a connection to a higher power.",
       v: "The source names the several northern states where the festival is called Uttarayan; it does not list them.",
       src: "Hindu American Foundation, harvest article (within tradition)",
     },
@@ -62,12 +62,12 @@ export const makarSankranti = {
     "The holy-river bathing is described by the source; how it is done at home is not given.",
   ],
   shopping: [
-    "Coloured powder or rice flour, for a rangoli design on the floor (as the source describes)",
+    "Coloured powder, chalk or rice, for a rangoli design on the floor",
     "Flowers, for garlands if you keep cattle or want to decorate a cow or a bullock",
     "String and a kite, if you fly kites for Uttarayan",
   ],
   timeline: [
-    "The day before (Bhogi in many homes): tidy the house and clear out old things, as the source describes.",
+    "The day before (Bhogi): tidy the house and discard old items.",
     "The morning: draw the rangoli at the door and prepare the day’s food.",
     "The day: the sun’s northward move is marked with worship of Surya; bathing in a river is described for those who can reach one.",
   ],

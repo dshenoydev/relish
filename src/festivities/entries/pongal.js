@@ -7,7 +7,7 @@ export const pongal = {
   name: "Pongal",
   alsoCalled: "Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Sri Lanka and the diaspora",
   oneLine: "Pongal is rice cooked with milk in a clay pot until it spills over, then offered to the Sun God first. The name means “spilling over”. Around it, old things are cleared on Bhogi and the cattle are honoured on Maatu Pongal.",
-  dateNote: "Government of India 2027 holiday list: Friday 15 January 2027 (restricted holiday). Drik Panchang (New Delhi) also gives 15 January. Treat the date as plus or minus one day.",
+  dateNote: "Government of India 2027 holiday list: Friday 15 January 2027 (restricted holiday). Drik Panchang (New Delhi) also gives 15 January.",
   meanings: [
     {
       t: "Pongal, the pot that boils over",
@@ -24,7 +24,7 @@ export const pongal = {
     {
       t: "Maatu Pongal, honouring the cattle",
       w: "On the third day the cows are washed and decorated. The day includes jallikattu, the bull-taming sport.",
-      v: "Many Hindus abstain from beef. The cow’s standing is the context here; it is not a rule of Pongal itself.",
+      v: "Many Hindus abstain from beef. The sources do not tie the cattle custom to a rule of Pongal.",
       src: "utsav.gov.in (institutional); Hindu American Foundation (within tradition)",
     },
   ],
@@ -42,7 +42,7 @@ export const pongal = {
     sweet: {
       dish: "A sweet dish of rice and lentils, as the sources describe the festival’s sweets",
       lighter: "Not given on this page.",
-      note: "The Hindu American Foundation Pongal page describes a sweet dish of rice and lentils eaten at the festival; its name and recipe are not given.",
+      note: "The Hindu American Foundation harvest article names the dish as sweetened rice boiled with lentils. Its recipe is not given here.",
     },
   },
   lighter: [
@@ -60,7 +60,7 @@ export const pongal = {
   shopping: [
     "Fresh rice and whole milk, or a plant milk if you prefer",
     "A clay pot, as the sources describe",
-    "Jaggery and sesame for the sweets, if you make them",
+    "Jaggery for the sweets, if you make them",
     "Your own choice of vegetables for a side",
   ],
   timeline: [

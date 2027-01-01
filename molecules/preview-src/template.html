@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Relish molecules: preview</title>
+<style>
+:root{--forest:#1f3d2e;--forest-soft:#2f5240;--amber:#b27d2b;--amber-deep:#8d5f17;--terra:#ab4a2b;--teal:#256a7e;--plum:#6b4a7a;
+--cream:#f4eddd;--paper:#fbf7ee;--card:#fffdf7;--ink:#1a1a17;--soft:#4a4a42;--line:rgba(26,26,23,.13);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans)}
+button{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.brand{font:600 17px var(--serif);color:var(--forest);text-decoration:none;white-space:nowrap}
+.brand small{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-deep);margin-left:6px}
+#q{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 120px}
+.trail{font-size:13px;color:var(--soft);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px}
+.trail a{color:var(--forest-soft)}
+h1{font:600 clamp(28px,6vw,44px)/1.1 var(--serif);margin:.1em 0 .25em;color:var(--forest);letter-spacing:-.01em}
+h2{font:600 22px/1.2 var(--serif);color:var(--forest);margin:28px 0 10px}
+.kick{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-deep)}
+.lead{font:500 19px/1.4 var(--serif);margin:0 0 14px;max-width:38em}
+.grid{display:grid;gap:14px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.hero .hp{grid-column:2;grid-row:1 / span 2}.tiles{grid-template-columns:repeat(2,1fr)}}
+.fig{background:radial-gradient(120% 90% at 30% 20%,#fffef9,#efe6d2);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0}
+.fig canvas{display:block;width:100%;height:300px}
+.fig.small canvas{height:200px}
+.fig svg{display:block;width:100%;height:auto}
+.fig iframe{display:block;width:100%;border:0;background:var(--card)}
+.fig img{display:block;max-width:100%;margin:auto}
+.figbar{display:flex;gap:6px;padding:6px 8px;border-top:1px solid var(--line);background:rgba(255,253,247,.7);align-items:center;flex-wrap:wrap}
+.figbar button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.tag{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:#e9e2cf;color:var(--soft)}
+.tag.meas{background:#dcebdd;color:#1f5a32}.tag.comp{background:#f3e3c2;color:#7a5410}
+figcaption{font-size:13px;color:var(--soft);padding:8px 10px 10px;line-height:1.4}
+figcaption b{color:var(--ink)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.trio{display:grid;gap:8px;margin:14px 0}
+@media(min-width:700px){.trio{grid-template-columns:repeat(3,1fr)}}
+.trio>details>summary{cursor:pointer;list-style:none}.trio>details>summary::-webkit-details-marker{display:none}
+.trio>div,.trio>details{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.trio b{display:block;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+.layer{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;margin:10px 0;overflow:hidden}
+.lh{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;cursor:pointer;padding:12px 14px 0;text-align:left}
+.lh i{font:400 24px/1 var(--serif);color:var(--c);font-style:normal}
+.layer>.skim{padding:2px 14px 12px;margin:0;cursor:pointer}
+.layer>.body{display:none}.layer.open>.body{display:block}
+.unk h4{margin:12px 0 2px;font:600 14px var(--sans);color:var(--plum)}.unk p{margin:2px 0}
+.lt{display:block;font:600 12.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+.skim{display:block;font:600 16.5px/1.35 var(--serif);margin-top:2px}
+.body{padding:0 14px 14px}.body p{margin:10px 0;max-width:40em}
+.body .fig{margin:12px -14px;border-radius:0;border-left:0;border-right:0}.body p,.body td{overflow-wrap:anywhere}
+.t{border:0;background:none;padding:0;cursor:pointer;color:inherit;text-decoration:underline dotted var(--amber);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:3px}
+.t:hover,.t:focus-visible{background:rgba(178,125,43,.14);text-decoration-style:solid;outline:none}
+.t.none{text-decoration-color:var(--terra);color:var(--terra)}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.chip:hover{border-color:var(--amber)}
+table.num,table.num tbody,table.num tr,table.num td{display:block;width:100%}table.num tr{border-bottom:1px solid var(--line);padding:8px 0}
+table.num td.v{font:600 15px var(--mono);background:#fbf0d6;display:inline-block;width:auto;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.cond{color:var(--soft);font-size:13px;display:block}
+.q{font:italic 13px/1.4 var(--serif);color:var(--soft);border-left:3px solid var(--line);padding-left:8px;margin:4px 0 0;overflow-wrap:anywhere}
+.unknown{border:1.5px dashed var(--plum);border-radius:12px;padding:10px 14px;margin:10px 0;background:#f8f3f9}
+.unknown b{color:var(--plum)}
+ol.src{padding-left:22px;font-size:14px}ol.src li{margin:8px 0;overflow-wrap:anywhere}ol.src a{color:var(--forest-soft)}
+.stamp{font-size:13px;border-radius:10px;padding:8px 12px;margin-top:16px;border:1px solid var(--line)}
+.stamp.ok{background:#e4f0e3}.stamp.no{background:#f7e4dc}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -16px rgba(31,61,46,.35);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .pad{padding:12px 14px 14px}.tile h3{font:600 20px/1.2 var(--serif);color:var(--forest);margin:2px 0 6px}
+.tile p{margin:0 0 8px;font-size:14.5px;color:var(--soft)}
+.all{display:flex;flex-wrap:wrap;gap:6px}
+.letter{font:600 18px var(--serif);color:var(--forest);margin:18px 0 4px;border-bottom:1px solid var(--line)}
+ul.names{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px}
+ul.names a{color:var(--forest-soft);text-decoration:none;font-size:15px}ul.names a:hover{text-decoration:underline}
+button.tagbtn{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px dotted var(--amber-deep);background:#e9e2cf;color:var(--ink);cursor:pointer}
+.bars .row{display:grid;grid-template-columns:minmax(90px,34%) 1fr;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars .bar{height:16px;border-radius:3px;background:var(--amber);min-width:2px}
+.bars .val{font:600 12px var(--mono);margin-left:6px;white-space:nowrap}
+/* the pop-up card: a bottom sheet on a phone, a side panel on a wide screen */
+#sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;border:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:12px 16px 22px;transform:translateY(105%);transition:transform .22s}
+#sheet.on{transform:none}
+@media(min-width:860px){#sheet{left:auto;top:64px;right:16px;bottom:16px;width:400px;max-height:none;border-radius:16px;transform:translateX(120%)}}
+#sheet h3{font:600 22px/1.15 var(--serif);color:var(--forest);margin:4px 0 6px}
+.sh-top{display:flex;gap:8px;align-items:center;position:sticky;top:-12px;background:var(--card);padding:6px 0;z-index:2}
+.sh-top button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.sh-top span{flex:1;font-size:13px;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sheet p{margin:8px 0;font-size:15px}#sheet .lab{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-deep);display:block}
+.gobtn{display:inline-block;margin-top:10px;background:var(--forest);color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+#shade{position:fixed;inset:0;background:rgba(20,42,32,.25);z-index:40;display:none}#shade.on{display:block}
+@media(min-width:860px){#shade.on{display:none}}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="#/">Relish<small>molecules preview</small></a><input id="q" type="search" placeholder="Find a card" aria-label="Find a card"></div></header>
+<main id="app"></main>
+<div id="shade"></div><aside id="sheet" aria-live="polite"></aside>
+<script>/*MOLJS*/</script>
+<script>
+const D = /*DATA*/null, C = D.cards, S = D.stubs, F = D.files;
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LC = { what: "var(--forest)", why: "var(--amber-deep)", where: "var(--teal)", "if-different": "var(--terra)", debated: "var(--plum)" };
+const has = (id) => C[id] || S[id];
+const tbtn = (id, w) => `<button class="t${has(id) ? "" : " none"}" data-t="${esc(id)}"${has(id) ? "" : ' title="no card yet"'}>${esc(w)}</button>`;
+const marked = (s) => esc(s).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, (m, id, w) => tbtn(id, w));
+// plain fields (short, why, how, elsewhere): open the words of the card's own listed terms, longest spelling first
+function linked(text, card) {
+  const forms = [];
+  for (const id of card.terms || []) { const e = has(id); if (!e) continue; for (const f of [e.term, ...(e.aliases || [])]) if (f && f.length > 2) forms.push([f, id]); }
+  if (!forms.length) return esc(text);
+  forms.sort((a, b) => b[0].length - a[0].length);
+  const re = new RegExp("\\b(" + forms.map((f) => f[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "gi");
+  const map = Object.fromEntries(forms.map((f) => [f[0].toLowerCase(), f[1]]));
+  let out = "", last = 0, m;
+  while ((m = re.exec(text))) { out += esc(text.slice(last, m.index)) + tbtn(map[m[0].toLowerCase()], m[0]); last = m.index + m[0].length; }
+  return out + esc(text.slice(last));
+}
+let vid = 0; const pending = [];
+function media(m, small) {
+  const src = m.src || "", ext = src.split(".").pop().toLowerCase(), tag = m.computed === false ? '<span class="tag meas">measured</span>' : m.computed ? '<span class="tag comp">computed</span>' : "";
+  const cap = `<figcaption>${m.caption ? "<b>" + marked(m.caption) + "</b> " : ""}${tag} ${esc(m.credit || "")}${m.licence ? " · " + esc(m.licence) : ""}${m.page ? ` · <a href="${esc(m.page)}" target="_blank" rel="noopener">source ↗</a>` : ""}</figcaption>`;
+  let inner;
+  if ((ext === "sdf" || ext === "pdb") && F[src]) { const id = "v" + (++vid); pending.push([id, src, ext]);
+    inner = `<canvas id="${id}" role="img" aria-label="${esc(m.alt || "")}"></canvas><div class="figbar"><button data-spin="${id}">Pause</button>${ext === "sdf" ? `<button data-h="${id}">Hide hydrogens</button>` : ""}<span style="font-size:13px;color:var(--soft)">drag to turn</span></div>`; }
+  else if (ext === "svg" && F[src]) inner = F[src];
+  else if (ext === "html") inner = `<iframe src="../molecules/${esc(src)}" title="${esc(m.alt || "")}" height="${m.height || 560}" loading="lazy"></iframe>`;
+  else if (/png|jpg|jpeg|webp|gif/.test(ext)) inner = `<img src="../molecules/${esc(src)}" alt="${esc(m.alt || "")}" loading="lazy">`;
+  else inner = `<p style="padding:14px;color:var(--terra)">media missing: ${esc(src)}</p>`;
+  const parts = (m.parts || []).filter((x) => x.card).map((x) => `<button class="chip" data-t="${esc(x.card)}">${esc(x.label)}</button>`).join("");
+  return `<figure class="fig${small ? " small" : ""}">${inner}${parts ? `<div class="parts">${parts}</div>` : ""}${cap}</figure>`;
+}
+function mount() { while (pending.length) { const [id, src, ext] = pending.shift(), el = document.getElementById(id); if (el && !el._v) el._v = RelishMol.load(el, F[src], ext === "pdb" ? "pdb" : "sdf"); } }
+function bars(cd) {
+  const rows = (cd.rows || []).filter((r) => typeof r.value === "number"); if (!rows.length) return "";
+  const max = Math.max(...rows.map((r) => Math.abs(r.value))) || 1;
+  return `<figure class="fig"><div class="bars" style="padding:12px"><b>${esc(cd.title || cd.id)}</b>${rows.map((r) => `<div class="row"><span>${esc(r.label)}</span><span style="display:flex;align-items:center"><span class="bar" style="width:${(Math.abs(r.value) / max * 78).toFixed(1)}%"></span><span class="val">${r.value} ${esc(r.unit || cd.unit || "")}</span></span></div>`).join("")}</div><figcaption><span class="tag">data rows</span> drawn straight from the card's chart data</figcaption></figure>`;
+}
+function cardPage(id) {
+  const c = C[id]; if (!c) return home();
+  const d = c.depth || {}, srcs = c.sources || [];
+  const ref = (r) => (r || []).map((i) => `<a href="#src-${i}" style="font-size:13px;color:var(--amber-deep)">[${i + 1}]</a>`).join(" ");
+  const rd = (k) => `<button class="tagbtn" data-note="${esc(k)}">${esc(k)}</button>`;
+  const layer = (cls, color, title, skim, body, open) => `<section class="layer ${cls}${open ? " open" : ""}" style="--c:${color}"><button class="lh" aria-expanded="${!!open}"><span class="lt">${esc(title)}</span><i>${open ? "\u2212" : "+"}</i></button><p class="skim" data-lh>${skim}</p><div class="body">${body}</div></section>`;
+  const layers = (d.layers || []).map((l, i) => layer("", LC[l.id] || "var(--soft)", l.title || l.id, marked(l.skim || ""), (l.body || []).map((p) => `<p>${marked(p)}</p>`).join("") + (l.media || []).map((m) => media(m)).join("") + `<p>${ref(l.refs)}</p>`, false)).join("");
+  const nums = (d.numbers || []).length ? layer("", "var(--amber-deep)", "Measured numbers", `${d.numbers.length} numbers, each with its conditions and the source line it came from.`, `<table class="num">${d.numbers.map((n) => `<tr><td class="v">${esc(n.value)} ${esc(n.unit)}</td><td>${esc(n.what)}<span class="cond">${esc(n.conditions)} ${ref([n.ref])}</span><div class="q">${esc(n.quote)}</div></td></tr>`).join("")}</table>`) : "";
+  const charts = (d.chartData || []).filter((cd) => !cd.drawn).map(bars).join("");
+  const unk = (d.notKnown || []).length ? layer("unk", "var(--plum)", "Not known, not found, or debated", `${d.notKnown.length} things this card could not settle, and where we looked.`, d.notKnown.map((u, i) => `<h4>${i + 1}. Open point</h4><p>${marked(u.text || "")}</p><p class="cond">Searched: ${esc(u.searched || "")}</p>`).join("")) : "";
+  const ck = d.check ? `<div class="stamp ok"><b>Checked by a second reader</b> (${esc(d.check.by || "")}, ${esc(d.check.date || "")}): ${esc(d.check.verdict || "")}</div>` : `<div class="stamp no"><b>Not yet checked</b> by a second reader.</div>`;
+  return `<p class="trail"><a href="#/">All cards</a> › ${esc(c.term)}</p>
+  <div class="grid hero"><div><span class="kick">${esc(c.kind)} · ${d.status === "extends-existing" ? "deepens a card Relish already has" : "new card"}</span><h1>${esc(c.term)}</h1><p class="lead">${linked(c.short, c)}</p>
+  </div><div class="hp">${c.picture ? media({ ...c.picture, caption: c.picture.alt, computed: /\.pdb$/.test(c.picture.src) ? false : true }) : ""}</div><div><div class="trio" style="grid-template-columns:1fr"><div style="--c:var(--teal)"><b>Why it matters</b>${linked(c.why || "", c)}</div><details style="--c:var(--amber-deep)"><summary><b>Why it is so ▾</b></summary>${linked(c.how || "", c)}</details><details style="--c:var(--forest)"><summary><b>Same idea elsewhere ▾</b></summary>${linked(c.elsewhere || "", c)}</details></div></div>
+  </div>
+  <h2>Go deeper</h2>${layers}${charts}${nums}${unk}
+  <h2>Sources we read</h2><ol class="src">${srcs.map((s, i) => `<li id="src-${i}">${rd(s.read)} <a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>${s.quote ? `<div class="q">“${esc(s.quote)}”</div>` : ""}</li>`).join("")}</ol>
+  <h2>Words in this card</h2><div class="all">${(c.terms || []).map((t) => `<button class="chip${has(t) ? "" : " none"}" data-t="${esc(t)}">${esc((has(t) || {}).term || t)}</button>`).join("")}</div>${ck}`;
+}
+// the card index, grouped by first letter: each letter is a heading and each card a list item that is a link
+function letters(ids) {
+  let html = "", last = "";
+  for (const i of ids.sort((a, b) => C[a].term.localeCompare(C[b].term))) {
+    const L = C[i].term.charAt(0).toUpperCase();
+    if (L !== last) { if (last) html += "</ul>"; html += `<h3 class="letter">${esc(L)}</h3><ul class="names">`; last = L; }
+    html += `<li><a href="#/${i}">${esc(C[i].term)}</a></li>`;
+  }
+  return html + (last ? "</ul>" : "");
+}
+function home(q) {
+  const ids = Object.keys(C).filter((i) => !q || (C[i].term + " " + (C[i].aliases || []).join(" ") + " " + C[i].short).toLowerCase().includes(q));
+  const tiles = q ? "" : `<span class="kick">The model path</span><h1>Why is it orange? Why magnesium?</h1><p class="lead">Chemistry cards that every Relish nutrient card stands on. Tap any dotted word: it opens its own card, and so does every word inside that one.</p><div class="grid tiles">${D.groups.map((g) => `<a class="tile" href="#/${esc(g.card)}">${g.media && F[g.media] ? media({ src: g.media, alt: g.title, credit: g.credit || "", computed: g.computed }, true) : ""}<div class="pad"><span class="kick">${esc(g.kick)}</span><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><span class="all">${(g.cards || []).filter((i) => C[i]).map((i) => `<span class="chip">${esc(C[i].term)}</span>`).join("")}</span></div></a>`).join("")}</div>`;
+  return `${tiles}<h2>${q ? "Found" : "Every card"} (${ids.length})</h2>${letters(ids)}`;
+}
+const stack = [];
+// plain-words notes for the source read-method tags and other short forms (keys as written on the page)
+const NOTE = {
+  FULL: "We read the whole source: its methods, results and figures, not a summary of them.",
+  PART: "We read only the named sections of the source that hold the number or claim on this card, not the whole paper or file.",
+  DATABASE: "We read a structured database record (an entry in a table kept by a data bank), not the text of a paper.",
+  ABSTRACT: "We read only the short summary at the top of the paper, not its methods or results.",
+  SUMMARY: "A model's digest of the source, not the source's own words. We do not quote it as verbatim.",
+};
+// short forms in the text (chemical codes, residue labels, database names) open a plain-words gloss, or the card that explains them
+const GLOSS = {
+  III: "A Roman numeral in a metal's name is its oxidation state: how many electrons the metal has given up in its bonds. Fe(III), iron(III), has given up three.",
+  RCSB: "Research Collaboratory for Structural Bioinformatics: the non-profit group that runs the Protein Data Bank, the public archive of measured 3D protein structures. Entry pages are named by a four-character code, such as 181L.",
+  ITC: "Isothermal titration calorimetry: a method that adds a ligand to a protein a little at a time and measures the heat released or absorbed at each step. The heat gives the binding strength without a label.",
+  GLU: "Glutamate (glutamic acid), three-letter code GLU: an amino acid whose side chain ends in a carboxylate group that carries a negative charge at body pH.",
+  GLN: "Glutamine, three-letter code GLN: an amino acid whose side chain ends in a neutral amide group. It can form hydrogen bonds but carries no charge.",
+  VAL: "Valine, three-letter code VAL: an amino acid with a small, branched, nonpolar side chain that avoids water.",
+  T4L: "T4 lysozyme: an enzyme from bacteriophage T4, a virus that infects bacteria. It is a common test protein in binding studies because its structure is known in fine detail.",
+  ABFE: { card: "absolute-binding-free-energy" },
+};
+const GLOSS_RULES = [
+  [/^PMC\d+$/, (n) => `PubMed Central article number ${n.slice(3)}: the free full-text archive's ID for this paper.`],
+  [/^A\d{2,4}$/, (n) => `Protein Data Bank residue label: chain A, residue number ${n.slice(1)}, in the numbering of that PDB file. It may differ from the protein's standard numbering; it is not a chemical name.`],
+  [/^[ACDEFGHIKLMNPQRSTVWY]\d{2,4}[ACDEFGHIKLMNPQRSTVWY]$/, (n) => `Mutation label: the amino acid ${n[0]} at position ${n.slice(1, -1)} is swapped for ${n.slice(-1)}, using one-letter codes.`],
+  [/^O[ED]\d$/, (n) => `Atom name in a Protein Data Bank file: oxygen ${n.slice(2)} of an amino acid side chain. The letter after O marks the side chain: E for glutamate or glutamine, D for aspartate or asparagine.`],
+];
+function glossOf(tok) {
+  if (Object.prototype.hasOwnProperty.call(GLOSS, tok)) { const g = GLOSS[tok]; return typeof g === "string" ? { text: g } : g; }
+  for (const [re, f] of GLOSS_RULES) if (re.test(tok)) return { text: f(tok) };
+  return null;
+}
+function gloss(root) {
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), found = [];
+  for (let n; (n = tw.nextNode());) if (/[A-Z]/.test(n.data) && !n.parentElement.closest("button,a,script,style")) found.push(n);
+  for (const n of found) {
+    const s = n.data, re = /\b[A-Za-z][A-Za-z0-9]*\b/g, frag = document.createDocumentFragment();
+    let last = 0, m, hit = false;
+    while ((m = re.exec(s))) {
+      const g = glossOf(m[0]); if (!g) continue;
+      hit = true; frag.append(s.slice(last, m.index));
+      const b = document.createElement("button"); b.className = "t gl"; b.textContent = m[0];
+      if (g.card) b.dataset.t = g.card; else b.dataset.note = m[0];
+      frag.append(b); last = m.index + m[0].length;
+    }
+    if (hit) { frag.append(s.slice(last)); n.replaceWith(frag); }
+  }
+}
+function sheet() {
+  const el = document.getElementById("sheet"), id = stack[stack.length - 1];
+  if (!id) { el.classList.remove("on"); document.getElementById("shade").classList.remove("on"); return; }
+  const c = has(id), ours = !!C[id];
+  if (id.startsWith("note:")) { const k = id.slice(5);
+    el.innerHTML = `<div class="sh-top"><button data-back>${stack.length > 1 ? "← Back" : "Close"}</button><span>${esc(k)}</span>${stack.length > 1 ? "<button data-close>Close</button>" : ""}</div><span class="kick">What this label means</span><h3>${esc(k)}</h3><p>${esc(NOTE[k] || (glossOf(k) || {}).text || "")}</p>`;
+    el.classList.add("on"); document.getElementById("shade").classList.add("on"); el.scrollTop = 0; return; }
+  const body = !c ?`<h3>${esc(id)}</h3><p style="color:var(--terra)">No card yet. It is on the list for the next wave.</p>` :
+    `<span class="kick">${ours ? "our card" : "Relish store card"}</span><h3>${esc(c.term)}</h3><p><b>${linked(c.short || "", c)}</b></p>${ours && c.picture ? media({ ...c.picture, computed: /\.pdb$/.test(c.picture.src) ? false : true }, true) : ""}${c.how ? `<p><span class="lab">Why it is so</span>${linked(c.how, c)}</p>` : ""}${c.why ? `<p><span class="lab">Why it matters</span>${linked(c.why, c)}</p>` : ""}${ours ? ((c.depth || {}).layers || []).map((l) => `<p><span class="lab" style="color:${LC[l.id] || "var(--soft)"}">${esc(l.title || l.id)}</span>${marked(l.skim || "")}</p>`).join("") + `<a class="gobtn" href="#/${esc(id)}">Open the full card →</a>` : ""}`;
+  el.innerHTML = `<div class="sh-top"><button data-back>${stack.length > 1 ? "← Back" : "Close"}</button><span>${stack.map((i) => esc((has(i) || {}).term || i)).join(" › ")}</span>${stack.length > 1 ? "<button data-close>Close</button>" : ""}</div>${body}`;
+  gloss(el); el.classList.add("on"); document.getElementById("shade").classList.add("on"); el.scrollTop = 0; mount();
+}
+function route() {
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, "")); stack.length = 0; sheet();
+  document.getElementById("app").innerHTML = id && C[id] ? cardPage(id) : home(); gloss(document.getElementById("app")); mount(); window.scrollTo(0, 0);
+  document.title = (C[id] ? C[id].term + " · " : "") + "Relish molecules preview";
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-t]"); if (t) { e.preventDefault(); stack.push(t.dataset.t); sheet(); return; }
+  const nt = e.target.closest("[data-note]"); if (nt) { e.preventDefault(); stack.push("note:" + nt.dataset.note); sheet(); return; }
+  if (e.target.closest("[data-back]")) { stack.pop(); sheet(); return; }
+  if (e.target.closest("[data-close]") || e.target.id === "shade") { stack.length = 0; sheet(); return; }
+  const lh = e.target.closest(".lh,[data-lh]"); if (lh) { const sec = lh.closest(".layer"), on = sec.classList.toggle("open"), bt = sec.querySelector(".lh"); bt.setAttribute("aria-expanded", on); bt.querySelector("i").textContent = on ? "\u2212" : "+"; mount(); return; }
+  const sp = e.target.closest("[data-spin]"); if (sp) { const on = document.getElementById(sp.dataset.spin)._v.toggleSpin(); sp.textContent = on ? "Pause" : "Spin"; return; }
+  const h = e.target.closest("[data-h]"); if (h) { const on = document.getElementById(h.dataset.h)._v.toggleH(); h.textContent = on ? "Hide hydrogens" : "Show hydrogens"; }
+});
+document.getElementById("q").addEventListener("input", (e) => { const q = e.target.value.trim().toLowerCase(); document.getElementById("app").innerHTML = home(q); gloss(document.getElementById("app")); mount(); });
+window.addEventListener("hashchange", route); route();
+</script></body></html>

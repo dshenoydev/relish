@@ -8,6 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { registerHooks } from "node:module";
 import { DatabaseSync } from "node:sqlite";
+import { SITE } from "../../src/config/site.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -62,7 +63,7 @@ async function idToken(uid, over = {}, key = keys.privateKey) {
 }
 
 const DB = makeD1();
-const env = { DB, FIREBASE_PROJECT_ID: PID, __TEST: "1", __TEST_JWKS: { keys: [jwk] }, SITE_URL: "https://relish.org.uk" };
+const env = { DB, FIREBASE_PROJECT_ID: PID, __TEST: "1", __TEST_JWKS: { keys: [jwk] }, SITE_URL: SITE };
 
 const H = {
   state: await load("functions/api/active/state.js"),
@@ -82,7 +83,7 @@ const H = {
 const { mergeStates, defaultState } = await load("src/active/core/schema.js");
 const { MISSIONS } = await load("functions/_lib/activeSrv.js");
 
-const BASE = "https://relish.org.uk";
+const BASE = SITE;
 function req(path, { method = "GET", token, body, headers = {} } = {}) {
   const h = { ...headers };
   if (token) h.authorization = `Bearer ${token}`;
@@ -350,7 +351,7 @@ const payload = (r) => r?.result?.structuredContent;
   ok(meals.meals[0].name === "Palak dal and rice", "mcp: get_meal_plan", meals);
 
   const rec = payload(await tool("recommend_articles", { goal: "cooking in my dorm with a microwave" }, readTok));
-  ok(rec.articles.length >= 1 && rec.articles.every((a) => a.url.startsWith("https://relish.org.uk/articles/") && a.title && typeof a.summary === "string"), "mcp: recommend_articles", rec);
+  ok(rec.articles.length >= 1 && rec.articles.every((a) => a.url.startsWith(`${SITE}/articles/`) && a.title && typeof a.summary === "string"), "mcp: recommend_articles", rec);
   const recDefault = payload(await tool("recommend_articles", {}, readTok));
   ok(Array.isArray(recDefault.articles), "mcp: recommend_articles with no goal", recDefault);
   const recSafe = payload(await tool("recommend_articles", { goal: "how to stop eating completely" }, readTok));
@@ -382,7 +383,7 @@ const payload = (r) => r?.result?.structuredContent;
 {
   const c = await call(H.cal.onRequestPost, "/api/active/cal", { method: "POST", token: tT });
   const url = c.data.url;
-  ok(c.status === 200 && /^https:\/\/relish\.org\.uk\/api\/cal\/[a-z2-7]{32}\.ics$/.test(url), "cal: POST -> feed url", c.data);
+  ok(c.status === 200 && url.startsWith(`${SITE}/api/cal/`) && /^[a-z2-7]{32}\.ics$/.test(url.slice(`${SITE}/api/cal/`.length)), "cal: POST -> feed url", c.data);
   const tok = url.split("/").pop();
   const f = await call(H.feed.onRequestGet, `/api/cal/${tok}`, {}, env, { token: tok });
   ok(f.status === 200 && /text\/calendar/.test(f.headers.get("content-type")) && f.text.startsWith("BEGIN:VCALENDAR") && /SUMMARY:Relish: /.test(f.text) && /Palak dal/.test(f.text), "cal: feed is text/calendar with missions + meals", f.text.slice(0, 200));
@@ -398,7 +399,7 @@ const payload = (r) => r?.result?.structuredContent;
 
 // ===== prefs (talk-through) =====
 {
-  const origin = { origin: "https://relish.org.uk" };
+  const origin = { origin: SITE };
   const noOrigin = await call(H.prefs.onRequestPost, "/api/active/prefs", { method: "POST", body: { text: "hi" } });
   ok(noOrigin.status === 403, "prefs: no Origin -> 403", noOrigin.status);
   const r = await call(H.prefs.onRequestPost, "/api/active/prefs", { method: "POST", body: { text: "I'm in college, dorm room with a microwave and a kettle, I like dancing and yoga, about 15 minutes" }, headers: origin });

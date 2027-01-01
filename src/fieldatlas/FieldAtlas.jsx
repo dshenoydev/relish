@@ -136,7 +136,7 @@ export default function FieldAtlas() {
       <TopBar here="/fields" />
       <PageHead icon="map" kicker="Field Atlas" title="Who built the knowledge of nutrition"
         lede="Every field of nutrition science, the resources that hold it, and the people and questions behind them." >
-        <p className="fa-date">Last updated {DATA.updated}. Work in progress.</p>
+        <p className="fa-date">Last updated {DATA.updated}. Three resources per field so far: worked examples, not the whole field.</p>
       </PageHead>
       <main className="fa-main">
         <div className="fa-fields" role="tablist" aria-label="Fields of nutrition science">

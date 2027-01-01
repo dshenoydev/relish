@@ -160,6 +160,21 @@ export function startEngine(find, onOpen, { zoom = false } = {}) {
     scheduled = 0;
     take(observer.takeRecords()); // the page's own changes first...
     const t0 = performance.now();
+    // on screen first: with a long backlog, the text a reader can see now goes ahead of the rest of the queue
+    // (the scan is capped: it reads layout, so a long backlog is not walked in full on every frame)
+    if (queue.size > 200) {
+      const H = window.innerHeight;
+      let scanned = 0, picked = 0;
+      for (const n of queue) {
+        if (++scanned > 400 || picked >= 200) break;
+        const r = n.parentElement?.getBoundingClientRect();
+        if (r && r.bottom > -200 && r.top < H + 200 && r.width > 0) {
+          picked++;
+          queue.delete(n); mark(n); // on screen now
+          if (performance.now() - t0 > 14) break;
+        }
+      }
+    }
     for (const node of queue) {
       queue.delete(node);
       mark(node);

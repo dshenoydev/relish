@@ -24,6 +24,8 @@ const CHECKS = [
   ["cert-hour", "node scripts/certified/test-hour.mjs"],
   ["cert-field", "node scripts/certified/check-field.mjs"],
   ["unlearn", "node scripts/articles/test-unlearn.mjs"],
+  ["insight-share", "node scripts/insights/test-share.mjs"],
+  ["deep-split", "node scripts/nutrients/test-split-long.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),
 ];
 

@@ -44,6 +44,8 @@ import { TalkEnd } from "./go/Talk.jsx";
 import { isQuiet } from "../guide/quiet.js";
 import { usePics } from "./pics/index.js";
 import { glossWithRecipes } from "../recipes/glossWithRecipes.jsx";
+import { RecipeWinContext, RecipeWindow, hasRecipe } from "../recipes/RecipeLink.jsx";
+import Windows, { useWindows } from "../ui/Windows.jsx";
 import "./reader.css";
 
 // a section holding a safety, referral or lapse-not-relapse line never starts folded (docs/ui-mobile.md rule 3)
@@ -134,6 +136,8 @@ export default function ArticlePage() {
   const { explicit, setVoice } = useVoice();
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
+  // recipes open as zooming windows on this page (ui/Windows.jsx): ?open=<recipe id>, Back closes them
+  const win = useWindows({ valid: (id) => hasRecipe(id) });
   const meta = BY_SLUG[slug];
   // picture strips: never on quiet pages (eating disorders, crisis)
   const pics = usePics(slug, !raw || isQuiet(raw));
@@ -163,14 +167,20 @@ export default function ArticlePage() {
   const setFullAll = (v) => { setFullAllState(v); setFullSec({}); try { localStorage.setItem(LEN_KEY, v ? "full" : "short"); } catch { /* private mode */ } };
 
   const shell = (children) => (
-    <div className="rl-page ar2">
-      <a className="ar2-skip" href="#ar-main">Skip to the article</a>
-      <TopBar here="/articles" extra={a && (
-        <ReaderMenu explicit={pickedOk} setVoice={setVoice} sensitive={sensitive} tags={tags} has={has} full={fullAll} setFull={setFullAll} />
-      )} />
-      <FigRecords slug={slug}>{children}</FigRecords>
-      <SiteFooter />
-    </div>
+    <RecipeWinContext.Provider value={win}>
+      <div className="rl-page ar2">
+        <a className="ar2-skip" href="#ar-main">Skip to the article</a>
+        <TopBar here="/articles" extra={a && (
+          <ReaderMenu explicit={pickedOk} setVoice={setVoice} sensitive={sensitive} tags={tags} has={has} full={fullAll} setFull={setFullAll} />
+        )} />
+        <FigRecords slug={slug}><div data-win-home>{children}</div></FigRecords>
+        <SiteFooter />
+        <Windows win={win} layers={[{ strip: "the article" }, ...win.stack.map((id) => ({
+          id, label: "Recipe", strip: "the recipe",
+          body: <RecipeWindow id={id} onClose={() => win.closeTo(win.stack.length - 1)} />,
+        }))]} />
+      </div>
+    </RecipeWinContext.Provider>
   );
 
   const first = useMemo(() => { const was = wantLoad().firstRead; if (!was) wantSave({ firstRead: slug }); return !was || was === slug; }, [slug]);

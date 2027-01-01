@@ -3,11 +3,15 @@
 // The card shows: picture (labelled as an illustration), what the dish is, time, portions, ingredients with grams,
 // numbered steps, safety lines, storage, allergens and the "not kitchen-tested" label. Nothing here is hidden behind a
 // fold: the safety and allergen lines are always visible.
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { RECIPE_BY_PHRASE } from "./aliases.js";
 import { glossify } from "../glossary/glossify.jsx";
 import "./recipes.css";
+
+// The article page provides its zooming-window stack (ui/Windows.jsx). With it, a recipe opens as a window on the page
+// (?open=<recipe id> in the address, so it can be linked to and Back closes it). Without it, the local sheet below is used.
+export const RecipeWinContext = createContext(null);
 
 const BANK = import.meta.glob("./bank/*.json", { import: "default" });
 const cache = new Map();
@@ -28,6 +32,7 @@ const num = (v) => (typeof v === "number" ? Math.round(v) : "–");
 
 /** A recipe name in running text. `text` is the words as the article wrote them. */
 export function RecipeLink({ id, children }) {
+  const win = useContext(RecipeWinContext);
   const [open, setOpen] = useState(false);
   const btn = useRef(null);
   // stable, so the sheet's effects do not re-run on every render; focus goes back to the link that opened it
@@ -35,6 +40,14 @@ export function RecipeLink({ id, children }) {
     setOpen(false);
     requestAnimationFrame(() => btn.current?.focus({ preventScroll: true }));
   }, []);
+  if (win) {
+    // the window grows out of the link; the link keeps its place in the article underneath
+    return (
+      <button ref={btn} type="button" className="rc-term" onClick={(e) => win.open(id, e.currentTarget)}>
+        {children}
+      </button>
+    );
+  }
   return (
     <>
       <button ref={btn} type="button" className="rc-term" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
@@ -42,6 +55,33 @@ export function RecipeLink({ id, children }) {
       </button>
       {open && <RecipeSheet id={id} onClose={close} />}
     </>
+  );
+}
+
+/** A recipe as a window body (ui/Windows.jsx). Same card as the sheet: nothing is cut, the allergen, safety and source lines stay. */
+export function RecipeWindow({ id, onClose }) {
+  const [r, setR] = useState(null);
+  const [err, setErr] = useState(null);
+  const titleId = useId();
+  const head = useRef(null);
+  useEffect(() => {
+    let live = true;
+    setR(null); setErr(null);
+    loadRecipe(id).then((x) => live && setR(x)).catch((e) => live && setErr(e));
+    return () => { live = false; };
+  }, [id]);
+  // Windows focuses [data-win-title] when it opens; the recipe may still be loading then, so move focus once it arrives
+  useEffect(() => {
+    if (r && (document.activeElement === document.body || !document.activeElement)) head.current?.focus({ preventScroll: true });
+  }, [r]);
+  return (
+    <section className="rc-inwin" aria-labelledby={titleId}>
+      <button type="button" className="rc-close" onClick={onClose}>Back to the article</button>
+      {err && <h2 id={titleId} className="rc-title" data-win-title tabIndex={-1}>Recipe</h2>}
+      {err && <p className="rc-note">This recipe did not load. Go back and try again.</p>}
+      {!r && !err && <h2 id={titleId} className="rc-title" data-win-title tabIndex={-1} ref={head}>Loading the recipe…</h2>}
+      {r && <RecipeBody r={r} titleId={titleId} titleRef={head} />}
+    </section>
   );
 }
 
@@ -84,7 +124,7 @@ export function RecipeSheet({ id, onClose }) {
   );
 }
 
-function RecipeBody({ r, titleId }) {
+function RecipeBody({ r, titleId, titleRef }) {
   const gloss = (t) => glossify(t);
   const allergens = r.allergens || [];
   const nut = r.nutrients_per_portion || {};
@@ -102,7 +142,7 @@ function RecipeBody({ r, titleId }) {
       </figure>
 
       <p className="rc-kicker">{r.cuisine}{r.region ? ` · ${r.region}` : ""} · {r.tier} tier</p>
-      <h2 id={titleId} className="rc-title">{r.name}</h2>
+      <h2 id={titleId} ref={titleRef} className="rc-title" data-win-title tabIndex={-1}>{r.name}</h2>
       {r.kitchen_tested === false && <p className="rc-status"><b>Not kitchen-tested.</b> Written from the sources listed below; the nutrition is computed by a script from a database. No one has cooked it yet.</p>}
 
       {allergens.length > 0 && (

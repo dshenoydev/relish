@@ -283,12 +283,23 @@ let quiet = null;
 // second-read term cards and aliases (scripts/glossary-terms/wave/*.checked.json)
 {
   const dir = at("scripts/glossary-terms/wave");
+  // The readable name of each id comes from the TRACKED term files, never from public/terms/cards (gitignored output of
+  // this same script). Reading that output made the result depend on whether a previous build had run (1 Jan 2027).
+  const trackedTerm = new Map();
+  // first: the names already committed in this file (last build's output), so a rebuild keeps them
+  const prev = tryJson(at("src/content/terms", "80-wave.json"));
+  for (const e of (Array.isArray(prev) ? prev : (prev?.entries || []))) if (e?.id && e.term && !trackedTerm.has(e.id)) trackedTerm.set(e.id, e.term);
+  for (const f of fs.readdirSync(at("src/content/terms")).filter((x) => x.endsWith(".json") && x !== "80-wave.json").sort()) {
+    const raw = tryJson(at("src/content/terms", f));
+    const rows = Array.isArray(raw) ? raw : (raw?.entries || []);
+    for (const e of rows) if (e?.id && e.term && !trackedTerm.has(e.id)) trackedTerm.set(e.id, e.term);
+  }
   const cards = [];
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".checked.json")).sort() : []) {
     for (const c of tryJson(path.join(dir, f)) || []) {
       // an alias row has no short line: it points at an existing card, so it carries that card's id and name
       if (c.short) cards.push(c);
-      else cards.push({ id: c.id, aliasOf: c.id, term: tryJson(at("public/terms/cards", `${c.id}.json`))?.term || c.id, aliases: c.aliases });
+      else cards.push({ id: c.id, aliasOf: c.id, term: trackedTerm.get(c.id) || c.id, aliases: c.aliases });
     }
   }
   if (cards.length) emit("80-wave.json", "scripts/glossary-terms/wave/*.checked.json", cards);

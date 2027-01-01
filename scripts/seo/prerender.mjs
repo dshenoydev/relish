@@ -23,12 +23,14 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { SITE as SITE_CONST } from "../../src/config/site.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 const DIST = path.resolve(ROOT, arg("--dist") || "dist");
-// production is relish.org.uk; preview deploys pass their own alias (scripts/atlas/deploy-atlas.mjs) and are noindex
-const SITE = (arg("--site") || process.env.SITE_URL || "https://relish.org.uk").replace(/\/+$/, "");
+// default is the one site constant (src/config/site.js: the live v2 address until relish.org.uk resolves, 1 Jan 2027);
+// preview deploys pass their own alias (scripts/atlas/deploy-atlas.mjs) and are noindex
+const SITE = (arg("--site") || process.env.SITE_URL || SITE_CONST).replace(/\/+$/, "");
 const SITE_NAME = "Relish";
 const SITE_DESC = "Evidence-first whole-foods nutrition, South Asian-first. Every claim cited. No supplements, no ads.";
 const DEFAULT_IMAGE = "/story/title-fruit.webp";

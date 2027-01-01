@@ -54,6 +54,15 @@ ok("ease is not offered under a flag: start 1", startFor({ ...pregnant, goal: "e
 ok("ease for under 18 does not cut: start 1", startFor({ ...child, goal: "ease" }) === 1);
 ok("ease for an adult carries the referral note", boundsFor(ease).notes.some((n) => /see a doctor you trust/.test(n)));
 ok("a slip is not a failure note is shown with ease", boundsFor(ease).notes.some((n) => /not a failure/.test(n)));
+// 4b. more goal (B073): starts above 1, higher with hard exercise, never above the max, not offered with an eating or appetite flag
+const more = { ...adult, goal: "more" };
+ok("more starts at 1.15 for an adult", startFor(more) === 1.15, String(startFor(more)));
+ok("more with hard exercise starts at 1.35", startFor({ ...more, activity: "high" }) === 1.35, String(startFor({ ...more, activity: "high" })));
+ok("more is not offered with an eating-disorder flag: start 1", startFor({ ...more, flags: ["eating"] }) === 1);
+ok("more is not offered with an appetite-medicine flag: start 1", startFor({ ...more, flags: ["appetite"] }) === 1);
+ok("more with an eating flag says it is not offered", boundsFor({ ...more, flags: ["eating"] }).notes.some((n) => /not offered/.test(n)));
+ok("more carries the see-a-doctor line", boundsFor(more).notes.some((n) => /see a doctor you trust/.test(n)));
+ok("more for under 18 still starts above 1 (growing bodies are never cut)", startFor({ ...more, age: "child" }) === 1.15);
 
 // 5. hard exercise starts at 1.25 (an unsourced starting point, stated in portion.js)
 ok("hard exercise starts at 1.25", startFor({ ...adult, activity: "high" }) === 1.25);

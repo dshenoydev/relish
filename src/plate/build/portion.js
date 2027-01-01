@@ -12,7 +12,9 @@
 //  - Any adult with no flag: the lowest portion is 0.75 of the reference plate. That is the lose-fat floor. It stops a
 //    cut from going deeper than that, whatever the slider is moved to.
 //  - "Eat a little less" is only offered where the rules above allow a cut. It starts at 0.9, never below the floor.
-// The starting values (1.25 for hard exercise, 0.9 for eat-less) are our own starting points, not published amounts. The
+//  - "Eat a little more, to build muscle" (ask B073, bulk or cut) is not offered with an eating-disorder or appetite-
+//    medicine flag. It starts at 1.15, or 1.35 with hard exercise, never above 1.5.
+// The starting values (1.25 for hard exercise, 0.9 for eat-less, 1.15 and 1.35 for eat-more) are our own starting points, not published amounts. The
 // slider overrides them, and the page says so.
 
 export const PORTION_KEY = "relish-portion-v1";
@@ -22,7 +24,7 @@ export const SCALE_STEP = 0.05;
 
 export const AGE = { child: "Under 18", adult: "18 to 64", older: "65 or over" };
 export const ACTIVITY = { low: "Mostly sitting", mid: "Some walking or exercise most days", high: "Hard exercise or physical work most days" };
-export const GOAL = { keep: "Keep my weight as it is", ease: "Eat a little less, to lose fat" };
+export const GOAL = { keep: "Keep my weight as it is", ease: "Eat a little less, to lose fat", more: "Eat a little more, to build muscle" };
 export const FLAGS = {
   pregnant: "Pregnant or breastfeeding",
   diabetes: "Diabetes, or a medicine for blood sugar",
@@ -58,8 +60,13 @@ export function boundsFor(answers) {
     if (a.flags.includes("eating")) notes.push("If food rules feel hard to follow, talk to a doctor you trust. This page is not the place for a plan.");
   }
   if (!cut && a.goal === "ease") notes.push("\"Eat a little less\" is not offered with these answers.");
+  // "Eat a little more" is not offered with an eating-disorder or appetite-medicine flag: a push to eat more for muscle
+  // can feed the same worries, so that is for the person's clinician, not this page.
+  const more = !a.flags.includes("eating") && !a.flags.includes("appetite");
+  if (!more && a.goal === "more") notes.push("\"Eat a little more\" is not offered with these answers. Ask the clinician who looks after you.");
+  if (more && a.goal === "more") notes.push("A starting point for weeks you train. If food or your body starts to take over your days, see a doctor you trust.");
   if (cut && a.goal === "ease") notes.push("A slip is not a failure: one bigger plate is one plate, and the next one can be the usual size. If weight is a worry, see a doctor you trust.");
-  return { min, max: SCALE_MAX, cut, notes };
+  return { min, max: SCALE_MAX, cut, more, notes };
 }
 
 /** The portion these answers start at, inside their bounds. Unsourced starting points (see the header). */
@@ -69,6 +76,7 @@ export function startFor(answers = DEFAULT_ANSWERS) {
   let s = 1;
   if (a.activity === "high") s = 1.25;
   if (a.goal === "ease" && b.cut) s = 0.9;
+  if (a.goal === "more" && b.more) s = a.activity === "high" ? 1.35 : 1.15;
   return round(clamp(s, b.min, b.max));
 }
 

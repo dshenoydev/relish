@@ -83,7 +83,7 @@ export default function PortionBar() {
         <fieldset className="pt-q"><legend>Does any of these apply? (tick none if none)</legend>
           {Object.entries(FLAGS).map(([k, v]) => <label key={k} className="pt-chip"><input type="checkbox" checked={draft.flags.includes(k)} onChange={() => toggleFlag(k)} /> {v}</label>)}
         </fieldset>
-        <p className="pt-help">Starting points, not published amounts: you can move the slider after. Any flag above means the page will not set a smaller portion.</p>
+        <p className="pt-help">Starting points, not published amounts: you can move the slider after. Any flag above means the page will not set a smaller portion; the eating-disorder and appetite flags also stop it setting a larger one.</p>
         <div className="pt-btns">
           <button type="button" className="rl-btn" onClick={fit}>Set my portion</button>
           <button type="button" className="rl-btn is-ghost" onClick={reference}>Not sure: start at 1×</button>

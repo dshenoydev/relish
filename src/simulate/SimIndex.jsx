@@ -12,6 +12,10 @@ export const SIMS = [
     line: "Find the hidden cause behind a food and health link that is not real." },
   { to: "/simulate/regression-to-the-mean", real: "Why extreme results look better next time", cozy: "Why the worst results bounce back",
     line: "Watch the worst blood tests improve with no treatment, and see why trials need a control group." },
+  { to: "/simulate/relative-and-absolute-risk", real: "Relative risk and absolute risk", cozy: "When 50% more means one more person",
+    line: "Slide a baseline risk and see how an 18% rise can be many extra people or a fraction of one." },
+  { to: "/simulate/many-tests", real: "Why testing many things finds false links", cozy: "Test twenty things, one will fool you",
+    line: "Check a do-nothing food against twenty outcomes, then switch on a stricter bar and watch the false findings go." },
 ];
 
 export default function SimIndex() {

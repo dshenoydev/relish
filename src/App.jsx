@@ -35,6 +35,8 @@ const SmallStudy = lazy(() => import('./simulate/SmallStudy.jsx'));
 const SimIndex = lazy(() => import('./simulate/SimIndex.jsx'));
 const Confounding = lazy(() => import('./simulate/Confounding.jsx'));
 const RegressionToMean = lazy(() => import('./simulate/RegressionToMean.jsx'));
+const RiskSizes = lazy(() => import('./simulate/RiskSizes.jsx'));
+const ManyTests = lazy(() => import('./simulate/ManyTests.jsx'));
 const GraphPage = lazy(() => import('./graph/GraphPage.jsx'));
 const ResearchPage = lazy(() => import('./research/ResearchPage.jsx'));
 const Mysteries = lazy(() => import('./mysteries/Mysteries'));
@@ -126,6 +128,8 @@ export default function App() {
       <Route path="/simulate/small-study" element={L(<SmallStudy />)} />
       <Route path="/simulate/confounding" element={L(<Confounding />)} />
       <Route path="/simulate/regression-to-the-mean" element={L(<RegressionToMean />)} />
+      <Route path="/simulate/relative-and-absolute-risk" element={L(<RiskSizes />)} />
+      <Route path="/simulate/many-tests" element={L(<ManyTests />)} />
       <Route path="/graph" element={L(<GraphPage />)} />
       <Route path="/research" element={L(<ResearchPage />)} />
       <Route path="/mysteries" element={L(<Mysteries />)} />

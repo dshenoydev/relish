@@ -1,5 +1,6 @@
 // /certified/compare: the credentials side by side. Phone first: one column; a grid from 760 px up.
-// Layout is live over the checked route cards (routes.js). Popularity and the matrix read atlas/data.js and show
+// Layout is live over the checked route cards (routes.js). Holder counts come from atlas/counts.js (official bodies only,
+// drawn as bars by atlas/HolderChart.jsx); the rest of popularity and the matrix read atlas/data.js and show
 // "Not published" until sourced figures land. Every number links to its page (sources.js). General information only.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -7,6 +8,8 @@ import TopBar from "../ui/TopBar.jsx";
 import { PageHead } from "../ui/Fold.jsx";
 import { ROUTES, COUNTRIES, SOURCES } from "./routes.js";
 import { DATA_STATUS, ACTIVITIES, POPULARITY, POPULARITY_METRICS, MATRIX } from "./atlas/data.js";
+import { COUNT_BY_ID } from "./atlas/counts.js";
+import HolderChart from "./atlas/HolderChart.jsx";
 import "./certified.css";
 import "./compare.css";
 
@@ -23,6 +26,20 @@ function Figure({ entry }) {
       <span className="rl-sr"> source: {s[0]}, {s[1]} (opens in a new tab)</span>
     </a>
   );
+}
+
+// holders: the official published count (atlas/counts.js) when there is one, else the sourced POPULARITY figure, else
+// "No official count published". Never zero, never estimated.
+function Holders({ id }) {
+  const c = COUNT_BY_ID[id];
+  if (c) return (
+    <a href={c.url} target="_blank" rel="noopener noreferrer">
+      {c.count.toLocaleString("en-US")} (as of {c.asOf})
+      <span className="rl-sr"> source: {c.publisher} (opens in a new tab)</span>
+    </a>
+  );
+  if (POPULARITY[id]?.holders) return <Figure entry={POPULARITY[id].holders} />;
+  return <span className="cp-np">No official count published</span>;
 }
 
 // a cost line from a route: [label, value, sourceKey, quote]
@@ -98,7 +115,7 @@ export default function Compare() {
                     <ul className="cp-costs">{r.costs.map((c, i) => <Cost key={i} c={c} />)}</ul>
                   </details>
                 )}
-                <p className="cp-holders"><strong>Holders:</strong> <Figure entry={POPULARITY[r.id]?.holders} /></p>
+                <p className="cp-holders"><strong>Holders:</strong> <Holders id={r.id} /></p>
                 <p className="cp-links"><Link to={`/certified/${r.id}`}>Open the steps ({r.steps?.length || 0})</Link></p>
               </li>
             ))}
@@ -108,6 +125,9 @@ export default function Compare() {
         <section className="cp-sec" aria-labelledby="cp-pop">
           <h2 id="cp-pop">Popularity</h2>
           <p className="cp-help">Counts from the issuing body or a government register.</p>
+          <h3 id="cp-hold" className="cp-sub">How many people hold each one</h3>
+          <HolderChart routes={shown} />
+          <h3 className="cp-sub">Other figures</h3>
           <div className="cp-scroll">
             <table className="cp-table">
               <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
@@ -115,7 +135,7 @@ export default function Compare() {
                 {shown.map((r) => (
                   <tr key={r.id}>
                     <th scope="row">{r.short}</th>
-                    {POPULARITY_METRICS.map(([m, l]) => <td key={m}><Figure entry={POPULARITY[r.id]?.[m]} /></td>)}
+                    {POPULARITY_METRICS.map(([m]) => <td key={m}>{m === "holders" ? <Holders id={r.id} /> : <Figure entry={POPULARITY[r.id]?.[m]} />}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -157,7 +177,7 @@ export default function Compare() {
                   <tr><th scope="row">Does not let you</th>{chosen.map((r) => <td key={r.id}>{r.cannot}</td>)}</tr>
                   <tr><th scope="row">Time</th>{chosen.map((r) => <td key={r.id}>{r.time}</td>)}</tr>
                   <tr><th scope="row">Costs</th>{chosen.map((r) => <td key={r.id}><ul className="cp-costs">{(r.costs || []).map((c, i) => <Cost key={i} c={c} />)}</ul></td>)}</tr>
-                  <tr><th scope="row">Holders</th>{chosen.map((r) => <td key={r.id}><Figure entry={POPULARITY[r.id]?.holders} /></td>)}</tr>
+                  <tr><th scope="row">Holders</th>{chosen.map((r) => <td key={r.id}><Holders id={r.id} /></td>)}</tr>
                 </tbody>
               </table>
             </div>

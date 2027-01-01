@@ -3,7 +3,8 @@
 // page gives it. A missing entry shows "Not published"; nothing is estimated here.
 // Search interest is a separate, labelled proxy and never goes in POPULARITY.
 
-export const DATA_STATUS = "Holder counts, popularity and what each credential enables are not published yet. Nothing is estimated.";
+// Keep this true: holder counts live in counts.js (official bodies only); "Lets you:" on each card comes from routes.js.
+export const DATA_STATUS = "Holder counts are shown only where the official body publishes one; the rest say \"No official count published\". Counts over time, new holders each year, exam candidates and the activity-by-activity table are not filled in yet. Nothing is estimated.";
 
 export const ACTIVITIES = [
   ["counsel", "Individual nutrition counselling"],

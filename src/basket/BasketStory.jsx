@@ -72,11 +72,9 @@ function Cart({ kind, title, rows, step, less }) {
   );
 }
 
-function Carts() {
-  const calm = useReducedMotion();
-  const [step, setStep] = useState(0);
+// Starts once the element is really on screen (not merely under an overlay).
+function useSeen(ref) {
   const [seen, setSeen] = useState(false);
-  const ref = useRef(null);
   useEffect(() => {
     const t = setInterval(() => {
       const el = ref.current;
@@ -86,7 +84,15 @@ function Carts() {
       if (y > 0 && y < window.innerHeight && el.contains(document.elementFromPoint(r.left + r.width * 0.25, y))) { setSeen(true); clearInterval(t); }
     }, 300);
     return () => clearInterval(t);
-  }, []);
+  }, [ref]);
+  return seen;
+}
+
+function Carts({ onReplay }) {
+  const calm = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const ref = useRef(null);
+  const seen = useSeen(ref);
   useEffect(() => {
     if (calm || !seen || step >= BEATS) return undefined;
     const t = setTimeout(() => setStep((x) => x + 1), BEAT_MS);
@@ -97,7 +103,30 @@ function Carts() {
     <div className="bs-carts" ref={ref}>
       <Cart kind="usual" title="Usual week" rows={N.carts.usual} step={at} />
       <Cart kind="new" title="Healthier week" rows={N.carts.new} step={at} less={`${money(N.saving_week_mid_usd)} less`} />
-      {!calm && step >= BEATS && <button type="button" className="bs-replay" onClick={() => setStep(0)} aria-label="Play the carts again">↻</button>}
+      {!calm && step >= BEATS && <button type="button" className="bs-replay" onClick={() => { setStep(0); onReplay(); }} aria-label="Play the carts again">↻</button>}
+    </div>
+  );
+}
+
+const WEEKS = 52;
+
+// The headline: the yearly saving, built up from one week's saving, one mark per week.
+function Year({ week, open, flip }) {
+  return (
+    <div className="bs-hero">
+      <p className="bs-year">
+        <span className="bs-lead">Eating healthier saves about</span>
+        <b aria-hidden="true">{money(week >= WEEKS ? N.saving_year_mid_usd : N.saving_week_mid_usd * week)}</b>
+        <span className="bs-sr">{money(N.saving_year_mid_usd)}</span>
+        <span className="bs-unit">{week >= WEEKS ? "a year" : `after ${week} ${week === 1 ? "week" : "weeks"}`}</span>
+      </p>
+      <div className="bs-weeks" aria-hidden="true">
+        {Array.from({ length: WEEKS }, (_, i) => <i key={i} className={i < week ? "on" : ""} />)}
+      </div>
+      <p className="bs-save">
+        <button type="button" className="bs-num" onClick={flip} aria-expanded={open} aria-controls="bs-fine">{money(N.saving_week_mid_usd)} a week</button>, on average, for one adult. Middle of the amounts we assumed, US store prices 26 December 2026.
+        <button type="button" className="bs-i" onClick={flip} aria-expanded={open} aria-controls="bs-fine" aria-label="How we got this, and what could erase it">i</button>
+      </p>
     </div>
   );
 }
@@ -159,18 +188,21 @@ function National() {
 function Story() {
   const [open, setOpen] = useState(false);
   const flip = () => setOpen((x) => !x);
+  const calm = useReducedMotion();
+  const ref = useRef(null);
+  const seen = useSeen(ref);
+  const [week, setWeek] = useState(1);
+  useEffect(() => {
+    if (calm || !seen || week >= WEEKS) return undefined;
+    const t = setTimeout(() => setWeek((x) => x + 1), 45);
+    return () => clearTimeout(t);
+  }, [calm, seen, week]);
   return (
     <section className="rl-wrap bs-story" aria-label="The basket story">
       <h2>The usual week in one basket</h2>
-      <Carts />
-      <p className="bs-save">
-        You save about <button type="button" className="bs-num" onClick={flip} aria-expanded={open} aria-controls="bs-fine">{money(N.saving_week_mid_usd)} a week</button> eating healthier, on average.
-      </p>
-      <p className="bs-year">
-        About <b>{money(N.saving_year_mid_usd)} a year</b>, for one person.
-        <button type="button" className="bs-i" onClick={flip} aria-expanded={open} aria-controls="bs-fine" aria-label="How we got this, and what could erase it">i</button>
-      </p>
+      <div ref={ref}><Year week={calm ? WEEKS : week} open={open} flip={flip} /></div>
       {open && <Fine />}
+      <Carts onReplay={() => setWeek(1)} />
       <National />
     </section>
   );

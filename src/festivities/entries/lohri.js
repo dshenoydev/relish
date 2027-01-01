@@ -6,7 +6,7 @@ export const lohri = {
   name: "Lohri",
   alsoCalled: "Tilrorhi (the pairing of sesame and jaggery, which one guide says gave the festival its name), Punjab",
   oneLine: "Lohri is the Punjabi winter-harvest night: a bonfire lit after sunset, sugarcane and sweets thrown into the fire, then shared out as prasad, which the guide calls a special gift or offering. The guide calls it “a tribute to the farmers for their hard toil and labor”.",
-  dateNote: "Not on the Government of India holiday list for 2027. One community guide gives 13 January every year, and also a rule from the regional calendar (the last day of the month of Paush). Drik Panchang gives 14 January for 2027.",
+  dateNote: "Not on the Government of India holiday list for 2027. One community guide gives 13 January every year, and also a rule from the regional calendar (the last day of the month of Paush). Drik Panchang gives 14 January for 2027. Treat the date as plus or minus one day.",
   meanings: [
     {
       t: "The harvest of the Rabi wheat, and thanks to the sun",
@@ -92,7 +92,7 @@ export const lohri = {
     "On the evening: light the fire after sunset. Throw the offerings in, then share the sweets and snacks as prasad.",
   ],
   veg: "The guide names these foods: saag, makki roti, popcorn, peanuts, sugarcane, gajak and kheer. It does not set out a full menu, so check the ingredients of any sweet you buy.",
-  hard: "Step away from the fire if you need to. Eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule.",
+  hard: "A festival bonfire can be long and smoky. Sit upwind, eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule. (This advice is the writer's own, not from the sources.)",
   sources: [
     { n: "Art of Living, “All you wanted to know about the Lohri festival, celebrations & traditions”", k: "within tradition", read: "read in full" },
     { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },

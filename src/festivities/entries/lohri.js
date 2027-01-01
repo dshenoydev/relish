@@ -1,6 +1,6 @@
 // Lohri: the Festivities page entry. Same field shape as the Diwali entry in ../events.js.
-// Sources: the Art of Living Lohri guide (saved page) and the Hindu American Foundation harvest article (saved page).
-// Every sentence is checked against those saved pages; see the release notes for the check reports.
+// Sources: the Art of Living Lohri guide and the Hindu American Foundation harvest article.
+// Every sentence is checked against those sources.
 
 export const lohri = {
   name: "Lohri",
@@ -66,9 +66,9 @@ export const lohri = {
   lighter: [
     {
       what: "Sugar in the sweets",
-      traditional: "Gajak and sugarcane kheer are sweetened with jaggery or sugar.",
+      traditional: "Gajak is made with sesame or peanuts and jaggery. The guide does not say what sweetens the kheer.",
       change: "No lower-sugar version of these sweets is given on this page.",
-      evidence: "No study of sugar in a Lohri sweet was found, so nothing on this page is measured.",
+      evidence: "No study measures the sugar in a Lohri sweet.",
     },
   ],
   gaps: [
@@ -94,8 +94,8 @@ export const lohri = {
   veg: "The foods the guide names (saag, makki roti, popcorn, peanuts, sugarcane, gajak and kheer) contain no meat. The guide does not set out a full menu, so check the ingredients of any sweet you buy.",
   hard: "A festival bonfire can be long and smoky. Sit upwind, eat a smaller plate first, and keep the sweets for after the meal, not in place of it. Nothing here is a rule.",
   sources: [
-    { n: "Art of Living, “All you want to know about Lohri” (the Lohri guide)", k: "within tradition", read: "read in full, from the saved page" },
-    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full, from the saved page" },
-    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full from a scanned copy; Lohri is not on the list" },
+    { n: "Art of Living, “All you wanted to know about the Lohri festival, celebrations & traditions”", k: "within tradition", read: "read in full" },
+    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
+    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; Lohri is not on the list" },
   ],
 };

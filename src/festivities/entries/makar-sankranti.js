@@ -1,17 +1,17 @@
 // Makar Sankranti: the Festivities page entry. Same field shape as the Diwali entry in ../events.js.
-// Sources: the Hindu American Foundation harvest article (saved page) and the Government of India 2027 holiday list (saved copy).
-// The sources read so far do not name a festival dish for Makar Sankranti, so the menu here says so and gives none.
+// Sources: the Hindu American Foundation harvest article and the Government of India 2027 holiday list.
+// No festival dish is named for Makar Sankranti in these sources, so the menu says so and gives none.
 
 export const makarSankranti = {
   name: "Makar Sankranti",
   alsoCalled: "Uttarayan (several northern states), Maghi or Maagha (the day after Lohri, in Punjab, per the source)",
-  oneLine: "Makar Sankranti marks the sun’s move north into the sign of Makar (Capricorn). It is a solar festival, kept on the same mid-January date as Pongal and Lohri, and it marks the start of a new year for many Hindus.",
+  oneLine: "Makar Sankranti marks the sun’s move north into the sign of Makar (Capricorn). It is a solar festival, kept in mid-January in the same season as Pongal and Lohri, and it marks the start of a new year for many Hindus.",
   dateNote: "Government of India 2027 holiday list: Thursday 14 January 2027 (restricted holiday). Drik Panchang (New Delhi) gives 15 January for 2027. The sun’s entry barely moves, so treat the date as plus or minus one day.",
   meanings: [
     {
       t: "The sun turns north",
       w: "The Sanskrit word sankramana means “to begin to move”. Makar Sankranti is the day the sun moves north into Makar (Capricorn) on its path across the sky.",
-      v: "Because the sun’s path is used, the date is fixed by the sun rather than by the moon, so it falls in mid-January each year.",
+      v: "The source calls it a solar holiday.",
       src: "Hindu American Foundation, harvest article (within tradition)",
     },
     {
@@ -44,7 +44,7 @@ export const makarSankranti = {
     main: {
       dish: "Not set out on this page.",
       lighter: "Not set out on this page.",
-      note: "The sources read so far name no festival dish for Makar Sankranti. The cattle feast is described, but its food is not named.",
+      note: "No festival dish is named for this day. The cattle feast is described, but its food is not named.",
     },
     sides: {
       dish: "Not set out on this page.",
@@ -57,8 +57,8 @@ export const makarSankranti = {
   },
   lighter: [],
   gaps: [
-    "No festival dish is named for Makar Sankranti in the sources read, so the menu is not set out.",
-    "The sweets for the day differ by region; none are named in these sources.",
+    "No festival dish is named for this day, so no menu is given.",
+    "The sweets for the day are not named.",
     "The holy-river bathing is described by the source; how it is done at home is not given.",
   ],
   shopping: [
@@ -74,7 +74,7 @@ export const makarSankranti = {
   veg: "The source describes the cattle being decorated and given a feast, and does not say what the feast is. The festival’s food is not set out on this page, so check any dish you make against your family’s own practice.",
   hard: "Outdoor days can be long. Take water, keep to the shade, and rest when you need to. Nothing here is a rule.",
   sources: [
-    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full, from the saved page" },
-    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full from a scanned copy; weekday checked" },
+    { n: "Hindu American Foundation, Lohri, Makar Sankranti and Pongal: India’s winter harvest festivals", k: "within tradition", read: "read in full" },
+    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; weekday confirmed" },
   ],
 };

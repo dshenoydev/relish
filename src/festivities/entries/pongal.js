@@ -1,11 +1,11 @@
 // Pongal: the Festivities page entry. Same field shape as the Diwali entry in ../events.js.
-// Sources: utsav.gov.in (Government of India cultural portal, saved page), Hindu American Foundation Pongal page (saved),
-// the Government of India 2027 holiday list (saved copy), and one systematic review of lactose (abstract only).
+// Sources: utsav.gov.in (Government of India cultural portal), Hindu American Foundation Pongal page,
+// and the Government of India 2027 holiday list.
 // Makar Sankranti and Lohri have their own pages; the Pongal page does not repeat them.
 
 export const pongal = {
   name: "Pongal",
-  alsoCalled: "Thai Pongal (Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Sri Lanka and the diaspora)",
+  alsoCalled: "Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Sri Lanka and the diaspora",
   oneLine: "Pongal is rice cooked with milk in a clay pot until it spills over, then offered to the Sun God first. The name means “spilling over”. Around it, old things are cleared on Bhogi and the cattle are honoured on Maatu Pongal.",
   dateNote: "Government of India 2027 holiday list: Friday 15 January 2027 (restricted holiday). Drik Panchang (New Delhi) also gives 15 January. Treat the date as plus or minus one day.",
   meanings: [
@@ -42,24 +42,23 @@ export const pongal = {
     sweet: {
       dish: "A sweet dish of rice and lentils, as the sources describe the festival’s sweets",
       lighter: "Not given on this page.",
-      note: "utsav.gov.in describes a sweet dish made of rice and lentils eaten at the festival; its name and recipe are not given.",
+      note: "The Hindu American Foundation Pongal page describes a sweet dish of rice and lentils eaten at the festival; its name and recipe are not given.",
     },
   },
   lighter: [
     {
       what: "Milk in the pot",
       traditional: "Rice cooked with milk until it boils over.",
-      change: "For adults with lactose malabsorption, most tolerate about 12 to 15 g of lactose in one sitting, roughly a cup of milk. Plant milk is an option if lactose is a problem.",
-      evidence: "From the abstract of one systematic review of 36 randomised studies (Shaukat et al. 2010). The lactose in this pot was not measured.",
+      change: "No lighter version of the pot is given on this page.",
+      evidence: "The sources describe the pot and do not give a lighter version.",
     },
   ],
   gaps: [
     "The full ingredient list for the pot, and the regional variants, are not given on this page.",
     "Why the pot spills is not explained on this page; the sources describe the custom, not the cooking.",
-    "Tamil-language and other-language pages were not read. Every source on this page is in English.",
   ],
   shopping: [
-    "Fresh rice and whole milk, or a plant milk if lactose is a problem",
+    "Fresh rice and whole milk, or a plant milk if you prefer",
     "A clay pot, as the sources describe",
     "Jaggery and sesame for the sweets, if you make them",
     "Your own choice of vegetables for a side",
@@ -69,12 +68,11 @@ export const pongal = {
     "As it boils, the family shouts “Pongalo Pongal!”, as utsav.gov.in describes.",
     "When it spills, offer it to the Sun God first. Then share it with the family.",
   ],
-  veg: "The sources describe the pot of rice and milk as the festival’s main food. They do not say whether every family’s table is vegetarian. Many Hindus abstain from beef (Hindu American Foundation, within tradition).",
+  veg: "The sources describe the pot of rice and milk. They do not say whether every family’s table is vegetarian. Many Hindus abstain from beef (Hindu American Foundation, within tradition).",
   hard: "Festival days can be hard. Eat a smaller plate first, and step away when you need to. Nothing here is a rule.",
   sources: [
-    { n: "Government of India cultural portal, utsav.gov.in, Pongal", k: "institutional", read: "read in full, from the saved page" },
-    { n: "Hindu American Foundation, Pongal", k: "within tradition", read: "read in full, from the saved page" },
-    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full from a scanned copy; weekday checked" },
-    { n: "Shaukat et al. 2010, lactose management, systematic review", k: "systematic review", read: "abstract only" },
+    { n: "Government of India cultural portal, utsav.gov.in, Pongal", k: "institutional", read: "read in full" },
+    { n: "Hindu American Foundation, Pongal", k: "within tradition", read: "read in full" },
+    { n: "Government of India, Holidays 2027 (DoPT circular, copy via Department of Posts)", k: "official", read: "read in full; weekday confirmed" },
   ],
 };

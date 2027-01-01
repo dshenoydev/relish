@@ -70,41 +70,41 @@
           "mark": "The bill isn't."
         },
         {
-          "text": "Layer one: DoorDash adds a service fee that varies with things like distance and order size. That's before anything else.",
+          "text": "Layer one: DoorDash adds a service fee that varies with things like distance and order size. Where the fee is a percentage, the store's Pricing and Fees page lists it.",
           "cue": "➕ service fee",
           "fact": {
-            "claim": "DoorDash's fee page: in most US markets the service fee varies with factors like distance and order size; DashPass members get a reduced service fee on eligible orders.",
+            "claim": "DoorDash's fee page: in most US markets the service fee varies with factors like distance and order size; DashPass members get a reduced service fee on eligible orders. In other US markets the fee is generally a percentage of the subtotal, and the percentage is on the Pricing and Fees page of each merchant's store page.",
             "src": "doordash-fees"
           },
           "beats": [
             "Layer one: DoorDash adds a service fee that varies with things like distance and order size.",
-            "That's before anything else."
+            "Where the fee is a percentage, the store's Pricing and Fees page lists it."
           ],
           "mark": "a service fee"
         },
         {
-          "text": "Layer two: a delivery fee that varies by restaurant, sometimes a small-order fee, then tax.",
+          "text": "Layer two: a delivery fee that varies by restaurant, possibly a small-order fee, and tax.",
           "cue": "➕ more fees",
           "fact": {
-            "claim": "DoorDash lists a delivery fee that is a flat fee per order varying by merchant, and a small-order fee that may be charged when the subtotal is below a set amount, plus tax and other fees in some cases.",
-            "src": "doordash-fees"
+            "claim": "DoorDash's fee page lists a delivery fee that is a fixed fee per order varying by merchant, and tax among the charges you may see. DoorDash's consumer terms name small-order fees among the fees it may charge. Neither page gives a subtotal threshold or an amount.",
+            "src": "doordash-terms"
           },
           "beats": [
             "Layer two: a delivery fee that varies by restaurant,",
-            "sometimes a small-order fee, then tax."
+            "possibly a small-order fee, and tax."
           ],
           "mark": "a delivery fee that varies"
         },
         {
-          "text": "Layer three: the menu itself can cost more in the app. DoorDash doesn't require restaurants to match their in-store prices; it only recommends it.",
+          "text": "Layer three: the menu itself can cost more in the app. DoorDash doesn't require app prices to match in-store prices; it recommends keeping them as close as possible.",
           "cue": "🏷️ app prices",
           "fact": {
-            "claim": "DoorDash's merchant learning center (2024) says restaurants set their own DoorDash menu prices; DoorDash recommends, but does not require, matching in-store prices.",
+            "claim": "DoorDash's merchant learning center (2024) says DoorDash doesn't require delivery prices to match in-store prices, and recommends keeping them as close as possible.",
             "src": "doordash-menu"
           },
           "beats": [
             "Layer three: the menu itself can cost more in the app.",
-            "DoorDash doesn't require restaurants to match their in-store prices; it only recommends it."
+            "DoorDash doesn't require app prices to match in-store prices; it recommends keeping them as close as possible."
           ],
           "mark": "the menu itself can cost more"
         },
@@ -161,11 +161,11 @@
           "mark": "trim the fee, not the order"
         },
         {
-          "text": "Ordering with roommates or the office? Do one group order. One delivery fee shared beats four, and a bigger basket dodges the small-order fee.",
+          "text": "Ordering with roommates or the office? Do one group order. One delivery fee shared beats four, and a bigger basket may avoid a small-order fee.",
           "cue": "👯 group order",
           "beats": [
             "Ordering with roommates or the office? Do one group order.",
-            "One delivery fee shared beats four, and a bigger basket dodges the small-order fee."
+            "One delivery fee shared beats four, and a bigger basket may avoid a small-order fee."
           ],
           "mark": "Do one group order."
         },
@@ -248,7 +248,7 @@
           "Nothing, the app price is the counter price"
         ],
         "answer": 1,
-        "why": "DoorDash lists a 15% service fee on most Massachusetts orders plus a delivery fee, possible small-order fee and tax; restaurants may also price their app menu higher.",
+        "why": "DoorDash's fee page lists a service fee that varies with distance and order size, a delivery fee per order, and tax. App menu prices don't have to match the counter; DoorDash doesn't require it.",
         "src": "doordash-fees"
       },
       {
@@ -270,7 +270,7 @@
           "Never"
         ],
         "answer": 1,
-        "why": "DashPass lowers the service fee to 5% on eligible restaurant orders; it saves money only on orders you were going to place anyway.",
+        "why": "DashPass reduces the service fee on eligible restaurant orders and removes the delivery fee on eligible orders; it saves money only on orders you were going to place anyway.",
         "src": "doordash-fees"
       }
     ]
@@ -298,6 +298,10 @@
       "title": "What fees do I pay? (DoorDash Help Center)",
       "url": "https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay"
     },
+    "doordash-terms": {
+      "title": "Consumer Terms and Conditions, US English (Sections 12-14), DoorDash Help Center",
+      "url": "https://help.doordash.com/en-us/consumers/article/consumer-terms-and-conditions-us-english-section-12-14"
+    },
     "doordash-menu": {
       "title": "How Menu Pricing Could Impact Your Sales (DoorDash Merchant Learning Center, 2024)",
       "url": "https://merchants.doordash.com/en-us/learning-center/menu-pricing-insights"
@@ -322,14 +326,14 @@
   "arc": {
     "point": "Same bowl, smaller bill: order ahead for pickup. When you do get delivery, search for the dish instead of scrolling.",
     "proof": {
-      "text": "On DoorDash in Massachusetts, the service fee is 15% on most orders, before the delivery fee. In a study of 202 Sydney takeaways on Uber Eats, about 8 in 10 menu items were treat foods.",
+      "text": "On DoorDash, the service fee varies with distance and order size, and the delivery fee is a fixed fee per order. In a study of 202 Sydney takeaways on Uber Eats, about 8 in 10 menu items were treat foods.",
       "src": [
         "doordash-fees",
         "wang2021"
       ]
     },
     "why": {
-      "text": "The app stacks charges: a service fee, a delivery fee, sometimes a small-order fee, and menu prices can be higher too. The screen also nudges you. In that study, treat foods were likelier to be tagged popular, shown with a photo or sold in a bundle.",
+      "text": "The app stacks charges: a service fee, a delivery fee, possibly a small-order fee, and tax. Menu prices in the app don't have to match the counter. The screen also nudges you. In that study, treat foods were likelier to be tagged popular, shown with a photo or sold in a bundle.",
       "src": [
         "doordash-fees",
         "doordash-menu",

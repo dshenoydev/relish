@@ -77,7 +77,7 @@ export default function RegressionToMean() {
         </p>
         <PageHead keepLede icon="spark"
           kicker={{ real: "How evidence works", cozy: "Chance, up close" }}
-          title={{ real: "Why people who start at an extreme look better next time", cozy: "Why the worst results bounce back on their own" }}
+          title={{ real: "Why people who start at an extreme look better next time", cozy: "Why the worst results bounce back" }}
           lede={{
             real: "Test a pretend town twice, pick the worst first results, and watch them improve with no treatment at all. Then see why trials need a comparison group.",
             cozy: "Test a pretend town twice, grab the scariest first results, and watch them get better all by themselves. Then see why fair tests need a comparison group.",

@@ -11,7 +11,7 @@ export const CONFOUND_CASE = {
   question: "Do beta carotene pills (the orange pigment in carrots and many greens, which the body can turn into vitamin A) prevent lung cancer?",
   observational: {
     quote: "Epidemiologic evidence indicates that diets high in carotenoid-rich fruits and vegetables, as well as high serum levels of vitamin E (alpha-tocopherol) and beta carotene, are associated with a reduced risk of lung cancer.",
-    source: "Background of the ATBC trial abstract (below)",
+    source: "Background of the ATBC trial abstract (below; ATBC stands for Alpha-Tocopherol, Beta Carotene Cancer Prevention, alpha-tocopherol being vitamin E)",
   },
   atbc: {
     cite: "Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group. The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. N Engl J Med 1994;330(15):1029-35.",
@@ -32,8 +32,8 @@ export const CONFOUND_CASE = {
     pubmed: "https://pubmed.ncbi.nlm.nih.gov/8602180/",
     read: "ABSTRACT",
     people: 18314,
-    design: "The CARET trial (Beta Carotene and Retinol Efficacy Trial): 18,314 smokers, former smokers and workers exposed to asbestos in the United States; 30 mg beta carotene plus 25,000 IU of vitamin A a day, or placebo; double-blind.",
-    found: "Relative risk of lung cancer 1.28 (95 percent confidence interval 1.04 to 1.57; P = 0.02) with the supplements, from 388 new cases. The trial was stopped 21 months earlier than planned.",
+    design: "The CARET trial (Beta Carotene and Retinol Efficacy Trial): 18,314 smokers, former smokers and workers exposed to asbestos in the United States; 30 mg beta carotene plus 25,000 IU (international units, a dose measure for vitamins) of vitamin A a day, or placebo; double-blind.",
+    found: "Relative risk of lung cancer 1.28 (95 percent confidence interval 1.04 to 1.57; P = 0.02, meaning a result this large would turn up about 2 times in 100 by chance alone if the supplements did nothing) with the supplements, from 388 new cases. The trial was stopped 21 months earlier than planned.",
   },
   fairNote: "Confounding is one possible reason the early link misled, not a proven one. The abstracts do not say why. Other possibilities: a high-dose pill of one substance is not the same as eating whole vegetables, and these trials tested people already at high risk, over a few years.",
   page: "/nutrients/beta-carotene",

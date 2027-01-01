@@ -235,7 +235,7 @@ export default function ResearchPage() {
           <button type="button" role="tab" aria-selected={tab === "timeline"} onClick={() => setTab("timeline")}><W real="Timeline" cozy="By year" /></button>
           <button type="button" role="tab" aria-selected={tab === "places"} onClick={() => setTab("places")}><W real="Places" cozy="Where" /></button>
         </div>
-        {tab === "timeline" ? (papers ? <Timeline papers={papers} /> : null) : <Places />}
+        {tab === "timeline" ? (papers ? <Timeline papers={papers} /> : <p className="rs-loading" role="status" aria-busy="true">Loading the list of papers…</p>) : <Places />}
         <p className="rs-note">Built from the citations already on this site; nothing here is new. Authors appear only as printed in the citation. Papers on our do-not-cite list are left out.</p>
       </main>
     </div>

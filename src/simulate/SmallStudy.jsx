@@ -172,6 +172,7 @@ export default function SmallStudy() {
             </div>
 
             <p className="ss-small"><strong>Be fair to it:</strong> {rc.fairNote}</p>
+            <p className="ss-small">{rc.trialNote}</p>
             <p className="ss-small">
               An <strong>odds ratio</strong> above 1 means more deaths in the glutamine group; the <strong>95% confidence
               interval</strong> is the range the true value probably lies in. More on why the trials differ:{" "}

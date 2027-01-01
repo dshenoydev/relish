@@ -37,5 +37,6 @@ export const REAL_CASE = {
   },
   // what we can and cannot say from these two abstracts
   fairNote: "The two trials are not exact copies: REDOXS patients were sicker (several failing organs) and got glutamine by two routes, while the 1997 patients were fed only through a vein. So the big trial does not prove the small one wrong for every patient. What it shows is that the hopeful 24-versus-14 result, from 84 people and just under the P = 0.05 line, did not hold up when more than 1,200 people were studied.",
+  trialNote: "Two more things from the REDOXS abstract. It tested two treatments at once, so half of the people given glutamine also got antioxidants. And the trial set its bar for a real result at P below 0.044, so its 28-day result (P = 0.05) counts as a trend; the higher deaths in hospital and at 6 months did pass.",
   glutaminePage: "/nutrients/glutamine",
 };

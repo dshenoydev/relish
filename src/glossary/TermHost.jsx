@@ -157,7 +157,18 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
   );
 }
 
-const Fold = ({ title, children, cls = "" }) => <details className={`gl-fold ${cls}`.trim()}><summary data-no-gloss>{title}</summary>{children}</details>;
+const Fold = ({ title, children, cls = "", open = false }) => <details className={`gl-fold ${cls}`.trim()} open={open || undefined}><summary data-no-gloss>{title}</summary>{children}</details>;
+// a real, sourced instance of the word (a food's measured amount, a named study, a dataset row); its source opens in place
+function Example({ ex }) {
+  const src = ex.source || {};
+  return (
+    <aside className="gl-example" aria-label="A real example">
+      <p className="gl-example-k" data-no-gloss><Icon name="source" size={13} /> A real example</p>
+      <p className="gl-example-t">{rich(ex.text)}</p>
+      {(src.href || src.url) && <p className="gl-example-s" data-no-gloss><SourceButton className="gl-pop-src" src={srcOf(src)} rest={ex.text} quotes={src.quote ? [{ quote: src.quote }] : undefined}>{src.label || src.href}</SourceButton>{src.read && <small> read: {src.read}</small>}</p>}
+    </aside>
+  );
+}
 const srcOf = (s) => ({ url: s.href || s.url, title: s.label || s.title || s.href || s.url, read: s.read });
 
 function Body({ card, rc, rcId, name }) {
@@ -180,7 +191,9 @@ function Body({ card, rc, rcId, name }) {
       {card.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {rich(card.connotation)}</p>}
       {p && (p.kind === "image" || !p.kind) && !/\.sdf$/i.test(p.src || "") && <ZoomPic src={p.src} alt={p.alt || name} credit={p.credit} creditUrl={p.page} width="96" height="72" />}
       {p && p.kind && p.kind !== "image" && <Media m={p} name={name} folded />}
-      {card.why && <Fold title="Why does it matter?"><p>{rich(card.why)}</p></Fold>}
+      {card.why && <Fold title="Why does it matter?" cls="gl-why" open><p>{rich(card.why)}</p></Fold>}
+      {card.example?.text && <Example ex={card.example} />}
+      {card.not && <Fold title="What is it not?" cls="gl-not"><p>{rich(card.not)}</p></Fold>}
       {card.elsewhere && <Fold title="Where else will you meet it?"><p>{rich(card.elsewhere)}</p></Fold>}
       {layers.length > 0 && (
         <Fold title={`How does it work, down to the molecule? (${layers.length} layers)`} cls="gl-deep">

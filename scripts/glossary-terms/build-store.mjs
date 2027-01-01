@@ -301,7 +301,7 @@ const byName = new Map(); // norm(term) -> store id
 const conflicts = [];
 const held = [];
 const perSource = [];
-const FIELDS = ["short", "why", "connotation", "how", "elsewhere", "picture", "flag", "say", "figure", "depth"];
+const FIELDS = ["short", "why", "connotation", "how", "elsewhere", "picture", "flag", "say", "figure", "depth", "example", "not"];
 const pendingAlias = [];
 
 const termsDir = at("src/content/terms");

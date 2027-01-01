@@ -5,7 +5,8 @@
 
 export const pongal = {
   name: "Pongal",
-  alsoCalled: "Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Sri Lanka and the diaspora",
+  alsoCalled: "Thai Pongal (Tamil Nadu)",
+  where: "Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry, Sri Lanka and the diaspora",
   oneLine: "Pongal is rice cooked with milk in a clay pot until it spills over, then offered to the Sun God first. The name means “spilling over”. Around it, old things are cleared on Bhogi and the cattle are honoured on Maatu Pongal.",
   dateNote: "Government of India 2027 holiday list: Friday 15 January 2027 (restricted holiday). Drik Panchang (New Delhi) also gives 15 January. Treat the date as plus or minus one day.",
   meanings: [

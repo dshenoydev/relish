@@ -69,6 +69,7 @@ function Event({ id }) {
       <header className="fz-head">
         <h1>{e.name}</h1>
         <p className="fz-alt">Also called {e.alsoCalled}</p>
+        {e.where && <p className="fz-alt">Where it is kept: {e.where}</p>}
         <p className="fz-lede"><R>{e.oneLine}</R></p>
         <p className="fz-date"><b>When:</b> {e.dateNote}</p>
         {f && <p className="fz-date"><b>Date rule:</b> {f.date_rule}</p>}

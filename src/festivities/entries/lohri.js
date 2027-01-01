@@ -4,7 +4,8 @@
 
 export const lohri = {
   name: "Lohri",
-  alsoCalled: "Tilrorhi (the pairing of sesame and jaggery, which one guide says gave the festival its name), Punjab",
+  alsoCalled: "Tilrorhi (the pairing of sesame and jaggery, which one guide says gave the festival its name)",
+  where: "Punjab",
   oneLine: "Lohri is the Punjabi winter-harvest night: a bonfire lit after sunset, sugarcane and sweets thrown into the fire, then shared out as prasad, which the guide calls a special gift or offering. The guide calls it “a tribute to the farmers for their hard toil and labor”.",
   dateNote: "Not on the Government of India holiday list for 2027. One community guide gives 13 January every year, and also a rule from the regional calendar (the last day of the month of Paush). Drik Panchang gives 14 January for 2027. Treat the date as plus or minus one day.",
   meanings: [

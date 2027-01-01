@@ -4,7 +4,8 @@
 
 export const makarSankranti = {
   name: "Makar Sankranti",
-  alsoCalled: "Uttarayan (several northern states), Maghi or Maagha (the day after Lohri, in Punjab, per the source)",
+  alsoCalled: "Uttarayan; Maghi or Maagha (the day after Lohri, per the source)",
+  where: "Uttarayan in several northern states (the source does not list them); Maghi or Maagha in Punjab",
   oneLine: "Makar Sankranti marks the sun’s move north into the sign of Makar (Capricorn). It is a solar festival, kept in mid-January in the same season as Pongal and Lohri, and it marks the start of a new year for many Hindus.",
   dateNote: "Government of India 2027 holiday list: Thursday 14 January 2027 (restricted holiday). Drik Panchang (New Delhi) gives 15 January for 2027. The sun's entry barely moves, so treat the date as plus or minus one day.",
   meanings: [

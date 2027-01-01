@@ -16,7 +16,7 @@ import { GAMES, gameFor } from "./games";
 import { DEFAULT_VOICE, useVoice, voiceOk, applyVoice, worldVoice } from "./voices";
 import SectionText, { Src } from "./ReadScrolly";
 import { FigRecords, Figs } from "./Figs.jsx";
-import ReaderMenu from "./ReaderMenu";
+import ReaderMenu, { usePageStyle, pullQuote } from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
 import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
@@ -142,6 +142,7 @@ export default function ArticlePage() {
   const { slug } = useParams();
   const { a: raw, ov, missing } = useArticle(slug);
   const { explicit, setVoice } = useVoice();
+  const pageStyle = usePageStyle();
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
   // recipes open as zooming windows on this page (ui/Windows.jsx): ?open=<recipe id>, Back closes them
@@ -227,7 +228,7 @@ export default function ArticlePage() {
   const cpCount = a.checkpoint?.items?.length || 0;
 
   return shell(
-    <main id="ar-main" className="ar2-main">
+    <main id="ar-main" className="ar2-main" data-page-style={pageStyle}>
       <header className="ar2-head">
         <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
         <h1 className="ar2-title">{a.title}</h1>
@@ -251,7 +252,7 @@ export default function ArticlePage() {
         </section>
       )}
 
-      <div className="ar2-secs">
+      <div className="ar2-secs" data-pull={pageStyle === "newspaper" ? pullQuote(a, isQuiet(a)) : undefined}>
         <KitchenShelf a={a} />
         <FocusToggle />
         {a.sections.map((s, i) => {

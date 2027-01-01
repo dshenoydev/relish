@@ -5,6 +5,7 @@ import { arr, num, reducedMotion } from "./data.js";
 import { CardButton, Gaps, Section, Tiles, rest } from "./bits.jsx";
 import { Cites } from "./Sources.jsx";
 import { Rich } from "./Text.jsx";
+import { useScrub } from "../../ui/scrub.js";
 
 const MEASURES = [["diameterMm", "Width", "mm"], ["massG", "Weight", "g"]];
 /** a food's own measures, declared in its grow.json as "measures"; none declared means the apple and orange pair above */
@@ -175,13 +176,13 @@ function Chart({ points, measure: [k, label, unit], curve, lo, hi, day, anchor, 
   const top = Math.max(1, ...pts.map((p) => p[k]), ...curve.map((c) => c[1])) * 1.08;
   const x = (d) => L + ((d - lo) / (hi - lo || 1)) * (W - L - R), y = (v) => H - B - (v / top) * (H - B - T);
   const step = [1, 2, 5, 10, 20, 25, 50, 100, 200].find((s) => top / s <= 5) || 500;
-  const move = (e) => {
-    if (e.type === "pointermove" && !e.buttons) return;
+  // a finger picks a day only by a tap or a sideways drag, so a scroll that starts on the chart leaves it alone
+  const scrub = useScrub((e) => {
     const b = e.currentTarget.getBoundingClientRect();
     onDay(Math.round(Math.max(lo, Math.min(hi, lo + ((((e.clientX - b.left) / b.width) * W - L) / (W - L - R)) * (hi - lo)))));
-  };
+  });
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="lf-svg" role="img" data-no-zoom data-no-gloss aria-label={`${label}${subject} by days after ${anchor}`} onPointerDown={move} onPointerMove={move}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="lf-svg" role="img" data-no-zoom data-no-gloss aria-label={`${label}${subject} by days after ${anchor}`} {...scrub}>
       {Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step).map((v) => (
         <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="lf-grid" /><text x={L - 5} y={y(v) + 4} textAnchor="end">{v}</text></g>
       ))}

@@ -129,7 +129,7 @@ function CheckIn({ s }) {
           <p><b>Glad it worked.</b> Keep this batch for one more week, so the same small things get easier, or try a new batch.</p>
           {s.mode.until && <p className="am-soft">Active mode is on until {niceDate(s.mode.until)}.</p>}
           <div className="am-row">
-            <button type="button" className="rl-btn" onClick={() => setMode(true, nextSunday())}>Keep these for next week</button>
+            <button type="button" className="rl-btn" onClick={() => setMode(true, s.mode.until == null ? null : (s.mode.until > nextSunday() ? s.mode.until : nextSunday()))}>Keep these for next week</button>
             <button type="button" className="rl-btn is-ghost" onClick={() => newBatch(Date.now())}>New batch</button>
           </div>
         </div>

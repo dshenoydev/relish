@@ -1,5 +1,6 @@
 /* /how-we-grade (src/method/HowWeGrade.jsx). Reads --rl-* tokens only, so both looks style it. */
 .hg-main { padding-bottom: 48px; }
+.hg-page section { padding: 0; }   /* the global section padding (styles.css) leaks in otherwise, as library.css:64 notes */
 .hg-prose { max-width: 68ch; }
 .hg-prose h2 { margin: 30px 0 8px; font: var(--rl-head-weight) 25.5px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
 .hg-prose p, .hg-prose li { line-height: 1.6; }

@@ -29,7 +29,7 @@ export default function HowWeGrade() {
       <main className="rl-narrow hg-main">
         <PageHead keepLede icon="info"
           title={{ real: "How we grade evidence", cozy: "How sure are we?" }}
-          lede={{ real: "Every claim on Relish carries a badge that says how sure the research is. Here is what each badge means, and what it does not.",
+          lede={{ real: "Claims in the atlas and on the nutrient and plate pages carry a badge that says how sure the research is. Here is what each badge means, and what it does not.",
             cozy: "Those little badges say how sure the studies are. Here is how to read them." }} />
 
         <section className="hg-prose" aria-labelledby="hg-three">
@@ -43,7 +43,7 @@ export default function HowWeGrade() {
             <li><b>What do we make of it?</b> Our call, after weighing the first two. In the atlas this shows as
               Supported, Mixed or Not supported.</li>
           </ol>
-          <p>Today every card shows the first question as a badge. The second and third appear in the card's words where
+          <p>Where a card shows a badge, it answers the first question. The second and third appear in the card's words where
             the sources give us enough to say them; we do not fill them in when they don't.</p>
         </section>
 
@@ -72,8 +72,8 @@ export default function HowWeGrade() {
               <li><b>Who paid, and what went missing?</b> Studies that found nothing are published less often, and funding
                 can tilt conclusions.</li>
             </ul>
-            <p>These are the same things the GRADE method, used by Cochrane, checks before it lowers its certainty in a
-              body of evidence (<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
+            <p>Most of these are what the GRADE method, used by Cochrane, checks before it lowers its certainty in a body
+              of evidence; asking who paid is our own addition (<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
               target="_blank" rel="noopener noreferrer">Cochrane Handbook, chapter 14</a>).</p>
           </Fold>
           <Fold level={3} icon="leaf" title="Why food studies are hard" preview="Most diet research watches people instead of testing them.">
@@ -105,8 +105,8 @@ export default function HowWeGrade() {
 
         <section className="hg-prose" aria-labelledby="hg-change">
           <h2 id="hg-change">Checking and changing a grade</h2>
-          <p>Every source is opened and read before it is cited, and a second reader who did not write the card checks
-            the claims against the sources. A grade changes when a newer or better study or review appears, or when a
+          <p>Every source is opened and read before it is cited, and we run second readings in which someone who did not
+            write a card checks its claims against the sources. A grade changes when a newer or better study or review appears, or when a
             check finds we read a source wrongly. Sources appear beside each claim so you can check them yourself; the{" "}
             <Link to="/glossary">glossary</Link> explains the study words.</p>
         </section>

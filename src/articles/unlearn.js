@@ -11,6 +11,11 @@ export function isMythCheck(a) {
   return a.kind === "mind" && CLAIM_QUESTION.test(a.title || "");
 }
 
+// the same myth told twice: the shelf keeps the first and drops the echo
+const ECHO = new Set(["raw-honey-cures-cough"]); // repeats myth-honey-cough-children
+
+// `myth-` cards lead (neutral everyday myths), then the yes/no question cards, each group in catalog order
 export function unlearnShelf(catalog) {
-  return (catalog || []).filter(isMythCheck);
+  const all = (catalog || []).filter((a) => isMythCheck(a) && !ECHO.has(a.slug));
+  return [...all.filter((a) => a.slug.startsWith("myth-")), ...all.filter((a) => !a.slug.startsWith("myth-"))];
 }

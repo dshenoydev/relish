@@ -23,8 +23,8 @@ export default function TrackStrip() {
             <li key={id} className="home-track" data-entity="card">
               <Link to={t.to} className="home-track-a">
                 <span className="home-track-i" aria-hidden="true"><WorldIcon name={t.icon} pixel={PIXEL[t.icon]} size={20} /></span>
-                <span className="home-track-t">{t.name} <Icon name="arrow" size={16} /></span>
-                <span className="home-track-d">{t.point}</span>
+                <span className="home-track-t" data-no-gloss>{t.name} <Icon name="arrow" size={16} /></span>
+                <span className="home-track-d" data-no-gloss>{t.point}</span>
               </Link>
               {t.care && <p className="home-track-care">{t.care}</p>}
             </li>

@@ -7,7 +7,7 @@
 export const FACTS = [
   {
     id: "diabetes-2022",
-    text: "In 2022 an estimated 828 million adults worldwide had diabetes, and 445 million of those aged 30 or older were not taking any medicine for it.",
+    text: "In 2022 an estimated 828 million adults worldwide had diabetes.",
     source: {
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616842/",
       title: "Worldwide trends in diabetes prevalence and treatment from 1990 to 2022: a pooled analysis of 1108 population-representative studies with 141 million participants",
@@ -31,7 +31,7 @@ export const FACTS = [
   },
   {
     id: "us-dietitians-2026",
-    text: "As of 28 December 2026, 113,857 people in the United States held the registered dietitian credential.",
+    text: "As of 28 December 2026, 113,857 people held the US registered dietitian (RD or RDN) credential.",
     source: {
       url: "https://www.cdrnet.org/registry-statistics",
       title: "Registry Statistics",
@@ -51,7 +51,7 @@ export const EPISODES = [
     text: [
       "In 1965 a sugar industry group, the Sugar Research Foundation, paid for a review of diet and heart disease; two of its authors were eventually paid $6,500.",
       "The review came out in the New England Journal of Medicine in 1967. It singled out fat and cholesterol, played down the evidence on sugar, and did not disclose the sugar group's money or role.",
-      "Historians found this in the group's own letters in 2016. They say there is no direct evidence the industry wrote or changed the review, so the case that it shaped the conclusions is circumstantial.",
+      "Researchers found this in the group's own letters in 2016. They say there is no direct evidence the industry wrote or changed the review, so the case that it shaped the conclusions is circumstantial.",
     ],
     sources: [
       {
@@ -117,7 +117,7 @@ export const EPISODES = [
     years: "2013-2018",
     text: [
       "In 2013 the PREDIMED trial in Spain reported that, among 7,447 people at high heart risk, a Mediterranean diet with extra olive oil or nuts cut heart attacks, strokes and heart deaths compared with advice to eat less fat.",
-      "The researchers then found that some people had not been randomly assigned: some household members were enrolled without randomising, and at one of the 11 sites some people were put in a group without it.",
+      "The researchers then found that some people had not been randomly assigned: some household members were enrolled without randomising, at one of the 11 sites some people were put in a group without it, and at another site the randomisation tables seem to have been used inconsistently.",
       "In 2018 they withdrew the paper and published new analyses. The main result held, with about a 30% lower risk of those events, and stayed similar after leaving out the 1,588 people whose group was in doubt.",
     ],
     sources: [

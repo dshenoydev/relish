@@ -31,9 +31,20 @@
 .ca-ing { margin: 0 0 14px; padding: 0; list-style: none; font: 500 clamp(18px, 4.6vw, 21px)/1.4 var(--rl-sans); }
 .ca-ing li { padding: 8px 0; border-bottom: var(--rl-bw, 1px) solid var(--rl-line); }
 .ca-amt { font-weight: 800; }
-.ca-allergy { margin: 0; padding: 10px 12px; border-radius: var(--rl-radius-sm); background: color-mix(in srgb, var(--rl-warm) 16%, var(--rl-card)); border-left: 4px solid var(--rl-warm); color: var(--rl-ink); font: 500 16px/1.45 var(--rl-sans); }
+/* the recipe card's own allergen block and checked-card note (Recipe.jsx), styled here too because a dish card opened from
+   an article does not load go.css */
+.ca-allergy .go-allergens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 10px 12px; border-radius: var(--rl-radius-sm); border: 2px solid var(--rl-low); background: var(--rl-card); color: var(--rl-ink); font: 500 16px/1.45 var(--rl-sans); }
+.ca-allergy .go-allergens b { font-weight: 800; }
+.ca-allergy .go-allergens small { flex-basis: 100%; color: var(--rl-muted); font-size: 14px; }
+.ca-allergy .go-allergens small.go-check { color: var(--rl-ink); font-size: 15px; }
+.ca-allergy .go-alg { padding: 2px 10px; border-radius: 999px; background: var(--rl-low); color: #fff; font: 700 15px/1.4 var(--rl-sans); }
+.ca-allergy .go-alg.is-none { background: var(--rl-paper); color: var(--rl-ink); border: 1px solid var(--rl-line); }
+.ca-cardnote:empty { display: none; }
+.ca-cardnote .go-card-note { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--rl-near, var(--rl-line)); font: 500 15px/1.45 var(--rl-sans); color: var(--rl-ink); }
 
-.ca-start { margin-bottom: 14px; }
+.ca-starts { margin-bottom: 14px; }
+.ca-ask { margin: 10px 16px 0; padding: 12px 14px; border: 2px solid var(--rl-warm, var(--rl-accent)); border-radius: var(--rl-radius); background: var(--rl-card); }
+.ca-ask-q { margin: 0 0 10px; font: 800 18px/1.35 var(--rl-sans); color: var(--rl-ink); }
 .ca-timer { margin-top: 6px; padding: 12px 14px; border: 2px solid var(--rl-accent); border-radius: var(--rl-radius); background: var(--rl-card); }
 .ca-timer.is-done { border-color: var(--rl-good); }
 .ca-timer-head { margin: 0; font: 700 14px/1.3 var(--rl-sans); color: var(--rl-muted); }

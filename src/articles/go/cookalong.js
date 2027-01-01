@@ -2,6 +2,7 @@
 // scripts/articles/test-cookalong.mjs can run them on the real recipes.json.
 //   stepTimes(text)   -> every time a step's own words name ("ten minutes", "5 to 7 min", "about an hour"), in minutes
 //   timerFor(text)    -> the first of those (a range gives its lower number), or null: no time named, no timer
+//   stepTimers(text)  -> one timer per time the step names (stepTimes), in order, as minutes; the same minutes twice give one
 //   cookScreens(r)    -> the screens of the cook-along: "Get these out", one per step, and "Storing it" when the recipe has
 //                        a storage line. Every word comes from the recipe's JSON; nothing is reworded or dropped.
 import { ALLERGEN_LABEL } from "./match.js";
@@ -56,6 +57,11 @@ export function timerFor(text) {
   return t ? t.minutes : null;
 }
 
+/** The timers a step offers: minutes for each time it names, in order, without repeats ([] when it names none). */
+export function stepTimers(text) {
+  return [...new Set(stepTimes(text).map((t) => t.minutes))];
+}
+
 /** "10-minute", "1-hour", "90-minute": the words on the timer button. */
 export function timerLabel(minutes) {
   if (minutes >= 60 && minutes % 60 === 0) return `${minutes / 60}-hour`;
@@ -86,7 +92,8 @@ export function cookScreens(r) {
     contains: allergenNames(r),
     check: Array.isArray(r.check) ? r.check : [],
   }];
-  steps.forEach((text, i) => screens.push({ kind: "step", n: i + 1, of: steps.length, text, minutes: timerFor(text) }));
+  // minutes: the first timer (or null); timers: one per time the step names, each its own button
+  steps.forEach((text, i) => screens.push({ kind: "step", n: i + 1, of: steps.length, text, minutes: timerFor(text), timers: stepTimers(text) }));
   if (typeof r.keeps === "string" && r.keeps.trim()) screens.push({ kind: "keep", text: r.keeps });
   return screens;
 }

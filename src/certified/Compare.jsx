@@ -5,21 +5,29 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
-import { PageHead } from "../ui/Fold.jsx";
+import { PageHead, Fold } from "../ui/Fold.jsx";
 import { ROUTES, COUNTRIES, SOURCES } from "./routes.js";
 import { DATA_STATUS, ACTIVITIES, POPULARITY, POPULARITY_METRICS, MATRIX } from "./atlas/data.js";
-import { COUNT_BY_ID } from "./atlas/counts.js";
+import { COUNT_BY_ID, SAME_REGISTER } from "./atlas/counts.js";
 import HolderChart from "./atlas/HolderChart.jsx";
 import "./certified.css";
 import "./compare.css";
 
 const countryName = Object.fromEntries(COUNTRIES);
+// how many cells of the Other figures table carry a published number (an official count or a sourced figure; a
+// "Counted in the ... figure" note is not a number of its own)
+const hasFigure = (id, m) => m === "holders"
+  ? !!(COUNT_BY_ID[id] || (POPULARITY[id]?.holders?.v != null && SOURCES[POPULARITY[id].holders.src]))
+  : POPULARITY[id]?.[m]?.v != null && !!SOURCES[POPULARITY[id][m].src];
 const MAX_PICK = 4;
 
 // a sourced figure: { v, src, year }. Anything without a known source reads "Not published".
 function Figure({ entry }) {
   const s = entry?.src && SOURCES[entry.src];
   if (!entry || entry.v == null || !s) return <span className="cp-np">Not published</span>;
+  return <FigureLink entry={entry} s={s} />;
+}
+function FigureLink({ entry, s }) {
   return (
     <a href={s[2]} target="_blank" rel="noopener noreferrer">
       {entry.v}{entry.year ? ` (${entry.year})` : ""}
@@ -29,17 +37,21 @@ function Figure({ entry }) {
 }
 
 // holders: the official published count (atlas/counts.js) when there is one, else the sourced POPULARITY figure, else
-// "No official count published". Never zero, never estimated.
-function Holders({ id }) {
+// "Counted in the <publisher> figure" for a route onto another route's register (SAME_REGISTER), else
+// "No official count published" ("Not published" in the Other figures table, whose caption says what that means).
+// Never zero, never estimated.
+function Holders({ id, short = false }) {
   const c = COUNT_BY_ID[id];
   if (c) return (
-    <a href={c.url} target="_blank" rel="noopener noreferrer">
+    <a href={c.url} target="_blank" rel="noopener noreferrer" data-no-gloss>
       {c.count.toLocaleString("en-US")} (as of {c.asOf})
       <span className="rl-sr"> source: {c.publisher} (opens in a new tab)</span>
     </a>
   );
   if (POPULARITY[id]?.holders) return <Figure entry={POPULARITY[id].holders} />;
-  return <span className="cp-np">No official count published</span>;
+  const same = COUNT_BY_ID[SAME_REGISTER[id]];
+  if (same) return <span data-no-gloss>Counted in the {same.publisher} figure</span>;
+  return <span className="cp-np">{short ? "Not published" : "No official count published"}</span>;
 }
 
 // a cost line from a route: [label, value, sourceKey, quote]
@@ -76,6 +88,7 @@ export default function Compare() {
 
   const shown = ROUTES.filter((r) => country === "all" || r.country === country);
   const chosen = pick.map((id) => ROUTES.find((r) => r.id === id)).filter(Boolean);
+  const shownFigures = shown.reduce((n, r) => n + POPULARITY_METRICS.filter(([m]) => hasFigure(r.id, m)).length, 0);
   const toggle = (id) => setPick((p) => p.includes(id) ? p.filter((x) => x !== id) : p.length < MAX_PICK ? [...p, id] : p);
 
   return (
@@ -127,20 +140,23 @@ export default function Compare() {
           <p className="cp-help">Counts from the issuing body or a government register.</p>
           <h3 id="cp-hold" className="cp-sub">How many people hold each one</h3>
           <HolderChart routes={shown} />
-          <h3 className="cp-sub">Other figures</h3>
-          <div className="cp-scroll">
-            <table className="cp-table">
-              <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
-              <tbody>
-                {shown.map((r) => (
-                  <tr key={r.id}>
-                    <th scope="row">{r.short}</th>
-                    {POPULARITY_METRICS.map(([m]) => <td key={m}>{m === "holders" ? <Holders id={r.id} /> : <Figure entry={POPULARITY[r.id]?.[m]} />}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Fold className="cp-fold" level={3} title="Other figures"
+            preview={`${shownFigures} of ${shown.length * POPULARITY_METRICS.length} figures published; open for the table.`}>
+            <div className="cp-scroll">
+              <table className="cp-table">
+                <caption className="cp-cap">"Not published" means no official count has been published.</caption>
+                <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
+                <tbody>
+                  {shown.map((r) => (
+                    <tr key={r.id}>
+                      <th scope="row">{r.short}</th>
+                      {POPULARITY_METRICS.map(([m]) => <td key={m}>{m === "holders" ? <Holders id={r.id} short /> : <Figure entry={POPULARITY[r.id]?.[m]} />}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Fold>
         </section>
 
         <section className="cp-sec" aria-labelledby="cp-mat">

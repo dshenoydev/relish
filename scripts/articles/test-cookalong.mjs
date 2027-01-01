@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { stepTimes, timerFor, timerLabel, clock, cookScreens } from "../../src/articles/go/cookalong.js";
+import { stepTimes, stepTimers, timerFor, timerLabel, clock, cookScreens } from "../../src/articles/go/cookalong.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const recipes = JSON.parse(fs.readFileSync(path.join(ROOT, "src/articles/go/data/recipes.json"), "utf8")).recipes;
@@ -59,6 +59,19 @@ eq(timerFor("Simmer 5 to 7 min."), 5, "digit range with min");
 eq(timerFor("Stir 2 minutes."), 2, "digits with minutes");
 eq(timerFor("Cook 5-7 mins"), 5, "hyphen range");
 eq(stepTimes("Simmer 20 minutes; add beans and cook ten minutes more.").length, 2, "two times named");
+// one timer button per time named: real steps that name two times get two, in order
+const two = [
+  ["minestrone-parmesan", "Simmer 20 minutes", [20, 10]],
+  ["salmon-quinoa-beet-bowl", "35 minutes", null], // "for the last 12" has no unit: only the 35
+];
+for (const [id, bit, want] of two) {
+  const t = step(id, bit);
+  if (want) eq(JSON.stringify(stepTimers(t)), JSON.stringify(want), `${id} "${bit}" timers`);
+  else eq(stepTimers(t).length, 1, `${id} "${bit}" one timer`);
+}
+eq(JSON.stringify(stepTimers("Simmer 20 minutes; add beans and cook ten minutes more.")), "[20,10]", "two times -> two timers");
+eq(JSON.stringify(stepTimers("Heat to 180 °C, add 2 cups, refrigerate within an hour.")), "[]", "non-times -> no timers");
+eq(JSON.stringify(stepTimers("Rest 5 minutes, flip, rest 5 minutes.")), "[5]", "same minutes twice -> one timer");
 eq(timerLabel(10), "10-minute", "label minutes");
 eq(timerLabel(60), "1-hour", "label hour");
 eq(timerLabel(90), "90-minute", "label 90");
@@ -66,7 +79,7 @@ eq(clock(65), "1:05", "clock");
 eq(clock(3725), "1:02:05", "clock hours");
 
 // every recipe: at least one step, steps and storage word for word, first screen has every ingredient
-let steps = 0, timed = 0, withKeep = 0;
+let steps = 0, timed = 0, withKeep = 0, multi = 0, buttons = 0;
 for (const r of recipes) {
   const sc = cookScreens(r);
   const st = sc.filter((s) => s.kind === "step");
@@ -78,9 +91,19 @@ for (const r of recipes) {
   steps += st.length;
   timed += st.filter((s) => s.minutes).length;
   for (const s of st) if (s.minutes) ok(s.minutes >= 1 && s.minutes <= 24 * 60, `${r.id} timer in range: ${s.minutes}`);
+  for (const s of st) {
+    // one button per distinct time named in the step's own words, first one equal to timerFor; none without a time
+    const named = [...new Set(stepTimes(s.text).map((t) => t.minutes))];
+    eq(JSON.stringify(s.timers), JSON.stringify(named), `${r.id} step ${s.n} one button per time named`);
+    eq(s.timers[0] ?? null, s.minutes, `${r.id} step ${s.n} first button is the first time`);
+    for (const m of s.timers) ok(m >= 1 && m <= 24 * 60, `${r.id} step ${s.n} timer in range: ${m}`);
+    if (s.timers.length > 1) multi++;
+    buttons += s.timers.length;
+  }
 }
 eq(cookScreens({ steps: [] }).length, 0, "no steps -> no screens");
 
-console.log(`cook-along: ${recipes.length} recipes, ${steps} steps, ${timed} get a timer; ${withKeep} recipes end on a storage line`);
+ok(multi > 0, "some real steps name two times and get two timer buttons");
+console.log(`cook-along: ${recipes.length} recipes, ${steps} steps, ${timed} get a timer (${buttons} timer buttons; ${multi} steps get two or more); ${withKeep} recipes end on a storage line`);
 if (fails) { console.error(`${fails} failure(s)`); process.exit(1); }
 console.log("test-cookalong: ok");

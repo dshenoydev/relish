@@ -42,6 +42,12 @@ export function Allergens({ r }) {
   );
 }
 
+/** A checked card's "amounts unverified" note (cards.json recipes only); the cook-along reuses it word for word. */
+export function CardNote({ r }) {
+  if (r.source !== "card") return null;
+  return <p className="go-card-note" role="note"><b>Checked card.</b> Its sources were read as digests, not word for word; {r.unverified ?? "some"} amount{r.unverified === 1 ? "" : "s"} still unverified against the page.</p>;
+}
+
 function payload(r, url) {
   const text = recipeText(r, url);
   const md = [`# ${r.name}`, "", ...text.split("\n").slice(2)].join("\n");
@@ -56,7 +62,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
     <article className={`go-recipe${hit.strength === "name" ? "" : " is-weak"}`}>
       <header>
         <p className="go-kicker">{hit.strength === "name" ? "Closest recipe we have" : "Not the same dish, but near"}</p>
-        {r.source === "card" && <p className="go-card-note" role="note"><b>Checked card.</b> Its sources were read as digests, not word for word; {r.unverified ?? "some"} amount{r.unverified === 1 ? "" : "s"} still unverified against the page.</p>}
+        <CardNote r={r} />
         <h4>{r.name}</h4>
         <p className="go-recipe-meta">{r.minutes ? <><Icon name="clock" size={14} /> about {r.minutes} min</> : null}{r.diet ? <span>{r.diet.replace(/-/g, " ")}</span> : null}</p>
       </header>

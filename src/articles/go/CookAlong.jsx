@@ -1,13 +1,15 @@
 // "Cook with me" (Amit, 2026-12-22, C155): a button on a recipe card that opens a cook-along, one screen at a time.
-// First "Get these out" (ingredients as the JSON has them, and the allergen line), then one step per screen in large
-// type, then the recipe's storage line word for word. A step whose own words name a time offers an optional timer
-// (cookalong.js finds the time; no time named, no timer). The screen stays awake only if the browser has the Screen
+// First "Get these out" (ingredients as the JSON has them, then the recipe card's own allergen block and checked-card
+// note from Recipe.jsx, word for word), then one step per screen in large type, then the recipe's storage line word for
+// word. A step offers one optional timer per time its own words name (cookalong.js finds the times; no time named, no
+// timer). Closing, or starting another timer, while one is counting asks first, inside the dialog. The screen stays awake only if the browser has the Screen
 // Wake Lock API and the reader turns the switch on; the lock is released on close. Native <dialog> (showModal): focus
 // stays inside, Escape closes, focus returns to the button. Rendered in place so the nearest data-world still applies.
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { W } from "../../ui/world.jsx";
 import { sfx } from "../../play/kit/sfx.js";
 import { cookScreens, timerLabel, clock } from "./cookalong.js";
+import { Allergens, CardNote } from "./Recipe.jsx";
 import "./cookalong.css";
 
 const canWake = () => typeof navigator !== "undefined" && "wakeLock" in navigator;
@@ -27,7 +29,7 @@ function useTimer() {
   }, [t?.endAt]);
   return {
     t,
-    start: (step, minutes) => setT({ step, total: minutes * 60, left: minutes * 60, endAt: Date.now() + minutes * 60000, done: false }),
+    start: (step, minutes) => setT({ step, minutes, total: minutes * 60, left: minutes * 60, endAt: Date.now() + minutes * 60000, done: false }),
     pause: () => setT((x) => x && { ...x, endAt: null }),
     resume: () => setT((x) => x && { ...x, endAt: Date.now() + x.left * 1000 }),
     reset: () => setT((x) => x && { ...x, left: x.total, endAt: null, done: false }),
@@ -69,20 +71,16 @@ function TimerPanel({ timer, here }) {
   );
 }
 
-function Screen({ s, timer }) {
+function Screen({ s, timer, recipe, onStart }) {
   if (s.kind === "ready") return (
     <>
       <h3 className="ca-h"><W real="Get these out" cozy="Get these out first" /></h3>
       <ul className="ca-ing">
         {s.ing.map((x, k) => <li key={k}>{x.amount ? <span className="ca-amt">{x.amount}</span> : null} {x.name}</li>)}
       </ul>
-      {s.contains && (
-        <p className="ca-allergy" role="note">
-          <b><W real="Contains:" cozy="Heads-up, it has:" /></b>{" "}
-          {s.contains.length ? s.contains.join(", ") : <W real="none of the allergens we list" cozy="none of our listed allergens" />}.
-          {s.check.length > 0 && <> <b><W real="Check the label:" cozy="Check the packet:" /></b> {s.check.join("; ")}.</>}
-        </p>
-      )}
+      {/* the recipe card's own blocks (Recipe.jsx), so the words match the card exactly */}
+      {s.contains && <div className="ca-allergy"><Allergens r={recipe} /></div>}
+      <div className="ca-cardnote"><CardNote r={recipe} /></div>
     </>
   );
   if (s.kind === "keep") return (
@@ -91,15 +89,20 @@ function Screen({ s, timer }) {
       <p className="ca-text">{s.text}</p>
     </>
   );
-  const mine = timer.t && timer.t.step === s.n;
+  // one button per time the step names; the one already counting is hidden
+  const timers = (s.timers || []).filter((m) => !(timer.t && timer.t.step === s.n && timer.t.minutes === m));
   return (
     <>
       <p className="ca-count"><W real={`Step ${s.n} of ${s.of}`} cozy={`Step ${s.n} of ${s.of}`} /></p>
       <p className="ca-text">{s.text}</p>
-      {s.minutes && !mine && (
-        <button type="button" className="ca-btn ca-start" onClick={() => timer.start(s.n, s.minutes)}>
-          <W real={`Start a ${timerLabel(s.minutes)} timer`} cozy={`Set a ${timerLabel(s.minutes)} timer`} />
-        </button>
+      {timers.length > 0 && (
+        <div className="ca-row ca-starts">
+          {timers.map((m) => (
+            <button key={m} type="button" className="ca-btn ca-start" onClick={() => onStart(s.n, m)}>
+              <W real={`Start a ${timerLabel(m)} timer`} cozy={`Set a ${timerLabel(m)} timer`} />
+            </button>
+          ))}
+        </div>
       )}
     </>
   );
@@ -116,13 +119,23 @@ export default function CookAlong({ recipe }) {
   const head = useRef(null);
   const titleId = useId();
   const timer = useTimer();
+  const [ask, setAsk] = useState(null); // null | "close" | { step, minutes }: an in-dialog "are you sure" while a timer counts
+  const keepBtn = useRef(null);
   useWakeLock(open && awake);
+  useEffect(() => { if (ask) keepBtn.current?.focus({ preventScroll: true }); }, [ask]);
 
   useEffect(() => {
     const d = dlg.current;
     if (open && d && !d.open) { d.showModal?.(); head.current?.focus({ preventScroll: true }); }
   }, [open]);
-  const close = () => {
+  const running = !!timer.t?.endAt;
+  // close: ask first while a timer is counting (a 6-hour dahi should not vanish on a stray Escape)
+  const close = () => { if (running) setAsk("close"); else reallyClose(); };
+  const startTimer = (step, minutes) => { if (running) setAsk({ step, minutes }); else timer.start(step, minutes); };
+  const yes = () => { const a = ask; setAsk(null); if (a === "close") reallyClose(); else if (a) timer.start(a.step, a.minutes); };
+  const no = () => setAsk(null);
+  const reallyClose = () => {
+    setAsk(null);
     dlg.current?.close?.();
     setOpen(false);
     setAwake(false);
@@ -144,9 +157,10 @@ export default function CookAlong({ recipe }) {
           ref={dlg}
           className="ca-dlg"
           aria-labelledby={titleId}
-          onCancel={(e) => { e.preventDefault(); close(); }}
-          // Escape: handled here and marked, so a window underneath (ui/Windows.jsx) does not also go back
-          onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } }}
+          onCancel={(e) => { e.preventDefault(); if (ask) no(); else close(); }}
+          // Escape: handled here and marked, so a window underneath (ui/Windows.jsx) does not also go back.
+          // While the "timer is running" question shows, Escape answers "Keep cooking".
+          onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (ask) no(); else close(); } }}
         >
           <div className="ca-top">
             <h2 id={titleId} className="ca-title" tabIndex={-1} ref={head}>{recipe.name}</h2>
@@ -158,8 +172,25 @@ export default function CookAlong({ recipe }) {
               <span><W real="Keep the screen on while cooking" cozy="Keep my screen awake while I cook" /></span>
             </label>
           )}
+          {ask && (
+            <div className="ca-ask" role="alertdialog" aria-labelledby={`${titleId}-ask`}>
+              <p id={`${titleId}-ask`} className="ca-ask-q">
+                {ask === "close"
+                  ? <W real="A timer is running. Close anyway?" cozy="A timer is running. Close anyway?" />
+                  : <W real="A timer is running. Replace it?" cozy="A timer is running. Swap it for this one?" />}
+              </p>
+              <div className="ca-row">
+                <button type="button" ref={keepBtn} className="ca-btn ca-next" onClick={no}>
+                  {ask === "close" ? <W real="Keep cooking" cozy="Keep cooking" /> : <W real="Keep it" cozy="Keep it" />}
+                </button>
+                <button type="button" className="ca-btn" onClick={yes}>
+                  {ask === "close" ? <W real="Close" cozy="Close" /> : <W real="Replace" cozy="Swap" />}
+                </button>
+              </div>
+            </div>
+          )}
           <div className="ca-body">
-            <div aria-live="polite"><Screen s={s} timer={timer} /></div>
+            <div aria-live="polite"><Screen s={s} timer={timer} recipe={recipe} onStart={startTimer} /></div>
             <TimerPanel timer={timer} here={s.kind === "step" && timer.t?.step === s.n} />
           </div>
           <div className="ca-nav">

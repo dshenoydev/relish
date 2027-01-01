@@ -1,9 +1,12 @@
 // Holder counts on /certified/compare: one horizontal CSS bar per credential, ONLY where the official body publishes
 // the count (atlas/counts.js). The number, its "as of" date and a link to the page are written as text on every row,
 // so the bars are decoration (aria-hidden) and the list reads the same without them. Credentials with no published
-// count are listed below by name with "No official count published": never zero, never estimated.
+// count are listed below by short name and country (so "Dietitian (RD)" in another country never reads as the US RD) with "No official count published": never zero, never estimated.
 import { W } from "../../ui/world.jsx";
 import { COUNTS, COUNT_BY_ID, SAME_REGISTER } from "./counts.js";
+import { COUNTRIES } from "../routes.js";
+
+const countryName = Object.fromEntries(COUNTRIES);
 
 const fmt = (n) => n.toLocaleString("en-US");
 const fmtDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -28,7 +31,7 @@ export default function HolderChart({ routes }) {
               </span>
               <span className="cp-bar-src">
                 As of {fmtDate(c.asOf)}.{" "}
-                <a href={c.url} target="_blank" rel="noopener noreferrer">{c.publisher}<span className="rl-sr"> (opens in a new tab)</span></a>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" data-no-gloss>{c.publisher}<span className="rl-sr"> (opens in a new tab)</span></a>
               </span>
             </li>
           ))}
@@ -42,14 +45,14 @@ export default function HolderChart({ routes }) {
       </p>
       {shared.length > 0 && (
         <ul className="cp-none">
-          {shared.map((r) => <li key={r.id}>{r.name}: <W real={`counted in the ${COUNT_BY_ID[SAME_REGISTER[r.id]].publisher} figure above (same register)`} cozy={`already inside the ${COUNT_BY_ID[SAME_REGISTER[r.id]].publisher} number above`} /></li>)}
+          {shared.map((r) => <li key={r.id}>{r.name}: <span data-no-gloss><W real={`counted in the ${COUNT_BY_ID[SAME_REGISTER[r.id]].publisher} figure above (same register)`} cozy={`already inside the ${COUNT_BY_ID[SAME_REGISTER[r.id]].publisher} number above`} /></span></li>)}
         </ul>
       )}
       {none.length > 0 && (
         <>
           <h3 className="cp-none-h"><W real="No official count published" cozy="No official count yet" /></h3>
           <ul className="cp-none">
-            {none.map((r) => <li key={r.id}>{r.short}: <span className="cp-np">No official count published</span></li>)}
+            {none.map((r) => <li key={r.id}>{r.short}, {countryName[r.country] || r.name}: <span className="cp-np">No official count published</span></li>)}
           </ul>
         </>
       )}

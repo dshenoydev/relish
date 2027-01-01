@@ -59,7 +59,7 @@ export function DishWindow({ id, onClose }) {
           {Array.isArray(r.contains) && (
             <p className="rc-allergy" role="note">
               <b><W real="Contains:" cozy="Heads-up, it has:" /></b>{" "}
-              {r.contains.length ? r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") : <W real="none of the allergens we list" cozy="none of our listed allergens" />}.
+              {r.contains.length ? r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") : <W real="none listed in our data (not a guarantee it is free of them)" cozy="none in our data (no promise it is free of them)" />}.
               {r.check?.length > 0 && <> <b><W real="Check the label:" cozy="Check the packet:" /></b> {r.check.join("; ")}.</>}
             </p>
           )}

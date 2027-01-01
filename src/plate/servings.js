@@ -68,7 +68,6 @@ export const SERVINGS = [
   // dairy
   { section: "dairy", ...US, text: "1 cup milk; ¾ cup yogurt; 1 oz cheese" },
   // water
-  { section: "drink", ...NHSW, text: "In the Eatwell Guide, the government recommends that people should aim to drink 6 to 8 cups or glasses of fluid a day." },
   { section: "drink", ...NHSW, text: "Water, lower-fat milk and lower-sugar drinks, including tea and coffee, all count as part of your daily intake." },
   // oils
   { section: "oil", ...US, text: "1 tsp olive oil or butter" },

@@ -35,7 +35,7 @@ export function Allergens({ r }) {
       <b>Contains</b>
       {r.contains.length
         ? r.contains.map((c) => <span key={c} className="go-alg">{ALLERGEN_LABEL[c] || c}</span>)
-        : <span className="go-alg is-none">none of the allergens we list</span>}
+        : <span className="go-alg is-none">none listed in our data (not a guarantee it is free of them)</span>}
       <small>{r.source === "card" ? `From the card's own allergen note${r.allergenNote ? `: “${r.allergenNote}”` : ""}.` : "Listed from the recipe's ingredients."} Brands differ, so check your own packets.</small>
       {r.check?.length > 0 && <small className="go-check"><b>Check the label:</b> {r.check.join("; ")}.</small>}
     </p>

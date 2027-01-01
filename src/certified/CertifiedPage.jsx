@@ -10,6 +10,7 @@ import { W } from "../ui/world.jsx";
 import { ROUTES, COUNTRIES, SOURCES, CHECKED, readOn, routeById } from "./routes.js";
 import { load, save, merge, clean, routeState } from "./store.js";
 import "./certified.css";
+import { nextHour } from "./hour.js";
 
 const nice = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -56,7 +57,7 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
     if (!done) onOpen(step.id, false);
   };
   return (
-    <li className={"ct-step" + (done ? " is-done" : "") + (isNext ? " is-next" : "") + (open ? " is-open" : "")}>
+    <li id={`ct-step-${step.id}`} className={"ct-step" + (done ? " is-done" : "") + (isNext ? " is-next" : "") + (open ? " is-open" : "")}>
       <button type="button" role="checkbox" aria-checked={done} aria-label={`${step.t}: done`} className="ct-tick" onClick={tick}><Icon name="check" size={18} strokeWidth={2.6} /></button>
       <div className="ct-step-main">
         <h3>
@@ -86,6 +87,31 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
         </div>
       </div>
     </li>
+  );
+}
+
+// "In the next hour" panel; the rule is in hour.js.
+// "In the next hour" (Amit's ask A247, 2026-12-13: "a checklist that pops up with all the things they need to do, and
+// they should just be able to do it right there within 30 minutes to an hour"). From the next unticked step onward, in
+// order, the steps that fit in one sitting (no `real` wait) and add up to an hour at most. It stops at the first step
+// that takes longer than a sitting, so it never suggests doing step 6 before step 3. Minutes are the route's own `min`.
+function NextHour({ steps, st, onJump }) {
+  const { out, sum, blocker } = nextHour(steps, st.done);
+  if (!out.length && !blocker) return null;
+  const wait = blocker ? ("Time: " + (blocker.real || `about ${blocker.min} minutes`)).replace(/\.?$/, ".") : "";
+  return (
+    <section className="ct-hour" aria-labelledby="ct-hour-h">
+      <h3 id="ct-hour-h"><Icon name="clock" size={18} /> <W real="In the next hour" cozy="Right now, in an hour or less" /></h3>
+      {out.length > 0 ? (
+        <>
+          <p>{out.length === 1 ? "One step" : `${out.length} steps`} you can finish now, in about {sum} minutes:</p>
+          <ol>{out.map((s) => <li key={s.id}><button type="button" className="ct-hour-go" onClick={() => onJump(s.id)}>{s.t}</button> <span>{s.min} min</span></li>)}</ol>
+          {blocker && <p className="ct-hour-after">After that, a longer step: {blocker.t}. {wait}</p>}
+        </>
+      ) : (
+        <p>Your next step takes longer than one sitting. {wait} You can start it today, in a {blocker.real ? `${blocker.min}-minute` : "first"} sitting: <button type="button" className="ct-hour-go" onClick={() => onJump(blocker.id)}>{blocker.t}</button></p>
+      )}
+    </section>
   );
 }
 
@@ -162,6 +188,8 @@ export default function CertifiedPage() {
             <span>{count === r.steps.length ? <W real="Every step is ticked." cozy="Every step ticked. Well done, you." /> : `${count} of ${r.steps.length} done`}</span>
           </div>
           {!saved && <p className="ct-warn">This browser isn't saving your ticks. Use "Save a file" below before you leave.</p>}
+
+          <NextHour steps={r.steps} st={st} onJump={(id) => { onOpen(id, true); requestAnimationFrame(() => document.getElementById(`ct-step-${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" })); }} />
 
           <ol className="ct-steps">
             {r.steps.map((s, i) => <Step key={s.id} step={s} n={i + 1} st={st} set={set} isNext={s.id === next?.id} open={isOpen(s)} onOpen={onOpen} />)}

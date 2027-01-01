@@ -21,6 +21,7 @@ const CHECKS = [
   ["story-copy", "node scripts/story/check-copy.mjs"],
   ["you-plan", "node scripts/you/test-plan.mjs"],
   ["from-scratch", "node scripts/play/test-from-scratch.mjs"],
+  ["cert-hour", "node scripts/certified/test-hour.mjs"],
   ...(fast ? [] : [["build", "npm run build"], ["prerender", "node scripts/seo/check-prerender.mjs"]]),
 ];
 

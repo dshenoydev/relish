@@ -87,3 +87,15 @@
   .ct-body { padding: 0 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ct-bar i, .ct-tick::before, .ct-step-head .rl-icon { transition: none; } }
+
+/* "In the next hour" (CertifiedPage NextHour): the steps you can finish in one sitting, in order */
+.ct-hour { margin: 14px 0; padding: 12px 14px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line);
+  border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow); }
+.ct-hour h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font: var(--rl-head-weight) 19px/1.3 var(--rl-serif); }
+.ct-hour p { margin: 6px 0; line-height: 1.5; }
+.ct-hour ol { margin: 6px 0; padding-left: 1.3em; }
+.ct-hour li { margin: 4px 0; line-height: 1.4; }
+.ct-hour li span { color: var(--rl-muted); font-size: 14px; white-space: nowrap; }
+.ct-hour-go { padding: 0; border: 0; background: none; color: var(--rl-accent); font: inherit; text-align: left; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; vertical-align: top; line-height: inherit; }
+.ct-hour-after { color: var(--rl-muted); font-size: 14.5px; }

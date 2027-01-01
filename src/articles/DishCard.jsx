@@ -6,6 +6,7 @@ import { useContext, useEffect, useId, useRef, useState } from "react";
 import { RecipeWinContext } from "../recipes/RecipeLink.jsx";
 import { W } from "../ui/world.jsx";
 import { ALLERGEN_LABEL } from "./go/match.js";
+import CookAlong from "./go/CookAlong.jsx";
 import { loadIndex } from "../glossary/store.js";
 import { buildDishIndex, dishWinId } from "./dishes.js";
 
@@ -68,6 +69,7 @@ export function DishWindow({ id, onClose }) {
               {r.serves || r.servings ? <div><dt><W real="Serves" cozy="Feeds" /></dt><dd>{r.serves || r.servings}</dd></div> : null}
             </dl>
           )}
+          <CookAlong key={r.id} recipe={r} />
           <section className="rc-sec" aria-labelledby={`${titleId}-ing`}>
             <h3 id={`${titleId}-ing`}><W real="Ingredients" cozy="What you need" /></h3>
             <ul className="rc-ing">

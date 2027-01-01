@@ -6,6 +6,7 @@ import Icon from "../../ui/Icon.jsx";
 import { ExportButtons } from "../Takeaway.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
 import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.js";
+import CookAlong from "./CookAlong.jsx";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let DATA = null;
@@ -61,6 +62,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
       </header>
       <p className="go-why"><Icon name="search" size={14} /> {hit.why}</p>
       <Allergens r={r} />
+      <CookAlong key={r.id} recipe={r} />
       <details className="go-fold"><summary>What you need ({r.ing.length})</summary>
         <ul className="go-ing">{r.ing.map(([a, g, amt], n) => <li key={n}>{a}{g ? <span> {g} g</span> : amt ? <span> ({amt})</span> : null}</li>)}</ul>
       </details>

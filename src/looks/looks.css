@@ -1,0 +1,83 @@
+/* Looks (asks A265 + A146). Tokens only (--rl-*), no images. Every option id in src/looks/store.js has a block here;
+   scripts/looks/check-looks.mjs checks that. Still / reduced motion: each loader has a static version. */
+
+/* ---------- Route loading screens (A265) ---------- */
+.rl-load { min-height: 60vh; color: var(--rl-accent); font-family: var(--rl-sans); }
+.rl-load-show { display: none; }
+.rl-load.is-shown .rl-load-show { display: grid; animation: rl-load-in .25s ease-out both; }
+@keyframes rl-load-in { from { opacity: 0; } }
+.rl-load-center { place-items: center; min-height: 60vh; padding: 48px 20px; }
+
+/* Citrus: the Relish mark built from CSS: a rind ring and six segments that fill in turn */
+.rl-load-citrus { position: relative; width: 84px; height: 84px; border-radius: 50%;
+  border: 5px solid var(--rl-accent); background: var(--rl-paper); box-sizing: border-box; }
+.rl-load-seg { position: absolute; inset: 5px; border-radius: 50%; --c: var(--rl-warm);
+  background: conic-gradient(from calc(var(--i) * 60deg + 2deg), var(--c) 0 56deg, transparent 0);
+  opacity: .15; animation: rl-load-seg 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+.rl-load-seg:nth-child(3n+2) { --c: var(--rl-near); }
+.rl-load-seg:nth-child(3n) { --c: var(--rl-good); }
+@keyframes rl-load-seg { 0%, 15% { opacity: .15; } 35%, 70% { opacity: 1; } 100% { opacity: .15; } }
+
+/* Lettering: "Relish." traced by a stroke, then filled */
+.rl-load-letters { width: min(260px, 70vw); height: auto; overflow: visible; }
+.rl-load-letters text { font-family: var(--rl-serif); font-size: 64px; fill: transparent; stroke: currentColor;
+  stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; animation: rl-load-draw 2.2s ease-in-out infinite; }
+.rl-load-letters .rl-load-dot { stroke: var(--rl-warm); }
+@keyframes rl-load-draw { 60% { stroke-dashoffset: 0; fill: transparent; } 80%, 100% { stroke-dashoffset: 0; fill: currentColor; } }
+
+/* Quiet: a blank strip the height of the top bar, with a thin line moving under it */
+.rl-load-bar { position: sticky; top: 0; height: 60px; border-bottom: var(--rl-top-border); background: var(--rl-paper); }
+.rl-load-quiet { position: relative; height: 3px; overflow: hidden; background: var(--rl-accent-soft); }
+.rl-load-quiet::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; background: var(--rl-accent);
+  border-radius: 0 3px 3px 0; animation: rl-load-slide 1.3s ease-in-out infinite; }
+@keyframes rl-load-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.rl-load.is-shown .rl-load-show.rl-load-strip { display: block; }
+
+/* still versions: the whole mark, the whole word, a fixed part-filled line */
+@media (prefers-reduced-motion: reduce) {
+  .rl-load *, .rl-load *::after { animation: none !important; }
+  .rl-load-seg { opacity: 1; }
+  .rl-load-letters text { stroke-dashoffset: 0; fill: currentColor; }
+  .rl-load-quiet::after { transform: none; width: 40%; }
+}
+html[data-still="1"] .rl-load *, html[data-still="1"] .rl-load *::after { animation: none !important; }
+html[data-still="1"] .rl-load-seg { opacity: 1; }
+html[data-still="1"] .rl-load-letters text { stroke-dashoffset: 0; fill: currentColor; }
+html[data-still="1"] .rl-load-quiet::after { transform: none; width: 40%; }
+
+/* ---------- Heading styles (A146), html[data-heads] ----------
+   Wrapped in :where() so a component's own heading rule still wins where it sets the same property (CLAUDE.md
+   "CSS scoping"). Only colour-neutral changes: text stays --rl-ink / its own colour, so contrast is unchanged. */
+:where(html[data-heads]) :where(h1, h2) { overflow-wrap: break-word; }
+
+/* Clean: today's look, with more room above a section heading */
+:where(html[data-heads="clean"]) :where(h2) { margin-block-start: 1.6em; }
+html[data-heads="clean"] .rl-h2 { margin-top: 56px; }
+html[data-heads="clean"] .article-prose h2 { margin-top: 2em; }
+
+/* Scrapbook: a slight tilt, a strip of paper tape under the start of the line, and the site's handwritten face
+   (Caveat already ships in index.html). Face, tilt and tape use html[..] :is(h1, h2) so they beat a component's own
+   `font:` shorthand; sizes, colours and positioning are left to the component. max-width keeps the tilted corners inside the column. */
+html[data-heads="scrapbook"] :is(h1, h2):not(.rl-sr) { font-family: "Caveat", var(--rl-hand), cursive; font-weight: 700;
+  letter-spacing: 0; rotate: -.6deg; max-width: calc(100% - 8px);
+  /* the tape: a translucent strip painted behind the first words (a background, so no positioning is changed) */
+  background-image: linear-gradient(178deg, transparent 0 58%, color-mix(in srgb, var(--rl-warm) 30%, transparent) 58% 92%, transparent 92%);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: min(5.5em, 70%) 100%; }
+:where(html[data-heads="scrapbook"]) :where(h2) { margin-block-start: 1.5em; }
+
+/* Pixel: the site's monospace face (JetBrains Mono, already shipped) with a hard two-step shadow, like a game title.
+   No size change: mono runs wide, so long words may break anywhere rather than push the page sideways. */
+html[data-heads="pixel"] :is(h1, h2):not(.rl-sr) { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500;
+  letter-spacing: -.04em; overflow-wrap: anywhere;
+  text-shadow: 2px 2px 0 var(--rl-accent-soft), 3px 3px 0 var(--rl-line); }
+:where(html[data-heads="pixel"]) :where(h2) { margin-block-start: 1.5em; }
+
+/* ---------- The picker in the menu ---------- */
+.rl-looks { padding: 4px 6px 6px; }
+.rl-looks-row { margin: 0 0 6px; padding: 0; border: 0; }
+.rl-looks-row legend { padding: 6px 6px 4px; font: 600 13px/1.2 var(--rl-sans); color: var(--rl-muted); }
+.rl-looks-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.rl-looks-opts button { min-height: 44px; min-width: 44px; padding: 0 6px; border: var(--rl-bw) solid var(--rl-line);
+  border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1.1 var(--rl-sans); cursor: pointer; }
+.rl-looks-opts button[aria-pressed="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink); }
+.rl-looks-opts button:focus-visible { outline: none; box-shadow: var(--rl-focus); }

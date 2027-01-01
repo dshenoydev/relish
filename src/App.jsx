@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { RouteLoading } from "./looks/RouteLoading.jsx";
 import Motion from './ui/Motion.jsx';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { setMusicRoute } from './ui/music';
@@ -64,7 +65,7 @@ const ActivePage = lazy(() => import('./active/ActivePage'));
 const FestivitiesPage = lazy(() => import('./festivities/FestivitiesPage.jsx'));   // the Festivities tab (src/festivities)
 // resumes account sync on any page for a device that is already signed in; compiles to nothing with VITE_ACCOUNTS off
 bootAccounts();
-const loading =<div className="rl-page" style={{ padding: 48 }} aria-busy="true" />;
+const loading = <RouteLoading />;
 const L = (el) => <Suspense fallback={loading}>{el}</Suspense>;
 
 // site music follows the route (src/content/music.json, docs/music.md); silent unless the viewer turned it on

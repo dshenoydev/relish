@@ -15,6 +15,8 @@ import { RelishLogo } from "../logo";
 import Basket from "../insights/Basket.jsx";
 import SiteSearch, { SearchButton, openSearch } from "../search/SiteSearch.jsx";
 import "./ui.css";
+import "../looks/apply.js";   // sets html[data-heads] before the first page paints (src/looks)
+import LooksPicker from "../looks/LooksPicker.jsx";
 
 // [path, icon, label] — the promoted core path
 export const SITE_LINKS = [
@@ -76,6 +78,8 @@ function Menu({ label, icon, links, here, sections, search = false }) {
         <button type="button" className="rl-menu-still rl-menu-intro" onClick={() => { ref.current.open = false; try { const k = "relish.tour.v1", v = JSON.parse(localStorage.getItem(k) || "{}"); delete v.off; localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } window.dispatchEvent(new Event("relish:tour-replay")); }}>Show the tour again</button>
         <ActiveSwitch />
         <MusicSwitch variant="menu" />
+        <div className="rl-menu-sep" />
+        <LooksPicker />
       </div>
     </details>
   );

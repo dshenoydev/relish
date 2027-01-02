@@ -61,6 +61,9 @@ export default function TermHost() {
 
   useEffect(() => {
     let stop = null, gone = false, timer = 0;
+    // test switch for the text-compare gate (scripts/glossary/compare-engine.mjs): a page that sets this before load
+    // runs with the word engine off, so the same page can be compared with and without it
+    if (window.__RELISH_GLOSS_OFF) return undefined;
     const start = () => loadIndex().then((entries) => {
       if (gone) return;
       stop = startEngine(buildMatcher(entries, quiet), (id, el) => {

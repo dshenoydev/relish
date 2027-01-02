@@ -67,6 +67,24 @@ export function matchRecipes(text, recipes, { want = 3 } = {}) {
 }
 const list = (a) => a.map((w) => `“${w}”`).join(a.length === 2 ? " and " : ", ");
 
+/** Only the recipes with a steps list: the cook-along needs one, so a recipe without steps is never offered for it. */
+export const withSteps = (recipes) => (recipes || []).filter((r) => Array.isArray(r.steps) && r.steps.some((s) => typeof s === "string" && s.trim()));
+
+/**
+ * cookPick({ dish, text }, recipes) -> { recipe, closest, why } or null
+ *   The recipe a Cook step cooks: the dish the step names, when a recipe with steps matches it (closest: false).
+ *   Otherwise the closest recipe with steps, found from the step's own words (closest: true, shown as "Closest recipe").
+ *   Only ever a recipe that is in `recipes`; null when no recipe shares a word with the step.
+ */
+export function cookPick({ dish = "", text = "" }, recipes) {
+  const pool = withSteps(recipes);
+  const named = dish ? matchRecipes(dish, pool).best : null;
+  if (named) return { recipe: named.recipe, closest: false, why: named.why };
+  const near = matchRecipes(text || dish, pool, { want: 1 });
+  const c = near.best || near.others[0];
+  return c ? { recipe: c.recipe, closest: true, why: c.why } : null;
+}
+
 /** Foods for a chooser slot named in a plan ("a protein", "a plant", "something filling"). Null when the slot names no group. */
 const SLOT_GROUPS = [
   [/protein/i, ["protein", "pulse", "dairy"], "Protein"],

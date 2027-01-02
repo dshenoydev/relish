@@ -2,7 +2,7 @@
 // Narrow scope (docs/v2-plan.md): each tab leads with a hand-picked core set; the rest of the tab sits behind "Show more"
 // and everything is reachable by search. Reads catalog-lite.json only; the finder (recommend.js) loads when the reader
 // searches. A search shows one best article + up to three more, with the safety help card first when it applies.
-import { useEffect, useMemo, lazy, Suspense } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
@@ -11,7 +11,6 @@ import { W, w } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
 import FinderBox, { FinderResults, useFinderModule, useDebounced } from "./FinderBox.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
-const CookHub = lazy(() => import("./go/CookHub.jsx"));
 import ReadCount from "../read/ReadCount.jsx";
 import ContinueStrip from "../read/ContinueStrip.jsx";
 import LaterStrip from "../read/LaterStrip.jsx";
@@ -106,7 +105,6 @@ export default function LibraryPage() {
             </div>
             <div id="lib-panel" role="tabpanel" aria-labelledby={`lib-t-${tab}`}>
               <ReadCount items={items} label={w(GROUPS.find((g) => g.id === tab).label)} />
-              {tab === "kitchen" && <Suspense fallback={null}><CookHub /></Suspense>}
               <MoreList key={tab} items={items} initial={3} render={card} className="lib-grid"
                 label={<W real="Show more" cozy="Show me more" />} />
             </div>

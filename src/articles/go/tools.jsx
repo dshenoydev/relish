@@ -250,8 +250,7 @@ function Cook({ step, text, slug, i, a, url }) {
   return (
     <div className="go-cook">
       {(step.d || []).length > 1 && <div className="go-dishes" role="group" aria-label="Which dish?">{step.d.map((d) => <button key={d} type="button" className={`go-mini${dish === d ? " is-on" : ""}`} aria-pressed={dish === d} onClick={() => setDish(d)}>{cap(d.replace(/^an? /, ""))}</button>)}</div>}
-      {/* the named dish first; with no dish named (or none of ours matches it), the step's own words find the closest recipe with steps */}
-      <RecipeMatch text={dish || text} closestTo={text} url={url} />
+      {dish && <RecipeMatch text={dish} url={url} />}
       <Timed step={step} text={text} slug={slug} i={i} a={a} url={url} />
     </div>
   );

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Icon from "../../ui/Icon.jsx";
 import { ExportButtons } from "../Takeaway.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
-import { matchRecipes, recipeItems, recipeText, withSteps, ALLERGEN_LABEL } from "./match.js";
+import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.js";
 import CookAlong from "./CookAlong.jsx";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -56,12 +56,12 @@ function payload(r, url) {
   return { title: r.name, text, markdown: md, html, printHtml, slug: `relish-${r.id}` };
 }
 
-export function RecipeCard({ hit, url, onSwap, others = [], label }) {
+export function RecipeCard({ hit, url, onSwap, others = [] }) {
   const r = hit.recipe;
   return (
     <article className={`go-recipe${hit.strength === "name" ? "" : " is-weak"}`}>
       <header>
-        <p className="go-kicker">{label || (hit.strength === "name" ? "Closest recipe we have" : "Not the same dish, but near")}</p>
+        <p className="go-kicker">{hit.strength === "name" ? "Closest recipe we have" : "Not the same dish, but near"}</p>
         <CardNote r={r} />
         <h4>{r.name}</h4>
         <p className="go-recipe-meta">{r.minutes ? <><Icon name="clock" size={14} /> about {r.minutes} min</> : null}{r.diet ? <span>{r.diet.replace(/-/g, " ")}</span> : null}</p>
@@ -90,13 +90,10 @@ export function RecipeCard({ hit, url, onSwap, others = [], label }) {
   );
 }
 
-/** props: text (the typed words that name a dish), url, closestTo (a Cook step's own sentence: when no recipe matches
- *  `text`, the closest recipe with steps from these words is shown, labelled "Closest recipe"). */
-export default function RecipeMatch({ text, url, onPick, closestTo }) {
+/** props: text (the typed words that name a dish), url. */
+export default function RecipeMatch({ text, url, onPick }) {
   const data = useGoData();
-  const pool = useMemo(() => (data?.recipes ? withSteps(data.recipes) : []), [data]);
-  const found = useMemo(() => (data && text ? matchRecipes(text, pool) : null), [data, text, pool]);
-  const near = useMemo(() => (data && closestTo && !found?.best ? matchRecipes(closestTo, pool, { want: 3 }) : null), [data, closestTo, pool, found]);
+  const found = useMemo(() => (data && text ? matchRecipes(text, data.recipes) : null), [data, text]);
   const [picked, setPicked] = useState(null);
   useEffect(() => { setPicked(null); }, [text]);
   if (!text) return null;
@@ -105,13 +102,7 @@ export default function RecipeMatch({ text, url, onPick, closestTo }) {
   const all = [found.best, ...found.others].filter(Boolean);
   const cur = picked || found.best || null;
   const swap = (o) => { setPicked(o); onPick?.(o.recipe); };
-  if (!cur && near && (near.best || near.others.length)) {
-    // the step names no recipe we have: the closest one that has steps, labelled as closest (never a made-up dish)
-    const c = near.best || near.others[0];
-    const more = [near.best, ...near.others].filter((o) => o && o.recipe.id !== c.recipe.id).slice(0, 2);
-    return <RecipeCard hit={c} url={url} label="Closest recipe" onSwap={swap} others={more} />;
-  }
-  if (found.none && !cur) return <p className="go-nomatch" role="status"><b>No recipe of ours matches “{text}”.</b> Your note is saved as you wrote it.</p>;
+  if (found.none) return <p className="go-nomatch" role="status"><b>No recipe of ours matches “{text}”.</b> Your note is saved as you wrote it.</p>;
   if (!cur) return (
     <div className="go-nomatch" role="status">
       <p><b>No close match for “{text}” yet.</b> The nearest we have:</p>

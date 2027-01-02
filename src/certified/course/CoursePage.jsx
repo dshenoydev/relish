@@ -14,13 +14,14 @@ export default function CoursePage() {
         <PageHead
           icon="book"
           kicker="Get certified"
-          title="Short course: what a US dietitian programme must teach"
+          title="Short course: what a US dietitian program must teach"
+          keepLede
           lede="This is the outline of the official standard. It is not a teaching course, and it does not guarantee a pass or a place."
         />
         <p className="cs-intro">
           <W
-            real="Each part below is one requirement from the curriculum section (3.1) of the standard that the Accreditation Council for Education in Nutrition and Dietetics (ACEND, the US body that accredits dietetics programmes) sets. Open a part to read the requirement and the official section."
-            cozy="Each part below is one requirement from the curriculum section (3.1) of the standard, which the ACEND council (the US body that approves dietetics training programmes) sets. Open a part to see the exact words and the official section."
+            real="Each part below is one requirement from the curriculum section (3.1) of the standard that the Accreditation Council for Education in Nutrition and Dietetics (ACEND, the US body that accredits dietetics programs) sets."
+            cozy="Each part below is one requirement from the curriculum section (3.1) of the standard, which ACEND (the US body that accredits dietetics programs) sets."
           />
         </p>
         <p className="cs-source">

@@ -38,6 +38,6 @@ export const FACTS = [
     text: "703 AA", verdict: "CONFIRMED", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
   { id: "gys2-tissue", part: "granules", protein: "GYS2", gene: "GYS2", kind: "tissue", label: "Tissue pattern",
     text: "Tissue enriched", verdict: "PARTLY", sourceUrl: HPA_GYS2, sourceName: "Human Protein Atlas record", readMethod: "API" },
-  { id: "gys2-disease", part: "granules", protein: "GYS2", gene: "GYS2", kind: "disease", label: "Linked to a gene change (GSD type 0)",
+  { id: "gys2-disease", part: "granules", protein: "GYS2", gene: "GYS2", kind: "disease", label: "Linked to a gene change (glycogen storage disease)",
     text: "A metabolic disorder characterized by fasting hypoglycemia presenting in infancy or early childhood", verdict: "PARTLY", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
 ];

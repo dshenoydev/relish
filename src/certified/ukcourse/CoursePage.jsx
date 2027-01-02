@@ -32,7 +32,6 @@ export default function CoursePage() {
           <li>{SOURCE.footerLine}</li>
           <li>{SOURCE.pubLine}</li>
         </ul>
-        <p className="uk-read">We read this standard in full on {SOURCE.read}.</p>
         <ol className="uk-list">
           {MODULES.map((m) => (
             <li key={m.id} className="uk-item">
@@ -56,7 +55,6 @@ export default function CoursePage() {
                     <a href={m.url} target="_blank" rel="noopener noreferrer">Read the standard</a>
                     <span className="rl-sr"> (opens in a new tab)</span>
                   </p>
-                  <p className="uk-meta">Read on {m.read}, in full. Method: {m.method}.</p>
                 </div>
               </details>
             </li>

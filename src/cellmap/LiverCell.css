@@ -1,0 +1,39 @@
+/* One liver cell page. Tokens only (--rl-*). Tap targets are at least 44px. No sideways scroll at 390px. */
+.cm-page { max-width: 640px; margin: 0 auto; padding: 16px; box-sizing: border-box; width: 100%; overflow-wrap: anywhere;
+  font-family: var(--rl-sans); color: var(--rl-ink); }
+.cm-h1 { font-family: var(--rl-serif); font-size: 26px; line-height: 1.2; margin: 8px 0 12px; }
+.cm-h2 { font-family: var(--rl-serif); font-size: 18px; margin: 24px 0 8px; }
+.cm-intro, .cm-hint, .cm-left-out { font-size: 16px; line-height: 1.5; color: var(--rl-ink); margin: 0 0 12px; }
+.cm-hint { color: var(--rl-muted); }
+
+.cm-figure { margin: 0 0 8px; }
+.cm-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.cm-cell { fill: var(--rl-paper); stroke: none; }
+.cm-nucleus { fill: var(--rl-line); pointer-events: none; }
+.cm-label { font-family: var(--rl-sans); font-size: 12px; fill: var(--rl-ink); }
+.cm-part { cursor: pointer; outline: none; }
+.cm-hit { fill: transparent; }
+.cm-hit-edge { fill: none; stroke: transparent; stroke-width: 30; }
+.cm-vis-cyto { fill: var(--rl-accent-soft); }
+.cm-vis { fill: none; stroke: none; }
+.cm-vis-mem { stroke: var(--rl-accent); stroke-width: 5; }
+.cm-vis-gran { fill: var(--rl-warm); stroke: var(--rl-ink); stroke-width: 1; }
+.cm-part:focus-visible .cm-vis-mem { stroke: var(--rl-focus); stroke-width: 8; }
+.cm-part:focus-visible .cm-vis-gran { stroke: var(--rl-focus); stroke-width: 3; }
+.cm-part:focus-visible .cm-vis-cyto { stroke: var(--rl-focus); stroke-width: 3; }
+.cm-caption { font-size: 14px; color: var(--rl-muted); text-align: center; margin: 4px 0 0; }
+
+.cm-cards { display: grid; gap: 10px; }
+.cm-card { border: 1px solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); }
+.cm-card-sum { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+.cm-card-sum:focus-visible { outline: 3px solid var(--rl-focus); outline-offset: 2px; }
+.cm-card-body { padding: 0 14px 14px; }
+.cm-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cm-fact-text { font-size: 16px; line-height: 1.5; margin: 0 0 4px; }
+.cm-meta { font-size: 14px; line-height: 1.45; color: var(--rl-muted); margin: 0; }
+.cm-meta a { color: var(--rl-accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
+.cm-left-out { margin-top: 12px; font-size: 14px; color: var(--rl-muted); }
+
+.cm-gloss { margin: 0; font-size: 15px; line-height: 1.5; }
+.cm-gloss dt { font-weight: 600; margin-top: 8px; }
+.cm-gloss dd { margin: 0 0 4px 0; }

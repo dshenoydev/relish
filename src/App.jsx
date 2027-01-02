@@ -40,6 +40,8 @@ const ManyTests = lazy(() => import('./simulate/ManyTests.jsx'));
 const GraphPage = lazy(() => import('./graph/GraphPage.jsx'));
 const ResearchPage = lazy(() => import('./research/ResearchPage.jsx'));
 const CoursePage = lazy(() => import('./certified/course/CoursePage.jsx'));
+const UkCoursePage = lazy(() => import('./certified/ukcourse/CoursePage.jsx'));
+const LiverCell = lazy(() => import('./cellmap/LiverCell.jsx'));
 const Mysteries = lazy(() => import('./mysteries/Mysteries'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
@@ -134,6 +136,8 @@ export default function App() {
       <Route path="/graph" element={L(<GraphPage />)} />
       <Route path="/research" element={L(<ResearchPage />)} />
       <Route path="/certified/us-dietitian/course" element={L(<CoursePage />)} />
+      <Route path="/certified/uk-dietitian/course" element={L(<UkCoursePage />)} />
+      <Route path="/cell/liver" element={L(<LiverCell />)} />
       <Route path="/mysteries" element={L(<Mysteries />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />
       <Route path="/articles" element={L(<LibraryPage />)} />

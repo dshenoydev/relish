@@ -19,6 +19,7 @@ import { useTailorPick } from "../tailor/useTailor.js";
 import TailorChip from "../tailor/TailorChip.jsx";
 
 const GoSheet = lazy(() => import("./go/GoSheet.jsx"));
+const CookHere = lazy(() => import("./go/CookHere.jsx"));
 const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
 const Pic = ({ pics, slug, k }) => (pics?.[k] ? <Suspense fallback={null}><PicStrip strip={pics[k]} slug={slug} k={k} /></Suspense> : null);
 const TAG = { "men-only": "Main study: men only", "mostly-men": "Main studies: mostly men", tested: "Women were tested too", "women-only": "Tested in women", unclear: "Who was tested isn't clear" };
@@ -75,6 +76,7 @@ function Plan({ a, pics }) {
               {chip}
               {pic}
               <ActionTools a={a} i={i} text={shown} strip={pics?.[`plan.${i}`]} situation={situation} />
+              {steps[i].t === "cook" && <Suspense fallback={null}><CookHere step={steps[i]} text={shown} /></Suspense>}
             </li>
           );
         })}

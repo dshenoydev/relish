@@ -76,7 +76,7 @@ function Screen({ s, timer, recipe, onStart }) {
     <>
       <h3 className="ca-h"><W real="Get these out" cozy="Get these out first" /></h3>
       <ul className="ca-ing">
-        {s.ing.map((x, k) => <li key={k}>{x.amount ? <span className="ca-amt">{x.amount}</span> : null} {x.name}</li>)}
+        {s.ing.map((x, k) => <li key={k}>{x.amount ? <span className="ca-amt">{x.amount}</span> : null} <span data-no-gloss>{x.name}</span></li>)}
       </ul>
       {/* the recipe card's own blocks (Recipe.jsx), so the words match the card exactly */}
       {s.contains && <div className="ca-allergy"><Allergens r={recipe} /></div>}

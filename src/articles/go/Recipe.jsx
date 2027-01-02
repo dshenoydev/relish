@@ -34,8 +34,8 @@ export function Allergens({ r }) {
     <p className="go-allergens" data-allergens>
       <b>Contains</b>
       {r.contains.length
-        ? r.contains.map((c) => <span key={c} className="go-alg">{ALLERGEN_LABEL[c] || c}</span>)
-        : <span className="go-alg is-none">none listed in our data (not a guarantee it is free of them)</span>}
+        ? r.contains.map((c) => <span key={c} className="go-alg" data-no-gloss>{ALLERGEN_LABEL[c] || c}</span>)
+        : <span className="go-alg is-none" data-no-gloss>none listed in our data (not a guarantee it is free of them)</span>}
       <small>{r.source === "card" ? `From the card's own allergen note${r.allergenNote ? `: “${r.allergenNote}”` : ""}.` : "Listed from the recipe's ingredients."} Brands differ, so check your own packets.</small>
       {r.check?.length > 0 && <small className="go-check"><b>Check the label:</b> {r.check.join("; ")}.</small>}
     </p>
@@ -70,7 +70,7 @@ export function RecipeCard({ hit, url, onSwap, others = [], label }) {
       <Allergens r={r} />
       <CookAlong key={r.id} recipe={r} />
       <details className="go-fold"><summary>What you need ({r.ing.length})</summary>
-        <ul className="go-ing">{r.ing.map(([a, g, amt], n) => <li key={n}>{a}{g ? <span> {g} g</span> : amt ? <span> ({amt})</span> : null}</li>)}</ul>
+        <ul className="go-ing">{r.ing.map(([a, g, amt], n) => <li key={n}><span data-no-gloss>{a}</span>{g ? <span> {g} g</span> : amt ? <span> ({amt})</span> : null}</li>)}</ul>
       </details>
       <details className="go-fold"><summary>How to make it ({r.steps.length} steps)</summary>
         <ol className="go-method">{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>

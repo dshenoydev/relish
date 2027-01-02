@@ -15,6 +15,7 @@ const CHECKS = [
   ["articles", "node scripts/articles/check-articles.mjs"],
   ["recommend", "node scripts/articles/test-recommend.mjs"],
   ["glossary", "node scripts/glossary/check-glossary.mjs"],
+  ["glossary-static", "node scripts/glossary/compare-engine.mjs --static-only --static=dist"],
   ["music", "node scripts/music/check-music.mjs"],
   ["play", "node scripts/play/check-play.mjs"],
   ["worlds", "node scripts/ui/check-worlds.mjs"],

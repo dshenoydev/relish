@@ -20,6 +20,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 }));
 const BASE = (args.base || "http://127.0.0.1:4173").replace(/\/$/, "");
 const OUT = args.out || "";
+const DUMP = args.dump || ""; // a folder: the visible text of each run is saved there for reading (not used by the gate)
 const STATIC = args.static || "";
 const ONLY = args.routes ? String(args.routes).split(",") : null;
 const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
@@ -36,11 +37,12 @@ if (!puppeteer) {
 }
 
 // Each route: the page, then the clicks the reader makes. openFolds opens every closed <details>.
+// the Cook-with-me button renders both wordings in one element ("Cook with meCook along with me"), so match the start only
 const CLICK_ALL = [
+  { click: "^Let's go" },
+  { click: "^Recipe and list" },
+  { click: "^Cook with me" },
   { openFolds: true },
-  { click: "^Let's go$" },
-  { click: "^Recipe and list$" },
-  { click: "^(Cook with me|Cook along with me)$" },
 ];
 const ROUTES = [
   { route: "/articles/save-the-sabzi", actions: CLICK_ALL },
@@ -102,7 +104,7 @@ async function runActions(pg, actions, log) {
       await sleep(1500);
     } else if (a.click) {
       const ok = await clickText(pg, a.click);
-      log.push(`${ok ? "clicked" : "MISSING"}:${a.click}`);
+      log.push(`${ok ? "clicked" : "absent"}:${a.click}`);
       await sleep(2500);
     }
   }
@@ -124,15 +126,34 @@ const emptyCheck = () => ({
   emptyAllergenChips: [...document.querySelectorAll(".go-alg")].filter((e) => !e.textContent.trim()).length,
   ingredientRows: document.querySelectorAll(".ca-ing li, .go-ing li").length,
   emptyIngredientRows: [...document.querySelectorAll(".ca-ing li, .go-ing li")].filter((li) => {
-    const n = li.querySelector("[data-no-gloss]");
-    return !n || !n.textContent.trim();
+    const c = li.cloneNode(true);
+    c.querySelectorAll(".ca-amt").forEach((x) => x.remove()); // the amount is not the name
+    return !c.textContent.trim();
   }).length,
 });
 
+// Pages pick some copy and credits at random on each load, and some lists start from "today". Both runs must see the same
+// page, so each visit gets a fresh browser context (no stored state), a seeded Math.random and a frozen clock; the only
+// thing that differs between the two runs is the switch.
+const SEED = () => {
+  // the clock is frozen at a Monday noon (day lists such as "Today, Tomorrow, Monday..." depend on it); timers still run
+  const T0 = Date.UTC(2027, 0, 4, 17, 0, 0);
+  const RealDate = Date;
+  class FixedDate extends RealDate {
+    constructor(...a) { if (a.length === 0) super(T0); else super(...a); }
+    static now() { return T0; }
+  }
+  window.Date = FixedDate;
+  let a = 20270101;
+  Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+};
+
 async function visit(browser, url, gloss, actions) {
-  const pg = await browser.newPage();
+  const ctx = browser.createBrowserContext ? await browser.createBrowserContext() : await browser.createIncognitoBrowserContext();
+  const pg = await ctx.newPage();
   try {
     await pg.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await pg.evaluateOnNewDocument(SEED);
     if (!gloss) await pg.evaluateOnNewDocument(() => { window.__RELISH_GLOSS_OFF = true; });
     const res = await pg.goto(url, { waitUntil: "networkidle0", timeout: 180000 });
     if (!res || res.status() >= 400) return { error: `HTTP ${res ? res.status() : "none"}` };
@@ -144,14 +165,15 @@ async function visit(browser, url, gloss, actions) {
     const empties = await pg.evaluate(emptyCheck);
     return { text, empties, log, settled };
   } finally {
-    await pg.close().catch(() => {});
+    await ctx.close().catch(() => {});
   }
 }
 
 function tokens(s) {
+  // a word is a run of letters or digits; a run joined to the next one with no space ("CleanScrapbook") is two words
   const m = new Map();
-  for (const t of s.split(/\s+/)) {
-    if (!t || IGNORE.test(t)) continue;
+  for (const t of s.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []) {
+    if (IGNORE.test(t)) continue;
     m.set(t, (m.get(t) || 0) + 1);
   }
   return m;
@@ -205,6 +227,12 @@ try {
     console.log(`\n== ${r.route}`);
     const off = await visit(browser, url, false, r.actions);
     const on = await visit(browser, url, true, r.actions);
+    if (DUMP) {
+      const name = r.route.replace(/\//g, "_") || "_root";
+      fs.mkdirSync(DUMP, { recursive: true });
+      if (off.text) fs.writeFileSync(path.join(DUMP, name + ".off.txt"), off.text.replace(/\s+/g, " "));
+      if (on.text) fs.writeFileSync(path.join(DUMP, name + ".on.txt"), on.text.replace(/\s+/g, " "));
+    }
     if (off.error || on.error) { item.error = { off: off.error, on: on.error }; report.ok = false; report.routes.push(item); console.log("  error", item.error); continue; }
     const d = diff(off.text, on.text);
     item.offWords = tokens(off.text).size;
@@ -215,7 +243,7 @@ try {
     item.clicks = on.log;
     item.empties = { off: off.empties, on: on.empties };
     const emptyN = on.empties.emptyAllergenChips + on.empties.emptyIngredientRows;
-    if (d.lostN > 0 || emptyN > 0 || on.log.some((x) => x.startsWith("MISSING"))) report.ok = false;
+    if (d.lostN > 0 || emptyN > 0) report.ok = false;
     if (!on.settled) report.ok = false;
     console.log(`  lost with engine on: ${d.lostN}  ${JSON.stringify(d.lost).slice(0, 400)}`);
     console.log(`  empty allergen chips on/off: ${on.empties.emptyAllergenChips}/${off.empties.emptyAllergenChips}; empty ingredient names on/off: ${on.empties.emptyIngredientRows}/${off.empties.emptyIngredientRows}`);

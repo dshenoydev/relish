@@ -132,28 +132,13 @@ export function startEngine(find, onOpen, { zoom = false } = {}) {
       } else if (r.type === "childList") {
         for (const n of r.removedNodes) if (marked.has(n)) reseat(n);
         for (const n of r.addedNodes) if (n.isConnected) collect(n);
-      } else if (r.type === "attributes" && r.target.isConnected && (r.target.hasAttribute("open") || r.target.getAttribute("aria-expanded") === "true" || !r.target.hidden)) {
-        reveal(r.target);
       }
     }
     if (queue.size) later();
   }
 
   const observer = new MutationObserver((records) => take(records));
-  const watch = () => observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["open", "hidden", "aria-expanded"] });
-
-  // A fold, tab or disclosure that opens shows text that may still be waiting at the back of the queue (a long page is
-  // marked a few hundred nodes per frame). Mark the newly shown part now, at most REVEAL nodes per change, so the
-  // reader sees its words open at once and the rest of the page keeps its pace.
-  const REVEAL = 400;
-  function reveal(root) {
-    if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
-    let done = 0;
-    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n = walk.nextNode(); n && done < REVEAL; n = walk.nextNode()) {
-      if (queue.has(n)) { queue.delete(n); mark(n); done++; }
-    }
-  }
+  const watch = () => observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   const later = () => { if (!scheduled && !stopped) scheduled = setTimeout(flush, 30); };
 
   function flush() {

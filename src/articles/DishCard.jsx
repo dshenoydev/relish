@@ -7,20 +7,19 @@ import { RecipeWinContext } from "../recipes/RecipeLink.jsx";
 import { W } from "../ui/world.jsx";
 import { ALLERGEN_LABEL } from "./go/match.js";
 import CookAlong from "./go/CookAlong.jsx";
-import { loadIndex } from "../glossary/store.js";
 import { buildDishIndex, dishWinId } from "./dishes.js";
 
 let INDEX = null, LOADING = null;
 /** The dish index, loaded once on first use (recipes.json is its own chunk; the article text reads plain until then).
- *  A dish name that is also a glossary word is skipped, so the glossary underline on it stays as it was. The glossary
- *  index is the same cached fetch the word cards use; if it cannot load there are no underlines to keep. */
+ *  A dish name that is also a glossary word opens the recipe too (the dish link wins that word; the glossary card for
+ *  it is still one tap away elsewhere). Those words used to be skipped, which left most dish names as plain underlines. */
 export function useDishIndex() {
   const [ix, setIx] = useState(INDEX);
   useEffect(() => {
     if (INDEX) return undefined;
     let live = true;
-    LOADING ||= Promise.all([import("./go/data/recipes.json"), loadIndex().catch(() => [])])
-      .then(([m, terms]) => (INDEX = buildDishIndex(m.default.recipes, { exclude: terms.flatMap((e) => e.forms || []) })));
+    LOADING ||= import("./go/data/recipes.json")
+      .then((m) => (INDEX = buildDishIndex(m.default.recipes)));
     LOADING.then((x) => live && setIx(x)).catch(() => {});
     return () => { live = false; };
   }, []);
@@ -31,7 +30,7 @@ export function useDishIndex() {
 export function DishLink({ id, children }) {
   const win = useContext(RecipeWinContext);
   if (!win) return children;
-  return <button type="button" className="rc-term" aria-haspopup="dialog" onClick={(e) => win.open(dishWinId(id), e.currentTarget)}>{children}</button>;
+  return <button type="button" className="rc-term" data-dish={id} aria-haspopup="dialog" onClick={(e) => win.open(dishWinId(id), e.currentTarget)}>{children}</button>;
 }
 
 /** A recipe card as a window body. */

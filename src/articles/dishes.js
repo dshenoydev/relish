@@ -13,6 +13,8 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const headOf = (name) => String(name).split(/ with |: | \(/)[0];
 
 const loose = (s) => lower(s).replace(/[\s\-\u2010-\u2015]+/g, " ");
+// "Two boiled eggs" -> "boiled eggs": a leading count word is not part of the dish's name ("A bowl of dahi" stays whole)
+const bare = (name) => String(name).replace(/^(?:a|an|one|two|three|four|five|\d+)\s+/i, "");
 /** recipes.json's `recipes` (+ glossary forms to leave alone) -> { keys: [{ phrase, id }] longest first, byId, re, idOf } */
 export function buildDishIndex(recipes = [], { exclude = [] } = {}) {
   const gloss = new Set([...exclude].map(loose));
@@ -28,6 +30,7 @@ export function buildDishIndex(recipes = [], { exclude = [] } = {}) {
     if (!r?.id || !r.name || !r.ing?.length || !r.steps?.length) continue; // a card needs something to cook from
     byId.set(r.id, r);
     add(r.name, r.id);
+    if (bare(r.name) !== r.name) add(bare(r.name), r.id);
     for (const a of r.aka || []) add(a, r.id);
     const head = lower(headOf(r.name));
     const isIngredient = (r.ing || []).some(([n]) => lower(n) === head || lower(n).startsWith(`${head},`) || lower(n).startsWith(`${head} (`));

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Dish names in article text -> recipe cards (src/articles/dishes.js). Checks: whole words only, first mention per
 // section only, never inside a link or [[term|…]] marker or a blocked (already linked) range, every key maps to a
-// recipe with ingredients and steps, no key is also a glossary word (the glossary underline keeps those words).
+// recipe with ingredients and steps; a key that is also a glossary word still links (the dish link wins that word).
 // Prints how many articles and dishes get at least one link.   node scripts/articles/test-dishes.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -11,12 +11,9 @@ import { buildDishIndex, findDishes, splitDishes, dishWinId, dishOfWin, isDishWi
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const recipes = read("src/articles/go/data/recipes.json").recipes;
-// the glossary's word forms (what the article page loads before building the index); those names stay glossary words
-const termsFile = path.join(ROOT, "public/terms/index.json");
-const forms = fs.existsSync(termsFile) ? JSON.parse(fs.readFileSync(termsFile, "utf8")).entries.flatMap((e) => e.forms || []) : [];
-if (!forms.length) console.log("note: public/terms/index.json missing; glossary checks use no words");
 const all = buildDishIndex(recipes);
-const ix = buildDishIndex(recipes, { exclude: forms });
+// the page uses no glossary filter: a dish name that is also a glossary word opens its recipe
+const ix = all;
 let fails = 0;
 const ok = (cond, msg) => { if (!cond) { fails++; console.error("FAIL", msg); } };
 const find = (t, o) => findDishes(t, ix, o).map((h) => h.text);
@@ -58,12 +55,15 @@ for (const k of ix.keys) {
   const r = ix.byId.get(k.id);
   ok(r && r.ing?.length && r.steps?.length && r.name, `key "${k.phrase}" -> ${k.id} has a full recipe`);
 }
-// no linked name is also a glossary word, and the filter only removed glossary words
-const fset = new Set(forms.map((f) => f.toLowerCase().replace(/[\s-]+/g, " ")));
-ok(!ix.keys.some((k) => fset.has(k.phrase.replace(/[\s-]+/g, " "))), "a dish name that is a glossary word is skipped");
-ok(all.keys.filter((k) => !ix.keys.some((x) => x.phrase === k.phrase)).every((k) => fset.has(k.phrase.replace(/[\s-]+/g, " "))), "only glossary words were filtered");
-const kept = all.keys.filter((k) => !ix.keys.some((x) => x.phrase === k.phrase)).map((k) => k.phrase);
-console.log(`left to the glossary (${kept.length}): ${kept.join(", ")}`);
+// a count or container word in a recipe's name is not part of the name the text uses
+ok(ix.keys.some((k) => k.phrase === "boiled eggs" && k.id === "addon-boiled-eggs"), '"Two boiled eggs" is named "boiled eggs" in text');
+// a glossary word that is also a dish name opens the recipe
+ok(ix.keys.some((k) => k.phrase === "idli"), "idli (a glossary word) is linked");
+// every key maps to a recipe with ingredients and steps
+for (const k of ix.keys) {
+  const r = ix.byId.get(k.id);
+  ok(r && r.ing?.length && r.steps?.length && r.name, `key "${k.phrase}" -> ${k.id} has a full recipe`);
+}
 
 // reach over every article (section step text + arc paragraphs, original words), one Map per section
 const dir = path.join(ROOT, "src/articles/content");

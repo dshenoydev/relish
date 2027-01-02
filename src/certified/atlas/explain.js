@@ -11,7 +11,7 @@ export const EXPLAIN = {
     src: "cdr-grad",
   },
   "us-nutrition-specialist": {
-    text: "A certified nutrition specialist (CNS) is an American Nutrition Association credential for people with a master's or doctorate who want one-to-one nutrition work without a dietetics internship. It takes a graduate degree and 1,000 hours of supervised practice (work done on real tasks while a qualified person watches). It lets you use the title CNS and apply for a nutrition licence in many states. It does not let you practise in Alabama or South Dakota, by the association's count.",
+    text: "A certified nutrition specialist (CNS) is an American Nutrition Association credential for people with a master's or doctorate. It takes a graduate degree and 1,000 hours of supervised practice (work done on real tasks while a qualified person watches). It lets you use the title CNS and apply for a nutrition licence in many states.",
     src: "ana-become",
   },
   "us-trained-abroad": {
@@ -23,7 +23,7 @@ export const EXPLAIN = {
     src: "pn",
   },
   "us-dietary-manager": {
-    text: "A certified dietary manager (CDM) and certified food protection professional (CFPP) is a credential from the Certifying Board for Dietary Managers (CBDM). It is for people who run safe, nourishing meals in a hospital, care home or school, and it needs no master's degree. It lets you use the titles CDM and CFPP and do foodservice management in a non-commercial setting. It does not let you call yourself a dietitian or treat medical conditions.",
+    text: "A certified dietary manager (CDM) and certified food protection professional (CFPP) is a credential from the Certifying Board for Dietary Managers (CBDM). It is for people who run safe, nourishing meals in a hospital, care home or school. It lets you use the titles CDM and CFPP and do foodservice management in a non-commercial setting. It does not let you call yourself a dietitian or treat medical conditions.",
     src: "cdm-scope",
   },
   "us-dietetic-technician": {

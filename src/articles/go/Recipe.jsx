@@ -83,7 +83,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
       </details>
       {others.length > 0 && (
         <div className="go-others"><p className="go-sub">Or one of these</p>
-          {others.map((o) => <button key={o.recipe.id} type="button" className="go-other" onClick={() => onSwap(o)}><span>{o.recipe.name}</span><small>{o.recipe.contains.length ? `Contains ${o.recipe.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ")}` : "None of the listed allergens"}</small></button>)}
+          {others.map((o) => <button key={o.recipe.id} type="button" className="go-other" onClick={() => onSwap(o)}><span>{o.recipe.name}</span><small>{o.recipe.contains.length ? `Contains ${o.recipe.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ")}` : "None listed in our data"}</small></button>)}
         </div>
       )}
     </article>

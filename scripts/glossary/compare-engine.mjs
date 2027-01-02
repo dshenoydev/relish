@@ -62,7 +62,7 @@ const ROUTES = [
 
 // times of day and clock readings change between the two loads; they are not words the engine could lose
 const IGNORE = /^(\d{1,2}:\d{2}|[AaPp][Mm])$/;
-const SETTLE_MS = 300000;
+const SETTLE_MS = 180000; // a page that has not settled in 3 minutes is reported, and the run fails
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function settle(pg, gloss) {

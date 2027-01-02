@@ -5,7 +5,7 @@
 //
 // Checks
 //   1. every fact has a sourceUrl (https), a readMethod (API, ABSTRACT, FULL, PART, SCAN or SUMMARY) and a verdict (CONFIRMED or PARTLY)
-//   2. every fact text appears word for word in checks/feed-cell/verified.json (its string values) or notes.txt
+//   2. every fact text appears (case-insensitive) inside the verbatim quote of a verified.json record for the same gene and verdict, or in notes.txt
 //   3. no number on the page: in facts.js and LiverCell.jsx, after removing URLs, imports, comments, attribute values,
 //      gene-style names (GLUT2, SLC2A2, GSD0...), and the disease name "GSD type 0", the only digits allowed are 703
 //   4. the word "biallelic" appears nowhere in those two files (case ignored)
@@ -30,15 +30,13 @@ const failures = [];
 const fail = (msg) => failures.push(msg);
 const norm = (s) => String(s).replace(/\s+/g, " ").trim();
 
-// every string value in verified.json (escapes already decoded), plus the notes text
-const strings = [];
-const walk = (v) => {
-  if (typeof v === "string") strings.push(v);
-  else if (Array.isArray(v)) v.forEach(walk);
-  else if (v && typeof v === "object") Object.values(v).forEach(walk);
-};
-walk(JSON.parse(fs.readFileSync(VERIFIED, "utf8")));
-const sourceText = norm([...strings, fs.readFileSync(NOTES, "utf8")].join("\n"));
+// the verified records: each fact must sit inside the verbatim quote of a record for the same gene and verdict
+const VREC = JSON.parse(fs.readFileSync(VERIFIED, "utf8"));
+const notesText = norm(fs.readFileSync(NOTES, "utf8"));
+const lower = (x) => norm(x).toLowerCase();
+const quotesFor = (gene, verdict) => VREC
+  .filter((r) => r.symbol === gene && r.verdict === verdict && typeof r.quote === "string")
+  .map((r) => lower(r.quote));
 
 const { FACTS } = await import(pathToFileURL(FACTS_FILE).href);
 if (!Array.isArray(FACTS) || FACTS.length === 0) fail("facts.js exports no FACTS list");
@@ -49,7 +47,11 @@ for (const f of FACTS || []) {
   if (!READ.has(f.readMethod)) fail(`${id}: readMethod "${f.readMethod}" is not one of ${[...READ].join(", ")}`);
   if (!VERDICT.has(f.verdict)) fail(`${id}: verdict "${f.verdict}" is not CONFIRMED or PARTLY`);
   if (typeof f.text !== "string" || !f.text) fail(`${id}: text missing`);
-  else if (!sourceText.includes(norm(f.text))) fail(`${id}: text "${f.text}" not found in verified.json or notes.txt`);
+  else {
+    const needle = lower(f.text);
+    const inQuote = quotesFor(f.gene, f.verdict).some((q) => q.includes(needle));
+    if (!inQuote && !lower(notesText).includes(needle)) fail(`${id}: text "${f.text}" is not inside a verified ${f.verdict} quote for ${f.gene}`);
+  }
   if (typeof f.text === "string" && /biallelic/i.test(f.text)) fail(`${id}: text contains "biallelic"`);
 }
 

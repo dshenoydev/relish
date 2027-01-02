@@ -14,9 +14,9 @@ export default function CoursePage() {
         <PageHead
           icon="book"
           kicker="Get certified"
-          title="Short course: what a UK dietitian programme must teach"
+          title="UK dietitian standards: the outline"
           keepLede
-          lede="This is the outline of the official standard. It is not a teaching course, and it does not guarantee a place or a registration."
+          lede="This is the outline of the HCPC standards of proficiency. It is not a teaching course, and it does not guarantee a place or a registration. The standards of education and training are not covered here."
         />
         <p className="uk-intro">
           <W
@@ -38,9 +38,10 @@ export default function CoursePage() {
             <li key={m.id} className="uk-item">
               <details className="uk-fold">
                 <summary>
-                  <span className="uk-num">Standard {m.section}</span> {m.title}
+                  <span className="uk-num">Standard {m.section}</span>
                 </summary>
                 <div className="uk-body">
+                  <p className="uk-title">{m.title}</p>
                   <blockquote className="uk-req">
                     <p className="uk-label">What the standard says</p>
                     {m.requirement.split(/\s(?=\d{1,2}\.\d{1,2}\s)/).map((part) => (

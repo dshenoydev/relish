@@ -31,13 +31,13 @@ export const FACTS = [
 
   { id: "gck-location", part: "cytoplasm", protein: "GCK", gene: "GCK", kind: "location", label: "Where it sits",
     text: "Cytosol", verdict: "CONFIRMED", sourceUrl: HPA_GCK, sourceName: "Human Protein Atlas record", readMethod: "API" },
-  { id: "gck-activity", part: "cytoplasm", protein: "GCK", gene: "GCK", kind: "activity", label: "Where it is active",
-    text: "Active in both pancreatic beta-cells and hepatocytes", verdict: "PARTLY", sourceUrl: UNIPROT_GCK, sourceName: "UniProt record", readMethod: "API" },
+  { id: "gck-activity", part: "cytoplasm", protein: "GCK", gene: "GCK", kind: "activity", label: "Where it is mainly found",
+    text: "Mainly expressed in pancreatic beta cells and the liver", verdict: "PARTLY", sourceUrl: UNIPROT_GCK, sourceName: "UniProt record", readMethod: "API" },
 
-  { id: "gys2-size", part: "granules", protein: "GYS2", gene: "GYS2", kind: "length", label: "Size",
-    text: "703-aa liver synthase", verdict: "CONFIRMED", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
+  { id: "gys2-size", part: "granules", protein: "GYS2", gene: "GYS2", kind: "length", label: "Protein length (UniProt)",
+    text: "703 AA", verdict: "CONFIRMED", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
   { id: "gys2-tissue", part: "granules", protein: "GYS2", gene: "GYS2", kind: "tissue", label: "Tissue pattern",
     text: "Tissue enriched", verdict: "PARTLY", sourceUrl: HPA_GYS2, sourceName: "Human Protein Atlas record", readMethod: "API" },
-  { id: "gys2-disease", part: "granules", protein: "GYS2", gene: "GYS2", kind: "disease", label: "Linked to a gene change",
-    text: "ketotic fasting hypoglycemia (GSD type 0)", verdict: "PARTLY", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
+  { id: "gys2-disease", part: "granules", protein: "GYS2", gene: "GYS2", kind: "disease", label: "Linked to a gene change (GSD type 0)",
+    text: "A metabolic disorder characterized by fasting hypoglycemia presenting in infancy or early childhood", verdict: "PARTLY", sourceUrl: UNIPROT_GYS2, sourceName: "UniProt record", readMethod: "API" },
 ];
